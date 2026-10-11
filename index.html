@@ -407,7 +407,15 @@
   function refreshDynamicFilters(){
     if(!charts.length)return;
     if(els.genre){const prev=els.genre.value||'all',genres=[...new Set(charts.map(c=>c.genre).filter(Boolean))].sort((a,b)=>genreLabel(a).localeCompare(genreLabel(b),'ko'));els.genre.innerHTML='<option value="all">전체 장르</option>'+genres.map(g=>`<option value="${esc(g)}">${esc(genreLabel(g))}</option>`).join('');if(genres.includes(prev))els.genre.value=prev}
-    const dsSel=$('rankingDs');if(dsSel){const prev=dsSel.value,vals=[...new Set(charts.filter(c=>c.ds>=10).map(c=>c.ds.toFixed(1)))].sort((a,b)=>Number(b)-Number(a));dsSel.innerHTML=vals.map(v=>`<option value="${v}">${v}</option>`).join('');if(vals.includes(prev))dsSel.value=prev;else if(vals.includes('14.0'))dsSel.value='14.0';else if(vals.length)dsSel.value=vals[0]}
+    const dsSel=$('rankingDs');
+    if(dsSel){
+      const prev=dsSel.value;
+      const vals=[...new Set(charts.map(c=>Number(c.ds)).filter(n=>Number.isFinite(n)&&n>=10).map(n=>n.toFixed(1)))].sort((a,b)=>Number(b)-Number(a));
+      dsSel.innerHTML=vals.length?vals.map(v=>`<option value="${v}">${v}</option>`).join(''):'<option value="">내부상수 데이터 없음</option>';
+      if(vals.includes(prev))dsSel.value=prev;
+      else if(vals.includes('14.0'))dsSel.value='14.0';
+      else if(vals.length)dsSel.value=vals[0];
+    }
   }
   function normType(v){const s=String(v??'DX').trim().toUpperCase();if(s==='0'||s==='STD'||s==='SD'||s==='STANDARD'||s.includes('STANDARD'))return 'STD';return 'DX'}
   function diffIndex(v){const raw=String(v??'').trim();if(!raw)return null;if(Number.isInteger(Number(raw))&&Number(raw)>=0&&Number(raw)<=4)return Number(raw);const s=raw.toUpperCase().replace(/\s/g,'');if(s.includes('RE:MASTER')||s.includes('REMASTER'))return 4;if(s==='MASTER'||s==='MAS')return 3;if(s==='EXPERT'||s==='EXP')return 2;if(s==='ADVANCED'||s==='ADV')return 1;if(s==='BASIC'||s==='BAS')return 0;return null}
@@ -505,7 +513,7 @@
       setStatus('합본 '+charts.length.toLocaleString()+'채보 · INTL '+intlCount.toLocaleString()+' · JP전용 '+jpCount.toLocaleString()+(up?' · 예정 '+up.toLocaleString():''),'ok');
       render();toast('일본판/국제판 수록 정보를 갱신했습니다.');
     }catch(e){
-      console.warn(e);if(charts.length){setStatus('오프라인 합본 '+charts.length.toLocaleString()+'채보','error');render();toast('온라인 갱신 실패 — 저장된 상수표를 사용합니다.');}
+      console.warn(e);if(charts.length){refreshDynamicFilters();setStatus('오프라인 합본 '+charts.length.toLocaleString()+'채보','error');render();toast('온라인 갱신 실패 — 저장된 상수표를 사용합니다.');}
       else{setStatus('상수표 로드 실패','error');els.content.innerHTML='<div class="empty"><b>상수표를 불러오지 못했습니다.</b>인터넷 연결을 확인한 뒤 “최신 상수표 갱신”을 눌러 주세요.</div>'}
     }
   }
@@ -699,7 +707,7 @@
   function difficultyGroups(pool){const m=new Map();for(const c of pool){const k=c.ds.toFixed(1);if(!m.has(k))m.set(k,[]);m.get(k).push(c)}return [...m.entries()].map(([ds,a])=>({ds:Number(ds),n:a.length,avg:a.reduce((x,c)=>x+c.rec.achievements,0)/a.length,sss:a.filter(c=>c.rec.achievements>=100).length/a.length})).filter(x=>x.n>=3).sort((a,b)=>a.ds-b.ds)}
   function historySvg(){const pts=history.slice(-30);if(pts.length<2)return '<div class="emptySmall">동기화를 두 번 이상 하면 추정 레이팅 변화 그래프가 생깁니다.</div>';const W=700,H=170,pad=24,vals=pts.map(x=>x.rating),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min),xy=pts.map((p,i)=>({x:pad+(W-pad*2)*(i/(pts.length-1)),y:H-pad-(H-pad*2)*((p.rating-min)/range),r:p.rating})),path=xy.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');return `<svg class="historySvg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line class="gridline" x1="${pad}" y1="${pad}" x2="${W-pad}" y2="${pad}"/><line class="gridline" x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}"/><text x="${pad}" y="16">${max}</text><text x="${pad}" y="${H-5}">${min}</text><path class="line" d="${path}"/>${xy.map(p=>`<circle class="dotp" cx="${p.x}" cy="${p.y}" r="3"/>`).join('')}</svg>`}
   function rankingPool(){
-    const ds=Number($('rankingDs')?.value),d=$('rankingDiff')?.value||'master+remaster',minCnt=Number($('rankingState')?.value||30);
+    const ds=Number($('rankingDs')?.value),d=$('rankingDiff')?.value||'master+remaster',minCnt=Number($('rankingState')?.value??30);
     return charts.filter(c=>Math.abs(c.ds-ds)<1e-9).filter(c=>{if(d==='master')return c.idx===3;if(d==='remaster')return c.idx===4;if(d==='master+remaster')return [3,4].includes(c.idx);return true}).map(c=>({...c,rec:scoreFor(c),community:communityFor(c)})).filter(c=>minCnt<=0||(c.community&&c.community.cnt>=minCnt));
   }
   function renderRanking(){
@@ -852,7 +860,7 @@
   $('saveOne').addEventListener('click',e=>{e.preventDefault();saveEdit();els.editDialog.close()});$('deleteOne').addEventListener('click',()=>{if(editingKey){scores.delete(editingKey);saveScores();render();els.editDialog.close();toast('해당 플레이 기록을 삭제했습니다. 목표곡/메모는 유지됩니다.')}});
   [els.importDialog,els.editDialog,els.settingsDialog].forEach(d=>d.addEventListener('click',e=>{const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close()}));
 
-  loadCache();loadMusic(false);loadCommunity(false);
+  loadCache();refreshDynamicFilters();loadMusic(false);loadCommunity(false);
 })();
 </script>
 
