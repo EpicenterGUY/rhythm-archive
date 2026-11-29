@@ -1,0 +1,11 @@
+function installWorkspace(ctx){
+ const {$,status,restore,canRestore}=ctx,key="current",maxBytes=300*1024*1024;let connection=null,queue=Promise.resolve(),seq=0;
+ const msg=x=>{$("workspaceStatus").textContent=x;$("homeWorkspace").textContent=x};
+ function connect(){if(connection)return connection;connection=new Promise((ok,no)=>{try{if(!globalThis.indexedDB)throw Error("IndexedDB 미지원");let r=indexedDB.open("ra-taiko-workspace-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("workspace");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error||Error("저장소 열기 실패"));r.onblocked=()=>no(Error("다른 탭에서 저장소 사용 중"))}catch(e){no(e)}}).catch(e=>{connection=null;throw e});return connection}
+ async function read(){let d=await connect();return new Promise((ok,no)=>{let r=d.transaction("workspace","readonly").objectStore("workspace").get(key);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error||Error("읽기 실패"))})}
+ async function write(v){let d=await connect();return new Promise((ok,no)=>{let tx=d.transaction("workspace","readwrite"),o=tx.objectStore("workspace");if(v)o.put(v,key);else o.delete(key);tx.oncomplete=ok;tx.onerror=()=>no(tx.error||Error("저장 실패"));tx.onabort=()=>no(tx.error||Error("저장 중단"))})}
+ function save(data){let n=++seq;let files=data?.files||[],audio=data?.audio,bytes=files.reduce((a,f)=>a+(f.size||0),0)+(audio?.size||0);msg("현재 채보 저장 중");queue=queue.catch(()=>{}).then(async()=>{if(n!==seq)return;if(!data){await write(null);if(n===seq)msg("최근 채보 저장 해제");return}if(bytes>maxBytes){await write(null);throw Error("최근 작업 공간 300MB 제한 초과")}await write({...data,version:1,saved:Date.now()});if(n===seq)msg("최근 채보·음원 저장 완료 · "+Math.ceil(bytes/1024/1024)+"MB")}).catch(e=>{if(n===seq)msg("최근 채보 저장 실패 · "+(e.message||e.name))});return queue}
+ async function load(){let n=seq;msg("최근 채보 확인 중");try{let v=await read();if(n!==seq||!canRestore())return;if(!v){msg("저장된 최근 채보 없음");return}if(v.version!==1||(!Array.isArray(v.files)||!v.files.length)&&!v.map)throw Error("지원하지 않는 저장 형식");msg("최근 채보 복원 중");let ok=await restore(v);if(n===seq)msg(ok?"최근 채보 복원 완료":"최근 채보 복원 중단 또는 실패")}catch(e){if(n===seq)msg("최근 채보 복원 실패 · "+(e.message||e.name))}}
+ $("workspaceForget").onclick=()=>{if(confirm("저장된 최근 작업 공간만 삭제할까요? 라이브러리 및 성장 기록은 유지됩니다."))save(null)};
+ return {save,load,flush:()=>queue}
+}
