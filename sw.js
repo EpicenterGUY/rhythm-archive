@@ -1,4 +1,4 @@
-const CACHE_VERSION='rhythm-archive-v12-speed-lab-20261129';
+const CACHE_VERSION='rhythm-archive-v13-key-layout-20261129';
 const APP_SHELL=['./','./index.html','./osu-taiko.html','./taiko-replay-engine.js','./taiko-replay-ui.js','./taiko-curriculum.js','./taiko-library.js','./taiko-practice-export.js','./taiko-error-lab.js','./taiko-speed-lab.js','./vendor/lzma-d.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_VERSION).then(cache=>cache.addAll(APP_SHELL))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rhythm-archive-')&&k!==CACHE_VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
