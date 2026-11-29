@@ -21,5 +21,5 @@ function installLibrary(ctx){
  $("libRows").onclick=async e=>{let b=e.target.closest("button");if(!b)return;let id=b.dataset.libOpen||b.dataset.libPattern||b.dataset.libDelete,r=rows.find(r=>r.id===id);if(!r)return;if(b.dataset.libDelete){if(busy||!confirm("이 채보를 라이브러리에서 삭제할까요? 원본 파일은 삭제하지 않습니다."))return;try{await persist("delete",id);rows=rows.filter(x=>x.id!==id);render();msg("삭제 완료")}catch(e){msg(e.message)}return}openMap(r,b.dataset.libPattern?visible.find(z=>z.row.id===id)?.found:null)};
  $("libExport").onclick=()=>{let csv=x=>'"'+String(x??"").replace(/"/g,'""')+'"';dl("taiko-library.csv","title,artist,difficulty,bpm_max,peak_nps,beam,load,psr\n"+visible.map(z=>[z.row.map.title,z.row.map.artist,z.row.map.version,z.row.meta.bpmMax,z.row.meta.peak,z.row.meta.beam,z.row.meta.load,z.psr?.score??""].map(csv).join(",")).join("\n"),"text/csv")};
  $("libReset").onclick=()=>{for(let id of ["libQuery","libPattern","libBpm","libNps","libBeam","libTag"])$(id).value="";$("libSort").value="load";render()};
- load();return {refresh:render};
+ load();return {refresh:render,rows:()=>rows.slice()};
 }
