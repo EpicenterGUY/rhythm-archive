@@ -167,6 +167,7 @@ var LZMA = (function () {
     
     
     function $write_0(this$static, buf, off, len) {
+        if (this$static.count + len > 24 * 1024 * 1024) throw new Error("replay decompressed size limit");
         arraycopy(buf, off, this$static.buf, this$static.count, len);
         this$static.count += len;
     }
