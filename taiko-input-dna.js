@@ -17,8 +17,8 @@ function inputDNA(){
 function installInputDNA(ctx){
  const {$,fmt,esc,dl,status,goPage,launch,getLayout}=ctx,I=inputDNA();let current=null,records=[],db=null,queue=Promise.resolve(),page=0,weak=null,readGen=0;
  const write=(id,v)=>$(id).textContent=v,show=v=>v==null?"—":fmt(v),storage="ra-taiko-input-enabled-v1";
- try{$("inputRecordEnabled").checked=localStorage.getItem(storage)!=="false"}catch{}
- $("inputRecordEnabled").onchange=()=>{try{localStorage.setItem(storage,String($("inputRecordEnabled").checked))}catch{}};
+ try{$("inputRecordEnabled").checked=taikoStorage.getItem(storage)!=="false"}catch{}
+ $("inputRecordEnabled").onchange=()=>{try{taikoStorage.setItem(storage,String($("inputRecordEnabled").checked))}catch{}};
  function connect(){if(db)return Promise.resolve(db);return new Promise((ok,no)=>{if(!globalThis.indexedDB){no(Error("IndexedDB 미지원"));return}let r=indexedDB.open("ra-taiko-input-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("runs",{keyPath:"id"});r.onsuccess=()=>{db=r.result;ok(db)};r.onerror=()=>no(r.error)})}
  async function all(){let d=await connect();return await new Promise((ok,no)=>{let r=d.transaction("runs","readonly").objectStore("runs").getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
  async function persist(run){let d=await connect(),old=await all(),list=[run,...old.filter(x=>x.id!==run.id)].sort((a,b)=>b.created-a.created),keep=[],cost=0;for(let x of list){let n=x.notes.length+x.events.length;if(keep.length>=I.limits.runs||cost+n>I.limits.budget)continue;cost+=n;keep.push(x.id)}await new Promise((ok,no)=>{let tx=d.transaction("runs","readwrite"),o=tx.objectStore("runs");o.put(run);for(let x of old)if(!keep.includes(x.id))o.delete(x.id);tx.oncomplete=ok;tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)});}
