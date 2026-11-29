@@ -1,61 +1,12 @@
-const CACHE_VERSION = 'rhythm-archive-v3-20261004';
-const APP_SHELL = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
-];
-
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_SHELL))
-  );
-});
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_VERSION).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
-});
-
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put('./index.html', copy)).catch(() => {});
-          return res;
-        })
-        .catch(async () => (await caches.match('./index.html')) || (await caches.match('./')))
-    );
-    return;
-  }
-
-  if (url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    caches.match(req).then(cached => {
-      const network = fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_VERSION).then(cache => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => cached);
-      return cached || network;
-    })
-  );
+const CACHE_VERSION='rhythm-archive-v4-20261129-taiko';
+const APP_SHELL=['./','./index.html','./osu-taiko.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_VERSION).then(cache=>cache.addAll(APP_SHELL))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rhythm-archive-')&&k!==CACHE_VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('fetch',event=>{
+ const req=event.request,url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin)return;
+ if(req.mode==='navigate'){
+  event.respondWith(fetch(req,{cache:'no-cache'}).then(async res=>{if(res.ok){const cache=await caches.open(CACHE_VERSION);await cache.put(req,res.clone()).catch(()=>{});}return res;}).catch(async()=>{const cache=await caches.open(CACHE_VERSION);return await cache.match(req,{ignoreSearch:true})||await cache.match(url.pathname.endsWith('/osu-taiko.html')?'./osu-taiko.html':'./index.html')||new Response('Offline',{status:503});}));return;
+ }
+ event.respondWith((async()=>{const cache=await caches.open(CACHE_VERSION);try{const res=await fetch(req);if(res.ok)await cache.put(req,res.clone()).catch(()=>{});return res}catch{return await cache.match(req)||new Response('Offline',{status:503})}})());
 });
