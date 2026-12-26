@@ -52,7 +52,7 @@ with sync_playwright() as p:
  assert count()==8741,count()
  reset('deleted')
  assert count()==182,count()
- q('.sdvxSong').first.click()
+ q('.sdvxSong .recordLink').first.click()
  q('#sdvxEditScore').fill('9950000');q('#sdvxEditSave').click()
  assert q('#sdvxStatVf').text_content() in ['—','0.000']
  reset()
@@ -82,7 +82,7 @@ with sync_playwright() as p:
  rows=q('.sdvxSong').filter(has_text='Prayer').filter(has_text='EXH')
  assert rows.count()==2,rows.count()
  for i in range(2):
-  rows.nth(i).click()
+  rows.nth(i).locator('.recordLink').click()
   q('#editExtra > summary').click()
   q('#sxAlias').fill('기도'+str(i));q('#sdvxEditScore').fill(str(9100000+i*100000))
   q('#sdvxEditSave').click()
@@ -97,7 +97,7 @@ with sync_playwright() as p:
  page.reload();page.locator('[data-game=sdvx]').first.evaluate('el=>el.click()')
  reset('orphan')
  assert count()==1,count()
- q('.sdvxSong').first.click();q('#sxAssign').select_option(index=1);q('#sdvxEditSave').click()
+ q('.sdvxSong .recordLink').first.click();q('#sxAssign').select_option(index=1);q('#sdvxEditSave').click()
  reset()
  search('Prayer')
  assert 'legacy' in q('#sdvxContent').inner_text()
@@ -106,7 +106,7 @@ with sync_playwright() as p:
 
  reset('fifteen')
  search('큐리오시티')
- q('.sdvxSong').first.click()
+ q('.sdvxSong .recordLink').first.click()
  q('#editExtra > summary').click()
  q('#sxRadarPanel summary').click()
  for i,v in enumerate([55,21,94,2,3,10]):q('#sxRadar input').nth(i).fill(str(v))
@@ -119,7 +119,7 @@ with sync_playwright() as p:
  q('#sdvxBackupFile').set_input_files(path)
  page.wait_for_timeout(300)
  q('#manager form button').click()
- q('.sdvxSong').first.click()
+ q('.sdvxSong .recordLink').first.click()
  q('[data-edit-view=stats]').click()
  assert '직접 입력' in q('#sdvxEditFeatures').inner_text()
  assert q('#sxRadar input').nth(2).input_value()=='94'
@@ -137,6 +137,7 @@ with sync_playwright() as p:
  bcount(8741)
  for lv in range(1,21):
   q('#bLv').select_option(str(lv));bcount(levels[lv-1])
+ q('#sxMode').select_option('clear')
  q('#bLv').select_option('pair');bcount(1335)
  q('#bMore summary').click()
  assert '추정 223개' in q('#bInfo').inner_text()
@@ -154,7 +155,7 @@ with sync_playwright() as p:
  q('#bCategory').select_option('보카로');bcount(25)
  q('#bCategory').select_option('')
  q('#bQ').fill('큐리오시티');bcount(1)
- q('.bRow').first.click()
+ q('.bRow .recordLink').first.click()
  q('#editExtra > summary').click()
  q('#sxMyGenre').fill('Artcore')
  q('#sxPersonal').fill('16.2')
@@ -186,7 +187,7 @@ with sync_playwright() as p:
  q('[data-sview=table]').click()
  reset('fifteen')
  search('큐리오시티')
- q('.sdvxSong').first.click()
+ q('.sdvxSong .recordLink').first.click()
  q('[data-edit-view=near]').click()
  assert q('.nearRow').count()==5
  assert '1,724' in q('#nearBase').inner_text()
@@ -199,15 +200,15 @@ with sync_playwright() as p:
   page.set_viewport_size({'width':w,'height':820})
   assert q('#sdvxEditDialog').evaluate('el=>el.scrollWidth<=el.clientWidth')
  q('#nearFresh').check()
- q('.nearRow').first.click()
+ q('.nearRow .recordLink').first.click()
  other=q('#sdvxEditTitle').inner_text()
  q('#nearBack').click()
  assert q('#nearFresh').is_checked()
- q('.nearRow').first.click()
+ q('.nearRow .recordLink').first.click()
  q('#sxPersonal').fill('15.8')
  q('#sdvxEditScore').fill('9550000')
  q('#sdvxEditSave').click()
- q('.sdvxSong').first.click();q('[data-edit-view=near]').click()
+ q('.sdvxSong .recordLink').first.click();q('[data-edit-view=near]').click()
  assert '(-0.4)' in q('.nearRow').first.inner_text(),q('.nearRow').first.inner_text()
  q('#nearFresh').check()
  assert other not in q('#nearList').inner_text()
@@ -215,7 +216,7 @@ with sync_playwright() as p:
  reset()
  for lv,opts in [(1,['0','1']),(20,['0','-1'])]:
   q('#vLevel').select_option(str(lv))
-  q('.sdvxSong').first.click()
+  q('.sdvxSong .recordLink').first.click()
   q('[data-edit-view=near]').click()
   if q('#nearOptions').is_visible():
    assert q('#nearLevel option').evaluate_all('els=>els.map(x=>x.value)')==opts
@@ -256,10 +257,50 @@ with sync_playwright() as p:
  assert not errors,errors
  print('V7 PASS')
  q('[data-sview=practice]').click();q('#planGoal').select_option('s')
- q('.sxPick').first.click()
+ q('.courseRow .recordLink').first.click()
  q('#sdvxEditScore').fill('9900000');q('#sdvxEditLamp').select_option('COMP');q('#sdvxEditSave').click()
  assert '목표 달성' in q('.sxPick').first.inner_text()
  q('#planAgain').click()
  assert '목표 달성' not in q('#sxPlan').inner_text()
  assert not errors,errors
  print('V7 goal PASS')
+ import csv
+ from urllib.parse import urlparse,parse_qs
+ q('[data-sview=table]').click();reset()
+ q('#vLevel').select_option('1')
+ for sel in ['.songTube','.traitTube']:
+  a=q('.sdvxSong '+sel).first
+  url=urlparse(a.get_attribute('href'))
+  assert url.hostname=='www.youtube.com' and a.get_attribute('target')=='_blank'
+  assert 'Heartache' in parse_qs(url.query)['search_query'][0]
+  with page.expect_popup() as tab:a.click()
+  tab.value.close()
+  assert not q('#sdvxEditDialog').is_visible()
+ q('[data-sview=practice]').click()
+ q('#planGoal').select_option('ladder')
+ values=[float(t.split('기록')[0].strip().strip('≈')) for t in q('.planRef').all_text_contents()]
+ assert values==sorted(values) and min(values)>=1 and max(values)<2
+ q('[data-sview=bridge]').click()
+ q('[data-bridge=all]').click()
+ q('[data-tier=final]').click()
+ for w in (344,380,780,1200):
+  page.set_viewport_size({'width':w,'height':810})
+  assert page.evaluate('document.body.scrollWidth')<=w,w
+ with page.expect_download() as dl:q('#finalCSV').click()
+ with dl.value.path().open(encoding='utf-8-sig',newline='') as f:data=list(csv.reader(f))
+ assert len(data)==8742
+ assert all(int(float(r[3]))==int(float(r[4])) for r in data[1:])
+ assert all(float(r[4])<=float(t[4]) for r,t in zip(data[1:],data[2:]))
+ assert sum(r[5]=='물량 추정' for r in data[1:])==6089
+ for lv in range(1,21):
+  q('#bLv').select_option(str(lv))
+  assert str(levels[lv-1])+'채보' in q('#bInfo').inner_text()
+ q('#bLv').select_option('1')
+ q('#finalSort').select_option('high')
+ assert '1.9' in q('#finalGrid td b').first.inner_text()
+ q('#bMore').evaluate('e=>e.open=true');q('#sxLo').fill('1.2');q('#sxHi').fill('1.5')
+ assert all(1.2<=float(t.strip('≈'))<=1.5 for t in q('#finalGrid td b').all_text_contents())
+ q('[data-tier=list]').click()
+ assert q('#sxMode').is_visible()
+ assert not errors,errors
+ print('V8 PASS')
