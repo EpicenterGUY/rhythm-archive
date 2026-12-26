@@ -270,6 +270,20 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 #tierAbout{font-size:14px;line-height:1.7}
 #tierAbout h3{margin:0}
 #sdvxViewBridge [hidden]{display:none!important}
+</style><style>
+#sdvxViewPractice [hidden]{display:none!important}
+#planScope{color:var(--accent);border:none;cursor:pointer;text-align:left;background:none;padding:5px 0 8px;font-size:14px;overflow-wrap:anywhere}
+#sdvxViewPractice #planCount{font-size:14px}
+#sdvxViewPractice small{color:var(--muted);font-size:12px}
+#planOptions{grid-template-columns:1fr 1fr}
+#planBar{background:var(--accent)}
+.courseRow{display:flex;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.courseRow.checked{border-color:var(--accent)}
+.courseRow label{width:48px;display:grid;place-items:center;cursor:pointer;flex:none}
+.courseRow input{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
+.courseRow .sxPick{flex:1;border:0;gap:4px;padding:13px 10px 13px 0;cursor:pointer}
+.courseRow .sxPick span{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.courseRow .sxPick small{overflow-wrap:anywhere}
 </style></head>
 <body>
 
@@ -450,7 +464,14 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <p><a href="https://sdvx.in/" target="_blank" rel="noopener">SDVX.in ↗</a> · 2026.12.26 확인. 별도 소수 표기가 있는 17.5 및 18~20만 표시합니다. 칩·롱·레이저 중심은 해당 체인 비율이 각각 50·33·50% 이상인 경우입니다. ∇ 레벨은 VF에 반영하고 등급 환산값은 제외합니다. 수록 분류는 <a href="https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87" target="_blank" rel="noopener">BEMANIWiki 2nd</a>의 ∇ 신곡·구곡표 기준으로 게임 내 복수 태그와 다를 수 있습니다. 미평가와 첫 클리어·16 S의 개인차 전용 등급은 정복표에서 제외됩니다.</p>
 <p>칩·롱·레이저 상위는 같은 레벨 내 해당 체인 수의 85백분위 이상입니다. 음악 장르는 직접 입력한 값을 우선하며 곡명과 아티스트가 일치한 <a href="https://textage.cc/score/">Textage IIDX</a> 장르를 참고합니다. 패턴 검색에는 <a href="https://bemaniwiki.com/">BEMANIWiki</a> 공략에 언급된 키워드도 포함돼요. 실제 출현 여부와 다를 수 있습니다.</p></details></div>
 </div></section>
-<section id="sdvxViewPractice" class="moduleView"><div class="panel sxPanel"><b>오늘의 연습 · 최대 10곡</b><p>수록곡에서 설정한 조건 안에서 골라요. 아래 레벨도 포함하면 워밍업을 추가합니다.</p><select aria-label="목표 레벨" id="sxLevel"><option value="1">Lv.1 목표</option><option value="2">Lv.2 목표</option><option value="3">Lv.3 목표</option><option value="4">Lv.4 목표</option><option value="5">Lv.5 목표</option><option value="6">Lv.6 목표</option><option value="7">Lv.7 목표</option><option value="8">Lv.8 목표</option><option value="9">Lv.9 목표</option><option value="10">Lv.10 목표</option><option value="11">Lv.11 목표</option><option value="12">Lv.12 목표</option><option value="13">Lv.13 목표</option><option value="14">Lv.14 목표</option><option value="15" >Lv.15 목표</option><option value="16" selected>Lv.16 목표</option><option value="17" >Lv.17 목표</option><option value="18" >Lv.18 목표</option><option value="19" >Lv.19 목표</option><option value="20" >Lv.20 목표</option></select></div><div class="sxPlan" id="sxPlan"></div></section><section id="sdvxViewSummary" class="moduleView"><div class="moduleStats"><div class="stat"><div class="k">표시 채보</div><div id="sdvxStatTotal" class="v">0</div><div class="s">현재 필터</div></div><div class="stat"><div class="k">플레이</div><div id="sdvxStatPlayed" class="v">0</div><div class="s">기록 있음</div></div><div class="stat"><div class="k">S</div><div id="sdvxStatS" class="v">0</div><div class="s">9,900,000+</div></div><div class="stat"><div class="k">UC / PUC</div><div id="sdvxStatUcPuc" class="v">0 / 0</div><div class="s">램프</div></div><div class="stat"><div class="k">평균 스코어</div><div id="sdvxStatAvg" class="v">—</div><div class="s">플레이 채보</div></div><div class="stat"><div class="k">VOLFORCE</div><div id="sdvxStatVf" class="v">—</div><div class="s">상위 50</div></div></div><div id="sdvxSummary"></div></section>
+<section id="sdvxViewPractice" class="moduleView">
+<div class="vhead"><b>오늘의 연습</b><button class="btn ghost" id="planAgain">다시 뽑기</button></div>
+<button id="planScope" aria-label="수록곡 조건 변경"></button>
+<div class="sxGrid" id="planOptions"><label>연습 목표<select id="planGoal"><option value="mix">균형 연습</option><option value="fresh">미플레이</option><option value="clear">첫 클리어</option><option value="ex">EX 도전</option><option value="s">S 도전</option><option value="uc">UC 도전</option><option value="puc">PUC 도전</option></select></label><label>레벨<select id="sxLevel"></select></label></div>
+<button id="planResume" class="btn ghost" hidden>오늘 체크한 코스와 필터 복원</button>
+<div class="vhead"><strong id="planCount" aria-live="polite"></strong><small>체크는 전적에 반영되지 않아요</small></div>
+<div class="bBar"><i id="planBar"></i></div><small id="planWarn" hidden>저장 공간을 확인해 줘. 현재 화면에만 체크가 남아.</small>
+<div class="sxPlan" id="sxPlan"></div></section><section id="sdvxViewSummary" class="moduleView"><div class="moduleStats"><div class="stat"><div class="k">표시 채보</div><div id="sdvxStatTotal" class="v">0</div><div class="s">현재 필터</div></div><div class="stat"><div class="k">플레이</div><div id="sdvxStatPlayed" class="v">0</div><div class="s">기록 있음</div></div><div class="stat"><div class="k">S</div><div id="sdvxStatS" class="v">0</div><div class="s">9,900,000+</div></div><div class="stat"><div class="k">UC / PUC</div><div id="sdvxStatUcPuc" class="v">0 / 0</div><div class="s">램프</div></div><div class="stat"><div class="k">평균 스코어</div><div id="sdvxStatAvg" class="v">—</div><div class="s">플레이 채보</div></div><div class="stat"><div class="k">VOLFORCE</div><div id="sdvxStatVf" class="v">—</div><div class="s">상위 50</div></div></div><div id="sdvxSummary"></div></section>
   <section id="sdvxViewRating" class="moduleView"><div id="sdvxRating"></div></section>
   <section id="sdvxViewAnalysis" class="moduleView"><div id="sdvxAnalysis"></div></section>
 </section>
@@ -1451,29 +1472,114 @@ function detail(c){
     <p><a href="${yt(c)}" target="_blank" rel="noopener">영상 검색 ↗</a>　${a?.link?`<a href="https://sdvx.in/sdvx/_/viewer/?id=${a.link}" target="_blank" rel="noopener">채보 보기 ↗</a>　`:''}<a href="${yt(c)}+handcam" target="_blank" rel="noopener">손배치 영상 검색 ↗</a></p>
     <small>≈ 자체 환산 · 자료 시점과 기준은 서열표 → 자료 안내 참고</small>`;
 }
-function practice(){if(!$('sdvxViewPractice').classList.contains('active'))return;
-  const lv=+val('sxLevel'),pool=filtered().filter(playable),weak=[...model].find(([,x])=>x.d< -50000)?.[0];
-  const used=new Set(),items=[];
-  const seed=new Date().toLocaleDateString('sv-SE');
-  const order=c=>{let h=0;for(const x of c.key+seed)h=Math.imul(h^x.charCodeAt(0),16777619);return h>>>0};
-  function pick(label,count,test,score){
-    const list=pool.filter(c=>!used.has(c.key)&&test(c)).sort((a,b)=>score(a)-score(b)||order(a)-order(b));
-    for(const c of list.slice(0,count)){
-      used.add(c.key);
-      items.push(`<button class="sxPick" data-open="${esc(c.key)}"><strong>${esc(label)} · Lv.${c.level} ${esc(c.diff)}</strong><span>${esc(c.title)}</span><small>첫 클리어 ${describe(c,'clear')} · S ${describe(c,'s')} · ${esc(traits(c).slice(0,3).join(' / '))}</small></button>`);
-    }
-  }
-  const pos=c=>band(c,'clear')?.pos??2;
-  pick('워밍업 · 클리어 경험',2,c=>Math.floor(c.level)===lv-1&&cleared(c),c=>-rec(c).score);
-  if(weak)pick('약점 · '+weak,2,c=>[lv-1,lv].includes(Math.floor(c.level))&&traits(c).includes(weak),c=>c.level+pos(c));
-  pick('입문 · 하위 등급',4,c=>Math.floor(c.level)===lv&&!cleared(c)&&pos(c)<=.25,pos);
-  pick('S 도전 · 점수 차 최소',2,c=>Math.floor(c.level)===lv&&rec(c)?.score>=9700000&&rec(c).score<9900000,c=>-rec(c).score);
-  pick('도전 · 중위 등급',10-items.length,c=>Math.floor(c.level)===lv&&!cleared(c)&&pos(c)>.25&&pos(c)<=.65,pos);
-  pick('첫 도전 · 입문 추가',10-items.length,c=>Math.floor(c.level)===lv&&!cleared(c)&&pos(c)<=.25,pos);
-  pick('자유 연습',10-items.length,c=>Math.floor(c.level)===lv,c=>Number(cleared(c)));
-  $('sxPlan').innerHTML=items.join('')||'현재 필터에서 조건에 맞는 채보가 없어. 레벨 범위와 연습 목표를 확인해 줘.';
-  $('sxPlan').querySelectorAll('button').forEach(b=>b.onclick=()=>openEdit(b.dataset.open));
+// The current course is stable across edits. Its checklist never changes scores or lamps.
+const dayKey='rhythm-hub:sdvx:practice:v1';
+const localDay=()=>new Date().toLocaleDateString('sv-SE');
+let daily=null,activePlan=null,practiceFilter='';
+function loadDay(){
+ try{
+  const d=JSON.parse(localStorage.getItem(dayKey));
+  if(d?.day===localDay()&&Array.isArray(d.keys)&&Array.isArray(d.done)&&Array.isArray(d.filters)&&d.keys.length<=10&&d.filters.length===controls.length)return d;
+ }catch{}
+ return null;
 }
+function writeDay(){
+ daily=activePlan;
+ try{localStorage.setItem(dayKey,JSON.stringify(daily));$('planWarn').hidden=true}
+ catch{$('planWarn').hidden=false}
+}
+function selectPlan(pool,goal,prior=[]){
+ const weak=[...model].find(([,x])=>x.d< -50000)?.[0];
+ const picked=[],used=new Set(),old=new Set(prior);
+ const seed=localDay()+':'+(prior.length?Math.random():'');
+ const rank=c=>{let h=0;for(const x of seed+c.key)h=Math.imul(h^x.charCodeAt(0),16777619);return h>>>0};
+ const eligible=pool.filter(c=>goal==='mix'||(goal==='fresh'?!rec(c)?.score:!hasGoal(c,goal)));
+ const pos=(c,m='clear')=>band(c,m)?.pos??.55;
+ function take(n,test,score){
+  const candidates=eligible.filter(c=>!used.has(c.key)&&test(c)).map(c=>({c,value:score(c),tie:rank(c)}));
+  candidates.sort((a,b)=>Number(old.has(a.c.key))-Number(old.has(b.c.key))||a.value-b.value||a.tie-b.tie);
+  for(const {c} of candidates.slice(0,Math.min(n,10-picked.length))){used.add(c.key);picked.push(c.key)}
+ }
+ if(goal==='mix'){
+  take(2,cleared,c=>-rec(c).score);
+  if(weak)take(2,c=>traits(c).includes(weak),c=>pos(c));
+  take(3,c=>!cleared(c)&&pos(c)<=.25,c=>pos(c));
+  take(2,c=>rec(c)?.score>=9700000&&!hasGoal(c,'s'),c=>-rec(c).score);
+  take(2,c=>!cleared(c)&&pos(c)>.25&&pos(c)<=.65,c=>pos(c));
+ }
+ const target=goal==='s'?'s':goal==='puc'?'p':'clear';
+ take(10,()=>true,c=>goal==='mix'||goal==='fresh'?0:rec(c)?.score?-rec(c).score:pos(c,target));
+ if(prior.length&&picked.length>1&&picked.every((k,i)=>k===prior[i]))picked.push(picked.shift());
+ return picked;
+}
+function practice(shuffle=false){
+ if(!$('sdvxViewPractice').classList.contains('active'))return;
+ const filters=controls.map(val),signature=JSON.stringify(filters);
+ const pool=filtered().filter(playable);
+ if(practiceFilter!==signature){
+  const levels=[...new Set(pool.map(c=>Math.floor(c.level)))].sort((a,b)=>a-b);
+  $('sxLevel').replaceChildren(new Option('필터 전체',''),...levels.map(l=>new Option('Lv.'+l,l)));
+  practiceFilter=signature;
+ }
+ if(!daily||daily.day!==localDay())daily=loadDay();
+ if(daily?.lv&&JSON.stringify(daily.filters)===signature&&![...$('sxLevel').options].some(o=>o.value===daily.lv)){
+  $('sxLevel').add(new Option('Lv.'+daily.lv+' · 저장',daily.lv));
+ }
+ const goal=val('planGoal'),lv=val('sxLevel');
+ const matches=p=>p?.day===localDay()&&JSON.stringify(p.filters)===signature&&p.goal===goal&&p.lv===lv;
+ const byId=new Map(charts.filter(playable).map(c=>[c.key,c]));
+ const choices=pool.filter(c=>!lv||Math.floor(c.level)===+lv);
+ if(shuffle===true||!matches(activePlan)){
+  if(shuffle!==true&&matches(daily))activePlan=daily;
+  else{
+   const prior=shuffle===true?activePlan.keys:[];
+   const keys=selectPlan(choices,goal,prior);
+   activePlan={day:localDay(),filters,goal,lv,keys,done:[]};
+   if(shuffle===true&&(!daily?.done.length||matches(daily)))writeDay();
+  }
+ }
+ const p=activePlan,items=p.keys.map(k=>byId.get(k)).filter(Boolean);
+ $('planResume').hidden=!daily||matches(daily)||!daily.done.length;
+ const low=val('sdvxMinLv')||1,high=val('sdvxMaxLv')||20;
+ const info=[low===high?'Lv.'+low:'Lv.'+low+'–'+high,val('sxCat'),val('sxGenre'),val('sxTags'),val('sdvxSearch'),val('sdvxDiff')!=='all'?val('sdvxDiff'):'',val('sdvxStatus')!=='all'?$('sdvxStatus').selectedOptions[0].text:''];
+ $('planScope').textContent=info.filter(Boolean).join(' · ')+'　›';
+ const done=items.filter(c=>p.done.includes(c.key)).length;
+ $('planCount').textContent=items.length&&done===items.length?'오늘의 코스 완료':done+' / '+items.length+' 연습';
+ $('planBar').style.width=(items.length?done/items.length*100:0)+'%';
+ $('planAgain').disabled=!items.length&&!choices.length;
+ const box=$('sxPlan');box.replaceChildren();
+ for(const c of items){
+  const r=rec(c),checked=p.done.includes(c.key);
+  const hit=!['mix','fresh'].includes(goal)&&hasGoal(c,goal);
+  const hint=hit?'목표 달성':goal==='s'&&r?.score?'S까지 '+(9900000-r.score).toLocaleString()+'점':r?.score?r.score.toLocaleString()+'점 · '+r.lamp:'미플레이';
+  const row=document.createElement('div');row.className='courseRow'+(checked?' checked':'');
+  row.innerHTML=`<label><input type="checkbox" aria-label="${esc(c.title)} 연습 완료" ${checked?'checked':''}></label><button class="sxPick" data-open="${esc(c.key)}"><strong>Lv.${c.level} ${esc(c.diff)}　·　${esc(hint)}</strong><span>${esc(c.title)}</span><small>${esc(traits(c).slice(0,3).join(' · ')||c.artist)}</small></button>`;
+  row.querySelector('button').onclick=()=>openEdit(c.key);
+  row.querySelector('input').onchange=e=>{
+   if(daily?.done.length&&!matches(daily)&&!confirm('오늘은 코스 한 개를 저장해. 이전 코스의 체크를 이 코스로 바꿀까?')){e.target.checked=checked;return}
+   p.done=p.done.filter(k=>k!==c.key);if(e.target.checked)p.done.push(c.key);
+   writeDay();practice();
+   $('sxPlan').querySelectorAll('input')[items.indexOf(c)]?.focus({preventScroll:true});
+  };
+  box.append(row);
+ }
+ if(!items.length)box.textContent=choices.length?'조건에 맞는 도전곡이 없어. 다른 목표를 골라 봐.':'연습할 채보가 없어. 위의 수록곡 조건을 눌러 범위를 바꿔 봐.';
+}
+$('planScope').onclick=()=>{document.querySelector('[data-sview=table]').click();$('sxMore').open=true};
+$('planGoal').onchange=()=>practice();
+$('planResume').onclick=()=>{
+ if(!daily)return;
+ controls.forEach((id,i)=>$(id).value=daily.filters[i]);
+ $('planGoal').value=daily.goal;
+ practiceFilter='';cards();practice();
+ if([...$('sxLevel').options].some(o=>o.value===daily.lv))$('sxLevel').value=daily.lv;
+ practice();
+};
+$('planAgain').onclick=()=>{
+ if(activePlan?.done.length&&!confirm('현재 코스의 체크를 초기화하고 다시 뽑을까? 점수와 램프는 그대로 남아.'))return;
+ practice(true);
+};
+
 function analysis(){
   $('sdvxAnalysis').innerHTML=`<div class="panel notice"><b>패턴별 점수 차이</b><p>같은 레벨·첫 클리어 등급에서 다른 채보 평균과 비교해요. 미평가는 별도 그룹입니다. 그룹 5곡 이상, 패턴 3곡 이상만 표시합니다. 예상 체감은 대상 채보를 빼고 같은 그룹에서 공통 태그가 있는 3개 이상과 나머지 2개 이상의 평균을 비교합니다. ±5만 점을 기준으로 나눕니다.</p>
     ${[...model].map(([t,x])=>`<p>${esc(t)} · ${x.n}곡　<b style="color:var(--${x.d<0?'warn':'ok'})">${x.d>0?'+':''}${x.d.toLocaleString()}점</b></p>`).join('')||'비교할 같은 등급의 기록이 더 필요해요.'}</div>`;
@@ -1824,11 +1930,11 @@ $('sxScore').oninput=simulate;$('sxLamp').onchange=simulate;
 
 $('sxMy').innerHTML=$('sxFeel').innerHTML;$('sxMy').firstElementChild.remove();
 $('sxLamp').innerHTML=$('sdvxEditLamp').innerHTML;$('sxLamp').firstElementChild.remove();
-$('vLevel').onchange=()=>{const lv=val('vLevel');$('sdvxMinLv').value=lv||1;$('sdvxMaxLv').value=lv||20;if(lv)$('sxLevel').value=lv;cards()};
+$('vLevel').onchange=()=>{const lv=val('vLevel');$('sdvxMinLv').value=lv||1;$('sdvxMaxLv').value=lv||20;cards()};
 $('manage').onclick=()=>$('manager').showModal();
 $('vDone').onclick=()=>$('sxMore').open=false;
 loadLocal();render();loadMusic();
-$('sdvxReload').onclick=()=>loadMusic(true);$('openSdvxImport').onclick=()=>{$('sdvxPaste').value='';$('sdvxImportResult').textContent='아직 적용하지 않았습니다.';$('sdvxImportDialog').showModal()};$('closeSdvxImport').onclick=()=>$('sdvxImportDialog').close();$('applySdvxPaste').onclick=()=>{let n=importText($('sdvxPaste').value);$('sdvxImportResult').textContent=`${n}개 기록을 적용했습니다.`};$('sdvxExport').onclick=backup;$('sdvxBackupFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;let n=importText(await f.text());alert(n+'개 기록 적용')};$('sdvxClear').onclick=()=>{if(confirm('SDVX 기록/메모를 초기화할까요?')){records.clear();notes.clear();save();render()}};$('sdvxRandom').onclick=()=>{let a=filtered();if(a.length){let c=a[Math.floor(Math.random()*a.length)];openEdit(c.key)}};
+$('sdvxReload').onclick=()=>loadMusic(true);$('openSdvxImport').onclick=()=>{$('sdvxPaste').value='';$('sdvxImportResult').textContent='아직 적용하지 않았습니다.';$('sdvxImportDialog').showModal()};$('closeSdvxImport').onclick=()=>$('sdvxImportDialog').close();$('applySdvxPaste').onclick=()=>{let n=importText($('sdvxPaste').value);$('sdvxImportResult').textContent=`${n}개 기록을 적용했습니다.`};$('sdvxExport').onclick=backup;$('sdvxBackupFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;let n=importText(await f.text());alert(n+'개 기록 적용')};$('sdvxClear').onclick=()=>{if(confirm('SDVX 기록과 메모, 오늘의 연습 체크를 초기화할까요?')){records.clear();notes.clear();daily=activePlan=null;localStorage.removeItem(dayKey);save();render()}};$('sdvxRandom').onclick=()=>{let a=filtered();if(a.length){let c=a[Math.floor(Math.random()*a.length)];openEdit(c.key)}};
 $('sdvxEditCancel').onclick=()=>$('sdvxEditDialog').close();$('sdvxEditSave').onclick=()=>{let c=charts.find(x=>x.key===editing);if(!c)return;let lv=Number($('sdvxEditLevel').value)||c.level,score=Number($('sdvxEditScore').value)||0,lamp=$('sdvxEditLamp').value;
 const personal=val('sxPersonal')?Number(val('sxPersonal')):undefined;
 if($('sxPersonal').validity.badInput||personal!==undefined&&!personalNumber(personal)){alert('내 체감 상수는 1~21 사이에서 소수 첫째 자리까지 입력해 주세요.');return}

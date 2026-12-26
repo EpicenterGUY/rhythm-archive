@@ -232,3 +232,34 @@ with sync_playwright() as p:
  assert total==8741
  assert not errors
  print('V6 PASS')
+ reset()
+ q('#sxMore > summary').click();q('#advanced > summary').click()
+ q('#sdvxMinLv').fill('15');q('#sdvxMaxLv').fill('17');q('#sxCat').select_option('보카로')
+ q('[data-sview=practice]').click()
+ assert q('#sxLevel option').all_text_contents()==['필터 전체','Lv.15','Lv.16','Lv.17']
+ q('#sxLevel').select_option('17')
+ for goal in ['fresh','clear','s','ex','uc','puc','mix']:
+  q('#planGoal').select_option(goal)
+  assert all(x.startswith('Lv.17') for x in q('.sxPick strong').all_text_contents())
+  assert 0<q('.sxPick').count()<=10
+ first=q('.sxPick').first.get_attribute('data-open')
+ q('.courseRow input').first.check()
+ assert q('#planCount').inner_text().startswith('1 /')
+ page.reload();q('[data-game=sdvx]').first.evaluate('e=>e.click()')
+ q('[data-sview=practice]').click()
+ q('#planResume').click()
+ assert q('.courseRow input').first.is_checked()
+ assert q('.sxPick').first.get_attribute('data-open')==first
+ q('#planAgain').click()
+ assert not q('.courseRow input:checked').count()
+ q('#planScope').click();assert count()==47
+ assert not errors,errors
+ print('V7 PASS')
+ q('[data-sview=practice]').click();q('#planGoal').select_option('s')
+ q('.sxPick').first.click()
+ q('#sdvxEditScore').fill('9900000');q('#sdvxEditLamp').select_option('COMP');q('#sdvxEditSave').click()
+ assert '목표 달성' in q('.sxPick').first.inner_text()
+ q('#planAgain').click()
+ assert '목표 달성' not in q('#sxPlan').inner_text()
+ assert not errors,errors
+ print('V7 goal PASS')
