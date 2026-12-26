@@ -58,7 +58,7 @@ with sync_playwright() as p:
  reset()
  q('#sxMore').evaluate('el=>el.open=true')
  q('#advanced').evaluate('el=>el.open=true')
- for t,n in [('match',8600),('change',36),('conflict',16),('wiki',355)]:
+ for t,n in [('match',8600),('change',36),('conflict',16),('wiki',828)]:
   q('#sxCheck').select_option(t);assert count()==n,(t,count())
  q('#sxCheck').select_option('')
  q('#sdvxMinLv').fill('15');q('#sdvxMaxLv').fill('17');q('#sxCat').select_option('보카로')
@@ -278,7 +278,7 @@ with sync_playwright() as p:
   assert not q('#sdvxEditDialog').is_visible()
  q('[data-sview=practice]').click()
  q('#planGoal').select_option('ladder')
- values=[float(t.split('기록')[0].strip().strip('≈')) for t in q('.planRef').all_text_contents()]
+ values=[float(t.split('기록')[0].strip().splitlines()[0].strip('≈')) for t in q('.planRef').evaluate_all('arr=>arr.map(e=>e.firstChild.textContent)')]
  assert values==sorted(values) and min(values)>=1 and max(values)<2
  q('[data-sview=bridge]').click()
  q('[data-bridge=all]').click()
@@ -289,18 +289,67 @@ with sync_playwright() as p:
  with page.expect_download() as dl:q('#finalCSV').click()
  with dl.value.path().open(encoding='utf-8-sig',newline='') as f:data=list(csv.reader(f))
  assert len(data)==8742
- assert all(int(float(r[3]))==int(float(r[4])) for r in data[1:])
- assert all(float(r[4])<=float(t[4]) for r,t in zip(data[1:],data[2:]))
- assert sum(r[5]=='물량 추정' for r in data[1:])==6089
+ evaluated=[r for r in data[1:] if r[4]]
+ assert len(evaluated)==5925,len(evaluated)
+ assert all(r[5]!='물량 추정' and int(r[10])==int(float(r[3])) for r in data[1:])
+ for column in [13,15,16]:
+  ranks=[int(r[column]) for r in data[1:] if r[column]]
+  assert sorted(ranks)==list(range(1,len(ranks)+1)),column
+  print(data[0][column],len(ranks))
+ assert all(not r[12] and not r[13] for r in data[1:] if not r[4])
+ ordered=sorted(evaluated,key=lambda r:int(r[13]))
+ assert all(float(a[4])>=float(b[4]) for a,b in zip(ordered,ordered[1:]))
  for lv in range(1,21):
+  rows=[r for r in data[1:] if int(r[10])==lv]
+  local=[int(r[12]) for r in rows if r[4]]
+  assert local==list(range(1,len(local)+1))
+  assert len(rows)==levels[lv-1] and not any(r[4] for r in rows[len(local):])
+  print(lv,len(local),len(rows))
   q('#bLv').select_option(str(lv))
   assert str(levels[lv-1])+'채보' in q('#bInfo').inner_text()
- q('#bLv').select_option('1')
- q('#finalSort').select_option('high')
- assert '1.9' in q('#finalGrid td b').first.inner_text()
- q('#bMore').evaluate('e=>e.open=true');q('#sxLo').fill('1.2');q('#sxHi').fill('1.5')
- assert all(1.2<=float(t.strip('≈'))<=1.5 for t in q('#finalGrid td b').all_text_contents())
+  if len(rows)>len(local):
+   assert '미평가' in q('#finalBody summary').last.inner_text()
+   assert not q('#finalBody details').last.evaluate('d=>d.open')
+ q('#bLv').select_option('15')
+ q('#bQ').fill('큐리오시티')
+ assert '16.18' in q('#finalBody').inner_text()
+ q('#finalSort').select_option('overall')
+ assert str(next(r[13] for r in evaluated if r[0]=='キュリオシティ' and r[2]=='EXH'))+'위' in q('#finalBody').inner_text()
+ q('#finalBody .recordLink').first.click()
+ assert 'VF 기준 15.0' in q('#sdvxEditMeta').inner_text()
+ q('[data-edit-view=stats]').click()
+ q('#patternTool summary').click()
+ def upload(title):
+  buf=('title='+title+'\nlevel=15\ndifficulty=extended\nt=120\n--\n'+('1000|00|0-\n0100|00|:-\n0010|00|o-\n0001|00|--\n--\n'*6)).encode()
+  q('#patternFile').set_input_files({'name':'demo.ksh','mimeType':'text/plain','buffer':buf})
+ upload('No match')
+ q('#patternText').get_by_text('곡명·레벨·채보',exact=False).wait_for()
+ upload('キュリオシティ')
+ q('#patternText').get_by_text('버튼 시작 24회',exact=False).wait_for()
+ assert '계단 0' in q('#patternText').inner_text()
+ q('#sdvxEditCancel').click()
+ for goal in ['keys','knob','mix','visual','sustain']:
+  q('#finalSort').select_option(goal)
+  assert '1위' in q('.rankGrid').first.inner_text()
+ q('#bQ').fill('')
+ for mode in ['level','overall','s','p','my','low']:
+  q('#finalSort').select_option(mode)
+  assert q('#finalBody details').count()
  q('[data-tier=list]').click()
  assert q('#sxMode').is_visible()
  assert not errors,errors
- print('V8 PASS')
+ print('V9 PASS')
+ page.reload()
+ q('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ q('[data-sview=bridge]').click();q('[data-tier=final]').click()
+ q('#finalSort').select_option('keys')
+ assert q('.rankGrid').first.locator('td b').first.inner_text()=='1위'
+ q('.rankGrid .recordLink').first.click()
+ q('[data-edit-view=stats]').click();q('#patternTool summary').click()
+ assert '버튼 시작 24회' in q('#patternText').inner_text()
+ q('#patternClear').click()
+ assert q('#patternClear').is_hidden()
+ q('#sdvxEditCancel').click()
+ assert '평가 0 ·' in q('#finalHint').inner_text()
+ assert not errors,errors
+ print('V9 persistence PASS')

@@ -323,6 +323,23 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 #finalMore{width:100%;margin-top:10px}
 #finalPane .vhead small{color:var(--muted)}
 @media(max-width:365px){#tierViews button{font-size:12px}}
+</style><style>
+#finalGrid .v9group{width:auto;text-align:left;padding:0}
+#finalGrid details>summary{padding:13px 5px;font-size:13px;color:var(--accent);cursor:pointer}
+.rankGrid{width:100%;table-layout:fixed;border-collapse:collapse}
+#finalHint,#patternText{font-size:12px;line-height:1.6;color:var(--muted)}
+#patternFile{max-width:100%;font-size:12px}
+#tierSources button{padding:6px 8px}
+#finalGrid td small{font-size:11px}
+#finalGrid .rankGrid td:first-child{width:64px}
+#tierSources button[aria-pressed=true]{color:var(--bg)}
+</style><style>
+#finalGrid>tbody>tr>td.v9group{width:100%;text-align:left;padding:0}
+#finalGrid .rankGrid td:nth-child(2){text-align:left}
+#finalGrid .rankGrid td:first-child{width:64px;text-align:left}
+#finalGrid .rankGrid td:last-child{width:63px;text-align:right}
+#finalGrid .rankGrid td small{font-size:11px;line-height:1.4}
+#finalGrid details summary{font-weight:700}
 </style></head>
 <body>
 
@@ -481,10 +498,10 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <div class="panel bridge">
 <nav id="tierViews" aria-label="서열표 메뉴"><button data-tier="list" aria-pressed="true">등급표</button><button data-tier="final" aria-pressed="false">최종 상수표</button><button data-tier="progress" aria-pressed="false">정복 현황</button><button data-tier="about" aria-pressed="false">자료 안내</button></nav>
 <div id="tierWork">
-<div id="tierSelect"><label><select aria-label="난이도 기준" id="sxMode"><option value="allDS">통합 상수</option><option value="clear">첫 클리어</option><option value="s">S 달성 · 16~20</option><option value="p">PUC · 16~20</option><option value="ds">∇ 소수 레벨</option></select></label><select id="finalSort" aria-label="상수 정렬" hidden><option value="low">상수 낮은 순</option><option value="high">상수 높은 순</option><option value="my">내 상수 낮은 순</option></select><select aria-label="서열표 레벨" id="bLv"><option value="">전체 레벨</option><option value="pair">15 + 16</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option></select></div>
+<div id="tierSelect"><label><select aria-label="난이도 기준" id="sxMode"><option value="allDS">통합 상수</option><option value="clear">첫 클리어</option><option value="s">S 달성 · 16~20</option><option value="p">PUC · 16~20</option><option value="ds">∇ 소수 레벨</option></select></label><select id="finalSort" aria-label="순위 기준" hidden><option value="level">레벨별 순위</option><option value="overall">전체 순위</option><option value="s">S 순위</option><option value="p">PUC 순위</option><optgroup label="내 KSH 패턴"><option value="keys">건반</option><option value="knob">노브</option><option value="mix">복합</option><option value="sustain">지속 밀도</option><option value="visual">시각 변화</option></optgroup><option value="low">상수 낮은 순</option><option value="my">내 상수 낮은 순</option></select><select aria-label="서열표 레벨" id="bLv"><option value="">전체 레벨</option><option value="pair">15 + 16</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option></select></div>
 <div class="vsearch tierSearch"><input aria-label="서열표 검색" id="bQ" placeholder="곡명 · 별칭 · 아티스트"><button class="btn ghost" data-bridge="all">초기화</button></div>
 <details id="bMore"><summary>필터 · 정렬</summary><div class="sxGrid"> <label>정렬<select id="bSort"><option value="grade">등급별</option><option value="my">내 체감 상수</option><option value="chip">칩 많은 순</option><option value="hold">롱 많은 순</option><option value="laser">레이저 많은 순</option><option value="total">총 체인 많은 순</option><option value="score">내 점수 낮은 순</option></select></label><label>구간<select id="sxKind"><option value="">전체</option><option value="easy">하위 · 입문</option><option value="hard">상위 · 도전</option><option value="var">개인차 태그</option><option value="known">수치 있음</option><option value="none">미평가</option></select></label>
-<label>최소 상수 / Lv<input id="sxLo" type="number" step=".1" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".1" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="direct">∇ 표기</option><option value="grade">등급 환산</option><option value="load">물량 추정</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
+<label>최소 상수 / Lv<input id="sxLo" type="number" step=".01" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".01" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="direct">∇ 표기</option><option value="grade">등급 환산</option><option value="model">모델 추정</option><option value="guide">공략 평가</option><option value="combined">교차 평가</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
  <label>목표<select id="bGoal"><option value="clear">클리어</option><option value="ex">EX 이상</option><option value="s">S</option><option value="uc">UC 이상</option><option value="puc">PUC</option></select></label>
  <label>달성 상태<select id="bStatus"><option value="">전체</option><option value="todo">미달성</option><option value="done">달성</option><option value="unplayed">미플레이</option><option value="goal">목표곡</option></select></label>
  <label>수록 분류<select id="bCategory"></select></label>
@@ -492,15 +509,15 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <div id="tierList"> <div class="bLegend"><i></i>칩 <i></i>롱 <i></i>레이저</div>
  <div id="bGroups"></div></div>
 <section id="finalPane" hidden>
-<div class="vhead"><small>≈ 앱 참고값 · VF 제외</small><button class="btn ghost" id="finalCSV">CSV 저장</button></div>
-<table id="finalGrid"><thead><tr><th>상수</th><th>곡명 · 채보</th><th>내 상수</th></tr></thead><tbody id="finalBody"></tbody></table>
+<div class="vhead"><small>≈ 실질 상수 · VF 제외</small><button class="btn ghost" id="finalCSV">CSV 저장</button></div>
+<p id="finalHint" aria-live="polite"></p><table id="finalGrid"><thead><tr><th>순위</th><th>곡명 · 채보</th><th>내 상수</th></tr></thead><tbody id="finalBody"></tbody></table>
 <button class="btn ghost" id="finalMore">더 보기</button></section><div id="tierProgress" hidden><table class="moduleTable"><thead><tr><th>평가</th><th>채보</th><th>클리어</th><th>S</th><th>UC+</th></tr></thead><tbody id="sxRows"></tbody></table></div></div>
-<div id="tierAbout" class="sxPanel" hidden><h3>최종 상수표 · Lv.1~20</h3><p>현역 8,741채보의 참고값을 한 표에 모았어요. 별도 체인 수가 누락된 真夜中探検隊 EXH는 <a href="https://sdvx.info/songs/31597" target="_blank" rel="noopener">SDVX Info</a>의 총 1,451체인을 반영했어요.</p>
-<p>∇ 표기부터 확인하고, 세부 표기가 없는 Lv.1~16에서는 첫 클리어 등급을 환산해요. 등급도 없으면 같은 레벨에서 총 체인 수가 얼마나 많은지로 열 구간을 나눠요.</p>
-<p><b>∇ 표기</b> · 내장 자료의 Lv.17.0, 17.5와 Lv.18~20 소수 레벨</p>
-<p><b>등급 환산</b> · 첫 클리어 환산 범위의 중간값을 반올림한 참고값</p>
-<p><b>물량 추정</b> · 총 체인 수 백분위를 정수로 반올림한 뒤 하위부터 .0~.9로 표시해요. 긴 곡과 롱·레이저가 많은 곡은 높게 나올 수 있어요. 손배치, 변속과 실제 클리어 난이도는 알 수 없어요.</p>
-<p>≈는 앱이 만든 참고값이에요. 두 종류의 참고값과 내 상수는 VOLFORCE 계산에서 제외해요. 등급과 체인 수가 모두 없으면 미평가로 남겨요.</p><h3>등급과 추정치 읽는 법</h3> <p>첫 클리어, S, PUC, 소수 레벨 중 선택한 기준으로 묶어요. ≈는 앱 환산 범위입니다. 두 레벨의 경계에서는 15 A·B와 16 F↓·EF를 번갈아 비교할 수 있습니다. 같은 등급 안에서는 곡명순입니다. 음악 장르는 직접 입력한 값과 IIDX 참고 장르에서 검색합니다. 원표에 없는 채보는 미평가로 묶습니다.</p>
+<div id="tierAbout" class="sxPanel" hidden><h3>V9 · 실질 상수와 순위</h3>
+<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 평가된 채보만 집계하며 필터를 바꿔도 순위는 유지돼요. 동점은 곡 ID, 채보 종류 순으로 번호를 붙여요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
+<p>Lv.17 이상은 ∇ 수치를 기준으로 첫 클리어 등급이 있으면 60 대 40으로 합산합니다. Lv.15~16은 첫 클리어 등급 구간의 중앙값과 공략 평가를 참고합니다. 서로 일치하는 두 자료가 있을 때만 보통 신뢰도로 표시합니다. 레벨 경계를 넘는 환산은 원표와 구체적인 공략 근거를 함께 검토한 경우에만 적용합니다.</p>
+<p>Lv.1~14는 <a href="https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87" target="_blank" rel="noopener">BEMANIWiki</a> 평가와 칩·롱·레이저 구성 및 BPM을 활용합니다. 불렙과 물렙 338건의 곡별 5분할 검증에서 방향 판별 균형 정확도는 79.9%였어요. 모델 출력 0.30 이하 / 0.70 이상만 하위(.25) / 상위(.75) 대표값으로 표시합니다. 소수점 단위의 정확도는 검증되지 않았어요. 불확실하면 미평가로 둡니다.</p>
+<p>패턴 순위는 곡 상세 → 채보 분석 → 내 KSH 패턴 분석에서 직접 읽은 파일만 비교합니다. 건반은 1초 최대 입력 수, 지속 밀도는 가장 바쁜 10초의 초당 평균입니다. 노브는 직각과 반전, 복합은 노브 중 버튼 입력 행, 시각 변화는 일부 속도·화면 명령의 분당 횟수입니다. 실제 체력이나 손 교차, 인식 난도를 확정할 수는 없어요. 분석값은 이 브라우저에 저장하며 전적 백업에는 포함되지 않아요.</p>
+<h3>등급과 추정치 읽는 법</h3> <p>첫 클리어, S, PUC, 소수 레벨 중 선택한 기준으로 묶어요. ≈는 앱 환산 범위입니다. 두 레벨의 경계에서는 15 A·B와 16 F↓·EF를 번갈아 비교할 수 있습니다. 같은 등급 안에서는 곡명순입니다. 음악 장르는 직접 입력한 값과 IIDX 참고 장르에서 검색합니다. 원표에 없는 채보는 미평가로 묶습니다.</p>
  <p>16 미평가 중 223개는 체인 구성·BPM·PUC 평가로 첫 클리어 난이도를 세 구간으로 추정했습니다. 수록 시리즈를 하나씩 제외하고 517개를 검증했을 때 구간 일치율은 53.6%입니다. 후보 탐색에만 사용하세요. 15는 기준 모델보다 오차가 커서 추정 등급을 표시하지 않습니다.</p>
  <p>가로 막대는 칩·롱·레이저의 체인 비율입니다. 총 체인과 각 항목의 수량은 난이도 순위가 아닙니다. 목표를 바꾸면 달성 집계만 달라집니다. 내 상수는 채보를 눌러 직접 입력하며 VF에는 반영되지 않습니다.</p><details><summary>출처와 환산 기준 · ≈는 앱 추정 범위</summary>
 <p>현역 8,741채보 / 삭제 182채보. 레벨 교차 일치 8,600개 · 불일치 16개 · 비교값 없음 125개. 2026.12.26 기준. 하루 한 번 앱 실행 시 FairyJoke에서 신규 발매곡을 확인합니다. 삭제 상태와 평가는 내장 목록 기준입니다.</p>
@@ -551,7 +568,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <button data-edit-view="near" aria-controls="editNear">유사곡</button></nav>
 <div class="modalBody" id="editRecord"><div class="field"><label>레벨</label><input id="sdvxEditLevel" type="number" min="1" max="22" step="0.1"></div><div class="field"><label>스코어</label><input id="sdvxEditScore" type="number" min="0" max="10000000" step="1"></div><div class="field"><label>램프</label><select id="sdvxEditLamp"><option value="">없음</option><option value="COMP">COMP</option><option value="EXC">EX-COMP</option><option value="MXC">MAXXIVE COMP</option><option value="UC">UC</option><option value="PUC">PUC</option><option value="CRASH">CRASH</option></select></div><div class="field"><label>목표곡</label><select id="sdvxEditGoal"><option value="0">아님</option><option value="1">⭐ 목표곡</option></select></div><div class="field wide"><label>메모</label><textarea id="sdvxEditMemo" placeholder="예: 노브 후반 / 990 목표"></textarea></div><div class="field"><label>내 체감 상수 · 선택</label><input id="sxPersonal" type="number" step="0.1" min="1" max="21" placeholder="예시 16.1"></div><div class="field"><label>내 체감</label><select id="sxMy"></select></div><div class="field wide" hidden id="sxResolve"><label>이전 기록을 연결할 동명곡 선택</label><select id="sxAssign"></select><small>이미 기록이나 메모가 있는 대상은 보호됩니다. 저장할 때 연결됩니다.</small></div><details class="wide" id="editExtra"><summary>별칭 · 장르 · 패턴 · 레이더</summary><div class="sxGrid"><div class="field wide"><label>내 검색 별칭</label><input id="sxAlias" maxlength="80" placeholder="이 채보에 쓸 한글 별칭"></div><div class="field"><label>내 장르</label><input maxlength="60" id="sxMyGenre" list="sxGenres" placeholder="Hardcore, Trance"></div><div class="field wide"><label>패턴 태그 · 쉼표 구분</label><input maxlength="140" id="sxMyTags" placeholder="원핸드,FX 복합,후살"></div>
 </div><details class="chartFeatureBox" id="sxRadarPanel"><summary>이펙트 레이더 직접 입력</summary><p>6개 수치를 모두 입력하면 분석에 반영돼요. 모두 비우면 직접 입력을 해제합니다.</p><div id="sxRadar" class="sxGrid"></div></details></details></div>
-<div id="editStats" hidden><div id="sdvxEditFeatures" class="chartFeatureBox"></div><details class="chartFeatureBox"><summary>VF 시뮬레이터 · 기록에 저장되지 않음</summary><div class="sxGrid"><label>목표 점수<input type="number" id="sxScore"></label><label>목표 램프<select id="sxLamp"></select></label></div><div id="sxResult"></div></details></div>
+<div id="editStats" hidden><details id="patternTool" class="chartFeatureBox"><summary>내 KSH 패턴 분석</summary><p id="patternText"></p><input type="file" aria-label="KSH 채보 분석" id="patternFile" accept=".ksh"><button class="btn ghost" id="patternClear">분석값 삭제</button><p>같은 곡의 다른 편곡이나 버전은 직접 확인해 주세요. 입력 수와 카메라 명령을 집계한 참고값이에요.</p></details><div id="sdvxEditFeatures" class="chartFeatureBox"></div><details class="chartFeatureBox"><summary>VF 시뮬레이터 · 기록에 저장되지 않음</summary><div class="sxGrid"><label>목표 점수<input type="number" id="sxScore"></label><label>목표 램프<select id="sxLamp"></select></label></div><div id="sxResult"></div></details></div>
 <div id="editNear" hidden>
 <div id="nearBase"></div>
 <div id="nearOptions">
@@ -1247,6 +1264,7 @@ function render(){augment();refreshGenreOptions();drawBridge();
   const missing=charts.filter(c=>c.orphan).length;
   const pending=$('sxPending');pending.hidden=!missing;pending.textContent='동명곡 확인 대기 '+missing+'개';analyze();practice();cards();summary();rating();analysis();refreshHub()}
 function openEdit(k){let c=charts.find(x=>x.key===k);if(!c)return;editing=k;
+ $('patternTool').open=false;$('patternTool').hidden=!playable(c)||!source(c);showMeasure(c);
  $('sxResolve').hidden=!c.orphan;
  const select=$('sxAssign');select.replaceChildren(new Option('연결 보류',''));
  if(c.orphan)for(const option of byBase.get(k)||[]){
@@ -1255,7 +1273,7 @@ function openEdit(k){let c=charts.find(x=>x.key===k);if(!c)return;editing=k;
  }
  let r=rec(c),n=note(c);
  $('sxRadarPanel').open=false;radarInputs.forEach((el,i)=>el.value=n.radar?.[axes[i]]??'');
- $('sdvxEditTitle').innerHTML=songLink(c);$('sdvxEditMeta').textContent=`${c.diff} · Lv ${c.level.toFixed(1)} · ${overview.has(c.key)?sourceNames[overview.get(c.key).from]+' '+refText(c)+' · ':''}VF ${r?force(c.level,r.score,r.lamp).toFixed(3):'—'}`;$('sdvxEditLevel').value=c.level;$('sdvxEditLevel').readOnly=!!source(c);$('sdvxEditScore').value=r?.score||'';$('sdvxEditLamp').value=r?.lamp||'';$('sdvxEditGoal').value=n.goal?'1':'0';$('sdvxEditMemo').value=n.memo||'';$('sxScore').value=9900000;$('sxLamp').value=r?.lamp==='PUC'?'UC':r?.lamp||'COMP';simulate();$('sdvxEditFeatures').innerHTML=detail(c)+(radarTraits(c).length?'<p>레이더 · '+(n.radar?'직접 입력':'외부 API')+'</p>'+featureHTML(c):'<p>레이더 자료 없음 · BPM '+esc(c.bpm)+' · '+esc(c.effector)+'</p>');$('editExtra').open=false;setupNear(c);if(!editBox.open)editBox.showModal();editTabs[0].focus();editBox.scrollTop=0}
+ $('sdvxEditTitle').innerHTML=songLink(c);$('sdvxEditMeta').textContent=`${c.diff} · 공식 Lv.${Math.floor(c.level)} · VF 기준 ${c.level.toFixed(1)} · ${overview.has(c.key)?sourceNames[overview.get(c.key).from]+' '+refText(c)+' · ':''}VF ${r?force(c.level,r.score,r.lamp).toFixed(3):'—'}`;$('sdvxEditLevel').value=c.level;$('sdvxEditLevel').readOnly=!!source(c);$('sdvxEditScore').value=r?.score||'';$('sdvxEditLamp').value=r?.lamp||'';$('sdvxEditGoal').value=n.goal?'1':'0';$('sdvxEditMemo').value=n.memo||'';$('sxScore').value=9900000;$('sxLamp').value=r?.lamp==='PUC'?'UC':r?.lamp||'COMP';simulate();$('sdvxEditFeatures').innerHTML=detail(c)+(radarTraits(c).length?'<p>레이더 · '+(n.radar?'직접 입력':'외부 API')+'</p>'+featureHTML(c):'<p>레이더 자료 없음 · BPM '+esc(c.bpm)+' · '+esc(c.effector)+'</p>');$('editExtra').open=false;setupNear(c);if(!editBox.open)editBox.showModal();editTabs[0].focus();editBox.scrollTop=0}
 function importText(txt){let arr=[];const t=String(txt||'').trim();try{const j=JSON.parse(t);if(j?.game==="SOUND VOLTEX"&&Array.isArray(j.notes))for(const n of j.notes)if(typeof n?.key==="string")notes.set(n.key,fields(n));arr=Array.isArray(j)?j:(j.records||j.scores||[])}catch{for(const ln of t.split(/\r?\n/)){if(!ln.trim()||ln.trim().startsWith('#'))continue;const p=ln.includes('\t')?ln.split('\t'):ln.split(',');if(p.length<4)continue;arr.push({title:p[0],diff:p[1],level:p[2],score:p[3],lamp:p[4],artist:p[5],bpm:p[6]})}}let ok=0;for(const x of Array.isArray(arr)?arr:[]){if(!x)continue;let title=norm(x.title||x.song),diff=diffShort(x.diff||x.difficulty),lv=Number(x.level||x.lv),score=Number(String(x.score||0).replace(/,/g,'')),lamp=String(x.lamp||x.clear||'COMP').toUpperCase();if(!title||!/^(NOV|ADV|EXH|MXM|INF|GRV|HVN|VVD|XCD|NBL|ULT)$/.test(diff)||!Number.isFinite(score)||score<=0)continue;if(!['PUC','UC','MXC','EXC','COMP','CRASH'].includes(lamp))lamp='COMP';const sid=String(x.sid||'');records.set(resolve({title,diff,sid,artist:x.artist}),{title,diff,sid,level:Number.isFinite(lv)?lv:0,score:Math.min(10000000,Math.round(score)),lamp,artist:String(x.artist||''),bpm:String(x.bpm||'')});ok++}save();render();return ok}
 function backup(){let o={app:'Rhythm Archive',game:'SOUND VOLTEX',exportedAt:new Date().toISOString(),records:[...records.values()],notes:[...notes.entries()].map(([key,v])=>({key,...v}))};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='sdvx_rhythm_archive_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 function refreshHub(){const el=$('hubSdvxRating'),m=$('hubSdvxMeta');if(!el||!m)return;const v=vfData();el.textContent=v.vf?v.vf.toFixed(3):'—';m.textContent=`저장 기록 ${records.size}채보 · ${v.top.length}/50 VF 대상`}
@@ -1421,6 +1439,7 @@ function band(c,mode){
   if(mode==='allDS')return overview.get(c.key)||null;
   const a=source(c);
   if(mode==='p'||(mode==='s'&&c.level>=17))return tierInfo(c,mode);
+  if(mode==='ds'&&c.level===17&&a)return {lo:17,hi:17,label:'17.0',rank:'',pos:0};
   if(mode==='ds')return a?.ds!=null?{lo:a.ds,hi:a.ds,label:a.ds.toFixed(1),rank:'',pos:a.ds-Math.floor(c.level)}:null;
   const base=Math.floor(c.level),rank=a?.[mode],list=ranks[mode==='s'?'s':base]?.split(' '),i=list?.indexOf(rank);
   if(!(i>=0))return null;
@@ -1436,7 +1455,7 @@ function describe(c,m){
 }
 const cleared=c=>['COMP','EXC','MXC','UC','PUC'].includes(rec(c)?.lamp);
 function traits(c){
-  const a=source(c),t=[...(a?.tags||[]),...radarTraits(c)];
+  const a=source(c),t=[...(a?.tags||[]),...radarTraits(c),...([guide9(c)].filter(Boolean))];
   if(a?.counts.length){
     const total=a.counts.reduce((x,y)=>x+y,0);
     a.counts.forEach((n,i)=>{if(total&&n/total>=[.5,.33,.5][i])t.push(['칩 중심','롱 중심','레이저 중심'][i])});
@@ -1489,7 +1508,7 @@ function filterLab(a){
     const n=note(c);if(cat&&source(c)?.category!==cat)return false;
     const d=source(c);
     if(ver&&Number(c.version)!==+ver)return false;
-    if(check==='match'&&!d?.cross||check==='conflict'&&!d?.conflict||check==='change'&&!d?.history||check==='wiki'&&!d?.wiki)return false;
+    if(check==='match'&&!d?.cross||check==='conflict'&&!d?.conflict||check==='change'&&!d?.history||check==='wiki'&&!d?.wiki&&!guide9(c))return false;
 
     if(feel&&String(n.feel||0)!==feel)return false;
     if(!genreMatch(genreOf(c),genre))return false;
@@ -1512,7 +1531,7 @@ function detail(c){
     ${a?.reading?`<p>${esc(a.reading)} · ${esc(a.roman)}<br>한글 검색어　${esc(hangul(a.reading))}</p>`:''}
     <p>${c.removed?'삭제 '+esc(c.removed)+' · VF 제외':c.orphan?'동명곡 미확정 · VF 제외':esc(c.date||'수록일 미확인')} · ${esc(ref)}</p>
     ${a?.history?'레벨 변경　'+esc(a.history):''}
-    ${a?.wiki?'<p>BEMANIWiki　'+esc(a.wiki)+'</p>':''}
+    ${a?.wiki||guide9(c)?'<p>BEMANIWiki　'+esc(a?.wiki||guide9(c))+'</p>':''}
     ${a?.st||a?.pt?'<small>S·PUC 원등급은 maya2 자료를 사용합니다. Lv.16 S는 胡椒 표 기준입니다.</small>':''}
     <p>수록 ${esc(a?.category||'미분류')} · ∇ Lv.${c.level.toFixed(1)} · 예상 체감 ${predict(c)||'표본 부족'}</p>
     ${genreOf(c)?'<p>'+ (note(c).genre?'내 장르':'IIDX 참고 장르')+' · '+esc(genreOf(c))+'</p>':''}
@@ -1589,7 +1608,7 @@ function practice(shuffle=false){
    if(shuffle===true&&(!daily?.done.length||matches(daily)))writeDay();
   }
  }
- const p=activePlan,items=p.keys.map(k=>byId.get(k)).filter(Boolean);
+ const p=activePlan,items=p.keys.map(k=>byId.get(k)).filter(c=>c&&(goal!=='ladder'||overview.has(c.key)));
  $('planResume').hidden=!daily||matches(daily)||!daily.done.length;
  const low=val('sdvxMinLv')||1,high=val('sdvxMaxLv')||20;
  const info=[low===high?'Lv.'+low:'Lv.'+low+'–'+high,val('sxCat'),val('sxGenre'),val('sxTags'),val('sdvxSearch'),val('sdvxDiff')!=='all'?val('sdvxDiff'):'',val('sdvxStatus')!=='all'?$('sdvxStatus').selectedOptions[0].text:''];
@@ -1604,7 +1623,7 @@ function practice(shuffle=false){
   const hit=!['mix','fresh'].includes(goal)&&hasGoal(c,goal);
   const hint=hit?'목표 달성':goal==='s'&&r?.score?'S까지 '+(9900000-r.score).toLocaleString()+'점':r?.score?r.score.toLocaleString()+'점 · '+r.lamp:'미플레이';
   const row=document.createElement('div');row.className='courseRow'+(checked?' checked':'');
-  row.innerHTML=`<label><input type="checkbox" aria-label="${esc(c.title)} 연습 완료" ${checked?'checked':''}></label><div class="sxPick" data-open="${esc(c.key)}"><strong>Lv.${c.level} ${esc(c.diff)}　·　${esc(hint)}</strong><span>${songLink(c)}</span><div class="tagLine">${tagLinks(c)}</div></div><div class="planRef">${refText(c)}${editButton()}</div>`;
+  row.innerHTML=`<label><input type="checkbox" aria-label="${esc(c.title)} 연습 완료" ${checked?'checked':''}></label><div class="sxPick" data-open="${esc(c.key)}"><strong>Lv.${c.level} ${esc(c.diff)}　·　${esc(hint)}</strong><span>${songLink(c)}</span><div class="tagLine">${tagLinks(c)}</div></div><div class="planRef">${refText(c)}${ranked(c)?'<small>'+ranked(c).lv+'위</small>':''}${editButton()}</div>`;
   row.onclick=event=>{if(!event.target.closest('a,label,input'))openEdit(c.key)};
   row.querySelector('input').onchange=e=>{
    if(daily?.done.length&&!matches(daily)&&!confirm('오늘은 코스 한 개를 저장해. 이전 코스의 체크를 이 코스로 바꿀까?')){e.target.checked=checked;return}
@@ -1614,7 +1633,7 @@ function practice(shuffle=false){
   };
   box.append(row);
  }
- if(!items.length)box.textContent=choices.length?'조건에 맞는 도전곡이 없어. 다른 목표를 골라 봐.':'연습할 채보가 없어. 위의 수록곡 조건을 눌러 범위를 바꿔 봐.';
+ if(!items.length)box.textContent=goal==='ladder'&&choices.length?'실질 상수가 있는 미클리어 채보가 없어요. 미평가곡은 균형 연습에서 선택할 수 있어요.':choices.length?'조건에 맞는 도전곡이 없어. 다른 목표를 골라 봐.':'연습할 채보가 없어. 위의 수록곡 조건을 눌러 범위를 바꿔 봐.';
 }
 $('planScope').onclick=()=>{document.querySelector('[data-sview=table]').click();$('sxMore').open=true};
 $('planGoal').onchange=()=>practice();
@@ -1647,43 +1666,79 @@ function tierProgress(groups){
 }
 let finalRows=[];
 function finalTable(rows){
- const order=val('finalSort');
- const value=c=>overview.get(c.key)?.lo??99;
- finalRows=rows.slice().sort((a,b)=>{
-  if(order==='my')return (note(a).personal??99)-(note(b).personal??99)||value(a)-value(b);
-  return (order==='high'?-1:1)*(value(a)-value(b))||a.title.localeCompare(b.title,'ja');
- });
- const body=$('finalBody');
- body.replaceChildren();
- let offset=0;
- function append(){
-  const part=finalRows.slice(offset,offset+60);offset+=part.length;
-  for(const c of part){
-   const b=overview.get(c.key),n=note(c);
-   const tr=body.insertRow();
-   tr.innerHTML=`<td><b>${refText(c)}</b><small>${sourceNames[b?.from]||'미평가'}</small></td>
-    <td>${songLink(c)}<small>${esc(c.diff)} ${c.level} · ${esc(c.artist)}</small><div class="tagLine">${tagLinks(c,1)}</div></td>
-    <td>${personalNumber(n.personal)?n.personal.toFixed(1):'—'}<br>${editButton()}</td>`;
-   tr.querySelector('button').onclick=()=>openEdit(c.key);
-  }
-  $('finalMore').hidden=offset>=finalRows.length;
-  $('finalMore').textContent='더 보기 · '+offset+' / '+finalRows.length;
+ const order=val('finalSort'),metric=rankNames[order]?order:'overall';
+ const global=!!rankNames[order]&&order!=='level';
+ const body=$('finalBody');body.replaceChildren();
+ const buckets=new Map(),unknown=new Map(),level=c=>Math.floor(c.level);
+ const add=(map,k,c)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(c)};
+ for(const c of rows){
+  if(ranked(c,metric))add(buckets,global?0:level(c),c);
+  else add(unknown,level(c),c);
  }
- $('finalMore').onclick=append;
+ function compare(a,b){
+  if(order==='my')return (note(a).personal??99)-(note(b).personal??99)||stable(a,b);
+  if(order==='low')return ranked(a).x-ranked(b).x||stable(a,b);
+  return ranked(a,metric).all-ranked(b,metric).all;
+ }
+ const count=[...buckets.values()].reduce((s,g)=>s+g.length,0);
+ $('finalHint').textContent='평가 '+count.toLocaleString()+' · 미평가 '+(rows.length-count).toLocaleString()+' | '+(patternNames[metric]?'내 KSH · '+({keys:'최대 1초 입력 수',knob:'직각·반전/분',mix:'노브 중 버튼 행/분',sustain:'최대 10초 평균 입력/초',visual:'속도·화면 변화/분'})[metric]:'1위가 가장 어려움 · 동점은 ID순');
+ $('finalMore').hidden=true;
+ finalRows=[];
+ function draw(c,host){
+  const b=overview.get(c.key),n=note(c),r=ranked(c,metric);
+  const tr=host.insertRow();
+  const score=metric==='s'||metric==='p'?describe(c,metric):patternNames[metric]?r?.x:refText(c);
+  tr.innerHTML=`<td><b>${r?(global?r.all:r.lv)+'위':'—'}</b><small>${r?score:'미평가'}</small></td>
+   <td>${songLink(c)}<small>Lv.${level(c)} ${esc(c.diff)} · ${esc(c.artist)}</small><small>${metric==='overall'||metric==='level'?esc(b?sourceNames[b.from]+' · '+b.confidence:'근거 부족'):esc(rankNames[metric])}${r?.tie?' · 동점':''}</small><div class="tagLine">${tagLinks(c,1)}</div></td>
+   <td>${personalNumber(n.personal)?n.personal.toFixed(1):'—'}<br>${editButton()}</td>`;
+  tr.querySelector('button').onclick=()=>openEdit(c.key);
+ }
+ function section(label,list,fold){
+  if(!list?.length)return;
+  finalRows.push(...list);
+  const row=body.insertRow(),td=row.insertCell();td.colSpan=3;td.className='v9group';
+  const d=document.createElement('details'),summary=document.createElement('summary'),t=document.createElement('table'),more=document.createElement('button');
+  t.className='rankGrid';const host=t.createTBody();
+  summary.textContent=label+' · '+list.length.toLocaleString()+'채보　'+list.filter(c=>hasGoal(c,val('bGoal'))).length+' 달성';
+  d.append(summary,t,more);td.append(d);more.className='btn ghost';
+  let start=0;
+  function append(){
+   const part=list.slice(start,start+50);for(const c of part)draw(c,host);
+   start+=part.length;more.hidden=start>=list.length;more.textContent='더 보기 · '+start+' / '+list.length;
+  }
+  more.onclick=append;d.ontoggle=()=>{if(d.open&&!start)append()};
+  if(!fold){d.open=true;append()}
+ }
+ if(global)section(rankNames[order],(buckets.get(0)||[]).sort(compare),false);
+ if(patternNames[metric]&&!count){
+  const tip=body.insertRow().insertCell();tip.colSpan=3;
+  tip.textContent='아래 미평가에서 기록 → 채보 분석 → 내 KSH 패턴 분석을 열어 주세요.';
+ }
+ const levels=[...new Set(rows.map(level))].sort((a,b)=>order==='low'?a-b:b-a);
+ for(const l of levels){
+  if(!global)section('Lv.'+l,(buckets.get(l)||[]).sort(compare),levels.length>2&&l!==levels[0]);
+  section('Lv.'+l+' 미평가',(unknown.get(l)||[]).sort(stable),true);
+ }
  $('finalCSV').disabled=!rows.length;
  if(!rows.length){const td=body.insertRow().insertCell();td.colSpan=3;td.textContent='조건에 맞는 채보가 없어요.'}
- append();
 }
-$('finalSort').onchange=()=>finalTable(finalRows);
+
+$('finalSort').onchange=()=>{
+ const id=val('finalSort');
+ if(!['level','overall','my','low'].includes(id)){
+  $('bSource').value='';$('sxKind').value='';$('sxLo').value='';$('sxHi').value='';
+ }
+ $('bGoal').value=id==='s'?'s':id==='p'?'puc':'clear';drawBridge();
+};
 $('finalCSV').onclick=()=>{
  const cells=v=>{
   const t=String(v??'').replace(/[\r\n\t]/g,' ');
   return '"'+(/^\s*[=+@-]/.test(t)?"'":"")+t.replace(/"/g,'""')+'"';
  };
- const rows=[['곡명','아티스트','채보','레벨','통합 상수','출처 구분','산출 근거','내 상수','채보 특징','YouTube 검색']];
+ const rows=[['곡명','아티스트','채보','VF 기준','실질 상수','출처 구분','산출 근거','내 상수','채보 특징','YouTube 검색','공식 레벨','신뢰도','레벨 순위','전체 순위','동점 보조','S 순위','PUC 순위',...Object.values(patternNames).map(x=>x+' 순위')]];
  for(const c of finalRows){
   const b=overview.get(c.key);
-  rows.push([c.title,c.artist,c.diff,c.level,b?.label,sourceNames[b?.from],b?.why,note(c).personal,traits(c).join(' / '),yt(c)]);
+  rows.push([c.title,c.artist,c.diff,c.level,b?.label,sourceNames[b?.from],b?.why,note(c).personal,traits(c).join(' / '),yt(c),Math.floor(c.level),b?.confidence,ranked(c)?.lv,ranked(c)?.all,ranked(c)?.tie?'동점':'',...['s','p',...Object.keys(patternNames)].map(id=>ranked(c,id)?.all)]);
  }
  const csv='\ufeff'+rows.map(row=>row.map(cells).join(',')).join('\r\n');
  const a=document.createElement('a');
@@ -1716,7 +1771,7 @@ for(const btn of document.querySelectorAll('[data-tier]'))btn.onclick=()=>{
 // V3 comparison view. Estimates and personal ratings never feed the VF calculation.
 const [referenceGenres,guideTags]=[{"01121": "SYMPHONIC HARDWALTZ", "01026": "TRANCE POP", "02296": "JAPANESE TRADITIONAL", "02294": "NRG SCHRANZ", "02286": "ANIMA SONG", "02276": "PROGRESSIVE GOSPEL", "02275": "ニューエイジ合掌コア", "02274": "PHARAO BEAM STEP", "02257": "REPLICANT CORE", "02248": "CHIPCORE", "02197": "BLOOD METAL", "02190": "HAPPY SAD CORE", "02189": "ベースボールヒロイン", "02188": "野球のことがよくわかる", "02187": "WITHOUT YOU TONIGHT-VI-", "02186": "ELECTRIC MANOUSH SWING", "02173": "SYMPHONIC SPEED SCHRANZ", "02167": "BIG BEAT", "02166": "VARIANT RAVE", "02165": "青春剛速球メタル", "02164": "SYMPHONOVATIVE ROCK", "02149": "ESSENTIALLY", "02106": "SPEED RAVE", "02094": "理系ポップ", "02055": "HAPPY HARDCORE", "02045": "TRANCE CORE", "03395": "HARD RENAISSANCE", "03367": "RISK + VACUUM", "03366": "FANTASY", "03365": "HARD ART CORE", "03364": "HAPPY で HARDCORE", "03363": "BLOOM CORE", "03362": "TRANCE", "03272": "ONLY ONE BALLAD", "03268": "Hi-TECHDANCE", "03228": "ARTCORE", "03195": "DANCE MUSIC", "03141": "MELODIC SPEED METAL", "03139": "BROKEN SAMBA BREAK", "03138": "ROMANTIC SCHOOL VARIATIONS", "03133": "UK HARDCORE", "03132": "HYBRID", "03116": "SENGOKU LEGENDS", "03109": "RAGTIME CHIPTUNE", "03099": "Hi-TECH PSYTRANCE", "03098": "エピックプログレ", "03095": "WORLD/ELECTRONICA", "03094": "DRUM'N'WALTZ", "03085": "J-CORE", "03075": "EPIC ORCHESTRA", "03073": "DUBSTEP", "03062": "HOLIC", "03057": "ASURA TEK CORE", "03055": "DEEP SPECTRUM", "04403": "CROSSOVER", "04399": "PROGRESSIVE", "04376": "MARVELOUS CHEER", "04368": "HARD RENAISSANCE", "04367": "GRAVIOL", "04366": "SPEED DANCE", "04364": "CREATOR", "04363": "ORBITALIC REVOLUTION", "04362": "LIGHT-VISUAL POP", "04361": "DRUM STEP", "04360": "スウィートロニカ", "04359": "LUCKY TECHNO", "04331": "THE WORLD EVOLVE", "04300": "BURNING RAVE", "04291": "HYBRID BUCHIAGE TRANCE", "04290": "CHRONO BREAKS", "04270": "HARD RENAISSANCE", "04260": "ANTHEM", "04255": "ANIMTRIBE POP", "04238": "CHIP ELECTRO", "04223": "DRUM'N'BASS", "04218": "Hi-歌謡コア", "04217": "GIRL'S EUROBEAT", "04204": "DIGITAL THRASH PUNK", "04147": "Hi-NRG RAVECORE", "04142": "PROGRESSIVE", "04072": "TRANCE", "04063": "ハイスピードラブ一首", "04059": "FUTURE CORE", "04057": "FUTURE BASS", "04004": "HAPPY CHOCO CORE", "05278": "HARDCORE", "05254": "TOKYO STYLE SPEEDCORE", "05252": "HARD RENAISSANCE", "05231": "YOU'RE WELCOME DANCE", "05222": "ESOTERIC SPEEDCORE", "05191": "ARCADE CORE", "05169": "KILLER PUNK", "05168": "PROGRESSIVE BAROQUE", "05167": "ORIENTAL MYTHOLOGY", "05166": "NU PRELUDE", "05141": "BEMANIZED ROCKCORE", "05139": "DANCE MUSIC", "05135": "ピタゴラス的不完全性破壊衝動音律(ハンマーによる)", "05093": "SPOOKY", "05065": "FUTURE CORE", "06642": "DANCE POP", "06616": "DIGITAL J-POP", "06611": "VOCALOID", "06608": "VOCALOID", "06605": "HAPPY HARDCORE", "06603": "FULL ON", "06587": "HAPPY GABBA", "06570": "SYNTHWAVE POP", "06527": "UK HARDCORE", "06514": "PROGRESSIVE ROCK", "06474": "COMPLEXTRO", "06457": "TOY CONTEMPORARY", "06452": "DANCE SPEED", "06440": "NIGHT J-POP", "06437": "ROCK", "06422": "FUTUREBASS", "06421": "STARRY BASS HOUSE", "06416": "ELECTRO SHERBET", "06406": "SHOWA RETRO", "06405": "UK HARDCORE", "06404": "想歌 梅", "06374": "PIANO ROCK", "06334": "OLDSTYLE GAMEMUSIC", "06331": "HAPPY", "06330": "DRUM & BASS", "06311": "HARD PSY TRANCE", "06310": "和風歌謡硬核音楽", "06298": "J-POP", "06295": "HAPPY", "06294": "JAZZY HOLIC", "06293": "J-DANCE POP", "06292": "FREEFORM HARDCORE", "06291": "HEALING POP", "06290": "Hi-TECH FULLON", "06275": "ANTHEM CORE", "06250": "ORIENTAL Hi-TECH FULL ON", "06218": "EMOCTRO", "06216": "RIDDIM TECHCORE", "06185": "BUCHIAGE TRANCE", "06183": "CANDY HANDZ UP", "06182": "VOLTENIZED CORE", "06167": "HARDCORE", "06165": "EURO BEAT", "06124": "BREAK CORE", "06123": "歌謡エレジヰ", "06121": "DISSOCIATIVE IDENTITY DISORDER", "06104": "電波", "06093": "CHIPTUNE FUSION", "06088": "EURO BEAT", "06059": "HARD NRG", "06058": "CHIP RAVE", "06044": "TAIHEN HARD DANCE", "06034": "ALCHEMY POP", "07118": "J-POP", "07108": "J-POP", "07080": "ガールズティーパーティー", "07041": "オトギタンテイ", "07033": "COLOUR BASS", "07030": "BUBBLEGUM DANCE"}, {"02029EXH": ["출장", "직각", "연속 직각", "엇박"], "04227EXH": ["직각"], "04183EXH": ["변속"], "04396EXH": ["원핸드", "체력"], "04392EXH": ["원핸드", "난타", "동시치기"], "05025EXH": ["동시치기", "후살"], "05143EXH": ["원핸드", "동시치기"], "05039EXH": ["원핸드"], "05166EXH": ["원핸드"], "05138EXH": ["원핸드"], "06514ADV": ["트릴", "세로 연타", "박자난"], "06226ADV": ["변속"], "01009EXH": ["원핸드", "계단", "트릴", "동시치기"], "01065EXH": ["난타"], "01102EXH": ["난타"], "02020EXH": ["원핸드", "직각", "트릴", "동시치기", "후살"], "05258EXH": ["직각"], "05013EXH": ["세로 연타"], "05281ADV": ["직각", "연속 직각", "박자난"], "06594ADV": ["직각", "연속 직각", "박자난"], "02301EXH": ["직각", "양노브", "곡선", "FX 칩", "체력"], "03163EXH": ["양노브"], "05093EXH": ["교차", "직각"], "03146ADV": ["원핸드", "직각", "연속 직각", "난타", "박자난"], "04262ADV": ["원핸드", "직각", "연속 직각", "세로 연타"], "04135ADV": ["직각", "연속 직각", "난타"], "04137ADV": ["직각", "계단", "난타", "박자난"], "04368ADV": ["직각", "세로 연타", "체력", "복합"], "04312ADV": ["동시치기"], "04237ADV": ["직각"], "04134ADV": ["직각"], "01072EXH": ["동시치기", "후살"], "01077EXH": ["원핸드", "계단", "동시치기"], "01078EXH": ["원핸드"], "02079EXH": ["원핸드", "출장"], "03130EXH": ["원핸드", "직각", "연속 직각", "트릴"], "03012EXH": ["트릴", "FX 칩", "복합"], "04185EXH": ["동시치기", "체력"], "04189EXH": ["직각", "복합"], "04355EXH": ["직각", "계단", "복합"], "04190EXH": ["직각"], "04264EXH": ["계단", "세로 연타", "체력", "변속"], "04218EXH": ["직각", "연속 직각", "FX 칩", "복합"], "04028EXH": ["원핸드", "계단", "트릴", "후살"], "04088EXH": ["후살"], "04104EXH": ["원핸드", "세로 연타", "체력"], "04043EXH": ["폭타"], "05020EXH": ["계단", "후살"], "04323ADV": ["직각", "계단", "동시치기"], "04403ADV": ["직각", "곡선", "복합"], "05119ADV": ["직각"], "04402ADV": ["직각", "후살", "박자난", "복합"], "04213EXH": ["원핸드", "트릴", "후살"], "04003EXH": ["원핸드", "난타", "체력", "복합"], "04089EXH": ["세로 연타", "변속"], "04119EXH": ["출장", "직각"], "04096EXH": ["직각", "곡선", "복합"], "04292EXH": ["원핸드", "직각", "곡선", "트릴", "난타"], "04037EXH": ["원핸드", "직각", "체력"], "05036EXH": ["직각"], "03318EXH": ["직각", "난타", "FX 롱"], "04226EXH": ["직각", "박자난"], "04179EXH": ["변속"], "04399EXH": ["직각"], "06138EXH": ["직각", "곡선", "엇박"], "01069EXH": ["직각", "계단", "난타", "FX 롱", "후살", "복합"], "03129EXH": ["계단"], "04013MXM": ["원핸드", "직각"], "02047EXH": ["양노브", "왕복"], "03388EXH": ["직각"], "04338EXH": ["직각", "곡선"], "05267EXH": ["직각"], "06022EXH": ["원핸드", "곡선"], "04401ADV": ["FX 롱", "변속", "박자난"], "04052ADV": ["직각"], "04238ADV": ["양노브", "롱 복합"], "04325ADV": ["원핸드", "출장", "계단", "동시치기", "FX 롱", "폭타", "박자난"], "05153ADV": ["변속", "정지"], "01010EXH": ["원핸드", "박자난"], "02017EXH": ["후살", "초견주의", "변속"], "01106EXH": ["출장", "동시치기", "복합"], "01126EXH": ["계단", "난타"], "01129EXH": ["직각", "연속 직각", "양노브", "초견주의"], "02177EXH": ["변속", "박자난"], "02101EXH": ["원핸드", "FX 롱"], "02118EXH": ["원핸드", "양노브", "계단", "트릴", "FX 칩"], "04268EXH": ["원핸드", "출장", "계단", "FX 롱"], "04084EXH": ["왕복"], "04344EXH": ["양노브", "곡선"], "05075EXH": ["원핸드", "변속"], "04030MXM": ["직각", "연속 직각", "트릴"], "04031MXM": ["계단", "동시치기", "FX 칩"], "04068ADV": ["직각", "연속 직각", "후살"], "05186ADV": ["원핸드", "트릴"], "05283ADV": ["직각", "세로 연타"], "05117ADV": ["원핸드"], "06595ADV": ["롱 복합", "FX 칩"], "04343EXH": ["직각", "연속 직각", "계단"], "04039EXH": ["직각", "트릴", "세로 연타", "동시치기", "박자난"], "04041EXH": ["계단", "난타"], "05066EXH": ["계단", "박자난"], "05052EXH": ["직각"], "05035EXH": ["FX 칩"], "05235EXH": ["원핸드", "직각"], "04091MXM": ["후살"], "04093MXM": ["FX 칩", "시야 방해"], "01030EXH": ["원핸드", "트릴", "난타", "폭타"], "02098EXH": ["계단", "트릴"], "02056EXH": ["계단", "겹계단", "난타"], "04156MXM": ["곡선", "트릴", "박자난"], "01070INF": ["원핸드", "출장", "교차", "직각", "양노브", "곡선", "FX 칩", "FX 롱", "초견주의"], "03351EXH": ["직각", "양노브"], "03045EXH": ["원핸드", "출장", "후살"], "01024INF": ["원핸드", "직각"], "04073MXM": ["직각"], "04102MXM": ["원핸드", "교차", "초견주의"], "04274MXM": ["원핸드", "FX 롱"], "04297EXH": ["직각", "연속 직각", "양노브", "난타", "변속"], "05088MXM": ["직각", "양노브"], "01038EXH": ["원핸드", "FX 롱", "복합"], "01045EXH": ["계단", "트릴", "회전"], "02157EXH": ["원핸드", "출장"], "02229EXH": ["초견주의"], "02127EXH": ["원핸드", "직각", "FX 칩", "후살"], "03353EXH": ["원핸드", "난타", "FX 칩"], "03118EXH": ["원핸드", "트릴", "후살"], "03133EXH": ["원핸드", "양노브", "곡선", "후살", "회전"], "04161EXH": ["원핸드", "직각", "연속 직각", "트릴", "세로 연타", "정지", "박자난"], "04186EXH": ["원핸드", "직각", "계단", "복합"], "04139EXH": ["출장", "계단", "복합"], "04054EXH": ["복합"], "04129EXH": ["원핸드", "직각", "계단", "트릴", "난타", "변속", "정지"], "04320EXH": ["세로 연타"], "05254EXH": ["직각", "회전"], "04021MXM": ["원핸드", "트릴", "세로 연타"], "04307MXM": ["출장", "직각"], "04212MXM": ["곡선"], "04025MXM": ["원핸드", "출장"], "05056VVD": ["출장", "트릴", "세로 연타", "난타", "후살"], "02122EXH": ["출장", "직각", "동시치기"], "04357EXH": ["계단"], "05062EXH": ["원핸드", "직각", "계단", "FX 롱", "초견주의"], "04251GRV": ["원핸드", "출장"], "05081VVD": ["원핸드", "출장", "직각", "롱 복합"], "04290EXH": ["롱 복합", "FX 롱", "복합"], "05033MXM": ["출장"], "06406MXM": ["원핸드"], "04295MXM": ["계단"], "06445MXM": ["원핸드"], "02228EXH": ["계단", "FX 롱"], "06273MXM": ["원핸드", "출장"], "03378EXH": ["직각"], "04280MXM": ["원핸드"], "04257MXM": ["출장", "세로 연타", "후살"], "06398MXM": ["복합"], "04174MXM": ["직각", "계단", "세로 연타"], "06209MXM": ["원핸드", "계단", "세로 연타"], "02252EXH": ["직각", "연속 직각", "트릴"], "04294MXM": ["출장", "직각", "세로 연타"], "03030GRV": ["출장", "세로 연타"], "03072EXH": ["트릴"], "04055EXH": ["계단"], "06058MXM": ["원핸드", "직각"], "06008MXM": ["복합"], "06221MXM": ["출장", "박자난", "복합"], "06041MXM": ["곡선", "복합"], "03116EXH": ["직각", "연속 직각"], "03304EXH": ["계단", "롱 복합", "FX 롱"], "03084EXH": ["원핸드", "직각", "세로 연타", "복합"], "04331MXM": ["복합"], "05181MXM": ["출장"], "03398VVD": ["출장", "직각", "동시치기"], "04005MXM": ["원핸드", "세로 연타", "롱 복합"], "01114EXH": ["계단", "세로 연타"], "03357EXH": ["트릴", "세로 연타"], "04275MXM": ["원핸드"], "01122EXH": ["트릴", "세로 연타", "동시치기", "FX 롱"], "06080VVD": ["원핸드", "출장", "변속"], "05084MXM": ["복합"], "06608MXM": ["원핸드"], "06166EXH": ["직각"], "06226EXH": ["변속"], "01069GRV": ["트릴", "롱 복합"], "05052MXM": ["원핸드"], "06474MXM": ["직각", "연속 직각"], "06277EXH": ["계단"], "04064EXH": ["계단", "트릴", "박자난"], "04043MXM": ["출장", "박자난"], "04099MXM": ["세로 연타"], "04004MXM": ["FX 칩"], "02112EXH": ["원핸드", "계단", "난타"], "02221EXH": ["원핸드", "출장", "세로 연타"], "02167EXH": ["직각", "연속 직각", "계단", "트릴"], "03058EXH": ["원핸드", "출장", "트릴", "동시치기", "복합"], "04194MXM": ["복합"], "05287MXM": ["원핸드", "출장"], "04332MXM": ["원핸드", "직각", "연속 직각", "박자난"], "04293MXM": ["난타"], "06192MXM": ["원핸드"], "06342MXM": ["계단", "세로 연타"], "06032MXM": ["원핸드"], "06572MXM": ["출장"], "06388MXM": ["원핸드", "양노브"], "02109XCD": ["출장", "초견주의", "암기"], "03134GRV": ["출장"], "06108MXM": ["원핸드", "출장", "직각", "초견주의", "회전"], "04306MXM": ["동시치기", "회전"], "05135MXM": ["출장", "계단", "세로 연타"], "06450MXM": ["직각", "연속 직각"], "05160GRV": ["출장", "초견주의"], "02081EXH": ["변속", "박자난"], "03051EXH": ["계단"], "01058GRV": ["원핸드", "트릴"], "04365MXM": ["동시치기"], "06216MXM": ["출장", "계단", "트릴", "동시치기"], "06554MXM": ["직각", "연속 직각"], "06049MXM": ["출장", "계단", "세로 연타"], "04107MXM": ["원핸드"], "06019MXM": ["원핸드", "출장", "트릴", "초견주의"], "06429MXM": ["출장", "복합"], "06310MXM": ["세로 연타", "난타", "복합"], "05271MXM": ["트릴"], "03166EXH": ["세로 연타"], "06434MXM": ["원핸드", "출장"], "01071EXH": ["원핸드", "트릴", "세로 연타", "후살"], "06454MXM": ["세로 연타"], "05132GRV": ["출장", "트릴"], "04150MXM": ["출장", "트릴", "FX 롱"], "02055XCD": ["동시치기", "후살"], "06230MXM": ["동시치기"], "02277EXH": ["트릴", "세로 연타"], "05203MXM": ["세로 연타"], "03401EXH": ["원핸드", "출장", "세로 연타"], "02173EXH": ["출장", "양노브"], "06245MXM": ["출장"], "06136MXM": ["원핸드", "출장", "세로 연타"], "04119MXM": ["교차", "직각", "연속 직각", "양노브"], "06447MXM": ["복합"], "05263MXM": ["원핸드", "트릴"], "06128MXM": ["출장"], "03167EXH": ["양노브"], "06403MXM": ["양노브"], "02169EXH": ["원핸드", "트릴"], "06229MXM": ["출장", "세로 연타"], "03390EXH": ["변속"], "06232MXM": ["출장", "동시치기"], "06432MXM": ["원핸드", "출장", "트릴"], "03074GRV": ["난타"], "03394EXH": ["트릴", "세로 연타"], "06022MXM": ["출장", "양노브"], "03139EXH": ["원핸드", "출장", "직각", "양노브", "폭타"], "06155MXM": ["출장", "직각"], "06538MXM": ["원핸드", "직각", "계단", "겹계단"], "01122INF": ["원핸드", "계단", "세로 연타", "FX 롱", "변속"], "05212VVD": ["출장", "트릴", "세로 연타"], "03077EXH": ["원핸드", "출장", "변속"], "04277MXM": ["원핸드", "양노브", "트릴", "세로 연타", "동시치기", "FX 칩"], "02017VVD": ["원핸드", "출장", "FX 롱", "변속", "암기"], "04367MXM": ["출장", "직각", "트릴", "변속"], "03179EXH": ["트릴", "FX 칩", "폭타", "박자난"], "02203XCD": ["원핸드", "트릴", "박자난"], "04325EXH": ["계단", "박자난"], "04186MXM": ["세로 연타", "롱 복합", "체력"], "04127MXM": ["변속"], "03404EXH": ["계단"], "04278MXM": ["트릴", "체력"], "05191MXM": ["직각"], "05075MXM": ["원핸드", "출장", "세로 연타", "FX 롱", "암기"], "03065EXH": ["원핸드", "계단", "난타"], "05153EXH": ["트릴", "변속", "박자난"], "06637MXM": ["원핸드", "출장", "후살"], "06329EXH": ["계단", "트릴"], "03360GRV": ["원핸드", "양노브"], "03045XCD": ["후살", "복합"], "01114GRV": ["원핸드", "세로 연타", "난타", "FX 칩"], "06011MXM": ["원핸드", "세로 연타"], "02076VVD": ["원핸드", "롱 복합", "폭타"], "01071INF": ["원핸드", "계단", "FX 칩"], "03062XCD": ["초견주의"], "03151GRV": ["트릴"], "06591MXM": ["원핸드", "트릴", "롱 복합", "체력"], "06102MXM": ["트릴", "세로 연타"], "06619MXM": ["원핸드", "계단", "트릴", "롱 복합"], "06593MXM": ["세로 연타", "변속", "박자난"], "06166MXM": ["계단", "난타", "동시치기", "변속"], "06626MXM": ["원핸드", "트릴", "동시치기", "롱 복합"], "06459MXM": ["계단", "폭타"], "06226MXM": ["세로 연타", "변속"], "06546MXM": ["계단", "트릴", "세로 연타", "후살"], "04052MXM": ["트릴"], "04401MXM": ["출장", "세로 연타", "폭타", "변속", "회전", "박자난"], "05117MXM": ["원핸드", "교차", "노브 교대", "직각", "트릴", "폭타", "회전"], "05283MXM": ["출장", "세로 연타", "변속"], "04325MXM": ["직각", "계단", "트릴", "동시치기", "폭타", "후살", "박자난", "복합"], "03242GRV": ["계단", "트릴", "FX 칩", "FX 롱"], "04051MXM": ["계단", "트릴", "롱 복합", "체력"], "04400MXM": ["원핸드", "직각", "연속 직각", "트릴", "세로 연타", "폭타"], "04140MXM": ["원핸드", "계단"], "04238MXM": ["원핸드", "계단", "트릴", "동시치기", "폭타"], "05153MXM": ["변속", "정지"], "06381MXM": ["원핸드", "직각", "계단", "롱 복합"], "03079XCD": ["후살"], "06255MXM": ["원핸드", "계단", "동시치기", "롱 복합", "FX 칩", "체력", "복합"], "06526MXM": ["원핸드", "직각", "FX 칩", "변속"], "06414MXM": ["직각", "계단", "트릴", "롱 복합"], "05240MXM": ["원핸드", "계단", "세로 연타", "난타", "체력"], "06272MXM": ["원핸드", "직각", "계단", "세로 연타", "FX 칩", "시야 방해"], "04141MXM": ["원핸드", "계단", "트릴", "세로 연타", "동시치기", "롱 복합", "FX 칩", "폭타", "체력", "후살"], "06585MXM": ["계단", "폭타"], "06595MXM": ["원핸드", "트릴", "세로 연타", "동시치기", "폭타", "후살"], "06458MXM": ["트릴", "세로 연타", "난타", "롱 복합", "후살", "복합"], "06471MXM": ["왕복", "트릴", "체력"]}];
 const genreOf=c=>note(c).genre||referenceGenres[c.sid]||c.genre||'';
-const guide=c=>guideTags[c.sid+c.diff]||[];
+const guide=c=>wiki9[c.sid+c.diff]?.[1]?.length?wiki9[c.sid+c.diff][1]:guideTags[c.sid+c.diff]||[];
 $('patternList').innerHTML=[...new Set(['칩 중심','롱 중심','레이저 중심','칩 상위','롱 상위','레이저 상위',...Object.values(guideTags).flat()])].map(x=>'<option value="'+esc(x)+'"></option>').join('');
 const genres=['Hardcore','J-Core','Artcore','Speedcore','Frenchcore','Hardstyle','Future Bass','Dubstep','Drum & Bass','Trance','House','Techno','Rock','Pop','Jazz','Classical'];
 const genreNames=['하드코어','제이코어','아트코어','스피드코어','프렌치코어','하드스타일','퓨처베이스','덥스텝','드럼앤베이스','트랜스','하우스','테크노','록','팝','재즈','클래식'];
@@ -1754,43 +1809,182 @@ for(let level=1;level<=20;level++){
 }
 // SDVX Info lists the total only for this EXH. Do not invent its components.
 const totalFor=c=>quantity(c,3)??(c.sid==='07134'&&c.diff==='EXH'?1451:null);
-const loadPct=new Map();
-for(let level=1;level<=16;level++){
- const list=bridgePool.filter(c=>c.level===level&&totalFor(c)!=null).sort((a,b)=>totalFor(a)-totalFor(b));
- for(let i=0;i<list.length;){
-  let j=i+1;while(j<list.length&&totalFor(list[j])===totalFor(list[i]))j++;
-  for(let k=i;k<j;k++)loadPct.set(list[k].key,Math.round(100*(i+j)/(2*list.length)));
-  i=j;
- }
+// V9 fixed reference snapshot. Neither the player's scores nor new releases refit these coefficients.
+const wiki9={"01002NOV":["",["난타","동시치기"]],"02021NOV":["불렙",[]],"01143NOV":["불렙",["왕복"]],"01013NOV":["불렙",[]],"01014NOV":["불렙",[]],"01004NOV":["불렙",["후살"]],"02279NOV":["불렙",[]],"02280NOV":["불렙",[]],"02024NOV":["불렙",["후살"]],"01043NOV":["불렙",["왕복"]],"02117NOV":["불렙",["동시치기","후살"]],"03037NOV":["불렙",["동시치기"]],"01023NOV":["불렙",["양노브","폭타"]],"02311NOV":["불렙",[]],"02052NOV":["불렙",["직각"]],"01099NOV":["불렙",["직각","초견주의","회전"]],"02129NOV":["불렙",["동시치기"]],"02240NOV":["불렙",[]],"01091NOV":["불렙",["동시치기"]],"03123NOV":["불렙",[]],"02183NOV":["불렙",[]],"02084NOV":["불렙",[]],"01063NOV":["불렙",["난타"]],"01021NOV":["불렙",["난타"]],"02061NOV":["불렙",[]],"01005NOV":["불렙",["난타"]],"01050NOV":["불렙",["직각","난타"]],"03053NOV":["불렙",["세로 연타","동시치기"]],"02007NOV":["불렙",[]],"02018NOV":["불렙",["동시치기","변속"]],"01111NOV":["불렙",[]],"01022NOV":["불렙",["세로 연타"]],"01025NOV":["불렙",["계단","후살"]],"01011NOV":["불렙",["양노브","난타"]],"01075NOV":["불렙",[]],"01136NOV":["불렙",[]],"01078NOV":["불렙",["동시치기"]],"01046NOV":["불렙",["직각","연속 직각","난타","동시치기","복합"]],"05023NOV":["불렙",["왕복"]],"05091NOV":["불렙",["세로 연타"]],"02072NOV":["불렙",["직각","양노브","세로 연타"]],"01042NOV":["불렙",["후살"]],"02017NOV":["불렙",["직각","연속 직각","변속"]],"01031NOV":["불렙",[]],"01064NOV":["불렙",[]],"01045NOV":["불렙",["변속"]],"01069NOV":["불렙",[]],"01010NOV":["불렙",["세로 연타","박자난"]],"01039NOV":["불렙",["양노브","세로 연타","후살","복합"]],"01012NOV":["불렙",["출장","난타","복합"]],"01001NOV":["불렙",["양노브","왕복","난타"]],"01015NOV":["불렙",["직각","후살"]],"01004ADV":["불렙",["양노브","세로 연타"]],"01018ADV":["불렙",[]],"01044NOV":["불렙",["직각","난타","후살","회전"]],"01127NOV":["불렙",["직각"]],"03014NOV":["불렙",["직각","동시치기"]],"01131NOV":["입문",["동시치기"]],"02047NOV":["물렙",[]],"02038NOV":["물렙",["박자난"]],"03087NOV":["물렙",[]],"04107NOV":["물렙",[]],"01081NOV":["물렙",[]],"02133NOV":["물렙",[]],"02307NOV":["물렙",[]],"04083NOV":["물렙",["동시치기"]],"03287NOV":["물렙",[]],"05175NOV":["물렙",[]],"02029NOV":["물렙",[]],"03086NOV":["물렙",[]],"03393NOV":["물렙",[]],"02066NOV":["물렙",[]],"01109NOV":["물렙",[]],"03327NOV":["물렙",[]],"04163NOV":["물렙",[]],"03346NOV":["물렙",["난타"]],"02028NOV":["물렙",[]],"03315NOV":["물렙",[]],"03321NOV":["물렙",[]],"02130NOV":["물렙",[]],"03094NOV":["물렙",[]],"04183NOV":["물렙",["변속"]],"02203NOV":["물렙",["변속"]],"01158NOV":["물렙",[]],"01079NOV":["물렙",[]],"01151NOV":["물렙",["직각"]],"02212NOV":["물렙",[]],"04188NOV":["물렙",[]],"04375NOV":["물렙",["FX 롱"]],"01156NOV":["물렙",["회전"]],"03272NOV":["물렙",[]],"02119NOV":["물렙",[]],"03099NOV":["물렙",["박자난"]],"02120NOV":["물렙",[]],"01135NOV":["물렙",[]],"02111NOV":["물렙",["변속"]],"01137NOV":["물렙",[]],"02144NOV":["물렙",["변속"]],"01142NOV":["물렙",[]],"03157NOV":["물렙",[]],"02027NOV":["노브",[]],"02207NOV":["노브",[]],"02186NOV":["노브",["직각","연속 직각"]],"02252NOV":["노브",[]],"02180NOV":["노브",[]],"02091NOV":["노브",[]],"03388NOV":["노브",[]],"02109NOV":["노브",[]],"01024NOV":["노브",["양노브"]],"05052NOV":["노브",["직각"]],"05267NOV":["노브",[]],"01094NOV":["노브",[]],"01051NOV":["노브",["동시치기"]],"01104NOV":["건반",[]],"02306NOV":["건반",["동시치기"]],"01066NOV":["건반",["후살"]],"01138NOV":["건반",["난타","체력"]],"01041NOV":["건반",["세로 연타","후살"]],"02223NOV":["건반",[]],"01125NOV":["",[]],"03013NOV":["",["동시치기"]],"05273NOV":["",[]],"02177NOV":["",["변속"]],"01035NOV":["",[]],"02049NOV":["",["직각","변속"]],"01132NOV":["",["동시치기"]],"01016NOV":["",["회전"]],"02127NOV":["",[]],"01090NOV":["",["동시치기","복합"]],"04384NOV":["",["박자난"]],"04077NOV":["",["변속"]],"02045NOV":["",["난타","후살"]],"05190NOV":["불렙",["왕복","후살"]],"04297NOV":["불렙",["직각","세로 연타","난타","변속"]],"03074NOV":["불렙",["난타","후살"]],"01122NOV":["불렙",["직각","연속 직각","양노브","난타"]],"05288NOV":["불렙",["동시치기"]],"04388NOV":["불렙",[]],"01020ADV":["불렙",["FX 롱","후살"]],"01100NOV":["불렙",["난타"]],"03051NOV":["불렙",[]],"01107NOV":["불렙",["난타","후살","복합"]],"01008ADV":["불렙",["난타","동시치기","FX 롱"]],"01009NOV":["불렙",["계단","난타"]],"01058NOV":["불렙",["난타","동시치기","후살","복합"]],"01034NOV":["불렙",["세로 연타","난타","폭타","박자난"]],"01013ADV":["불렙",["난타"]],"02064ADV":["불렙",[]],"01003ADV":["불렙",[]],"03221ADV":["불렙",["양노브"]],"01028ADV":["불렙",["FX 롱"]],"04243NOV":["불렙",["세로 연타","동시치기","FX 롱","후살"]],"01023ADV":["불렙",[]],"01051EXH":["불렙",["계단","난타","폭타","복합"]],"02196ADV":["불렙",["양노브"]],"01011ADV":["불렙",["트릴","박자난"]],"01012ADV":["불렙",["출장","계단","동시치기","후살"]],"04238NOV":["불렙",["양노브","FX 롱"]],"01002ADV":["불렙",["출장","트릴","FX 롱","후살","초견주의"]],"02109ADV":["불렙",["양노브"]],"01004EXH":["불렙",["양노브","왕복","동시치기","후살","정지","복합"]],"01073ADV":["불렙",["난타","FX 롱","후살","복합"]],"01017ADV":["불렙",["동시치기","후살"]],"03119ADV":["불렙",["박자난"]],"05186NOV":["불렙",["직각"]],"03376ADV":["불렙",["양노브"]],"01021ADV":["불렙",["계단","난타"]],"01060ADV":["불렙",["계단","난타","FX 롱"]],"01031ADV":["불렙",["트릴","FX 롱"]],"04068NOV":["불렙",["변속"]],"03377ADV":["불렙",["곡선","복합"]],"01025ADV":["불렙",["출장","계단","난타","FX 롱"]],"01007ADV":["불렙",["원핸드"]],"01039ADV":["불렙",["계단","세로 연타","동시치기","후살"]],"05283NOV":["불렙",["직각"]],"01096ADV":["불렙",["직각","세로 연타","동시치기","후살"]],"03296NOV":["불렙",["난타"]],"05085NOV":["물렙",[]],"04264NOV":["물렙",["변속"]],"03394NOV":["물렙",[]],"04253NOV":["물렙",[]],"04142NOV":["물렙",["변속"]],"03395NOV":["물렙",["변속","회전"]],"05077NOV":["물렙",["FX 롱"]],"04004NOV":["물렙",["동시치기","복합"]],"01144NOV":["물렙",[]],"04131NOV":["물렙",["동시치기","변속"]],"04016NOV":["물렙",["직각","변속"]],"03371NOV":["물렙",["변속"]],"04339NOV":["물렙",[]],"04259NOV":["물렙",[]],"04386NOV":["물렙",[]],"05154NOV":["물렙",[]],"04242NOV":["물렙",["계단"]],"04324NOV":["물렙",["직각","후살"]],"02066ADV":["물렙",["양노브"]],"03031ADV":["물렙",["FX 롱"]],"05074NOV":["물렙",[]],"03103ADV":["물렙",[]],"03253NOV":["물렙",["직각"]],"02168NOV":["물렙",[]],"04140NOV":["물렙",[]],"02027ADV":["물렙",["교차","직각","양노브","후살"]],"03014ADV":["물렙",["왕복"]],"03201NOV":["물렙",[]],"03045NOV":["노브",["FX 롱"]],"03139NOV":["노브",[]],"02038ADV":["노브",["양노브","회전"]],"03167NOV":["노브",[]],"01038NOV":["노브",["양노브"]],"05155NOV":["노브",[]],"02133ADV":["노브",["양노브"]],"03046ADV":["노브",["원핸드","초견주의"]],"02170NOV":["노브",[]],"01106ADV":["건반",["동시치기"]],"01072NOV":["건반",[]],"03069ADV":["건반",["왕복"]],"04400NOV":["건반",["직각","계단","후살"]],"02193ADV":["건반",["계단"]],"01079ADV":["건반",["난타"]],"03146NOV":["건반",["직각","연속 직각"]],"02082NOV":["",["FX 롱","변속"]],"01071NOV":["",["동시치기","후살"]],"01053NOV":["",["동시치기","복합"]],"02026ADV":["",["FX 롱"]],"04312NOV":["",["세로 연타","박자난"]],"03368NOV":["",[]],"01124NOV":["",[]],"02033ADV":["",["FX 롱","복합"]],"02203ADV":["",["박자난","복합"]],"06458NOV":["",["초견주의"]],"04401NOV":["",["변속"]],"06170NOV":["",["계단"]],"01113ADV":["",["원핸드","출장","FX 롱"]],"01042ADV":["불렙",["원핸드","계단","박자난"]],"01101ADV":["불렙",["동시치기","후살"]],"02005ADV":["불렙",["직각"]],"01030ADV":["불렙",["난타","동시치기","후살"]],"01094ADV":["불렙",["원핸드","트릴","FX 롱","후살","복합"]],"01041ADV":["불렙",["계단"]],"05023ADV":["불렙",["원핸드","직각","연속 직각"]],"01093ADV":["불렙",["원핸드","트릴","FX 롱","후살","박자난"]],"01065ADV":["불렙",["후살","박자난"]],"01070ADV":["불렙",["FX 롱","박자난"]],"01055ADV":["불렙",["트릴","복합"]],"04360ADV":["불렙",["양노브","왕복","계단","세로 연타","후살","박자난"]],"01020EXH":["불렙",["원핸드","왕복"]],"03073ADV":["불렙",["곡선","트릴","FX 롱","후살"]],"04089ADV":["불렙",[]],"03070ADV":["불렙",["직각","박자난"]],"02209ADV":["불렙",[]],"01098ADV":["불렙",["원핸드","트릴","동시치기"]],"02177ADV":["불렙",["변속","박자난"]],"04180ADV":["물렙",[]],"01080ADV":["물렙",["난타"]],"02035ADV":["물렙",["직각","박자난"]],"04148ADV":["물렙",[]],"04143ADV":["물렙",["복합"]],"04130ADV":["물렙",[]],"02039ADV":["물렙",[]],"02090ADV":["물렙",["난타"]],"01143EXH":["물렙",["복합"]],"04178ADV":["물렙",["세로 연타"]],"04163ADV":["물렙",[]],"02085ADV":["물렙",["난타","복합"]],"02040ADV":["물렙",["박자난"]],"05100ADV":["물렙",["원핸드"]],"03388ADV":["물렙",[]],"03234ADV":["노브",["직각","후살"]],"03130ADV":["노브",["직각","곡선","후살"]],"03183ADV":["노브",[]],"02062ADV":["노브",[]],"01126ADV":["노브",["교차","후살","회전"]],"01044ADV":["노브",["후살","회전"]],"01083ADV":["노브",[]],"02166ADV":["노브",[]],"02011ADV":["노브",[]],"01014ADV":["노브",["계단","박자난"]],"01015ADV":["건반",[]],"01077ADV":["건반",["후살"]],"02258ADV":["건반",[]],"02174ADV":["건반",[]],"02076ADV":["건반",["계단","난타","FX 롱","박자난"]],"01085ADV":["건반",["원핸드","트릴"]],"01064ADV":["건반",["계단"]],"01023EXH":["건반",[]],"03004ADV":["건반",["원핸드","FX 칩","FX 롱"]],"01006ADV":["",["원핸드","출장","왕복","난타","FX 롱"]],"01010ADV":["",["원핸드","트릴","박자난"]],"03390ADV":["",["변속"]],"01132ADV":["",["곡선"]],"01160ADV":["",["엇박"]],"01007EXH":["",["원핸드","트릴"]],"05129ADV":["",["FX 롱"]],"01014EXH":["",["계단","FX 롱","박자난"]],"04276ADV":["불렙",["양노브"]],"02045ADV":["불렙",["직각","양노브","트릴","동시치기"]],"02287ADV":["불렙",["직각","계단","난타","후살"]],"03154ADV":["불렙",["직각","연속 직각","세로 연타","엇박"]],"03019ADV":["불렙",[]],"04113ADV":["불렙",["양노브","왕복"]],"01071ADV":["불렙",["계단","후살"]],"01089ADV":["불렙",[]],"03166ADV":["불렙",[]],"03172ADV":["불렙",["직각","곡선","트릴","세로 연타"]],"02156ADV":["불렙",["후살","변속"]],"01032EXH":["불렙",["원핸드","난타"]],"03041ADV":["불렙",["직각"]],"01008EXH":["불렙",["원핸드","출장","계단","난타","초견주의"]],"03176ADV":["불렙",["직각"]],"03080ADV":["불렙",["직각","곡선","난타"]],"04043ADV":["불렙",["난타","후살","복합"]],"04265ADV":["불렙",["동시치기"]],"02020ADV":["물렙",[]],"02313ADV":["물렙",["동시치기"]],"02308ADV":["물렙",["직각","계단","복합"]],"05171ADV":["물렙",["직각"]],"04217ADV":["물렙",[]],"04183ADV":["물렙",["변속"]],"02023ADV":["물렙",["난타"]],"02073ADV":["물렙",["세로 연타","동시치기","복합"]],"01156ADV":["물렙",[]],"03182ADV":["물렙",["직각"]],"02026EXH":["물렙",[]],"01135ADV":["물렙",["체력"]],"03230ADV":["물렙",["변속"]],"02008ADV":["물렙",[]],"02252ADV":["노브",[]],"02091ADV":["노브",["직각","연속 직각","곡선"]],"03241ADV":["노브",[]],"03385ADV":["노브",[]],"03001ADV":["노브",["직각","박자난"]],"03114ADV":["노브",["직각","곡선"]],"04119ADV":["노브",[]],"04012ADV":["노브",["곡선","박자난"]],"04032ADV":["노브",["직각"]],"01022ADV":["노브",["세로 연타","동시치기"]],"02016ADV":["건반",["난타","복합"]],"03286ADV":["건반",["원핸드","난타","동시치기","체력"]],"04099ADV":["건반",[]],"05013ADV":["건반",["복합"]],"01046EXH":["건반",[]],"01013EXH":["건반",["동시치기"]],"01035ADV":["건반",["FX 롱"]],"02190ADV":["",["FX 칩","FX 롱"]],"02281ADV":["",["직각","트릴","FX 롱","후살","박자난","복합"]],"02164ADV":["",[]],"03227ADV":["",["직각","계단"]],"03249ADV":["",["직각","FX 롱"]],"03010ADV":["",["원핸드","후살"]],"04188ADV":["",["FX 롱"]],"01095ADV":["",[]],"02294ADV":["불렙",["계단","세로 연타","동시치기","후살"]],"02221ADV":["불렙",["직각"]],"02248ADV":["불렙",["직각","양노브","세로 연타","후살"]],"02231ADV":["불렙",["난타","복합"]],"03381ADV":["불렙",["원핸드","직각","복합"]],"03308ADV":["불렙",["계단","난타","FX 롱","복합"]],"03074ADV":["불렙",[]],"03367ADV":["불렙",["원핸드","세로 연타","난타","복합"]],"03323ADV":["불렙",["원핸드","직각"]],"03110ADV":["불렙",["양노브","왕복","세로 연타","체력","회전"]],"03139ADV":["불렙",["직각","양노브"]],"03098ADV":["불렙",["원핸드","세로 연타","FX 칩","박자난"]],"04289ADV":["불렙",["원핸드"]],"04318ADV":["불렙",["직각","왕복"]],"01096EXH":["불렙",["양노브","동시치기"]],"01017EXH":["불렙",["출장","계단","후살"]],"02261EXH":["불렙",["출장","직각","양노브","박자난"]],"03069EXH":["불렙",["원핸드"]],"02217ADV":["불렙",["원핸드"]],"02316ADV":["물렙",["직각","연속 직각","복합"]],"03343ADV":["물렙",["복합"]],"03196ADV":["물렙",["직각","복합"]],"03133ADV":["물렙",["시야 방해"]],"03229ADV":["물렙",[]],"03173ADV":["물렙",["직각","엇박"]],"04267ADV":["물렙",[]],"04329ADV":["물렙",[]],"04223ADV":["물렙",["왕복"]],"04190ADV":["물렙",[]],"04264ADV":["물렙",[]],"04225ADV":["물렙",[]],"04221ADV":["물렙",["양노브"]],"04399ADV":["물렙",[]],"04306ADV":["물렙",[]],"04273ADV":["물렙",["계단"]],"04305ADV":["물렙",["체력"]],"04286ADV":["물렙",[]],"05267ADV":["물렙",["직각"]],"05015ADV":["물렙",[]],"05138ADV":["물렙",[]],"05276ADV":["물렙",["변속"]],"05147ADV":["물렙",["원핸드"]],"06080ADV":["물렙",[]],"02099EXH":["물렙",["동시치기"]],"02048EXH":["물렙",["원핸드","출장"]],"05218EXH":["물렙",["원핸드"]],"02180ADV":["물렙",["직각","곡선","복합"]],"02047ADV":["노브",["동시치기","회전","복합"]],"03084ADV":["노브",["직각","양노브","왕복"]],"03167ADV":["노브",["직각","곡선"]],"03267ADV":["노브",["직각","폭타"]],"03178ADV":["노브",["직각"]],"03204ADV":["노브",["직각"]],"03045ADV":["노브",["후살"]],"04219ADV":["노브",["출장"]],"05052ADV":["노브",["직각"]],"06301ADV":["노브",["곡선"]],"06474ADV":["노브",["원핸드"]],"01059EXH":["노브",["직각","초견주의"]],"01043EXH":["노브",["초견주의"]],"01024EXH":["노브",["원핸드","초견주의"]],"01137EXH":["노브",["롱 복합"]],"04073EXH":["노브",[]],"04274EXH":["노브",["원핸드","FX 롱"]],"01009ADV":["노브",["원핸드","계단","트릴"]],"02257ADV":["건반",["직각","양노브"]],"02225ADV":["건반",["세로 연타","난타","체력"]],"02265ADV":["건반",["직각","연속 직각","계단","후살"]],"02170ADV":["건반",["세로 연타"]],"03076ADV":["건반",["세로 연타","난타"]],"03387ADV":["건반",["체력"]],"03058ADV":["건반",["계단","트릴","후살"]],"03247ADV":["건반",["직각","왕복","계단","난타","동시치기"]],"03296ADV":["건반",[]],"04142ADV":["건반",["변속"]],"04207ADV":["건반",[]],"04039ADV":["건반",["복합"]],"04378ADV":["건반",["원핸드","FX 칩"]],"01002EXH":["건반",["계단","박자난"]],"01033EXH":["건반",["난타"]],"02060EXH":["건반",["출장"]],"02052EXH":["건반",["계단","복합"]],"04034EXH":["건반",["직각","곡선"]],"01053ADV":["건반",["동시치기"]],"02223ADV":["",["박자난"]],"03246ADV":["",["계단","트릴"]],"03274ADV":["",["직각","연속 직각","세로 연타"]],"03380ADV":["",["왕복"]],"03150ADV":["",["세로 연타","회전"]],"03277ADV":["",["직각","난타"]],"03250ADV":["",["곡선"]],"03192ADV":["",["양노브","후살"]],"03188ADV":["",[]],"03057ADV":["",["원핸드","양노브","계단"]],"03198ADV":["",["직각"]],"03077ADV":["",["직각","변속","박자난"]],"04226ADV":["",["세로 연타","난타"]],"04110ADV":["",["원핸드","후살"]],"04077ADV":["",["후살"]],"04045ADV":["",[]],"05126ADV":["",["FX 롱"]],"05035ADV":["",["원핸드","곡선","FX 롱"]],"06343ADV":["",[]],"06284ADV":["",["직각","연속 직각"]],"02196EXH":["",["원핸드","양노브","난타","후살"]],"02013EXH":["",["양노브","박자난"]],"02110EXH":["",["복합"]],"02143EXH":["",["직각","양노브","복합"]],"03014EXH":["",["양노브","곡선"]],"04071EXH":["",["곡선","복합"]],"03359ADV":["",["직각","연속 직각","곡선","계단","세로 연타","동시치기"]],"04341ADV":["불렙",["직각","세로 연타"]],"04282ADV":["불렙",["직각"]],"04311ADV":["불렙",[]],"04374ADV":["불렙",["직각","연속 직각","곡선","복합"]],"04288ADV":["불렙",["직각","체력","회전"]],"05096ADV":["불렙",["계단","난타","회전"]],"05062ADV":["불렙",["직각"]],"05016ADV":["불렙",["난타","변속"]],"05121ADV":["불렙",["직각","복합"]],"01064EXH":["불렙",["원핸드","계단","난타"]],"01016EXH":["불렙",["원핸드","계단","FX 롱"]],"01119EXH":["불렙",["트릴","난타","동시치기","폭타","후살"]],"01056EXH":["불렙",["후살"]],"01047EXH":["불렙",["직각","세로 연타","난타","동시치기","초견주의","복합"]],"01086EXH":["불렙",["직각","양노브","계단","세로 연타","후살","초견주의"]],"02089EXH":["불렙",["원핸드","직각","트릴","FX 롱","복합"]],"02057EXH":["불렙",["트릴","롱 복합"]],"03158EXH":["불렙",["세로 연타","동시치기"]],"03362EXH":["불렙",["원핸드","난타","FX 칩","FX 롱","체력"]],"03320EXH":["불렙",["원핸드"]],"03112EXH":["불렙",["계단","트릴"]],"05023EXH":["불렙",["원핸드"]],"04191ADV":["불렙",[]],"04268ADV":["물렙",[]],"02162EXH":["물렙",[]],"03233EXH":["물렙",["박자난"]],"03003EXH":["물렙",[]],"04272EXH":["물렙",["후살"]],"04385EXH":["물렙",["원핸드","후살"]],"04220EXH":["물렙",[]],"04163EXH":["물렙",["FX 롱"]],"04346EXH":["물렙",[]],"04122EXH":["물렙",["FX 롱"]],"03291ADV":["물렙",["원핸드","직각","연속 직각","트릴"]],"04277ADV":["노브",["직각","연속 직각","계단","FX 롱"]],"05053ADV":["노브",["직각","세로 연타"]],"05135ADV":["노브",["직각"]],"06193ADV":["노브",["직각"]],"06450ADV":["노브",[]],"06535ADV":["노브",[]],"01057EXH":["노브",["직각","복합"]],"01088EXH":["노브",["교차","후살","초견주의"]],"02008EXH":["노브",["교차","직각","복합"]],"02131EXH":["노브",["원핸드"]],"02266EXH":["노브",["직각","후살","회전"]],"02006EXH":["노브",["왕복"]],"01099EXH":["노브",[]],"03136EXH":["노브",["원핸드","직각","양노브"]],"03274EXH":["노브",["양노브"]],"03159EXH":["노브",["출장"]],"03017EXH":["노브",["곡선"]],"03046EXH":["노브",[]],"03214EXH":["노브",["곡선"]],"03191EXH":["노브",["직각"]],"04014EXH":["노브",["곡선"]],"04033EXH":["노브",["원핸드","직각","트릴"]],"05100EXH":["노브",[]],"01124ADV":["노브",["교차","세로 연타","복합"]],"01034ADV":["건반",["박자난"]],"02169ADV":["건반",["체력"]],"03149ADV":["건반",["세로 연타","FX 칩","FX 롱","후살"]],"03242ADV":["건반",["계단","겹계단","세로 연타"]],"03253ADV":["건반",["계단","트릴","박자난"]],"04244ADV":["건반",["원핸드","세로 연타","체력"]],"04387ADV":["건반",["곡선","박자난"]],"04263ADV":["건반",["난타"]],"04302ADV":["건반",[]],"04065ADV":["건반",["세로 연타","동시치기"]],"04367ADV":["건반",["직각","난타"]],"04133ADV":["건반",["세로 연타"]],"05094ADV":["건반",["직각"]],"05132ADV":["건반",["직각","난타","FX 칩"]],"01026EXH":["건반",["세로 연타"]],"01062EXH":["건반",["원핸드","트릴","세로 연타","난타","동시치기"]],"01025EXH":["건반",["후살"]],"03298EXH":["건반",["원핸드","트릴","난타","FX 롱"]],"02042EXH":["건반",[]],"04064EXH":["건반",["FX 롱"]],"04383EXH":["건반",[]],"01002INF":["",["원핸드","박자난"]],"04025EXH":["",["원핸드","출장","FX 롱"]],"03368ADV":["",["변속","박자난"]],"03117ADV":["",["복합"]],"03263ADV":["",["변속"]],"03152ADV":["",["직각","연속 직각","계단","FX 롱"]],"04261ADV":["",["직각","난타","FX 롱"]],"04270ADV":["",["양노브","난타","FX 칩","FX 롱"]],"04078ADV":["",[]],"04297ADV":["",["양노브","변속"]],"04205ADV":["",["변속"]],"04198ADV":["",["원핸드","복합"]],"04370ADV":["",["곡선"]],"04129ADV":["",["원핸드","변속"]],"04371ADV":["",[]],"04357ADV":["",["원핸드","직각","곡선"]],"04372ADV":["",["원핸드","직각","곡선"]],"05115ADV":["",[]],"05185ADV":["",["변속"]],"05113ADV":["",[]],"06554ADV":["",["직각","연속 직각"]],"01127EXH":["",["원핸드","계단"]],"01006EXH":["",["원핸드","트릴","복합"]],"01029EXH":["",[]],"02259EXH":["",[]],"02018EXH":["",["FX 칩","변속","복합"]],"02239EXH":["",["원핸드","양노브"]],"02253EXH":["",["원핸드","박자난"]],"02201EXH":["",["박자난"]],"03025EXH":["",["양노브"]],"03086EXH":["",["원핸드"]],"03119EXH":["",["후살"]],"03377EXH":["",["원핸드","출장","직각","연속 직각","곡선","롱 복합"]],"03028EXH":["",["직각","곡선","계단","트릴","FX 칩"]],"05087EXH":["",["세로 연타"]],"03347EXH":["",["원핸드","출장","직각","계단","FX 롱","복합"]],"02050EXH":["",["원핸드","박자난","복합"]],"02029EXH":["",["출장","직각","연속 직각","엇박"]],"04227EXH":["물렙",["직각"]],"04183EXH":["물렙",["변속"]],"04396EXH":["물렙",["원핸드","체력"]],"04392EXH":["물렙",["원핸드","난타","동시치기"]],"05025EXH":["물렙",["동시치기","후살"]],"05143EXH":["물렙",["원핸드","동시치기"]],"05039EXH":["물렙",["원핸드"]],"05166EXH":["물렙",["원핸드"]],"05138EXH":["물렙",["원핸드"]],"06514ADV":["건반",["트릴","세로 연타","박자난"]],"06166ADV":["건반",[]],"06226ADV":["건반",["변속"]],"01009EXH":["건반",["원핸드","계단","트릴","동시치기"]],"01065EXH":["건반",["난타"]],"01102EXH":["건반",["난타"]],"02020EXH":["건반",["원핸드","직각","트릴","동시치기","후살"]],"05258EXH":["건반",["직각"]],"05013EXH":["건반",["세로 연타"]],"05281ADV":["건반",["직각","연속 직각","박자난"]],"06594ADV":["노브",["직각","연속 직각","박자난"]],"02301EXH":["노브",["직각","양노브","곡선","FX 칩","체력"]],"02165EXH":["노브",[]],"03163EXH":["노브",["양노브"]],"04294EXH":["노브",[]],"05093EXH":["노브",["교차","직각"]],"03146ADV":["노브",["원핸드","직각","연속 직각","난타","박자난"]],"04242ADV":["",[]],"04262ADV":["",["원핸드","직각","연속 직각","세로 연타"]],"04135ADV":["",["직각","연속 직각","난타"]],"04137ADV":["",["직각","계단","난타","박자난"]],"04368ADV":["",["직각","세로 연타","체력","복합"]],"04312ADV":["",["동시치기"]],"04237ADV":["",["직각"]],"04134ADV":["",["직각"]],"05187ADV":["",[]],"06591ADV":["",[]],"01072EXH":["",["동시치기","후살"]],"01077EXH":["",["원핸드","계단","동시치기"]],"01164EXH":["",[]],"01078EXH":["",["원핸드"]],"02079EXH":["",["원핸드","출장"]],"03130EXH":["",["원핸드","직각","연속 직각","트릴"]],"03012EXH":["",["트릴","FX 칩","복합"]],"04185EXH":["",["동시치기","체력"]],"04189EXH":["",["직각","복합"]],"04355EXH":["",["직각","계단","복합"]],"04190EXH":["",["직각"]],"04264EXH":["",["계단","세로 연타","체력","변속"]],"04218EXH":["",["직각","연속 직각","FX 칩","복합"]],"04028EXH":["",["원핸드","계단","트릴","후살"]],"04169EXH":["",[]],"04088EXH":["",["후살"]],"04104EXH":["",["원핸드","세로 연타","체력"]],"04043EXH":["",["폭타"]],"05044EXH":["",[]],"05043EXH":["",[]],"05020EXH":["",["계단","후살"]],"05260EXH":["",[]],"04323ADV":["",["직각","계단","동시치기"]],"04403ADV":["불렙",["직각","곡선","복합"]],"05119ADV":["불렙",["직각"]],"04402ADV":["불렙",["직각","후살","박자난","복합"]],"04213EXH":["불렙",["원핸드","트릴","후살"]],"04003EXH":["불렙",["원핸드","난타","체력","복합"]],"04089EXH":["불렙",["세로 연타","변속"]],"04119EXH":["불렙",["출장","직각"]],"04096EXH":["불렙",["직각","곡선","복합"]],"04292EXH":["불렙",["원핸드","직각","곡선","트릴","난타"]],"04037EXH":["불렙",["원핸드","직각","체력"]],"05036EXH":["불렙",["직각"]],"03318EXH":["불렙",["직각","난타","FX 롱"]],"04226EXH":["물렙",["직각","박자난"]],"04179EXH":["물렙",["변속"]],"04399EXH":["물렙",["직각"]],"06138EXH":["물렙",["직각","곡선","엇박"]],"01069EXH":["물렙",["직각","계단","난타","FX 롱","후살","복합"]],"03129EXH":["건반",["계단"]],"04013MXM":["건반",["원핸드","직각"]],"02047EXH":["건반",["양노브","왕복"]],"03388EXH":["노브",["직각"]],"04338EXH":["노브",["직각","곡선"]],"05267EXH":["노브",["직각"]],"06474EXH":["노브",[]],"06022EXH":["노브",["원핸드","곡선"]],"04401ADV":["노브",["FX 롱","변속","박자난"]],"04052ADV":["",["직각"]],"04238ADV":["",["양노브","롱 복합"]],"04325ADV":["",["원핸드","출장","계단","동시치기","FX 롱","폭타","박자난"]],"04400ADV":["",[]],"05153ADV":["",["변속","정지"]],"01142EXH":["",[]],"01010EXH":["",["원핸드","박자난"]],"02017EXH":["",["후살","초견주의","변속"]],"01060EXH":["",[]],"01106EXH":["",["출장","동시치기","복합"]],"01126EXH":["",["계단","난타"]],"01129EXH":["",["직각","연속 직각","양노브","초견주의"]],"02177EXH":["",["변속","박자난"]],"02101EXH":["",["원핸드","FX 롱"]],"02118EXH":["",["원핸드","양노브","계단","트릴","FX 칩"]],"04268EXH":["",["원핸드","출장","계단","FX 롱"]],"04084EXH":["",["왕복"]],"04344EXH":["",["양노브","곡선"]],"05112EXH":["",[]],"05075EXH":["",["원핸드","변속"]],"04030MXM":["",["직각","연속 직각","트릴"]],"04031MXM":["",["계단","동시치기","FX 칩"]],"04068ADV":["",["직각","연속 직각","후살"]],"05186ADV":["불렙",["원핸드","트릴"]],"05283ADV":["불렙",["직각","세로 연타"]],"05117ADV":["불렙",["원핸드"]],"06595ADV":["불렙",["롱 복합","FX 칩"]],"04187EXH":["불렙",[]],"04343EXH":["불렙",["직각","연속 직각","계단"]],"04039EXH":["불렙",["직각","트릴","세로 연타","동시치기","박자난"]],"04041EXH":["불렙",["계단","난타"]],"05066EXH":["불렙",["계단","박자난"]],"05052EXH":["불렙",["직각"]],"05035EXH":["불렙",["FX 칩"]],"05235EXH":["불렙",["원핸드","직각"]],"04091MXM":["불렙",["후살"]],"04093MXM":["불렙",["FX 칩","시야 방해"]],"01030EXH":["물렙",["원핸드","트릴","난타","폭타"]],"02098EXH":["건반",["계단","트릴"]],"02056EXH":["건반",["계단","겹계단","난타"]],"04156MXM":["건반",["곡선","트릴","박자난"]],"02180EXH":["건반",[]],"02091EXH":["건반",[]],"03183EXH":["건반",[]],"01070INF":["건반",["원핸드","출장","교차","직각","양노브","곡선","FX 칩","FX 롱","초견주의"]],"03351EXH":["노브",["직각","양노브"]],"03045EXH":["노브",["원핸드","출장","후살"]],"06193EXH":["노브",[]],"06301EXH":["노브",[]],"01016INF":["노브",[]],"01024INF":["노브",["원핸드","직각"]],"04073MXM":["노브",["직각"]],"04102MXM":["노브",["원핸드","교차","초견주의"]],"04274MXM":["노브",["원핸드","FX 롱"]],"04297EXH":["노브",["직각","연속 직각","양노브","난타","변속"]],"05088MXM":["노브",["직각","양노브"]],"01038EXH":["노브",["원핸드","FX 롱","복합"]],"01045EXH":["",["계단","트릴","회전"]],"02157EXH":["",["원핸드","출장"]],"02229EXH":["",["초견주의"]],"02127EXH":["",["원핸드","직각","FX 칩","후살"]],"03353EXH":["",["원핸드","난타","FX 칩"]],"03118EXH":["",["원핸드","트릴","후살"]],"03133EXH":["",["원핸드","양노브","곡선","후살","회전"]],"04161EXH":["",["원핸드","직각","연속 직각","트릴","세로 연타","정지","박자난"]],"04186EXH":["",["원핸드","직각","계단","복합"]],"04139EXH":["",["출장","계단","복합"]],"04054EXH":["",["복합"]],"04129EXH":["",["원핸드","직각","계단","트릴","난타","변속","정지"]],"04320EXH":["",["세로 연타"]],"05254EXH":["",["직각","회전"]],"04021MXM":["",["원핸드","트릴","세로 연타"]],"04307MXM":["",["출장","직각"]],"04212MXM":["",["곡선"]],"04025MXM":["",["원핸드","출장"]],"05056VVD":["",["출장","트릴","세로 연타","난타","후살"]],"02122EXH":["",["출장","직각","동시치기"]],"04357EXH":["불렙",["계단"]],"05062EXH":["불렙",["원핸드","직각","계단","FX 롱","초견주의"]],"04251GRV":["불렙",["원핸드","출장"]],"05081VVD":["불렙",["원핸드","출장","직각","롱 복합"]],"04290EXH":["",["롱 복합","FX 롱","복합"]],"05033MXM":["입문",["출장"]],"04286MXM":["입문",[]],"06406MXM":["입문",["원핸드"]],"06569MXM":["입문",[]],"04295MXM":["입문",["계단"]],"06445MXM":["입문",["원핸드"]],"04143MXM":["입문",[]],"02228EXH":["입문",["계단","FX 롱"]],"06273MXM":["입문",["원핸드","출장"]],"03378EXH":["입문",["직각"]],"04280MXM":["입문",["원핸드"]],"06139MXM":["입문",[]],"04257MXM":["입문",["출장","세로 연타","후살"]],"04154MXM":["입문",[]],"04080MXM":["입문",[]],"06398MXM":["입문",["복합"]],"04174MXM":["입문",["직각","계단","세로 연타"]],"06209MXM":["입문",["원핸드","계단","세로 연타"]],"02252EXH":["입문",["직각","연속 직각","트릴"]],"04294MXM":["",["출장","직각","세로 연타"]],"03030GRV":["",["출장","세로 연타"]],"03072EXH":["",["트릴"]],"05155EXH":["건반",[]],"06514EXH":["건반",[]],"04055EXH":["건반",["계단"]],"06058MXM":["건반",["원핸드","직각"]],"06008MXM":["",["복합"]],"06221MXM":["",["출장","박자난","복합"]],"06141MXM":["",[]],"06041MXM":["",["곡선","복합"]],"03116EXH":["",["직각","연속 직각"]],"03304EXH":["",["계단","롱 복합","FX 롱"]],"03084EXH":["",["원핸드","직각","세로 연타","복합"]],"04331MXM":["",["복합"]],"06020MXM":["",[]],"05181MXM":["",["출장"]],"03398VVD":["",["출장","직각","동시치기"]],"04005MXM":["",["원핸드","세로 연타","롱 복합"]],"01114EXH":["",["계단","세로 연타"]],"06168MXM":["개인차",[]],"03357EXH":["개인차",["트릴","세로 연타"]],"04275MXM":["개인차",["원핸드"]],"06485MXM":["개인차",[]],"01122EXH":["개인차",["트릴","세로 연타","동시치기","FX 롱"]],"06080VVD":["불렙",["원핸드","출장","변속"]],"05231VVD":["불렙",[]],"05084MXM":["불렙",["복합"]],"06351MXM":["불렙",[]],"06608MXM":["불렙",["원핸드"]],"06620EXH":["",[]],"06166EXH":["입문",["직각"]],"06226EXH":["건반",["변속"]],"01069GRV":["건반",["트릴","롱 복합"]],"05052MXM":["건반",["원핸드"]],"06474MXM":["",["직각","연속 직각"]],"06277EXH":["",["계단"]],"04043MXM":["",["출장","박자난"]],"04099MXM":["",["세로 연타"]],"06224MXM":["",[]],"04004MXM":["",["FX 칩"]],"06332MXM":["개인차",[]],"02112EXH":["개인차",["원핸드","계단","난타"]],"02221EXH":["개인차",["원핸드","출장","세로 연타"]],"02167EXH":["개인차",["직각","연속 직각","계단","트릴"]],"03058EXH":["개인차",["원핸드","출장","트릴","동시치기","복합"]],"04194MXM":["개인차",["복합"]],"04074MXM":["불렙",[]],"05287MXM":["불렙",["원핸드","출장"]],"04332MXM":["불렙",["원핸드","직각","연속 직각","박자난"]],"04293MXM":["불렙",["난타"]],"06192MXM":["입문",["원핸드"]],"06342MXM":["입문",["계단","세로 연타"]],"06032MXM":["입문",["원핸드"]],"06572MXM":["입문",["출장"]],"06388MXM":["입문",["원핸드","양노브"]],"02109XCD":["개인차",["출장","초견주의","암기"]],"03134GRV":["개인차",["출장"]],"06108MXM":["불렙",["원핸드","출장","직각","초견주의","회전"]],"04306MXM":["불렙",["동시치기","회전"]],"05135MXM":["건반",["출장","계단","세로 연타"]],"06450MXM":["",["직각","연속 직각"]],"05160GRV":["",["출장","초견주의"]],"02081EXH":["개인차",["변속","박자난"]],"03051EXH":["물렙",["계단"]],"01058GRV":["물렙",["원핸드","트릴"]],"04365MXM":["물렙",["동시치기"]],"06216MXM":["입문",["출장","계단","트릴","동시치기"]],"06554MXM":["입문",["직각","연속 직각"]],"06049MXM":["개인차",["출장","계단","세로 연타"]],"04107MXM":["개인차",["원핸드"]],"05124MXM":["개인차",[]],"06019MXM":["개인차",["원핸드","출장","트릴","초견주의"]],"06429MXM":["개인차",["출장","복합"]],"05292MXM":["불렙",[]],"06310MXM":["입문",["세로 연타","난타","복합"]],"05271MXM":["입문",["트릴"]],"03166EXH":["",["세로 연타"]],"06434MXM":["",["원핸드","출장"]],"01071EXH":["개인차",["원핸드","트릴","세로 연타","후살"]],"06454MXM":["개인차",["세로 연타"]],"05132GRV":["개인차",["출장","트릴"]],"04150MXM":["개인차",["출장","트릴","FX 롱"]],"02055XCD":["개인차",["동시치기","후살"]],"06230MXM":["개인차",["동시치기"]],"06280MXM":["입문",[]],"02277EXH":["입문",["트릴","세로 연타"]],"03212EXH":["건반",[]],"05203MXM":["건반",["세로 연타"]],"03401EXH":["건반",["원핸드","출장","세로 연타"]],"02173EXH":["",["출장","양노브"]],"06245MXM":["개인차",["출장"]],"06136MXM":["개인차",["원핸드","출장","세로 연타"]],"04119MXM":["개인차",["교차","직각","연속 직각","양노브"]],"06447MXM":["불렙",["복합"]],"05263MXM":["불렙",["원핸드","트릴"]],"06128MXM":["불렙",["출장"]],"03167EXH":["불렙",["양노브"]],"06403MXM":["",["양노브"]],"02169EXH":["건반",["원핸드","트릴"]],"06229MXM":["",["출장","세로 연타"]],"03390EXH":["",["변속"]],"06232MXM":["",["출장","동시치기"]],"06432MXM":["개인차",["원핸드","출장","트릴"]],"03074GRV":["개인차",["난타"]],"03394EXH":["불렙",["트릴","세로 연타"]],"06022MXM":["",["출장","양노브"]],"03139EXH":["",["원핸드","출장","직각","양노브","폭타"]],"06155MXM":["",["출장","직각"]],"06538MXM":["",["원핸드","직각","계단","겹계단"]],"01122INF":["개인차",["원핸드","계단","세로 연타","FX 롱","변속"]],"05212VVD":["개인차",["출장","트릴","세로 연타"]],"03077EXH":["개인차",["원핸드","출장","변속"]],"04277MXM":["개인차",["원핸드","양노브","트릴","세로 연타","동시치기","FX 칩"]],"02017VVD":["불렙",["원핸드","출장","FX 롱","변속","암기"]],"04367MXM":["불렙",["출장","직각","트릴","변속"]],"03179EXH":["",["트릴","FX 칩","폭타","박자난"]],"04041MXM":["개인차",[]],"02203XCD":["건반",["원핸드","트릴","박자난"]],"04325EXH":["건반",["계단","박자난"]],"04186MXM":["",["세로 연타","롱 복합","체력"]],"04127MXM":["",["변속"]],"05247MXM":["",[]],"03404EXH":["",["계단"]],"04278MXM":["개인차",["트릴","체력"]],"05191MXM":["개인차",["직각"]],"05075MXM":["개인차",["원핸드","출장","세로 연타","FX 롱","암기"]],"03065EXH":["개인차",["원핸드","계단","난타"]],"05153EXH":["",["트릴","변속","박자난"]],"06461MXM":["",[]],"06637MXM":["입문",["원핸드","출장","후살"]],"05252MXM":["입문",[]],"05180MXM":["",[]],"06329EXH":["",["계단","트릴"]],"03360GRV":["물렙",["원핸드","양노브"]],"06349MXM":["물렙",[]],"03045XCD":["",["후살","복합"]],"01114GRV":["개인차",["원핸드","세로 연타","난타","FX 칩"]],"06011MXM":["",["원핸드","세로 연타"]],"02076VVD":["불렙",["원핸드","롱 복합","폭타"]],"01071INF":["",["원핸드","계단","FX 칩"]],"03062XCD":["개인차",["초견주의"]],"03151GRV":["개인차",["트릴"]],"06591MXM":["",["원핸드","트릴","롱 복합","체력"]],"06102MXM":["",["트릴","세로 연타"]],"06619MXM":["불렙",["원핸드","계단","트릴","롱 복합"]],"06593MXM":["건반",["세로 연타","변속","박자난"]],"05074MXM":["개인차",[]],"06238MXM":["",[]],"06166MXM":["",["계단","난타","동시치기","변속"]],"04137MXM":["건반",[]],"06626MXM":["개인차",["원핸드","트릴","동시치기","롱 복합"]],"06459MXM":["개인차",["계단","폭타"]],"06226MXM":["",["세로 연타","변속"]],"06546MXM":["건반",["계단","트릴","세로 연타","후살"]],"04052MXM":["불렙",["트릴"]],"04401MXM":["",["출장","세로 연타","폭타","변속","회전","박자난"]],"05117MXM":["",["원핸드","교차","노브 교대","직각","트릴","폭타","회전"]],"05283MXM":["",["출장","세로 연타","변속"]],"04325MXM":["",["직각","계단","트릴","동시치기","폭타","후살","박자난","복합"]],"03242GRV":["",["계단","트릴","FX 칩","FX 롱"]],"04051MXM":["건반",["계단","트릴","롱 복합","체력"]],"04400MXM":["건반",["원핸드","직각","연속 직각","트릴","세로 연타","폭타"]],"04140MXM":["",["원핸드","계단"]],"04238MXM":["",["원핸드","계단","트릴","동시치기","폭타"]],"05153MXM":["",["변속","정지"]],"06381MXM":["개인차",["원핸드","직각","계단","롱 복합"]],"03079XCD":["건반",["후살"]],"06255MXM":["건반",["원핸드","계단","동시치기","롱 복합","FX 칩","체력","복합"]],"06526MXM":["개인차",["원핸드","직각","FX 칩","변속"]],"06414MXM":["개인차",["직각","계단","트릴","롱 복합"]],"05240MXM":["",["원핸드","계단","세로 연타","난타","체력"]],"06272MXM":["건반",["원핸드","직각","계단","세로 연타","FX 칩","시야 방해"]],"04141MXM":["건반",["원핸드","계단","트릴","세로 연타","동시치기","롱 복합","FX 칩","폭타","체력","후살"]],"06585MXM":["",["계단","폭타"]],"06595MXM":["",["원핸드","트릴","세로 연타","동시치기","폭타","후살"]],"06458MXM":["",["트릴","세로 연타","난타","롱 복합","후살","복합"]],"06471MXM":["불렙",["왕복","트릴","체력"]]}, [scales,coeff,bias]=[{"1": [[4.063322191573933, 4.758548546965868, 5.318251827163397, 0.1576266354865629, 0.32574154042772924, 139.0, 0.04], [0.7677277985096996, 0.46629898434858214, 0.5535140976100973, 0.07768241445322453, 0.1422024812407618, 27.965693268717658, 0.19595917942265434]], "2": [[3.982167120239438, 4.901793280183169, 5.524416398724354, 0.12745700308598515, 0.31317700680321187, 152.69607843137254, 0.0392156862745098], [0.40449614549756135, 0.40506181966566834, 0.3769871325406201, 0.05613691683785036, 0.10981287804964915, 24.861888786515483, 0.1941077438551308]], "3": [[4.23572476722284, 5.019317914522942, 5.6821519526166355, 0.14401888367204893, 0.2997180035977601, 161.68773234200742, 0.07434944237918216], [0.5364042703683589, 0.4912569385154958, 0.35720796922477704, 0.06551630292393708, 0.0943302009548205, 29.40005876614062, 0.2623387176859085]], "4": [[4.501851551081313, 5.193485512766937, 5.708765463834936, 0.16445574680542338, 0.32001013249094207, 170.69806763285024, 0.07729468599033816], [0.40665537285134223, 0.4921051335863227, 0.3374083424523888, 0.06980348822880658, 0.09878599693318585, 32.46154389450309, 0.2670584533543058]], "5": [[4.761507506672796, 5.311138993673807, 5.748637194394879, 0.19142146696534998, 0.3232658212720103, 181.31612903225806, 0.08548387096774193], [0.507032850396291, 0.5168459256203743, 0.3812315583549102, 0.06847189758192831, 0.09162672160718295, 30.759631030697374, 0.2796003912231025]], "6": [[4.995268922167342, 5.43022601179208, 5.843403004178741, 0.20909725761003992, 0.32087778933613126, 201.7921348314607, 0.12921348314606743], [0.3835728421312628, 0.4764003695963072, 0.32633860568975004, 0.06955361209443923, 0.09156869048414004, 37.557320161184116, 0.3354360727759157]], "7": [[5.225015814651313, 5.519585325839492, 5.926535904200901, 0.2323963016332965, 0.3083470793680673, 204.20392156862746, 0.16470588235294117], [0.2789971155502768, 0.4915526952224948, 0.534987406605246, 0.0910725667798936, 0.08200128782569767, 49.84624972926528, 0.37091488871610523]], "8": [[5.264672171134604, 5.555215851772633, 5.9397929757714465, 0.24074864039373625, 0.30991739120264106, 172.140350877193, 0.11695906432748537], [0.33604302953886656, 0.4412451863510197, 0.44493165884736097, 0.09984975978138456, 0.09258802525498071, 45.273091525222284, 0.32137150091307787]], "9": [[5.309852856662206, 5.546790577561721, 5.942371498066401, 0.2483218884149353, 0.30601671383927626, 166.16915422885572, 0.08955223880597014], [0.3695608950795044, 0.4272344690331581, 0.3710497690445978, 0.09654996707384984, 0.08488218644728247, 32.000330280961805, 0.2855392010404333]], "10": [[5.45570538635908, 5.664011826498396, 5.988349708766826, 0.2575165815194077, 0.31188697432738577, 173.79378531073445, 0.07344632768361582], [0.30333787144360896, 0.36153317491440107, 0.4066125815587187, 0.0871680148763412, 0.08508745564729919, 34.356224048477245, 0.2608677148161614]], "11": [[5.54916905250703, 5.726805287499907, 6.082950690802068, 0.2583079844854349, 0.30571012789210816, 178.7523148148148, 0.08333333333333333], [0.32757018028748064, 0.39532057722154573, 0.48714682276121285, 0.08796475026273319, 0.0901269334411135, 29.220446358369927, 0.2763853991962817]], "12": [[5.67738009470523, 5.806146263210813, 6.1580857760743095, 0.2706079106337843, 0.3028062361398569, 183.0606557377049, 0.09508196721311475], [0.39639344247031794, 0.4062853297729783, 0.41532783479412955, 0.0910273314160325, 0.08947069334366022, 36.575024080036556, 0.29332812126354024]], "13": [[5.867324795222396, 5.937544610588638, 6.227063382617334, 0.28706347583275815, 0.3063698769122508, 187.2554945054945, 0.09478021978021978], [0.26559711620096843, 0.3873421704894988, 0.4029599205537538, 0.08863998117567007, 0.086695797848082, 39.64447909302963, 0.2929111293867691]], "14": [[5.9906171506810155, 5.91351671286529, 6.252499459363618, 0.31050979448434857, 0.28636656785333336, 187.56360424028267, 0.12367491166077739], [0.2908777239988253, 0.45284065266645257, 0.5056167029294113, 0.09724202885846224, 0.0799701369679531, 42.873781601894024, 0.3292103095081881]], "15": [[6.125252245886254, 5.952593374020773, 6.398606760633267, 0.31964206189216265, 0.2660880784213324, 185.43838028169014, 0.09859154929577464], [0.3830410850093436, 0.4000490187794428, 0.4316467126053544, 0.09508288195919183, 0.0780125472158933, 37.395343239072744, 0.29811282378192716]], "16": [[6.260068076671699, 6.021497272023405, 6.542836702693825, 0.3229565725303289, 0.25403410149146066, 189.63577023498695, 0.10443864229765012], [0.3336256183954584, 0.4014796270825306, 0.40845561026890065, 0.09451265161168691, 0.07770156523937144, 39.57768874427679, 0.30582873032577196]]}, [1.1109808769344096, 0.485513341180915, 0.8285325768592499, 0.5873325173441324, -0.5312012438277409, 0.12315257008150349, -0.2120587462622821], -0.2151650690236683];
+const overview=new Map(),sourceNames={direct:'∇ 기준',grade:'등급 환산',guide:'공략 평가',combined:'교차 평가',model:'모델 추정'};
+const guide9=c=>wiki9[c.sid+c.diff]?.[0]||'';
+function direction(c){
+ const [x,h,l]=countsFor(c),sum=x+h+l;
+ if(!sum||c.level>14)return null;
+ const tempo=(String(c.bpm).match(/\d+(?:\.\d+)?/g)||[]).map(Number);
+ if(!tempo.length)return null;
+ const v=[Math.log1p(x),Math.log1p(h),Math.log1p(l),x/sum,h/sum,Math.min(300,Math.max(...tempo)),Number(tempo.length>1)];
+ const [mu,sd]=scales[c.level];
+ const z=v.reduce((r,x,i)=>r+coeff[i]*Math.max(-3,Math.min(3,(x-mu[i])/sd[i])),bias);
+ return 1/(1+Math.exp(-z));
 }
-// Read-only reference values. They never replace the game's level or the player's own notes.
-const overview=new Map();
-const sourceNames={direct:'∇ 표기',grade:'등급 환산',load:'물량 추정'};
 for(const c of bridgePool){
- const a=source(c),level=Math.floor(c.level),clear=band(c,'clear');
- let tenth,from,why;
- if(a.ds!=null||level===17){
-  tenth=Math.round(c.level*10);
-  from='direct';why='내장 ∇ 레벨 표기';
+ const level=Math.floor(c.level),a=source(c),clear=band(c,'clear'),w=guide9(c);
+ const prior=clear?(clear.lo+clear.hi)/2:null;
+ let index,from,why,confidence='낮음';
+ if(level>=17){
+  index=c.level;from='direct';why='∇ 표기 '+c.level.toFixed(1)+' 기준 · 첫 클리어 평가 없음';
+  if(clear){
+   index=.6*c.level+.4*prior;from='combined';
+   why='∇ '+c.level.toFixed(1)+' 60% + 첫 클리어 '+clear.rank+' 환산 '+clear.label+' 40%';
+   if(Math.abs(c.level-prior)<=.3)confidence='보통';
+  }
+ }else if(c.level===15&&c.diff==='EXH'&&['キュリオシティ','準備運動'].includes(c.title)&&clear?.rank==='A'&&w==='불렙'){
+  const guideValue=c.title==='キュリオシティ'?16.5:16.3;
+  index=(prior+guideValue)/2;from='combined';confidence='보통';
+  why='첫 클리어 A와 BEMANIWiki의 Lv.16'+(guideValue===16.5?' 중위':' 상당')+' 평가를 동등 반영한 앱 환산';
  }else if(clear){
-  tenth=Math.round((clear.lo+clear.hi)*5);
-  from='grade';why='첫 클리어 '+clear.rank+' 등급의 환산 범위 '+clear.label+' 중간값을 소수 첫째 자리로 반올림';
- }else if(loadPct.has(c.key)){
-  const pct=loadPct.get(c.key);
-  tenth=level*10+Math.min(9,Math.floor(pct/10));
-  from='load';why='Lv.'+level+' 내 총 '+totalFor(c).toLocaleString()+'체인 · '+pct+'백분위. 손배치·변속·곡 길이는 반영하지 않아요.';
+  index=prior;from='grade';why='첫 클리어 '+clear.rank+' · '+clear.label+' 중간값';
+  if(w==='물렙'||w==='불렙'){
+   index=(index+level+(w==='물렙'?0:.95))/2;from='combined';why+=' + 공략 '+w;
+  }
+ }else if(['불렙','물렙','입문'].includes(w)){
+  index=level+({불렙:.9,물렙:.05,입문:.15})[w];from='guide';
+  why='BEMANIWiki '+w+' 분류를 레벨 안에서 보수적으로 환산';
+ }else if(level===16&&estimate16(c)){
+  const label=estimate16(c);index=16+({하위:.2,중위:.5,상위:.8})[label];
+  from='model';why='Lv.16 첫 클리어 '+label+' 추정 · PUC 등급, 체인 구성, BPM 기반. 구간 검증 53.6%';
+ }else if(level<=14){
+  const p=direction(c);
+  if(p==null||Math.abs(p-.5)<.2||a.conflict)continue;
+  index=level+(p>=.7?.75:.25);from='model';
+  why='칩·롱·레이저 구성 및 BPM으로 '+(p>=.7?'상위':'하위')+' 방향만 추정 · 소수값은 구간 대표값';
  }else continue;
- const value=tenth/10;
- overview.set(c.key,{lo:value,hi:value,rank:'',label:value.toFixed(1),from,why,pos:(tenth%10)/9});
+ const value=Math.round((index+1e-9)*100)/100;
+ overview.set(c.key,{lo:value,hi:value,rank:'',label:value.toFixed(2),from,why,confidence,pos:Math.max(0,Math.min(1,value-level))});
 }
+const stable=(a,b)=>a.sid.localeCompare(b.sid,'en')||a.diff.localeCompare(b.diff,'en');
+const ranking=new Map();
+function rankBy(id,items,metric){
+ const sorted=items.map(c=>({c,x:metric(c)})).filter(t=>Number.isFinite(t.x)).sort((a,b)=>b.x-a.x||stable(a.c,b.c));
+ const counts={},levels={},map=new Map();
+ for(const {c} of sorted){const l=Math.floor(c.level);counts[l]=(counts[l]||0)+1}
+ sorted.forEach(({c,x},i)=>{
+  const l=Math.floor(c.level);
+  levels[l]=(levels[l]||0)+1;
+  map.set(c.key,{x,all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
+ });
+ ranking.set(id,map);
+}
+rankBy('overall',bridgePool,c=>overview.get(c.key)?.lo);
+for(const mode of ['s','p'])rankBy(mode,bridgePool,c=>{
+ const b=band(c,mode);
+ return !b||b.special||!Number.isFinite(b.pos)?null:Math.floor(c.level)+(c.level===17.5?.5:0)+b.pos*(Math.floor(c.level)===17?.49:.99);
+});
 function refText(c){
  const b=overview.get(c.key);
  return b?(b.from==='direct'?'':'≈')+b.label:'미평가';
 }
+const patternNames={keys:'건반',knob:'노브',mix:'복합',sustain:'지속 밀도',visual:'시각 변화'};
+const rankNames={overall:'전체 순위',level:'레벨별 순위',s:'S 순위',p:'PUC 순위',...patternNames};
+const ranked=(c,mode='overall')=>ranking.get(mode==='level'?'overall':mode)?.get(c.key);
 function referenceHTML(c){
- const b=overview.get(c.key);
- return b?`<div class="refNote"><b>${sourceNames[b.from]}　${refText(c)}</b><small>${esc(b.why)}</small></div>`:'<p>통합 상수 자료 없음</p>';
+ const b=overview.get(c.key),r=ranked(c);
+ const dataLink='https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87/'+encodeURIComponent('詐称・逆詐称・個人差譜面リスト')+'/'+encodeURIComponent(c.level<=10?'旧曲全般・Lv1～10':c.level<=13?'旧曲Lv11～13':c.level<=16?'旧曲Lv14～16':c.level<19?'旧曲Lv17～18':'旧曲Lv19～20');
+ const other=['s','p',...Object.keys(patternNames)].filter(id=>ranked(c,id)).map(id=>{const t=ranked(c,id);return rankNames[id]+' '+t.all+' / '+t.total+(patternNames[id]?' · '+t.x:'')+(t.tie?' (동점)':'')});
+ return `<div class="refNote"><b>공식 Lv.${Math.floor(c.level)} · VF 기준 ${c.level.toFixed(1)} · 실질 ${refText(c)}</b>
+ ${b?`<small>${sourceNames[b.from]} · 신뢰도 ${b.confidence} · ${esc(b.why)}</small><p>Lv.${Math.floor(c.level)}　${r.lv}위 / ${r.size}　·　전체 ${r.all}위 / ${r.total}<br>평가 채보 중 상위 ${(Math.ceil(r.all*1000/r.total)/10).toFixed(1)}%${r.tie?' · 동점 보조 정렬':''}</p>`:'<small>근거 부족 · 실질 상수와 종합 순위 보류</small>'}
+ ${guide9(c)?`<a target="_blank" rel="noopener noreferrer" href="${dataLink}">공략 근거 · ${esc(guide9(c))} ↗</a>`:''}<small>${esc(other.join('　'))}</small><small>같은 값은 곡 ID와 채보 종류로 정렬해요. 패턴은 이 기기에서 분석한 자료만 비교해요.</small></div>`;
 }
+const patternKey='rhythm-hub:sdvx:structure:v9';
+let structure=new Map();
+try{structure=new Map(JSON.parse(localStorage.getItem(patternKey)||'[]'))}catch{}
+function patternRanks(){
+ for(const id of Object.keys(patternNames))rankBy(id,bridgePool,c=>structure.get(c.key)?.[id]);
+}
+patternRanks();
+function measure(text,c){
+ const [head,...bars]=text.replace(/^\uFEFF/,'').replace(/\r/g,'').split(/^--[ \t]*$/m);
+ const meta=Object.fromEntries(head.split('\n').filter(s=>s.includes('=')).map(s=>[s.split('=')[0],s.slice(s.indexOf('=')+1).trim()]));
+ const diff={light:'NOV',challenge:'ADV',extended:'EXH'}[meta.difficulty]||'special';
+ if(!['light','challenge','extended','infinite'].includes(meta.difficulty))throw Error('지원하는 KSH 난이도 표기를 확인해 주세요.');
+ if(!bars.length||compact(meta.title||'')!==compact(c.title)||+meta.level!==Math.floor(c.level)||diff!==(['NOV','ADV','EXH'].includes(c.diff)?c.diff:'special'))throw Error('곡명·레벨·채보 종류가 맞는 KSH를 선택해 주세요.');
+ let bpm=Number(meta.t||120),bar=4,beat=0,time=0,inputs=0,slams=0,turns=0,complex=0,visual=0,chords=0,repeat=0,trill=0,stairs=0;
+ let prev='000000',laser=[null,null],events=[],keys=[];
+ for(const block of bars){
+  const lines=block.split('\n').map(x=>x.trim()),count=lines.filter(x=>x.includes('|')&&!x.startsWith('//')&&!x.includes('=')).length;
+  for(const line of lines){
+   if(!line||line.startsWith('//'))continue;
+   if(line.startsWith('beat=')){const [n,d]=line.slice(5).split('/').map(Number);bar=4*n/d;continue}
+   if(line.startsWith('t=')){if(bpm!==+line.slice(2)&&time)visual++;bpm=+line.slice(2);continue}
+   if(/^stop=/.test(line))throw Error('정지 구간은 아직 시간 분석을 지원하지 않아요.');
+   if(/^(tilt|zoom_top|zoom_bottom|center_split)=/.test(line))visual++;
+   if(line.includes('=')||!line.includes('|'))continue;
+   const match=line.match(/^([012]{4})\|([0-9A-Za-z]{2})\|([:0-9A-Za-o-]{2})/);
+   if(!match||!(bar>0&&bpm>0&&count))throw Error('시간 또는 노트 형식을 확인할 수 없어요.');
+   const lanes=match[1]+match[2],hits=[];
+   for(let i=0;i<6;i++){
+    const chip=i<4?'1':'2';
+    if(lanes[i]!=='0'&&(lanes[i]===chip||prev[i]==='0'||prev[i]===chip))hits.push(i);
+   }
+   prev=lanes;
+   const n=hits.length;
+   if(n){
+    inputs+=n;events.push([time,n]);
+    if(n>1)chords++;
+    if(match[3]!=='--')complex++;
+    if(n===1&&hits[0]<4){
+     if(time-(keys.at(-1)?.[0]??-1)>.25)keys=[];
+     keys.push([time,hits[0]]);if(keys.length>4)keys.shift();
+     const [a,b,d,e]=keys.map(x=>x[1]);
+     if(keys.length>=2&&keys.at(-2)[1]===hits[0])repeat++;
+     if(e!=null&&a===d&&b===e&&a!==b)trill++;
+     const tail=keys.slice(-3).map(x=>x[1]);
+     if(tail.length===3&&Math.abs(tail[1]-tail[0])===1&&tail[1]-tail[0]===tail[2]-tail[1])stairs++;
+    }else keys=[];
+   }
+   for(let i=0;i<2;i++){
+    const x=match[3][i],old=laser[i];
+    if(x==='-'){laser[i]=null;continue}
+    if(x===':')continue;
+    const v='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmno'.indexOf(x);
+    const dir=old?Math.sign(v-old.v):0;
+    if(dir&&beat-old.beat<=.1250001)slams++;
+    if(dir&&old.dir&&old.dir!==dir)turns++;
+    laser[i]={v,beat,dir:dir||old?.dir||0};
+   }
+   if(/[@S][()<>]/.test(line))visual++;
+   beat+=bar/count;time+=60*bar/count/bpm;
+  }
+ }
+ if(!(time>=10&&time<3600))throw Error('10초 이상인 정상 채보만 지원해요.');
+ function peak(span){
+  let left=0,n=0,best=0;
+  for(const [t,k] of events){n+=k;while(t-events[left][0]>=span-1e-8)n-=events[left++][1];best=Math.max(best,n)}
+  return +(best/span).toFixed(2);
+ }
+ const perMin=v=>+(60*v/time).toFixed(2);
+ return {keys:peak(1),knob:perMin(slams+turns),mix:perMin(complex),sustain:peak(10),visual:perMin(visual),inputs,slams,turns,chords,repeat,trill,stairs,end:events.reduce((s,[t,n])=>s+(t>=time-10?n:0),0)};
+}
+function showMeasure(c){
+ const x=structure.get(c.key);
+ $('patternClear').hidden=!x;
+ $('patternText').textContent=x?'버튼 시작 '+x.inputs+'회 · 동시 '+x.chords+' · 연타 '+x.repeat+' · 트릴 '+x.trill+' · 계단 '+x.stairs+' · 직각 '+x.slams+' · 반전 '+x.turns+' · 마지막 10초 입력 '+x.end:'곡명·레벨·종류가 같은 본인 KSH를 선택하세요. 원본은 저장하거나 전송하지 않아요.';
+}
+function saveMeasure(c,data){
+ const next=new Map(structure);if(data)next.set(c.key,data);else next.delete(c.key);
+ try{localStorage.setItem(patternKey,JSON.stringify([...next]))}catch{throw Error('저장 공간 부족으로 분석값을 저장하지 못했어요.')}
+ structure=next;patternRanks();showMeasure(c);
+ $('sdvxEditFeatures').querySelector('.refNote').outerHTML=referenceHTML(c);
+ drawBridge();
+}
+$('patternFile').onchange=async e=>{
+ const f=e.target.files[0],c=catalog.get(editing)?.c;e.target.value='';
+ if(!f||!c)return;
+ try{
+  if(f.size>3000000)throw Error('3MB 이하 KSH만 지원해요.');
+  const data=measure(await f.text(),c);
+  if(editing!==c.key||!editBox.open)return;
+  if(confirm(c.title+' '+c.diff+'에 분석값을 저장할까요? 같은 버전의 채보인지 확인해 주세요.'))saveMeasure(c,data);
+ }catch(err){$('patternText').textContent=err.message}
+};
+$('patternClear').onclick=()=>{try{saveMeasure(catalog.get(editing).c,null)}catch(e){$('patternText').textContent=e.message}};
+
 function songLink(c){
  return `<a class="songTube" aria-label="YouTube 검색 · ${esc(c.title)} ${esc(c.diff)}" href="${esc(yt(c))}" target="_blank" rel="noopener noreferrer" title="YouTube 검색 · ${esc(c.title)} ${esc(c.diff)}">${esc(c.title)}</a>`;
 }
@@ -1949,7 +2143,10 @@ function bridgeLabel(c,order){
  const m=val('sxMode'),b=band(c,m),personal=note(c).personal;
  if(order==='my')return personalNumber(personal)?[personal,'내 상수 '+personal.toFixed(1)]:[-1,'내 상수 미입력'];
  if(order!=='grade')return [0,'전체 채보'];
- if(m==='allDS')return b?[b.lo,'상수 '+(b.from==='direct'?'':'≈')+b.label]:[-1,'미평가'];
+ if(m==='allDS'){
+  const l=Math.floor(c.level);
+  return b?[l*100+b.lo,'Lv.'+l+' · 실질 '+b.label]:[l*100,'Lv.'+l+' 미평가'];
+ }
  if(b)return [Math.floor(c.level)*100+sortValue(c,m),'Lv.'+(b.raw&&Math.floor(c.level)===17?c.level:Math.floor(c.level))+'　'+describe(c,m)];
  const e=m==='clear'&&estimate16(c);
  if(e)return [1606+['하위','중위','상위'].indexOf(e),'Lv.16　추정 '+e];
@@ -1973,6 +2170,7 @@ function drawBridge(){
  const final=!$('finalPane').hidden,sort=final?'grade':chosenSort;
  document.querySelector('[data-bridge=step]').hidden=lv!=='pair'||val('sxMode')!=='clear';
  const m=val('sxMode'),kind=val('sxKind'),min=val('sxLo'),max=val('sxHi');
+ $('bSource').querySelector('[value=missing]').textContent=m==='allDS'?'실질 미평가':'원표 미평가';
  for(const opt of $('bSource').options){
   if(sourceNames[opt.value])opt.hidden=opt.disabled=m!=='allDS';
   if(opt.value==='rated')opt.hidden=opt.disabled=m==='allDS';
@@ -1991,7 +2189,7 @@ function drawBridge(){
     if((min||max)&&(!b||min&&(b.raw?c.level:b.hi)<+min||max&&(b.raw?c.level:b.lo)>+max))return false;
     if(kind==='easy'&&!(b&&b.pos!=null&&b.pos<=.25)||kind==='hard'&&!(b&&b.pos>=.75)||kind==='known'&&!b||kind==='none'&&(b||source(c)?.[m]==='?')||kind==='var'&&!traits(c).includes('개인차'))return false;
    if(sourceNames[src]&&b?.from!==src)return false;
-   if(src==='rated'&&!b||src==='guess'&&!estimate16(c)||src==='missing'&&b||src==='wiki'&&!a.wiki||src==='self'&&!personalNumber(n.personal))return false;
+   if(src==='rated'&&!b||src==='guess'&&!estimate16(c)||src==='missing'&&b||src==='wiki'&&!a.wiki&&!guide9(c)||src==='self'&&!personalNumber(n.personal))return false;
    if(status==='goal'&&!n.goal||status==='unplayed'&&rec(c)?.score||status==='todo'&&hasGoal(c,goal)||status==='done'&&!hasGoal(c,goal))return false;
    return matchesQuery(c,words);
  });
@@ -2017,8 +2215,8 @@ function drawBridge(){
  const caption=(bridgeStep?'경계 비교 · ':'')+goalName+' 달성 '+done(rows)+' / '+rows.length+'개'+(m==='clear'?'　·　추정 '+rows.filter(c=>estimate16(c)).length+'개':'');
  $('bInfo').textContent=final?'최종 상수표 · '+rows.length.toLocaleString()+'채보':caption;
  const breakdown=$('tierSources');breakdown.replaceChildren();
- if(m==='allDS'){
-  const totals={direct:0,grade:0,load:0,missing:0};
+ if(m==='allDS'&&(!final||['level','overall','my','low'].includes(val('finalSort')))){
+  const totals={direct:0,grade:0,guide:0,combined:0,model:0,missing:0};
   for(const c of rows)totals[overview.get(c.key)?.from||'missing']++;
   for(const [id,num] of Object.entries(totals)){
    if(!num)continue;
@@ -2053,7 +2251,7 @@ function drawBridge(){
      }
      append();
    };
-   if(i===0||bridgeStep)d.open=true;
+   if((i===0&&!g.label.includes('미평가'))||bridgeStep)d.open=true;
  }
 }
 bridgeInputs.push('sxMode','sxKind','sxLo','sxHi');
@@ -2128,7 +2326,7 @@ $('vLevel').onchange=()=>{const lv=val('vLevel');$('sdvxMinLv').value=lv||1;$('s
 $('manage').onclick=()=>$('manager').showModal();
 $('vDone').onclick=()=>$('sxMore').open=false;
 loadLocal();render();loadMusic();
-$('sdvxReload').onclick=()=>loadMusic(true);$('openSdvxImport').onclick=()=>{$('sdvxPaste').value='';$('sdvxImportResult').textContent='아직 적용하지 않았습니다.';$('sdvxImportDialog').showModal()};$('closeSdvxImport').onclick=()=>$('sdvxImportDialog').close();$('applySdvxPaste').onclick=()=>{let n=importText($('sdvxPaste').value);$('sdvxImportResult').textContent=`${n}개 기록을 적용했습니다.`};$('sdvxExport').onclick=backup;$('sdvxBackupFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;let n=importText(await f.text());alert(n+'개 기록 적용')};$('sdvxClear').onclick=()=>{if(confirm('SDVX 기록과 메모, 오늘의 연습 체크를 초기화할까요?')){records.clear();notes.clear();daily=activePlan=null;localStorage.removeItem(dayKey);save();render()}};$('sdvxRandom').onclick=()=>{let a=filtered();if(a.length){let c=a[Math.floor(Math.random()*a.length)];openEdit(c.key)}};
+$('sdvxReload').onclick=()=>loadMusic(true);$('openSdvxImport').onclick=()=>{$('sdvxPaste').value='';$('sdvxImportResult').textContent='아직 적용하지 않았습니다.';$('sdvxImportDialog').showModal()};$('closeSdvxImport').onclick=()=>$('sdvxImportDialog').close();$('applySdvxPaste').onclick=()=>{let n=importText($('sdvxPaste').value);$('sdvxImportResult').textContent=`${n}개 기록을 적용했습니다.`};$('sdvxExport').onclick=backup;$('sdvxBackupFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;let n=importText(await f.text());alert(n+'개 기록 적용')};$('sdvxClear').onclick=()=>{if(confirm('SDVX 기록과 메모, KSH 분석값과 오늘의 연습 체크를 초기화할까요?')){records.clear();notes.clear();daily=activePlan=null;localStorage.removeItem(dayKey);structure.clear();localStorage.removeItem(patternKey);patternRanks();save();render()}};$('sdvxRandom').onclick=()=>{let a=filtered();if(a.length){let c=a[Math.floor(Math.random()*a.length)];openEdit(c.key)}};
 $('sdvxEditCancel').onclick=()=>$('sdvxEditDialog').close();$('sdvxEditSave').onclick=()=>{let c=charts.find(x=>x.key===editing);if(!c)return;let lv=Number($('sdvxEditLevel').value)||c.level,score=Number($('sdvxEditScore').value)||0,lamp=$('sdvxEditLamp').value;
 const personal=val('sxPersonal')?Number(val('sxPersonal')):undefined;
 if($('sxPersonal').validity.badInput||personal!==undefined&&!personalNumber(personal)){alert('내 체감 상수는 1~21 사이에서 소수 첫째 자리까지 입력해 주세요.');return}
