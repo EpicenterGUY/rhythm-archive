@@ -293,12 +293,21 @@ with sync_playwright() as p:
  assert len(data)==8742
  evaluated=[r for r in data[1:] if r[4]]
  lv15={r[0]:r for r in data[1:] if r[10]=='15'}
- assert sum(bool(r[4]) for r in data[1:] if r[10]=='15')==199
+ assert sum(bool(r[4]) for r in data[1:] if r[10]=='15')==568
  assert sum('첫 클리어표 Lv.15' in r[6] for r in data[1:])==11
  assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.13'
  assert lv15['KISKIL-LILLA'][4]=='15.90'
- assert not lv15['L (SDVX ver.)'][4]
- assert len(evaluated)==6052,len(evaluated)
+ assert lv15['L (SDVX ver.)'][5]=='잠정'
+ assert sum(r[-3]=='잠정' for r in evaluated)==2683
+ assert sum(bool(r[-2]) for r in evaluated)==102
+ assert sum(r[-3]=='잠정' and r[10]=='15' for r in evaluated)==368
+ assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][4]=='15.80'
+ assert '胡椒' in lv15['キュリオシティ'][-2]
+ q('#bMore').evaluate('el=>el.open=true')
+ for source,n in [('external',102),('missing',2683),('documented',3043),('model',3015),('',8741)]:
+  q('#bSource').select_option(source)
+  assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+ assert len(evaluated)==8741,len(evaluated)
  assert all(r[5]!='물량 추정' and int(r[10])==int(float(r[3])) for r in data[1:])
  for column in [13,15,16]:
   ranks=[int(r[column]) for r in data[1:] if r[column]]
@@ -315,15 +324,14 @@ with sync_playwright() as p:
   print(lv,len(local),len(rows))
   q('#bLv').select_option(str(lv))
   assert str(levels[lv-1])+'채보' in q('#bInfo').inner_text()
-  if len(rows)>len(local):
-   assert '미평가' in q('#finalBody summary').last.inner_text()
-   assert not q('#finalBody details').last.evaluate('d=>d.open')
+  assert len(local)==len(rows)
  q('#bLv').select_option('15')
  q('#bQ').fill('큐리오시티')
  assert '16.18' in q('#finalBody').inner_text()
  q('#finalSort').select_option('overall')
  assert str(next(r[13] for r in evaluated if r[0]=='キュリオシティ' and r[2]=='EXH'))+'위' in q('#finalBody').inner_text()
  q('#finalBody .recordLink').first.click()
+ assert q('.refNote a[href*="note.com"]').count()==1
  assert 'VF 기준 15.0' in q('#sdvxEditMeta').inner_text()
  q('[data-edit-view=stats]').click()
  q('#patternTool summary').click()
@@ -346,7 +354,7 @@ with sync_playwright() as p:
  q('[data-tier=list]').click()
  assert q('#sxMode').is_visible()
  assert not errors,errors
- print('V10 PASS')
+ print('V11 PASS')
  page.reload()
  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
  q('[data-sview=bridge]').click();q('[data-tier=final]').click()
@@ -360,4 +368,52 @@ with sync_playwright() as p:
  q('#sdvxEditCancel').click()
  assert '평가 0 ·' in q('#finalHint').inner_text()
  assert not errors,errors
- print('V10 persistence PASS')
+ print('V11 persistence PASS')
+ # Personal ranks use only entered constants, including provisional charts.
+ page.evaluate("localStorage.clear()")
+ page.reload()
+ q('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ q('[data-sview=bridge]').click();q('[data-tier=final]').click()
+ q('#finalSort').select_option('mine')
+ assert '입력 0 ·' in q('#finalHint').inner_text()
+ def personal_edit(name,x):
+  q('#bLv').select_option('15');q('#bQ').fill(name)
+  if not q('#finalBody details').first.evaluate('el=>el.open'):
+   q('#finalBody summary').first.click()
+  q('.rankGrid .recordLink').first.click()
+  assert q('#sxPersonal').is_visible()
+  q('#sxPersonal').fill(x)
+  q('#sdvxEditSave').click()
+ personal_edit('MAX 300 takamatt MIN REMIX','15.7')
+ assert '공통 상수 잠정' in q('#finalBody').inner_text()
+ personal_edit('큐리오시티','16.1')
+ assert '실질 대비 -0.08' in q('#finalBody').inner_text()
+ q('#bQ').fill('')
+ for width in [344,380,780,1200]:
+  page.set_viewport_size({'width':width,'height':810})
+  assert page.evaluate('document.body.scrollWidth')<=width
+ for mode,first in [('mineLevel','1위'),('my','2위'),('mine','1위')]:
+  q('#finalSort').select_option(mode)
+  assert q('.rankGrid td b').first.inner_text()==first
+ q('#bQ').fill('MAX 300 takamatt MIN REMIX')
+ assert q('.rankGrid td b').first.inner_text()=='2위'
+ with page.expect_download() as dl:q('#finalCSV').click()
+ with dl.value.path().open(encoding='utf-8-sig',newline='') as f:sample=list(csv.reader(f))[1]
+ assert sample[-6:-3]==['2','2',''] and sample[5]=='잠정' and sample[13],sample
+ personal_edit('MAX 300 takamatt MIN REMIX','16.1')
+ assert '동점' in q('.rankGrid').first.inner_text()
+ personal_edit('MAX 300 takamatt MIN REMIX','16.2')
+ assert q('.rankGrid td b').first.inner_text()=='1위'
+ page.reload()
+ q('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ q('[data-sview=bridge]').click();q('[data-tier=final]').click()
+ q('#finalSort').select_option('mine')
+ assert '입력 2 ·' in q('#finalHint').inner_text()
+ personal_edit('MAX 300 takamatt MIN REMIX','')
+ assert '입력 0 ·' in q('#finalHint').inner_text()
+ q('#bQ').fill('큐리오시티')
+ assert q('.rankGrid td b').first.inner_text()=='1위'
+ q('#finalSort').select_option('overall')
+ assert '2702위' in q('#finalBody').inner_text()
+ assert not errors,errors
+ print('V11 personal PASS')
