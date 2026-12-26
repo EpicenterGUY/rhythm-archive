@@ -58,7 +58,7 @@ with sync_playwright() as p:
  reset()
  q('#sxMore').evaluate('el=>el.open=true')
  q('#advanced').evaluate('el=>el.open=true')
- for t,n in [('match',8600),('change',36),('conflict',16),('wiki',828)]:
+ for t,n in [('match',8600),('change',36),('conflict',16),('wiki',839)]:
   q('#sxCheck').select_option(t);assert count()==n,(t,count())
  q('#sxCheck').select_option('')
  q('#sdvxMinLv').fill('15');q('#sdvxMaxLv').fill('17');q('#sxCat').select_option('보카로')
@@ -142,11 +142,13 @@ with sync_playwright() as p:
  q('#bMore summary').click()
  assert '추정 223개' in q('#bInfo').inner_text()
  q('[data-bridge=step]').click()
- bcount(240)
+ bcount(241)
  q('[data-bridge=new]').click()
- bcount(630)
+ bcount(619)
  q('#bLv').select_option('15')
- bcount(396)
+ bcount(385)
+ q('#bSource').select_option('restored')
+ bcount(11)
  q('[data-bridge=all]').click();q('#bLv').select_option('pair')
  q('#bSource').select_option('guess')
  bcount(223)
@@ -290,7 +292,13 @@ with sync_playwright() as p:
  with dl.value.path().open(encoding='utf-8-sig',newline='') as f:data=list(csv.reader(f))
  assert len(data)==8742
  evaluated=[r for r in data[1:] if r[4]]
- assert len(evaluated)==5925,len(evaluated)
+ lv15={r[0]:r for r in data[1:] if r[10]=='15'}
+ assert sum(bool(r[4]) for r in data[1:] if r[10]=='15')==199
+ assert sum('첫 클리어표 Lv.15' in r[6] for r in data[1:])==11
+ assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.13'
+ assert lv15['KISKIL-LILLA'][4]=='15.90'
+ assert not lv15['L (SDVX ver.)'][4]
+ assert len(evaluated)==6052,len(evaluated)
  assert all(r[5]!='물량 추정' and int(r[10])==int(float(r[3])) for r in data[1:])
  for column in [13,15,16]:
   ranks=[int(r[column]) for r in data[1:] if r[column]]
@@ -338,7 +346,7 @@ with sync_playwright() as p:
  q('[data-tier=list]').click()
  assert q('#sxMode').is_visible()
  assert not errors,errors
- print('V9 PASS')
+ print('V10 PASS')
  page.reload()
  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
  q('[data-sview=bridge]').click();q('[data-tier=final]').click()
@@ -352,4 +360,4 @@ with sync_playwright() as p:
  q('#sdvxEditCancel').click()
  assert '평가 0 ·' in q('#finalHint').inner_text()
  assert not errors,errors
- print('V9 persistence PASS')
+ print('V10 persistence PASS')

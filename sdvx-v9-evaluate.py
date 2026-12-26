@@ -4,7 +4,7 @@ from sklearn.model_selection import GroupKFold,cross_val_predict
 from sklearn.metrics import roc_auc_score,balanced_accuracy_score
 from scipy.stats import spearmanr
 from pathlib import Path
-# Evaluate the frozen V9 labels and feature snapshot without contacting external services.
+# Evaluate the frozen V10 labels and feature snapshot without contacting external services.
 html=Path("index.html").read_text()
 w=json.loads(html.split("const wiki9=",1)[1].split(", [scales,coeff,bias]=",1)[0])
 params0,weights,intercept=json.loads(html.split(", [scales,coeff,bias]=",1)[1].split(";\n",1)[0])
@@ -33,4 +33,4 @@ for t in [.2,.3,.4]:
  j=abs(p-.5)>=t;print(t,j.sum(),np.mean((p[j]>.5)==y[ix][j]),np.sum(abs(pred-.5)>=t))
 assert np.allclose(m.coef_[0],weights,atol=1e-4) and np.isclose(m.intercept_[0],intercept,atol=1e-4)
 assert all(np.allclose(params0[str(i)],params[i]) for i in params)
-print("V9 reference parameters match.")
+print("V10 reference parameters match.")
