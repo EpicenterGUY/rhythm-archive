@@ -19,11 +19,26 @@ with sync_playwright() as p:
  q=page.locator
 
  def reset(v='all'):
+  if v!='all':
+   q('#sxMore').evaluate('el=>el.open=true')
+   q('#advanced').evaluate('el=>el.open=true')
   q('[data-preset='+v+']').click()
  def count():
   return int(q('#sdvxStatTotal').text_content())
  def search(t):
   q('#sdvxSearch').fill(t)
+ assert count()==8741
+ levels=[]
+ for lv in range(1,21):
+  q('#vLevel').select_option(str(lv));levels.append(count())
+  assert all(int(float(x.splitlines()[0]))==lv for x in q('.vbadge').all_inner_texts())
+ assert sum(levels)==8741 and min(levels)>0,levels
+ print('levels',levels)
+ q('#vLevel').select_option('')
+ q('#sxMore summary').first.click()
+ q('#sxGenre').fill('EPIC ORCHESTRA');assert count()>0
+ q('#sxGenre').fill('');q('#sxTags').fill('칩 상위');assert count()>0
+ q('#vDone').click()
  reset('fifteen')
  assert count()==568,count()
  print('15',q('#sxGroups summary').all_text_contents())
@@ -47,7 +62,7 @@ with sync_playwright() as p:
   assert count()==n,(t,count())
  reset()
  search('Prayer')
- rows=q('.sdvxSong').filter(has_text='Prayer ▶').filter(has_text='EXH')
+ rows=q('.sdvxSong').filter(has_text='Prayer').filter(has_text='EXH')
  assert rows.count()==2,rows.count()
  for i in range(2):
   rows.nth(i).click()
@@ -78,11 +93,13 @@ with sync_playwright() as p:
  for i,v in enumerate([55,21,94,2,3,10]):q('#sxRadar input').nth(i).fill(str(v))
  q('#sdvxEditSave').click()
  q('#sxMore').evaluate('el=>el.open=true')
+ q('#manage').click()
  with page.expect_download() as event:q('#sdvxExport').click()
  path=event.value.path()
  q('#sdvxClear').click()
  q('#sdvxBackupFile').set_input_files(path)
  page.wait_for_timeout(300)
+ q('#manager form button').click()
  q('.sdvxSong').first.click()
  assert '직접 입력' in q('#sdvxEditFeatures').inner_text()
  assert q('#sxRadar input').nth(2).input_value()=='94'
@@ -97,7 +114,11 @@ with sync_playwright() as p:
  q('[data-sview=bridge]').click()
  def bcount(n):
   assert f'/ {n}개' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
- bcount(1335)
+ bcount(8741)
+ for lv in range(1,21):
+  q('#bLv').select_option(str(lv));bcount(levels[lv-1])
+ q('#bLv').select_option('pair');bcount(1335)
+ q('#bMore summary').click()
  assert '추정 223개' in q('#bInfo').inner_text()
  q('[data-bridge=step]').click()
  bcount(240)
@@ -105,11 +126,11 @@ with sync_playwright() as p:
  bcount(630)
  q('#bLv').select_option('15')
  bcount(396)
- q('[data-bridge=all]').click()
+ q('[data-bridge=all]').click();q('#bLv').select_option('pair')
  q('#bSource').select_option('guess')
  bcount(223)
  print(q('#bGroups summary').all_text_contents())
- q('[data-bridge=all]').click()
+ q('[data-bridge=all]').click();q('#bLv').select_option('pair')
  q('#bCategory').select_option('보카로');bcount(25)
  q('#bCategory').select_option('')
  q('#bQ').fill('큐리오시티');bcount(1)
@@ -119,8 +140,9 @@ with sync_playwright() as p:
  q('#sdvxEditSave').click()
  q('[data-bridge=personal]').click();bcount(1)
  assert '16.2' in q('#bGroups').inner_text()
- q('[data-bridge=all]').click()
- q('#bGenre').fill('아트코어');bcount(1)
+ q('[data-bridge=all]').click();q('#bLv').select_option('pair')
+ q('#bGenre').fill('아트코어');bcount(2)
+ q('#bQ').fill('큐리오시티');bcount(1);q('#bQ').fill('')
  q('#bGenre').fill('')
  for v in ('uc','ex','puc','s','clear'):
   q('#bGoal').select_option(v)
@@ -135,7 +157,8 @@ with sync_playwright() as p:
  page.reload()
  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
  q('[data-sview=bridge]').click()
+ q('#bMore summary').click()
  q('[data-bridge=personal]').click();bcount(1)
  assert '16.2' in q('#bGroups').inner_text()
  assert not errors,errors
- print('V3 PASS')
+ print('V4 PASS')
