@@ -94,3 +94,48 @@ with sync_playwright() as p:
   assert page.evaluate('document.body.scrollWidth')<=w
  assert not errors,errors
  print('Radar and backup PASS')
+ q('[data-sview=bridge]').click()
+ def bcount(n):
+  assert f'/ {n}개' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+ bcount(1335)
+ assert '추정 223개' in q('#bInfo').inner_text()
+ q('[data-bridge=step]').click()
+ bcount(240)
+ q('[data-bridge=new]').click()
+ bcount(630)
+ q('#bLv').select_option('15')
+ bcount(396)
+ q('[data-bridge=all]').click()
+ q('#bSource').select_option('guess')
+ bcount(223)
+ print(q('#bGroups summary').all_text_contents())
+ q('[data-bridge=all]').click()
+ q('#bCategory').select_option('보카로');bcount(25)
+ q('#bCategory').select_option('')
+ q('#bQ').fill('큐리오시티');bcount(1)
+ q('.bRow').first.click()
+ q('#sxMyGenre').fill('Artcore')
+ q('#sxPersonal').fill('16.2')
+ q('#sdvxEditSave').click()
+ q('[data-bridge=personal]').click();bcount(1)
+ assert '16.2' in q('#bGroups').inner_text()
+ q('[data-bridge=all]').click()
+ q('#bGenre').fill('아트코어');bcount(1)
+ q('#bGenre').fill('')
+ for v in ('uc','ex','puc','s','clear'):
+  q('#bGoal').select_option(v)
+  bcount(1335)
+ for v in ('chip','laser','hold','total','my','grade'):
+  q('#bSort').select_option(v);bcount(1335)
+ with page.expect_download() as image:q('#bImage').click()
+ assert image.value.path().read_bytes()[:4]==b'\x89PNG'
+ for w in [344,360,690,1200]:
+  page.set_viewport_size({'width':w,'height':840})
+  assert page.evaluate('document.body.scrollWidth')<=w,w
+ page.reload()
+ q('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ q('[data-sview=bridge]').click()
+ q('[data-bridge=personal]').click();bcount(1)
+ assert '16.2' in q('#bGroups').inner_text()
+ assert not errors,errors
+ print('V3 PASS')
