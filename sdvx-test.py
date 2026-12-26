@@ -66,6 +66,7 @@ with sync_playwright() as p:
  assert rows.count()==2,rows.count()
  for i in range(2):
   rows.nth(i).click()
+  q('#editExtra > summary').click()
   q('#sxAlias').fill('기도'+str(i));q('#sdvxEditScore').fill(str(9100000+i*100000))
   q('#sdvxEditSave').click()
  page.reload()
@@ -89,6 +90,7 @@ with sync_playwright() as p:
  reset('fifteen')
  search('큐리오시티')
  q('.sdvxSong').first.click()
+ q('#editExtra > summary').click()
  q('#sxRadarPanel summary').click()
  for i,v in enumerate([55,21,94,2,3,10]):q('#sxRadar input').nth(i).fill(str(v))
  q('#sdvxEditSave').click()
@@ -101,6 +103,7 @@ with sync_playwright() as p:
  page.wait_for_timeout(300)
  q('#manager form button').click()
  q('.sdvxSong').first.click()
+ q('[data-edit-view=stats]').click()
  assert '직접 입력' in q('#sdvxEditFeatures').inner_text()
  assert q('#sxRadar input').nth(2).input_value()=='94'
  q('#sdvxEditCancel').click()
@@ -135,6 +138,7 @@ with sync_playwright() as p:
  q('#bCategory').select_option('')
  q('#bQ').fill('큐리오시티');bcount(1)
  q('.bRow').first.click()
+ q('#editExtra > summary').click()
  q('#sxMyGenre').fill('Artcore')
  q('#sxPersonal').fill('16.2')
  q('#sdvxEditSave').click()
@@ -162,3 +166,42 @@ with sync_playwright() as p:
  assert '16.2' in q('#bGroups').inner_text()
  assert not errors,errors
  print('V4 PASS')
+ q('[data-sview=table]').click()
+ reset('fifteen')
+ search('큐리오시티')
+ q('.sdvxSong').first.click()
+ q('[data-edit-view=near]').click()
+ assert q('.nearRow').count()==5
+ assert '1,724' in q('#nearBase').inner_text()
+ assert len(set(q('.nearRow').evaluate_all('rows=>rows.map(x=>x.dataset.near)')))==5
+ for lv in [-1,1,0]:
+  q('#nearLevel').select_option(str(lv))
+  assert q('.nearRow em').count()>0
+  assert all(int(float(x.split()[-1]))==15+lv for x in q('.nearRow em').all_text_contents())
+ for w in [344,390,800]:
+  page.set_viewport_size({'width':w,'height':820})
+  assert q('#sdvxEditDialog').evaluate('el=>el.scrollWidth<=el.clientWidth')
+ q('#nearFresh').check()
+ q('.nearRow').first.click()
+ other=q('#sdvxEditTitle').inner_text()
+ q('#nearBack').click()
+ assert q('#nearFresh').is_checked()
+ q('.nearRow').first.click()
+ q('#sxPersonal').fill('15.8')
+ q('#sdvxEditScore').fill('9550000')
+ q('#sdvxEditSave').click()
+ q('.sdvxSong').first.click();q('[data-edit-view=near]').click()
+ assert '(-0.4)' in q('.nearRow').first.inner_text(),q('.nearRow').first.inner_text()
+ q('#nearFresh').check()
+ assert other not in q('#nearList').inner_text()
+ q('#sdvxEditCancel').click()
+ reset()
+ for lv,opts in [(1,['0','1']),(20,['0','-1'])]:
+  q('#vLevel').select_option(str(lv))
+  q('.sdvxSong').first.click()
+  q('[data-edit-view=near]').click()
+  if q('#nearOptions').is_visible():
+   assert q('#nearLevel option').evaluate_all('els=>els.map(x=>x.value)')==opts
+  q('#sdvxEditCancel').click()
+ assert not errors,errors
+ print('V5 PASS')
