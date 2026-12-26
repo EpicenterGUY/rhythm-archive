@@ -1,0 +1,96 @@
+from playwright.sync_api import sync_playwright
+import json,os
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'))
+ page=b.new_page(viewport={'width':380,'height':840})
+ page.set_default_timeout(8000)
+ errors=[]
+ page.on("pageerror",lambda e: (errors.append(e),print('ERROR',e)))
+ page.on('dialog',lambda d:d.accept())
+ def route(r):
+  if r.request.url.endswith('/index.html'):r.fulfill(path='index.html',content_type='text/html')
+  elif r.request.url.endswith('/sdvx-data.js'):r.fulfill(path='sdvx-data.js',content_type='text/javascript')
+  elif 'fairyjoke' in r.request.url and os.getenv('SDVX_FIXTURE'):r.fulfill(path=os.environ['SDVX_FIXTURE'],content_type='application/json')
+  else:r.abort()
+ page.route('**/*',route)
+ page.goto('http://localhost/index.html')
+ page.locator('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ page.wait_for_timeout(400)
+ q=page.locator
+
+ def reset(v='all'):
+  q('[data-preset='+v+']').click()
+ def count():
+  return int(q('#sdvxStatTotal').text_content())
+ def search(t):
+  q('#sdvxSearch').fill(t)
+ reset('fifteen')
+ assert count()==568,count()
+ print('15',q('#sxGroups summary').all_text_contents())
+ for t in ['큐리오시티','きゅりおしてぃ','curiosity','キュリオシティ','niwashi 큐리오시티']:
+  search(t)
+  assert count()==1,(t,count())
+ reset()
+ assert count()==8741,count()
+ reset('deleted')
+ assert count()==182,count()
+ q('.sdvxSong').first.click()
+ q('#sdvxEditScore').fill('9950000');q('#sdvxEditSave').click()
+ assert q('#sdvxStatVf').text_content() in ['—','0.000']
+ reset()
+ q('#sxMore').evaluate('el=>el.open=true')
+ for t,n in [('match',8600),('change',36),('conflict',16),('wiki',355)]:
+  q('#sxCheck').select_option(t);assert count()==n,(t,count())
+ q('#sxCheck').select_option('')
+ for t,n in [('s',2459),('p',2649)]:
+  q('#sxMode').select_option(t);q('#sxKind').select_option('known')
+  assert count()==n,(t,count())
+ reset()
+ search('Prayer')
+ rows=q('.sdvxSong').filter(has_text='Prayer ▶').filter(has_text='EXH')
+ assert rows.count()==2,rows.count()
+ for i in range(2):
+  rows.nth(i).click()
+  q('#sxAlias').fill('기도'+str(i));q('#sdvxEditScore').fill(str(9100000+i*100000))
+  q('#sdvxEditSave').click()
+ page.reload()
+ page.locator('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ reset()
+ for i in range(2):
+  search('기도'+str(i));assert count()==1
+  assert format(9100000+i*100000,',') in q('.sdvxSong').first.inner_text()
+ print('separate records ok')
+ page.evaluate('''()=>{localStorage.setItem('rhythm-hub:sdvx:records:v1',JSON.stringify([{title:'Prayer',diff:'EXH',score:9400000,level:15,lamp:'COMP'}]));localStorage.setItem('rhythm-hub:sdvx:notes:v1',JSON.stringify([{key:'prayer|EXH',memo:'legacy'}]))}''')
+ page.reload();page.locator('[data-game=sdvx]').first.evaluate('el=>el.click()')
+ reset('orphan')
+ assert count()==1,count()
+ q('.sdvxSong').first.click();q('#sxAssign').select_option(index=1);q('#sdvxEditSave').click()
+ reset()
+ search('Prayer')
+ assert 'legacy' in q('#sdvxContent').inner_text()
+ assert not errors,errors
+ print('V2 PASS')
+
+ reset('fifteen')
+ search('큐리오시티')
+ q('.sdvxSong').first.click()
+ q('#sxRadarPanel summary').click()
+ for i,v in enumerate([55,21,94,2,3,10]):q('#sxRadar input').nth(i).fill(str(v))
+ q('#sdvxEditSave').click()
+ q('#sxMore').evaluate('el=>el.open=true')
+ with page.expect_download() as event:q('#sdvxExport').click()
+ path=event.value.path()
+ q('#sdvxClear').click()
+ q('#sdvxBackupFile').set_input_files(path)
+ page.wait_for_timeout(300)
+ q('.sdvxSong').first.click()
+ assert '직접 입력' in q('#sdvxEditFeatures').inner_text()
+ assert q('#sxRadar input').nth(2).input_value()=='94'
+ q('#sdvxEditCancel').click()
+ reset()
+ assert 'legacy' in page.evaluate("localStorage.getItem('rhythm-hub:sdvx:notes:v1')")
+ for w in [360,690,1200]:
+  page.set_viewport_size({'width':w,'height':840})
+  assert page.evaluate('document.body.scrollWidth')<=w
+ assert not errors,errors
+ print('Radar and backup PASS')
