@@ -19,10 +19,13 @@ with sync_playwright() as p:
  q=page.locator
 
  def reset(v='all'):
-  if v!='all':
-   q('#sxMore').evaluate('el=>el.open=true')
-   q('#advanced').evaluate('el=>el.open=true')
-  q('[data-preset='+v+']').click()
+  q('[data-preset=all]').click()
+  if v=='fifteen':q('#vLevel').select_option('15')
+  elif v!='all':
+   q('#sxMore > summary').click()
+   q('#advanced > summary').click()
+   q('#sxScope').select_option(v)
+   q('#vDone').click()
  def count():
   return int(q('#sdvxStatTotal').text_content())
  def search(t):
@@ -41,7 +44,7 @@ with sync_playwright() as p:
  q('#vDone').click()
  reset('fifteen')
  assert count()==568,count()
- print('15',q('#sxGroups summary').all_text_contents())
+ assert not q('#sdvxViewTable #sxMode,#sdvxViewTable #sxBoard,#advanced [data-preset]').count()
  for t in ['큐리오시티','きゅりおしてぃ','curiosity','キュリオシティ','niwashi 큐리오시티']:
   search(t)
   assert count()==1,(t,count())
@@ -54,12 +57,26 @@ with sync_playwright() as p:
  assert q('#sdvxStatVf').text_content() in ['—','0.000']
  reset()
  q('#sxMore').evaluate('el=>el.open=true')
+ q('#advanced').evaluate('el=>el.open=true')
  for t,n in [('match',8600),('change',36),('conflict',16),('wiki',355)]:
   q('#sxCheck').select_option(t);assert count()==n,(t,count())
  q('#sxCheck').select_option('')
+ q('#sdvxMinLv').fill('15');q('#sdvxMaxLv').fill('17');q('#sxCat').select_option('보카로')
+ assert count()==47,count()
+ q('[data-sview=bridge]').click()
+ q('#bMore > summary').click()
  for t,n in [('s',2459),('p',2649)]:
   q('#sxMode').select_option(t);q('#sxKind').select_option('known')
-  assert count()==n,(t,count())
+  assert f'/ {n}개' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+  q('[data-tier=progress]').click()
+  assert sum(int(x) for x in q('#sxRows td:nth-child(2)').all_text_contents())==n
+  q('[data-tier=about]').click()
+  assert q('#tierAbout').is_visible() and not q('#tierWork').is_visible()
+  q('[data-tier=list]').click()
+ q('[data-bridge=all]').click()
+ q('#bMore > summary').click()
+ q('[data-sview=table]').click()
+ assert count()==47 and not q('#sxMore').evaluate('e=>e.open')
  reset()
  search('Prayer')
  rows=q('.sdvxSong').filter(has_text='Prayer').filter(has_text='EXH')
@@ -205,3 +222,13 @@ with sync_playwright() as p:
   q('#sdvxEditCancel').click()
  assert not errors,errors
  print('V5 PASS')
+ reset()
+ q('#sxMore > summary').click();q('#advanced > summary').click()
+ total=0
+ for diff in ['NOV','ADV','EXH','MXM+']:
+  q('#sdvxDiff').select_option(diff)
+  total+=count()
+  if diff!='MXM+':assert all(x==diff for x in q('.vbadge small').all_text_contents())
+ assert total==8741
+ assert not errors
+ print('V6 PASS')

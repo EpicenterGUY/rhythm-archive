@@ -256,6 +256,20 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .nearRow:hover{border-color:var(--accent)}
 .chainBar{margin:7px 0;display:flex;height:6px;border-radius:5px;overflow:hidden}
 .chainBar span{background:#24b9ce}.chainBar span+span{background:#f0ab4b}.chainBar span:last-child{background:#a78afa}
+</style><style>
+#tierViews{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+#tierViews button{flex:1;cursor:pointer;color:var(--muted);border:0;background:none;border-bottom:2px solid transparent;padding:9px 0;font-weight:700}
+#tierViews button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+#tierSelect{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;margin-bottom:8px}
+#tierSelect select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:0 10px;height:42px;font-size:14px}
+#sdvxApp .tierSearch{grid-template-columns:minmax(0,1fr) 78px}
+#tierProgress{overflow:auto}
+#tierProgress table{width:100%;min-width:0;font-size:12px}
+#tierProgress :is(td,th){padding:9px 4px;text-align:center;white-space:normal}
+#tierProgress td:first-child{text-align:left}
+#tierAbout{font-size:14px;line-height:1.7}
+#tierAbout h3{margin:0}
+#sdvxViewBridge [hidden]{display:none!important}
 </style></head>
 <body>
 
@@ -402,47 +416,39 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <div class="sxPanel vpanel">
 <div class="vsearch"><input type="search" aria-label="곡 검색" id="sdvxSearch" placeholder="곡명 · 아티스트 검색"><select aria-label="레벨" id="vLevel"><option value="">전체 레벨</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option><option value="range" disabled>직접 설정</option></select></div>
 <details id="sxMore"><summary>필터 · 정렬</summary>
-<div class="sxGrid"><label>수록 분류<select id="sxCat"><option value="">전체</option><option>보카로</option><option>동방</option><option>FLOOR</option><option>오리지널</option><option>BEMANI</option><option>EXIT TUNES</option><option>POPS·애니</option><option>히나비타·반메시</option><option>기타</option></select></label><label>음악 장르<input id="sxGenre" list="sxGenres" placeholder="아트코어 등"></label>      <div class="field"><label>상태</label><select id="sdvxStatus"><option value="unclear">미클리어</option><option value="underS">S 미달성</option><option value="all" selected>전체</option><option value="played">플레이함</option><option value="unplayed">미플레이</option><option value="s">S 이상</option><option value="exc">EX-COMP 이상</option><option value="uc">UC 이상</option><option value="puc">PUC</option><option value="goal">목표곡만</option></select></div>      <div class="field"><label>정렬</label><select id="sdvxSort"><option value="recent">최신순</option><option value="tier">난이도 낮은 순</option><option value="lv-desc" selected>레벨 높은 순</option><option value="vf-desc">단곡 VF 순</option><option value="score-desc">스코어 높은 순</option><option value="title">곡명 순</option></select></div><label>내 체감<select id="sxFeel"><option value="">전체</option><option value="0">미평가</option><option value="1">매우 쉬움</option><option value="2">쉬움</option><option value="3">적정</option><option value="4">어려움</option><option value="5">매우 어려움</option></select></label><label>패턴 포함·제외<input id="sxTags" list="patternList" placeholder="건반,-노브"></label></div>
+<div class="sxGrid"><label>수록 분류<select id="sxCat"><option value="">전체</option><option>보카로</option><option>동방</option><option>FLOOR</option><option>오리지널</option><option>BEMANI</option><option>EXIT TUNES</option><option>POPS·애니</option><option>히나비타·반메시</option><option>기타</option></select></label><label>음악 장르<input id="sxGenre" list="sxGenres" placeholder="아트코어 등"></label>      <div class="field"><label>상태</label><select id="sdvxStatus"><option value="unclear">미클리어</option><option value="underS">S 미달성</option><option value="all" selected>전체</option><option value="played">플레이함</option><option value="unplayed">미플레이</option><option value="s">S 이상</option><option value="exc">EX-COMP 이상</option><option value="uc">UC 이상</option><option value="puc">PUC</option><option value="goal">목표곡만</option></select></div>      <div class="field"><label>정렬</label><select id="sdvxSort"><option value="recent">최신순</option><option value="lv-asc">레벨 낮은 순</option><option value="lv-desc" selected>레벨 높은 순</option><option value="vf-desc">단곡 VF 순</option><option value="score-desc">스코어 높은 순</option><option value="title">곡명 순</option></select></div><label>내 체감<select id="sxFeel"><option value="">전체</option><option value="0">미평가</option><option value="1">매우 쉬움</option><option value="2">쉬움</option><option value="3">적정</option><option value="4">어려움</option><option value="5">매우 어려움</option></select></label><label>패턴 포함·제외<input id="sxTags" list="patternList" placeholder="건반,-노브"></label></div>
 <datalist id="patternList"></datalist>
-<details id="advanced"><summary>레벨 범위 · 난이도 기준 · 수록 정보</summary><div class="sxGrid">      <div class="field"><label>최소 Lv</label><input id="sdvxMinLv" type="number" step="0.1" value="1"></div>
-      <div class="field"><label>최대 Lv</label><input id="sdvxMaxLv" type="number" step="0.1" value="20"></div><div class="field"><label>난이도</label><select id="sdvxDiff"><option value="high">17 이상</option><option value="MXM+">MXM/특수</option><option value="all" selected>전 난이도</option></select></div><label>수록 상태<select id="sxScope"><option value="">현역·내 기록</option><option value="deleted">삭제곡</option><option value="orphan">동명곡 확인 대기</option></select></label>
+<details id="advanced"><summary>레벨 범위 · 수록 정보</summary><div class="sxGrid">      <div class="field"><label>최소 Lv</label><input id="sdvxMinLv" type="number" step="0.1" value="1"></div>
+      <div class="field"><label>최대 Lv</label><input id="sdvxMaxLv" type="number" step="0.1" value="20"></div><div class="field"><label>채보 종류</label><select id="sdvxDiff"><option value="NOV">NOV</option><option value="ADV">ADV</option><option value="EXH">EXH</option><option value="MXM+">MXM/특수</option><option value="all" selected>전체</option></select></div><label>수록 상태<select id="sxScope"><option value="">현역·내 기록</option><option value="deleted">삭제곡</option><option value="orphan">동명곡 확인 대기</option></select></label>
 <label>시리즈<select id="sxVer"><option value="">전체</option><option value="1">BOOTH</option><option value="2">II</option><option value="3">III</option><option value="4">IV</option><option value="5">V</option><option value="6">VI</option><option value="7">∇</option></select></label>
-<label>자료 대조<select id="sxCheck"><option value="">전체</option><option value="match">레벨 일치</option><option value="conflict">레벨 불일치</option><option value="change">레벨 변경 이력</option><option value="wiki">위키 개별 평가</option></select></label>
-<label>난이도 기준<select id="sxMode"><option value="clear">첫 클리어</option><option value="s">S 달성 · 16~20</option><option value="p">PUC · 16~20</option><option value="ds">∇ 소수 레벨</option></select></label>
-<label>구간<select id="sxKind"><option value="">전체</option><option value="easy">하위 · 입문</option><option value="hard">상위 · 도전</option><option value="var">개인차 태그</option><option value="known">수치 있음</option><option value="none">미평가</option></select></label>
-<label>하한 · 원등급은 Lv<input id="sxLo" type="number" step=".1" placeholder="15.0"></label>
-<label>상한 · 원등급은 Lv<input id="sxHi" type="number" step=".1" placeholder="16.3"></label><label>최고 BPM 이하<input id="sxBpm" type="number" placeholder="200"></label></div>
-<div class="sxQuick"><button class="btn primary" data-preset="entry">16 입문</button><button class="btn ghost" data-preset="hard">15 상위</button><button class="btn ghost" data-preset="s">16 S 도전</button></div><div class="sxQuick"><button class="btn ghost" data-preset="fifteen">15 전곡</button><button class="btn ghost" data-preset="new">∇ 신곡</button><button class="btn ghost" data-preset="deleted">삭제곡</button><button class="btn ghost" id="sxPending" data-preset="orphan" hidden></button></div></details>
-<details id="sxBoard"><summary>서열표 · 등급별 곡 목록</summary><p>선택한 기준의 어려운 등급부터 표시해요. 같은 등급은 곡명순, 미평가는 별도 그룹입니다.</p><div id="sxGroups"></div></details><details><summary>등급별 정복 현황 · 현재 필터</summary><table class="moduleTable"><thead><tr><th>평가</th><th>채보</th><th>클리어</th><th>S</th><th>UC+</th></tr></thead><tbody id="sxRows"></tbody></table></details>
-<details><summary>출처와 환산 기준 · ≈는 앱 추정 범위</summary>
-<p>V4 · 현역 8,741채보 / 삭제 182채보. 레벨 교차 일치 8,600개 · 불일치 16개 · 비교값 없음 125개. 2026.12.26 기준. 하루 한 번 앱 실행 시 FairyJoke에서 신규 발매곡을 확인합니다. 삭제 상태와 평가는 내장 목록 기준입니다.</p>
+<label>자료 대조<select id="sxCheck"><option value="">전체</option><option value="match">레벨 일치</option><option value="conflict">레벨 불일치</option><option value="change">레벨 변경 이력</option><option value="wiki">위키 개별 평가</option></select></label><label>최고 BPM 이하<input id="sxBpm" type="number" placeholder="200"></label></div><button class="btn ghost" id="sxPending" hidden></button></details>
+<div class="vhead"><button id="sdvxRandom" class="btn ghost">🎲 조건 내 랜덤</button><button class="btn primary" id="vDone">목록 보기</button></div></details>
+<div class="vhead vcount"><span id="sxState"></span><button class="btn ghost" data-preset="all">조건 초기화</button></div></div>
+    <main id="sdvxContent"></main></section><section class="moduleView" id="sdvxViewBridge">
+<div class="panel bridge">
+<nav id="tierViews" aria-label="서열표 메뉴"><button data-tier="list" aria-pressed="true">등급표</button><button data-tier="progress" aria-pressed="false">정복 현황</button><button data-tier="about" aria-pressed="false">자료 안내</button></nav>
+<div id="tierWork">
+<div id="tierSelect"><label><select aria-label="난이도 기준" id="sxMode"><option value="clear">첫 클리어</option><option value="s">S 달성 · 16~20</option><option value="p">PUC · 16~20</option><option value="ds">∇ 소수 레벨</option></select></label><select aria-label="서열표 레벨" id="bLv"><option value="">전체 레벨</option><option value="pair">15 + 16</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option></select></div>
+<div class="vsearch tierSearch"><input aria-label="서열표 검색" id="bQ" placeholder="곡명 · 별칭 · 아티스트"><button class="btn ghost" data-bridge="all">초기화</button></div>
+<details id="bMore"><summary>필터 · 정렬</summary><div class="sxGrid"> <label>정렬<select id="bSort"><option value="grade">등급별</option><option value="my">내 체감 상수</option><option value="chip">칩 많은 순</option><option value="hold">롱 많은 순</option><option value="laser">레이저 많은 순</option><option value="total">총 체인 많은 순</option><option value="score">내 점수 낮은 순</option></select></label><label>구간<select id="sxKind"><option value="">전체</option><option value="easy">하위 · 입문</option><option value="hard">상위 · 도전</option><option value="var">개인차 태그</option><option value="known">수치 있음</option><option value="none">미평가</option></select></label>
+<label>최소 상수 / Lv<input id="sxLo" type="number" step=".1" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".1" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
+ <label>목표<select id="bGoal"><option value="clear">클리어</option><option value="ex">EX 이상</option><option value="s">S</option><option value="uc">UC 이상</option><option value="puc">PUC</option></select></label>
+ <label>달성 상태<select id="bStatus"><option value="">전체</option><option value="todo">미달성</option><option value="done">달성</option><option value="unplayed">미플레이</option><option value="goal">목표곡</option></select></label>
+ <label>수록 분류<select id="bCategory"></select></label>
+ <label>음악 장르<input id="bGenre" list="sxGenres" placeholder="아트코어 등"></label></div> <div class="sxQuick" id="bQuick"><button class="btn ghost" data-bridge="step" hidden>경계 비교</button><button class="btn ghost" data-bridge="new">미평가</button><button class="btn ghost" data-bridge="personal">내 서열표</button> </div><button class="btn ghost" id="bImage">PNG 저장</button></details> <div id="bInfo" aria-live="polite"></div>
+<div id="tierList"> <div class="bLegend"><i></i>칩 <i></i>롱 <i></i>레이저</div>
+ <div id="bGroups"></div></div>
+<div id="tierProgress" hidden><table class="moduleTable"><thead><tr><th>평가</th><th>채보</th><th>클리어</th><th>S</th><th>UC+</th></tr></thead><tbody id="sxRows"></tbody></table></div></div>
+<div id="tierAbout" class="sxPanel" hidden><h3>등급과 추정치 읽는 법</h3> <p>첫 클리어, S, PUC, 소수 레벨 중 선택한 기준으로 묶어요. ≈는 앱 환산 범위입니다. 두 레벨의 경계에서는 15 A·B와 16 F↓·EF를 번갈아 비교할 수 있습니다. 같은 등급 안에서는 곡명순입니다. 음악 장르는 직접 입력한 값과 IIDX 참고 장르에서 검색합니다. 원표에 없는 채보는 미평가로 묶습니다.</p>
+ <p>16 미평가 중 223개는 체인 구성·BPM·PUC 평가로 첫 클리어 난이도를 세 구간으로 추정했습니다. 수록 시리즈를 하나씩 제외하고 517개를 검증했을 때 구간 일치율은 53.6%입니다. 후보 탐색에만 사용하세요. 15는 기준 모델보다 오차가 커서 추정 등급을 표시하지 않습니다.</p>
+ <p>가로 막대는 칩·롱·레이저의 체인 비율입니다. 총 체인과 각 항목의 수량은 난이도 순위가 아닙니다. 목표를 바꾸면 달성 집계만 달라집니다. 내 상수는 채보를 눌러 직접 입력하며 VF에는 반영되지 않습니다.</p><details><summary>출처와 환산 기준 · ≈는 앱 추정 범위</summary>
+<p>현역 8,741채보 / 삭제 182채보. 레벨 교차 일치 8,600개 · 불일치 16개 · 비교값 없음 125개. 2026.12.26 기준. 하루 한 번 앱 실행 시 FairyJoke에서 신규 발매곡을 확인합니다. 삭제 상태와 평가는 내장 목록 기준입니다.</p>
 <p>레벨 A는 SDVX.in과 BEMANIWiki의 수치가 일치하는 경우, B는 한쪽 값만 확인한 경우입니다. 차이가 있으면 SDVX.in 기준으로 표시하고 비교값도 상세에 남깁니다. 한글 독음은 검색용 자동 변환입니다.</p>
 <p><a href="https://sdvx.maya2silence.com/table" target="_blank" rel="noopener">maya2 S·PUC 서열표 ↗</a> · 17 이상 S와 16 이상 PUC는 원등급으로 표시합니다. Tier는 작은 번호가 어렵고 PUC의 숫자 등급은 큰 쪽이 어렵습니다. 등급별 상·하한은 ∇ 레벨로 검색합니다. 비공식 등급은 VF에 영향을 주지 않습니다.</p>
 <p><a href="https://docs.google.com/spreadsheets/d/1cFltguBvPplBem-x1STHnG3k4TZzFfyNEZ-RwsQszoo/edit" target="_blank" rel="noopener">첫 클리어표 ↗</a> · 갱신 종료 15는 2017.06, 16–17은 2023.12, 18–20은 2024.09. 16의 AB·CD·EF는 원본의 묶음 등급, F↓는 역사칭입니다.</p>
 <p><a href="https://docs.google.com/spreadsheets/d/14O1k2tCiSzInGRAJf8WHrx7d0AuQhTYcpKe-YB7uEd8/edit" target="_blank" rel="noopener">胡椒의 16 S표 ↗</a> · 2024.04 개인 평가. 두 표의 표본 수는 미확인입니다. 레벨 안에서 등급 순서대로 0.0~0.9를 균등 분할한 탐색용 범위입니다. 범위가 겹치면 검색에 포함됩니다. 상·하위는 등급 위치의 양 끝 25%입니다.</p>
 <p><a href="https://sdvx.in/" target="_blank" rel="noopener">SDVX.in ↗</a> · 2026.12.26 확인. 별도 소수 표기가 있는 17.5 및 18~20만 표시합니다. 칩·롱·레이저 중심은 해당 체인 비율이 각각 50·33·50% 이상인 경우입니다. ∇ 레벨은 VF에 반영하고 등급 환산값은 제외합니다. 수록 분류는 <a href="https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87" target="_blank" rel="noopener">BEMANIWiki 2nd</a>의 ∇ 신곡·구곡표 기준으로 게임 내 복수 태그와 다를 수 있습니다. 미평가와 첫 클리어·16 S의 개인차 전용 등급은 정복표에서 제외됩니다.</p>
-<p>칩·롱·레이저 상위는 같은 레벨 내 해당 체인 수의 85백분위 이상입니다. 음악 장르는 직접 입력한 값을 우선하며 곡명과 아티스트가 일치한 <a href="https://textage.cc/score/">Textage IIDX</a> 장르를 참고합니다. 패턴 검색에는 <a href="https://bemaniwiki.com/">BEMANIWiki</a> 공략에 언급된 키워드도 포함돼요. 실제 출현 여부와 다를 수 있습니다.</p></details>
-<div class="vhead"><button id="sdvxRandom" class="btn ghost">🎲 조건 내 랜덤</button><button class="btn primary" id="vDone">목록 보기</button></div></details>
-<div class="vhead vcount"><span id="sxState"></span><button class="btn ghost" data-preset="all">조건 초기화</button></div></div>
-    <main id="sdvxContent"></main></section><section class="moduleView" id="sdvxViewBridge">
-<div class="panel bridge">
-<div class="vsearch"><input aria-label="서열표 검색" id="bQ" placeholder="곡명 · 별칭 · 아티스트"><select aria-label="서열표 레벨" id="bLv"><option value="">전체 레벨</option><option value="pair">15 + 16</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option></select></div>
-<div id="bSummary" hidden></div><details id="bMore"><summary>필터 · 정렬</summary>
-<div class="sxGrid"> <label>정렬<select id="bSort"><option value="grade">첫 클리어 등급</option><option value="my">내 체감 상수</option><option value="chip">칩 많은 순</option><option value="hold">롱 많은 순</option><option value="laser">레이저 많은 순</option><option value="total">총 체인 많은 순</option><option value="score">내 점수 낮은 순</option></select></label>
- <label>평가 출처<select id="bSource"><option value="">전체</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
- <label>목표<select id="bGoal"><option value="clear">클리어</option><option value="ex">EX 이상</option><option value="s">S</option><option value="uc">UC 이상</option><option value="puc">PUC</option></select></label>
- <label>달성 상태<select id="bStatus"><option value="">전체</option><option value="todo">미달성</option><option value="done">달성</option><option value="unplayed">미플레이</option><option value="goal">목표곡</option></select></label>
- <label>수록 분류<select id="bCategory"></select></label>
- <label>음악 장르<input id="bGenre" list="sxGenres" placeholder="아트코어 등"></label></div> <div class="sxQuick" id="bQuick">
- <button class="btn ghost" data-bridge="all">전곡</button><button class="btn ghost" data-bridge="step">15 상위 ↔ 16 입문</button><button class="btn ghost" data-bridge="new">미평가</button><button class="btn ghost" data-bridge="personal">내 서열표</button>
- </div><button class="btn ghost" id="bImage">PNG 저장</button></details>
- <details><summary>난이도와 추정치 읽는 법</summary>
- <p>첫 클리어 원등급을 기준으로 묶었습니다. ≈는 앱 환산 범위입니다. 두 레벨의 경계에서는 15 A·B와 16 F↓·EF를 번갈아 비교할 수 있습니다. 같은 등급 안에서는 곡명순입니다. 음악 장르는 직접 입력한 값과 IIDX 참고 장르에서 검색합니다. 원표에 없는 채보는 미평가로 묶습니다.</p>
- <p>16 미평가 중 223개는 체인 구성·BPM·PUC 평가로 첫 클리어 난이도를 세 구간으로 추정했습니다. 수록 시리즈를 하나씩 제외하고 517개를 검증했을 때 구간 일치율은 53.6%입니다. 후보 탐색에만 사용하세요. 15는 기준 모델보다 오차가 커서 추정 등급을 표시하지 않습니다.</p>
- <p>가로 막대는 칩·롱·레이저의 체인 비율입니다. 총 체인과 각 항목의 수량은 난이도 순위가 아닙니다. 목표를 바꾸면 달성 집계만 달라집니다. 내 상수는 채보를 눌러 직접 입력하며 VF에는 반영되지 않습니다.</p></details>
- <div id="bInfo" aria-live="polite"></div>
- <div class="bLegend"><i></i>칩 <i></i>롱 <i></i>레이저</div>
- <div id="bGroups"></div>
+<p>칩·롱·레이저 상위는 같은 레벨 내 해당 체인 수의 85백분위 이상입니다. 음악 장르는 직접 입력한 값을 우선하며 곡명과 아티스트가 일치한 <a href="https://textage.cc/score/">Textage IIDX</a> 장르를 참고합니다. 패턴 검색에는 <a href="https://bemaniwiki.com/">BEMANIWiki</a> 공략에 언급된 키워드도 포함돼요. 실제 출현 여부와 다를 수 있습니다.</p></details></div>
 </div></section>
 <section id="sdvxViewPractice" class="moduleView"><div class="panel sxPanel"><b>오늘의 연습 · 최대 10곡</b><p>수록곡에서 설정한 조건 안에서 골라요. 아래 레벨도 포함하면 워밍업을 추가합니다.</p><select aria-label="목표 레벨" id="sxLevel"><option value="1">Lv.1 목표</option><option value="2">Lv.2 목표</option><option value="3">Lv.3 목표</option><option value="4">Lv.4 목표</option><option value="5">Lv.5 목표</option><option value="6">Lv.6 목표</option><option value="7">Lv.7 목표</option><option value="8">Lv.8 목표</option><option value="9">Lv.9 목표</option><option value="10">Lv.10 목표</option><option value="11">Lv.11 목표</option><option value="12">Lv.12 목표</option><option value="13">Lv.13 목표</option><option value="14">Lv.14 목표</option><option value="15" >Lv.15 목표</option><option value="16" selected>Lv.16 목표</option><option value="17" >Lv.17 목표</option><option value="18" >Lv.18 목표</option><option value="19" >Lv.19 목표</option><option value="20" >Lv.20 목표</option></select></div><div class="sxPlan" id="sxPlan"></div></section><section id="sdvxViewSummary" class="moduleView"><div class="moduleStats"><div class="stat"><div class="k">표시 채보</div><div id="sdvxStatTotal" class="v">0</div><div class="s">현재 필터</div></div><div class="stat"><div class="k">플레이</div><div id="sdvxStatPlayed" class="v">0</div><div class="s">기록 있음</div></div><div class="stat"><div class="k">S</div><div id="sdvxStatS" class="v">0</div><div class="s">9,900,000+</div></div><div class="stat"><div class="k">UC / PUC</div><div id="sdvxStatUcPuc" class="v">0 / 0</div><div class="s">램프</div></div><div class="stat"><div class="k">평균 스코어</div><div id="sdvxStatAvg" class="v">—</div><div class="s">플레이 채보</div></div><div class="stat"><div class="k">VOLFORCE</div><div id="sdvxStatVf" class="v">—</div><div class="s">상위 50</div></div></div><div id="sdvxSummary"></div></section>
   <section id="sdvxViewRating" class="moduleView"><div id="sdvxRating"></div></section>
@@ -1144,17 +1150,17 @@ const rec=c=>records.get(c.key),note=c=>notes.get(c.key)||{goal:false,memo:''},y
 function save(){localStorage.setItem(KR,JSON.stringify([...records.values()]));localStorage.setItem(KN,JSON.stringify([...notes.entries()].map(([key,v])=>({key,...v}))));refreshHub()}
 function loadLocal(){try{const a=JSON.parse(localStorage.getItem(KM)||'[]');if(Array.isArray(a)){external=compactMusic(a);if(a.length)cacheMusic()}}catch{}try{const a=JSON.parse(localStorage.getItem(KR)||'[]');if(Array.isArray(a))a.forEach(r=>records.set(resolve(r),r))}catch{}try{const a=JSON.parse(localStorage.getItem(KN)||'[]');if(Array.isArray(a))a.forEach(n=>notes.set(n.key,fields(n)))}catch{}}
 function normalize(rows){const out=[];const list=Array.isArray(rows)?rows:Object.entries(rows||{}).map(([id,m])=>({id:Number(id),...m}));for(const m of list){for(const d of m.difficulties||[]){const lv=Number(d.level);if(!Number.isFinite(lv)||lv<=0)continue;const diff=diffShort(d.name||d.diff);out.push({key:key(m.title,diff),id:m.id,title:String(m.title||''),artist:String(m.artist||''),bpm:String(m.bpm||''),version:m.version,date:m.distribution_date||m.release_date,diff,level:lv,effector:String(d.effector||''),illustrator:String(d.illustrator||''),radar:{notes:Number(d.radar?.notes)||0,peak:Number(d.radar?.peak)||0,tsumami:Number(d.radar?.tsumami)||0,tricky:Number(d.radar?.tricky)||0,handTrip:Number(d.radar?.hand_trip)||0,oneHand:Number(d.radar?.one_hand)||0}})}}return out}
-function filtered(){const scope=val('sxScope');let q=norm($('sdvxSearch').value).toLowerCase(),dv=$('sdvxDiff').value,st=$('sdvxStatus').value,mn=Number($('sdvxMinLv').value)||0,mx=Number($('sdvxMaxLv').value)||99,a=charts.filter(c=>((scope==='deleted'?!!c.removed:scope==='orphan'?c.orphan:playable(c))&&(c.orphan||c.level>=mn&&(Number.isInteger(mx)?Math.floor(c.level)<=mx:c.level<=mx))));if(q){const tokens=q.split(' ').map(compact).filter(Boolean);a=a.filter(c=>matchesQuery(c,tokens))}if(dv==='high')a=a.filter(c=>c.level>=17);else if(dv==='MXM+')a=a.filter(c=>!['NOV','ADV','EXH'].includes(c.diff));a=a.filter(c=>{let r=rec(c),n=note(c);if(st==='unclear')return !cleared(c);if(st==='underS')return !(r?.score>=9900000);if(st==='played')return !!r?.score;if(st==='unplayed')return !r?.score;if(st==='s')return r?.score>=9900000;if(st==='exc')return ['EXC','MXC','UC','PUC'].includes(r?.lamp);if(st==='uc')return ['UC','PUC'].includes(r?.lamp);if(st==='puc')return r?.lamp==='PUC';if(st==='goal')return n.goal;return true});const so=$('sdvxSort').value;a.sort((x,y)=>so==='title'?x.title.localeCompare(y.title,'ja'):so==='score-desc'?(rec(y)?.score||0)-(rec(x)?.score||0):so==='vf-desc'?force(y.level,rec(y)?.score,rec(y)?.lamp)-force(x.level,rec(x)?.score,rec(x)?.lamp):y.level-x.level||x.title.localeCompare(y.title,'ja'));return filterLab(a)}
+function filtered(){const scope=val('sxScope');let q=norm($('sdvxSearch').value).toLowerCase(),dv=$('sdvxDiff').value,st=$('sdvxStatus').value,mn=Number($('sdvxMinLv').value)||0,mx=Number($('sdvxMaxLv').value)||99,a=charts.filter(c=>((scope==='deleted'?!!c.removed:scope==='orphan'?c.orphan:playable(c))&&(c.orphan||c.level>=mn&&(Number.isInteger(mx)?Math.floor(c.level)<=mx:c.level<=mx))));if(q){const tokens=q.split(' ').map(compact).filter(Boolean);a=a.filter(c=>matchesQuery(c,tokens))}if(['NOV','ADV','EXH'].includes(dv))a=a.filter(c=>c.diff===dv);else if(dv==='MXM+')a=a.filter(c=>!['NOV','ADV','EXH'].includes(c.diff));a=a.filter(c=>{let r=rec(c),n=note(c);if(st==='unclear')return !cleared(c);if(st==='underS')return !(r?.score>=9900000);if(st==='played')return !!r?.score;if(st==='unplayed')return !r?.score;if(st==='s')return r?.score>=9900000;if(st==='exc')return ['EXC','MXC','UC','PUC'].includes(r?.lamp);if(st==='uc')return ['UC','PUC'].includes(r?.lamp);if(st==='puc')return r?.lamp==='PUC';if(st==='goal')return n.goal;return true});const so=$('sdvxSort').value;a.sort((x,y)=>so==='title'?x.title.localeCompare(y.title,'ja'):so==='score-desc'?(rec(y)?.score||0)-(rec(x)?.score||0):so==='vf-desc'?force(y.level,rec(y)?.score,rec(y)?.lamp)-force(x.level,rec(x)?.score,rec(x)?.lamp):y.level-x.level||x.title.localeCompare(y.title,'ja'));return filterLab(a)}
 function radarTraits(c){const r=c.radar||{},pairs=[['노브',r.tsumami],['원핸드',r.oneHand],['출장',r.handTrip],['트릭',r.tricky],['물량',r.notes],['피크',r.peak]].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);return pairs.slice(0,3).map(x=>x[0])}
 function review(c){const r=c.radar||{},t=radarTraits(c),parts=[];if(t.includes('노브'))parts.push('아날로그 디바이스 비중이 높아 노브 추적과 버튼 동시처리가 핵심입니다.');if(t.includes('원핸드'))parts.push('원핸드 처리 비중이 높아 한 손으로 버튼·FX를 안정적으로 묶는 능력이 중요합니다.');if(t.includes('출장'))parts.push('반대편 입력을 잡는 출장/교차 동작이 자주 요구되는 타입입니다.');if(t.includes('트릭'))parts.push('변속·시점·낚시성 패턴 등 트릭 대응력이 점수 차이를 만들기 쉽습니다.');if(t.includes('물량')||t.includes('피크'))parts.push('밀도와 순간 피크가 높아 후반까지 손을 유지하는 체력과 정확도가 중요합니다.');if(!parts.length)parts.push(`${c.level.toFixed(1)} 레벨의 기본 처리력을 균형 있게 요구하는 채보입니다.`);return parts.slice(0,2).join(' ')}
 function featureHTML(c){const r=c.radar||{},mx=Math.max(200,...Object.values(r).map(Number).filter(Number.isFinite));const cells=[['NOTES',r.notes],['PEAK',r.peak],['TSUMAMI',r.tsumami],['ONE-HAND',r.oneHand],['HAND-TRIP',r.handTrip],['TRICKY',r.tricky]];return `<div class="chartFeatureTitle">채보 특징 · ${esc(c.diff)} ${c.level.toFixed(1)}</div><div class="chartTraits">${traits(c).map(x=>`<span class="traitChip tech">${esc(x)}</span>`).join('')}</div><div class="radarBars">${cells.map(([n,v])=>`<div class="radarBar">${n} ${v||0}<i style="--pct:${Math.min(100,(Number(v)||0)/mx*100)}%"></i></div>`).join('')}</div><div class="chartReview sdvxReview"><b>보면 총평</b><br>${esc(review(c))}</div><div class="featureExplain">BPM ${esc(c.bpm||'—')} · Effected by <b>${esc(c.effector||'—')}</b></div>`}
 function vfData(){const a=charts.filter(playable).map(c=>{const r=rec(c);return r?.score?{c,r,v:force(c.level,r.score,r.lamp)}:null}).filter(Boolean).sort((a,b)=>b.v-a.v||b.r.score-a.r.score);return{all:a,top:a.slice(0,50),vf:a.slice(0,50).reduce((s,x)=>s+x.v,0),cut:a.length>=50?a[49].v:0}}
-function cards(limit=80){const a=filtered();progress(a);if($('sxBoard').open)drawBoard(a);
+function cards(limit=80){const a=filtered();
 const lo=val('sdvxMinLv'),hi=val('sdvxMaxLv');
 $('vLevel').value=lo===hi&&Number.isInteger(+lo)&&+lo>=1&&+lo<=20?lo:lo==='1'&&hi==='20'?'':'range';
 $('sxState').textContent=[a.length.toLocaleString()+'채보',val('vLevel')==='range'?lo+'–'+hi:'',val('sxCat'),val('sxGenre'),val('sxTags'),val('sxScope')==='deleted'?'삭제곡':''].filter(Boolean).join(' · ');
-$('sxMore').querySelector('summary').textContent='필터 · 정렬'+(controls.some(id=>!['sdvxMinLv','sdvxMaxLv','sdvxSearch'].includes(id)&&val(id)!==({sdvxDiff:'all',sdvxStatus:'all',sdvxSort:'lv-desc',sxMode:'clear'}[id]||''))?' • 적용 중':'');
-const p=a.filter(c=>rec(c)?.score),sct=p.filter(c=>rec(c).score>=9900000).length,uc=p.filter(c=>['UC','PUC'].includes(rec(c).lamp)).length,puc=p.filter(c=>rec(c).lamp==='PUC').length,av=p.length?Math.round(p.reduce((z,c)=>z+rec(c).score,0)/p.length):0,v=vfData();$('sdvxStatTotal').textContent=a.length;$('sdvxStatPlayed').textContent=p.length;$('sdvxStatS').textContent=sct;$('sdvxStatUcPuc').textContent=`${uc} / ${puc}`;$('sdvxStatAvg').textContent=av?av.toLocaleString():'—';$('sdvxStatVf').textContent=v.vf?v.vf.toFixed(3):'—';$('sdvxContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.slice(0,limit).map(c=>{let r=rec(c),n=note(c),g=r?grade(r.score):'',lamp=r?.lamp||'',cls=r?.score?'played '+(g==='S'?'grade-s':g.startsWith('AAA')?'grade-aaa':'')+' '+(lamp==='PUC'?'lamp-puc':lamp==='UC'?'lamp-uc':lamp==='EXC'||lamp==='MXC'?'lamp-exc':''):'';return `<button class="moduleSong sdvxSong ${cls}" data-skey="${esc(c.key)}"><span class="vbadge" data-d="${esc(c.diff)}">${c.level}<small>${esc(c.diff)}</small></span><span class="vtitle"><strong>${n.goal?'★ ':''}${esc(c.title)}</strong><small>${esc([c.artist,genreOf(c),n.memo].filter(Boolean).join(' · '))}</small></span><span class="vscore">${r?esc(g+' '+lamp):esc(n.personal?'내 '+n.personal:val('sxMode')==='clear'?source(c)?.clear?'서열 '+esc(source(c).clear):'›':describe(c,val('sxMode')))}<small>${r?r.score.toLocaleString():n.feel?esc(feels[n.feel]):''}</small></span></button>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b>검색어와 레벨 범위를 확인하거나 조건을 초기화해 주세요.</div>';if(a.length>limit){const more=document.createElement('button');more.className='btn ghost';more.textContent='더 보기 · '+limit+' / '+a.length;more.onclick=()=>cards(limit+80);$('sdvxContent').append(more)}document.querySelectorAll('[data-skey]').forEach(e=>e.onclick=()=>openEdit(e.dataset.skey))}
+$('sxMore').querySelector('summary').textContent='필터 · 정렬'+(controls.some(id=>!['sdvxMinLv','sdvxMaxLv','sdvxSearch'].includes(id)&&val(id)!==({sdvxDiff:'all',sdvxStatus:'all',sdvxSort:'lv-desc',}[id]||''))?' • 적용 중':'');
+const p=a.filter(c=>rec(c)?.score),sct=p.filter(c=>rec(c).score>=9900000).length,uc=p.filter(c=>['UC','PUC'].includes(rec(c).lamp)).length,puc=p.filter(c=>rec(c).lamp==='PUC').length,av=p.length?Math.round(p.reduce((z,c)=>z+rec(c).score,0)/p.length):0,v=vfData();$('sdvxStatTotal').textContent=a.length;$('sdvxStatPlayed').textContent=p.length;$('sdvxStatS').textContent=sct;$('sdvxStatUcPuc').textContent=`${uc} / ${puc}`;$('sdvxStatAvg').textContent=av?av.toLocaleString():'—';$('sdvxStatVf').textContent=v.vf?v.vf.toFixed(3):'—';$('sdvxContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.slice(0,limit).map(c=>{let r=rec(c),n=note(c),g=r?grade(r.score):'',lamp=r?.lamp||'',cls=r?.score?'played '+(g==='S'?'grade-s':g.startsWith('AAA')?'grade-aaa':'')+' '+(lamp==='PUC'?'lamp-puc':lamp==='UC'?'lamp-uc':lamp==='EXC'||lamp==='MXC'?'lamp-exc':''):'';return `<button class="moduleSong sdvxSong ${cls}" data-skey="${esc(c.key)}"><span class="vbadge" data-d="${esc(c.diff)}">${c.level}<small>${esc(c.diff)}</small></span><span class="vtitle"><strong>${n.goal?'★ ':''}${esc(c.title)}</strong><small>${esc([c.artist,genreOf(c),n.memo].filter(Boolean).join(' · '))}</small></span><span class="vscore">${r?esc(g+' '+lamp):esc(n.personal?'내 '+n.personal:'›')}<small>${r?r.score.toLocaleString():n.feel?esc(feels[n.feel]):''}</small></span></button>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b>검색어와 레벨 범위를 확인하거나 조건을 초기화해 주세요.</div>';if(a.length>limit){const more=document.createElement('button');more.className='btn ghost';more.textContent='더 보기 · '+limit+' / '+a.length;more.onclick=()=>cards(limit+80);$('sdvxContent').append(more)}document.querySelectorAll('[data-skey]').forEach(e=>e.onclick=()=>openEdit(e.dataset.skey))}
 const scoreTargets=[[6500000,'C'],[7500000,'B'],[8700000,'A'],[9000000,'A+'],[9300000,'AA'],[9500000,'AA+'],[9700000,'AAA'],[9800000,'AAA+'],[9900000,'S'],[10000000,'PUC']];
 function highRecs(limit=6){const totals=new Map();
 for(const c of charts){const r=rec(c);if(!playable(c)||!r?.score)continue;
@@ -1407,30 +1413,25 @@ function predict(c){
   return (d<-50000?'어려움':d>50000?'쉬움':'적정')+' · 유사 '+near.length+'개';
 }
 function filterLab(a){
-  const m=val('sxMode'),kind=val('sxKind'),min=val('sxLo'),max=val('sxHi'),tags=val('sxTags').toLowerCase().split(',').map(norm).filter(Boolean);
+  const tags=val('sxTags').toLowerCase().split(',').map(norm).filter(Boolean);
   const bpm=val('sxBpm'),genre=val('sxGenre').toLowerCase(),feel=val('sxFeel');
   const ver=val('sxVer'),check=val('sxCheck'),cat=val('sxCat');const list=a.filter(c=>{
-    const b=band(c,m),n=note(c);if(cat&&source(c)?.category!==cat)return false;
+    const n=note(c);if(cat&&source(c)?.category!==cat)return false;
     const d=source(c);
     if(ver&&Number(c.version)!==+ver)return false;
     if(check==='match'&&!d?.cross||check==='conflict'&&!d?.conflict||check==='change'&&!d?.history||check==='wiki'&&!d?.wiki)return false;
-    if((min||max)&&(!b||min&&(b.raw?c.level:b.hi)<+min||max&&(b.raw?c.level:b.lo)>+max))return false;
-    if(kind==='easy'&&!(b&&b.pos!=null&&b.pos<=.25)||kind==='hard'&&!(b&&b.pos>=.75)||kind==='known'&&!b||kind==='none'&&(b||source(c)?.[m]==='?')||kind==='var'&&!traits(c).includes('개인차'))return false;
+
     if(feel&&String(n.feel||0)!==feel)return false;
     if(!genreMatch(genreOf(c),genre))return false;
     if(bpm){const nums=String(c.bpm).match(/[0-9.]+/g);if(!nums||Math.max(...nums.map(Number))>+bpm)return false}
     if(tags.length){const ts=[...traits(c),...guide(c)].join(' ').toLowerCase();if(!tags.every(t=>t.startsWith('-')?!ts.includes(t.slice(1)):ts.includes(t)))return false}
     return true;
   });
-  if(val('sdvxSort')==='tier')list.sort((a,b)=>sortValue(a,m)-sortValue(b,m)||a.level-b.level);
+  if(val('sdvxSort')==='lv-asc')list.sort((a,b)=>a.level-b.level);
   if(val('sdvxSort')==='recent')list.sort((a,b)=>String(b.removed||b.date||'').localeCompare(String(a.removed||a.date||'')));
   return list;
 }
 const modes={clear:'첫 클리어',s:'S 달성',p:'PUC',ds:'∇ 소수 레벨'};
-function badges(c){
-  const n=note(c),m=val('sxMode'),pred=predict(c);
-  return `<div class="sxBand">${c.removed?'삭제 '+esc(c.removed):c.orphan?'동명곡 · 연결 보류':modes[m]} · ${describe(c,m)}</div><div class="moduleMinor">${n.feel?'내 체감 '+feels[n.feel]:pred?'예상 '+pred:''} ${esc(n.genre||source(c)?.category||'')}</div>`;
-}
 function detail(c){
   const a=source(c),n=note(c);
   $('sxPersonal').value=n.personal??'';$('sxAlias').value=n.alias||'';$('sxMy').value=n.feel||0;$('sxMyGenre').value=n.genre||'';$('sxMyTags').value=n.tags||'';
@@ -1448,7 +1449,7 @@ function detail(c){
     <p>${esc(traits(c).join(' · '))}</p>
     ${a?.counts.length?'CHIP / HOLD / LASER　'+a.counts.join(' / '):''}
     <p><a href="${yt(c)}" target="_blank" rel="noopener">영상 검색 ↗</a>　${a?.link?`<a href="https://sdvx.in/sdvx/_/viewer/?id=${a.link}" target="_blank" rel="noopener">채보 보기 ↗</a>　`:''}<a href="${yt(c)}+handcam" target="_blank" rel="noopener">손배치 영상 검색 ↗</a></p>
-    <small>≈ 자체 환산 · 자료 시점과 기준은 수록곡 필터의 출처 참고</small>`;
+    <small>≈ 자체 환산 · 자료 시점과 기준은 서열표 → 자료 안내 참고</small>`;
 }
 function practice(){if(!$('sdvxViewPractice').classList.contains('active'))return;
   const lv=+val('sxLevel'),pool=filtered().filter(playable),weak=[...model].find(([,x])=>x.d< -50000)?.[0];
@@ -1477,51 +1478,24 @@ function analysis(){
   $('sdvxAnalysis').innerHTML=`<div class="panel notice"><b>패턴별 점수 차이</b><p>같은 레벨·첫 클리어 등급에서 다른 채보 평균과 비교해요. 미평가는 별도 그룹입니다. 그룹 5곡 이상, 패턴 3곡 이상만 표시합니다. 예상 체감은 대상 채보를 빼고 같은 그룹에서 공통 태그가 있는 3개 이상과 나머지 2개 이상의 평균을 비교합니다. ±5만 점을 기준으로 나눕니다.</p>
     ${[...model].map(([t,x])=>`<p>${esc(t)} · ${x.n}곡　<b style="color:var(--${x.d<0?'warn':'ok'})">${x.d>0?'+':''}${x.d.toLocaleString()}점</b></p>`).join('')||'비교할 같은 등급의 기록이 더 필요해요.'}</div>`;
 }
-function drawBoard(list){
-  const m=val('sxMode'),groups=new Map();
-  for(const c of list){
-    const b=band(c,m),label=describe(c,m);
-    const name=(b?.raw?(Math.floor(c.level)===17?c.level:Math.floor(c.level))+' · ':!b?'Lv.'+c.level+' · ':'')+label;
-    if(!groups.has(name))groups.set(name,{name,value:b&&!b.special?sortValue(c,m):c.level-100,rows:[]});
-    groups.get(name).rows.push(c);
+function tierProgress(groups){
+ const body=$('sxRows');body.replaceChildren();
+ for(const {label,items} of groups){
+  const row=body.insertRow();
+  for(const value of [label,items.length,items.filter(cleared).length,items.filter(c=>hasGoal(c,'s')).length,items.filter(c=>hasGoal(c,'uc')).length]){
+   row.insertCell().textContent=value;
   }
-  const box=$('sxGroups');box.replaceChildren();
-  for(const [i,g] of [...groups.values()].sort((a,b)=>b.value-a.value).entries()){
-    const d=document.createElement('details'),h=document.createElement('summary');
-    h.textContent=g.name+'　'+g.rows.length+'곡';d.append(h);box.append(d);
-    d.ontoggle=()=>{
-      if(!d.open||d.children.length>1)return;
-      const rows=g.rows.sort((a,b)=>a.title.localeCompare(b.title,'ja'));
-      let page=0;
-      function more(){
-        const part=rows.slice(page,page+60);page+=part.length;
-        for(const c of part){
-          const row=document.createElement('button');
-          row.innerHTML=`<small>${esc(c.diff)}</small><span>${esc(c.title)}<br><small>${esc(source(c)?.wiki||c.artist)}</small></span><small>${esc(rec(c)?.lamp||'—')}</small>`;
-          row.onclick=()=>openEdit(c.key);d.append(row);
-        }
-        if(page<rows.length){
-          const next=document.createElement('button');next.textContent='더 보기 · '+page+' / '+rows.length;
-          next.onclick=()=>{next.remove();more()};d.append(next);
-        }
-      }
-      more();
-    };
-    if(!i)d.open=true;
-  }
-  if(!list.length)box.textContent='현재 조건에 맞는 채보가 없습니다.';
+ }
+ if(!groups.length){const cell=body.insertRow().insertCell();cell.colSpan=5;cell.textContent='조건에 맞는 채보가 없습니다.'}
 }
-$('sxBoard').ontoggle=()=>{if($('sxBoard').open)drawBoard(filtered())};
-function progress(a){
-  const groups=new Map(),m=val('sxMode');
-  for(const c of a){
-    const b=band(c,m);if(!b)continue;
-    const k=(b.raw?(Math.floor(c.level)===17?c.level:Math.floor(c.level))+' · ':'')+describe(c,m);
-    if(!groups.has(k))groups.set(k,{lo:sortValue(c,m),k,n:0,cl:0,s:0,uc:0});
-    const g=groups.get(k);g.n++;if(cleared(c))g.cl++;if(rec(c)?.score>=9900000)g.s++;if(['UC','PUC'].includes(rec(c)?.lamp))g.uc++;
-  }
-  $('sxRows').innerHTML=[...groups.values()].sort((a,b)=>a.lo-b.lo).map(g=>`<tr><td>${g.k}</td><td>${g.n}</td><td>${g.cl}</td><td>${g.s}</td><td>${g.uc}</td></tr>`).join('')||'<tr><td colspan="5">환산 가능한 평가 없음</td></tr>';
-}
+for(const btn of document.querySelectorAll('[data-tier]'))btn.onclick=()=>{
+ const view=btn.dataset.tier;
+ for(const t of document.querySelectorAll('[data-tier]'))t.setAttribute('aria-pressed',String(t===btn));
+ $('tierWork').hidden=view==='about';
+ $('tierAbout').hidden=view!=='about';
+ $('tierProgress').hidden=view!=='progress';
+ $('tierList').hidden=view!=='list';
+};
 // V3 comparison view. Estimates and personal ratings never feed the VF calculation.
 const [referenceGenres,guideTags]=[{"01121": "SYMPHONIC HARDWALTZ", "01026": "TRANCE POP", "02296": "JAPANESE TRADITIONAL", "02294": "NRG SCHRANZ", "02286": "ANIMA SONG", "02276": "PROGRESSIVE GOSPEL", "02275": "ニューエイジ合掌コア", "02274": "PHARAO BEAM STEP", "02257": "REPLICANT CORE", "02248": "CHIPCORE", "02197": "BLOOD METAL", "02190": "HAPPY SAD CORE", "02189": "ベースボールヒロイン", "02188": "野球のことがよくわかる", "02187": "WITHOUT YOU TONIGHT-VI-", "02186": "ELECTRIC MANOUSH SWING", "02173": "SYMPHONIC SPEED SCHRANZ", "02167": "BIG BEAT", "02166": "VARIANT RAVE", "02165": "青春剛速球メタル", "02164": "SYMPHONOVATIVE ROCK", "02149": "ESSENTIALLY", "02106": "SPEED RAVE", "02094": "理系ポップ", "02055": "HAPPY HARDCORE", "02045": "TRANCE CORE", "03395": "HARD RENAISSANCE", "03367": "RISK + VACUUM", "03366": "FANTASY", "03365": "HARD ART CORE", "03364": "HAPPY で HARDCORE", "03363": "BLOOM CORE", "03362": "TRANCE", "03272": "ONLY ONE BALLAD", "03268": "Hi-TECHDANCE", "03228": "ARTCORE", "03195": "DANCE MUSIC", "03141": "MELODIC SPEED METAL", "03139": "BROKEN SAMBA BREAK", "03138": "ROMANTIC SCHOOL VARIATIONS", "03133": "UK HARDCORE", "03132": "HYBRID", "03116": "SENGOKU LEGENDS", "03109": "RAGTIME CHIPTUNE", "03099": "Hi-TECH PSYTRANCE", "03098": "エピックプログレ", "03095": "WORLD/ELECTRONICA", "03094": "DRUM'N'WALTZ", "03085": "J-CORE", "03075": "EPIC ORCHESTRA", "03073": "DUBSTEP", "03062": "HOLIC", "03057": "ASURA TEK CORE", "03055": "DEEP SPECTRUM", "04403": "CROSSOVER", "04399": "PROGRESSIVE", "04376": "MARVELOUS CHEER", "04368": "HARD RENAISSANCE", "04367": "GRAVIOL", "04366": "SPEED DANCE", "04364": "CREATOR", "04363": "ORBITALIC REVOLUTION", "04362": "LIGHT-VISUAL POP", "04361": "DRUM STEP", "04360": "スウィートロニカ", "04359": "LUCKY TECHNO", "04331": "THE WORLD EVOLVE", "04300": "BURNING RAVE", "04291": "HYBRID BUCHIAGE TRANCE", "04290": "CHRONO BREAKS", "04270": "HARD RENAISSANCE", "04260": "ANTHEM", "04255": "ANIMTRIBE POP", "04238": "CHIP ELECTRO", "04223": "DRUM'N'BASS", "04218": "Hi-歌謡コア", "04217": "GIRL'S EUROBEAT", "04204": "DIGITAL THRASH PUNK", "04147": "Hi-NRG RAVECORE", "04142": "PROGRESSIVE", "04072": "TRANCE", "04063": "ハイスピードラブ一首", "04059": "FUTURE CORE", "04057": "FUTURE BASS", "04004": "HAPPY CHOCO CORE", "05278": "HARDCORE", "05254": "TOKYO STYLE SPEEDCORE", "05252": "HARD RENAISSANCE", "05231": "YOU'RE WELCOME DANCE", "05222": "ESOTERIC SPEEDCORE", "05191": "ARCADE CORE", "05169": "KILLER PUNK", "05168": "PROGRESSIVE BAROQUE", "05167": "ORIENTAL MYTHOLOGY", "05166": "NU PRELUDE", "05141": "BEMANIZED ROCKCORE", "05139": "DANCE MUSIC", "05135": "ピタゴラス的不完全性破壊衝動音律(ハンマーによる)", "05093": "SPOOKY", "05065": "FUTURE CORE", "06642": "DANCE POP", "06616": "DIGITAL J-POP", "06611": "VOCALOID", "06608": "VOCALOID", "06605": "HAPPY HARDCORE", "06603": "FULL ON", "06587": "HAPPY GABBA", "06570": "SYNTHWAVE POP", "06527": "UK HARDCORE", "06514": "PROGRESSIVE ROCK", "06474": "COMPLEXTRO", "06457": "TOY CONTEMPORARY", "06452": "DANCE SPEED", "06440": "NIGHT J-POP", "06437": "ROCK", "06422": "FUTUREBASS", "06421": "STARRY BASS HOUSE", "06416": "ELECTRO SHERBET", "06406": "SHOWA RETRO", "06405": "UK HARDCORE", "06404": "想歌 梅", "06374": "PIANO ROCK", "06334": "OLDSTYLE GAMEMUSIC", "06331": "HAPPY", "06330": "DRUM & BASS", "06311": "HARD PSY TRANCE", "06310": "和風歌謡硬核音楽", "06298": "J-POP", "06295": "HAPPY", "06294": "JAZZY HOLIC", "06293": "J-DANCE POP", "06292": "FREEFORM HARDCORE", "06291": "HEALING POP", "06290": "Hi-TECH FULLON", "06275": "ANTHEM CORE", "06250": "ORIENTAL Hi-TECH FULL ON", "06218": "EMOCTRO", "06216": "RIDDIM TECHCORE", "06185": "BUCHIAGE TRANCE", "06183": "CANDY HANDZ UP", "06182": "VOLTENIZED CORE", "06167": "HARDCORE", "06165": "EURO BEAT", "06124": "BREAK CORE", "06123": "歌謡エレジヰ", "06121": "DISSOCIATIVE IDENTITY DISORDER", "06104": "電波", "06093": "CHIPTUNE FUSION", "06088": "EURO BEAT", "06059": "HARD NRG", "06058": "CHIP RAVE", "06044": "TAIHEN HARD DANCE", "06034": "ALCHEMY POP", "07118": "J-POP", "07108": "J-POP", "07080": "ガールズティーパーティー", "07041": "オトギタンテイ", "07033": "COLOUR BASS", "07030": "BUBBLEGUM DANCE"}, {"02029EXH": ["출장", "직각", "연속 직각", "엇박"], "04227EXH": ["직각"], "04183EXH": ["변속"], "04396EXH": ["원핸드", "체력"], "04392EXH": ["원핸드", "난타", "동시치기"], "05025EXH": ["동시치기", "후살"], "05143EXH": ["원핸드", "동시치기"], "05039EXH": ["원핸드"], "05166EXH": ["원핸드"], "05138EXH": ["원핸드"], "06514ADV": ["트릴", "세로 연타", "박자난"], "06226ADV": ["변속"], "01009EXH": ["원핸드", "계단", "트릴", "동시치기"], "01065EXH": ["난타"], "01102EXH": ["난타"], "02020EXH": ["원핸드", "직각", "트릴", "동시치기", "후살"], "05258EXH": ["직각"], "05013EXH": ["세로 연타"], "05281ADV": ["직각", "연속 직각", "박자난"], "06594ADV": ["직각", "연속 직각", "박자난"], "02301EXH": ["직각", "양노브", "곡선", "FX 칩", "체력"], "03163EXH": ["양노브"], "05093EXH": ["교차", "직각"], "03146ADV": ["원핸드", "직각", "연속 직각", "난타", "박자난"], "04262ADV": ["원핸드", "직각", "연속 직각", "세로 연타"], "04135ADV": ["직각", "연속 직각", "난타"], "04137ADV": ["직각", "계단", "난타", "박자난"], "04368ADV": ["직각", "세로 연타", "체력", "복합"], "04312ADV": ["동시치기"], "04237ADV": ["직각"], "04134ADV": ["직각"], "01072EXH": ["동시치기", "후살"], "01077EXH": ["원핸드", "계단", "동시치기"], "01078EXH": ["원핸드"], "02079EXH": ["원핸드", "출장"], "03130EXH": ["원핸드", "직각", "연속 직각", "트릴"], "03012EXH": ["트릴", "FX 칩", "복합"], "04185EXH": ["동시치기", "체력"], "04189EXH": ["직각", "복합"], "04355EXH": ["직각", "계단", "복합"], "04190EXH": ["직각"], "04264EXH": ["계단", "세로 연타", "체력", "변속"], "04218EXH": ["직각", "연속 직각", "FX 칩", "복합"], "04028EXH": ["원핸드", "계단", "트릴", "후살"], "04088EXH": ["후살"], "04104EXH": ["원핸드", "세로 연타", "체력"], "04043EXH": ["폭타"], "05020EXH": ["계단", "후살"], "04323ADV": ["직각", "계단", "동시치기"], "04403ADV": ["직각", "곡선", "복합"], "05119ADV": ["직각"], "04402ADV": ["직각", "후살", "박자난", "복합"], "04213EXH": ["원핸드", "트릴", "후살"], "04003EXH": ["원핸드", "난타", "체력", "복합"], "04089EXH": ["세로 연타", "변속"], "04119EXH": ["출장", "직각"], "04096EXH": ["직각", "곡선", "복합"], "04292EXH": ["원핸드", "직각", "곡선", "트릴", "난타"], "04037EXH": ["원핸드", "직각", "체력"], "05036EXH": ["직각"], "03318EXH": ["직각", "난타", "FX 롱"], "04226EXH": ["직각", "박자난"], "04179EXH": ["변속"], "04399EXH": ["직각"], "06138EXH": ["직각", "곡선", "엇박"], "01069EXH": ["직각", "계단", "난타", "FX 롱", "후살", "복합"], "03129EXH": ["계단"], "04013MXM": ["원핸드", "직각"], "02047EXH": ["양노브", "왕복"], "03388EXH": ["직각"], "04338EXH": ["직각", "곡선"], "05267EXH": ["직각"], "06022EXH": ["원핸드", "곡선"], "04401ADV": ["FX 롱", "변속", "박자난"], "04052ADV": ["직각"], "04238ADV": ["양노브", "롱 복합"], "04325ADV": ["원핸드", "출장", "계단", "동시치기", "FX 롱", "폭타", "박자난"], "05153ADV": ["변속", "정지"], "01010EXH": ["원핸드", "박자난"], "02017EXH": ["후살", "초견주의", "변속"], "01106EXH": ["출장", "동시치기", "복합"], "01126EXH": ["계단", "난타"], "01129EXH": ["직각", "연속 직각", "양노브", "초견주의"], "02177EXH": ["변속", "박자난"], "02101EXH": ["원핸드", "FX 롱"], "02118EXH": ["원핸드", "양노브", "계단", "트릴", "FX 칩"], "04268EXH": ["원핸드", "출장", "계단", "FX 롱"], "04084EXH": ["왕복"], "04344EXH": ["양노브", "곡선"], "05075EXH": ["원핸드", "변속"], "04030MXM": ["직각", "연속 직각", "트릴"], "04031MXM": ["계단", "동시치기", "FX 칩"], "04068ADV": ["직각", "연속 직각", "후살"], "05186ADV": ["원핸드", "트릴"], "05283ADV": ["직각", "세로 연타"], "05117ADV": ["원핸드"], "06595ADV": ["롱 복합", "FX 칩"], "04343EXH": ["직각", "연속 직각", "계단"], "04039EXH": ["직각", "트릴", "세로 연타", "동시치기", "박자난"], "04041EXH": ["계단", "난타"], "05066EXH": ["계단", "박자난"], "05052EXH": ["직각"], "05035EXH": ["FX 칩"], "05235EXH": ["원핸드", "직각"], "04091MXM": ["후살"], "04093MXM": ["FX 칩", "시야 방해"], "01030EXH": ["원핸드", "트릴", "난타", "폭타"], "02098EXH": ["계단", "트릴"], "02056EXH": ["계단", "겹계단", "난타"], "04156MXM": ["곡선", "트릴", "박자난"], "01070INF": ["원핸드", "출장", "교차", "직각", "양노브", "곡선", "FX 칩", "FX 롱", "초견주의"], "03351EXH": ["직각", "양노브"], "03045EXH": ["원핸드", "출장", "후살"], "01024INF": ["원핸드", "직각"], "04073MXM": ["직각"], "04102MXM": ["원핸드", "교차", "초견주의"], "04274MXM": ["원핸드", "FX 롱"], "04297EXH": ["직각", "연속 직각", "양노브", "난타", "변속"], "05088MXM": ["직각", "양노브"], "01038EXH": ["원핸드", "FX 롱", "복합"], "01045EXH": ["계단", "트릴", "회전"], "02157EXH": ["원핸드", "출장"], "02229EXH": ["초견주의"], "02127EXH": ["원핸드", "직각", "FX 칩", "후살"], "03353EXH": ["원핸드", "난타", "FX 칩"], "03118EXH": ["원핸드", "트릴", "후살"], "03133EXH": ["원핸드", "양노브", "곡선", "후살", "회전"], "04161EXH": ["원핸드", "직각", "연속 직각", "트릴", "세로 연타", "정지", "박자난"], "04186EXH": ["원핸드", "직각", "계단", "복합"], "04139EXH": ["출장", "계단", "복합"], "04054EXH": ["복합"], "04129EXH": ["원핸드", "직각", "계단", "트릴", "난타", "변속", "정지"], "04320EXH": ["세로 연타"], "05254EXH": ["직각", "회전"], "04021MXM": ["원핸드", "트릴", "세로 연타"], "04307MXM": ["출장", "직각"], "04212MXM": ["곡선"], "04025MXM": ["원핸드", "출장"], "05056VVD": ["출장", "트릴", "세로 연타", "난타", "후살"], "02122EXH": ["출장", "직각", "동시치기"], "04357EXH": ["계단"], "05062EXH": ["원핸드", "직각", "계단", "FX 롱", "초견주의"], "04251GRV": ["원핸드", "출장"], "05081VVD": ["원핸드", "출장", "직각", "롱 복합"], "04290EXH": ["롱 복합", "FX 롱", "복합"], "05033MXM": ["출장"], "06406MXM": ["원핸드"], "04295MXM": ["계단"], "06445MXM": ["원핸드"], "02228EXH": ["계단", "FX 롱"], "06273MXM": ["원핸드", "출장"], "03378EXH": ["직각"], "04280MXM": ["원핸드"], "04257MXM": ["출장", "세로 연타", "후살"], "06398MXM": ["복합"], "04174MXM": ["직각", "계단", "세로 연타"], "06209MXM": ["원핸드", "계단", "세로 연타"], "02252EXH": ["직각", "연속 직각", "트릴"], "04294MXM": ["출장", "직각", "세로 연타"], "03030GRV": ["출장", "세로 연타"], "03072EXH": ["트릴"], "04055EXH": ["계단"], "06058MXM": ["원핸드", "직각"], "06008MXM": ["복합"], "06221MXM": ["출장", "박자난", "복합"], "06041MXM": ["곡선", "복합"], "03116EXH": ["직각", "연속 직각"], "03304EXH": ["계단", "롱 복합", "FX 롱"], "03084EXH": ["원핸드", "직각", "세로 연타", "복합"], "04331MXM": ["복합"], "05181MXM": ["출장"], "03398VVD": ["출장", "직각", "동시치기"], "04005MXM": ["원핸드", "세로 연타", "롱 복합"], "01114EXH": ["계단", "세로 연타"], "03357EXH": ["트릴", "세로 연타"], "04275MXM": ["원핸드"], "01122EXH": ["트릴", "세로 연타", "동시치기", "FX 롱"], "06080VVD": ["원핸드", "출장", "변속"], "05084MXM": ["복합"], "06608MXM": ["원핸드"], "06166EXH": ["직각"], "06226EXH": ["변속"], "01069GRV": ["트릴", "롱 복합"], "05052MXM": ["원핸드"], "06474MXM": ["직각", "연속 직각"], "06277EXH": ["계단"], "04064EXH": ["계단", "트릴", "박자난"], "04043MXM": ["출장", "박자난"], "04099MXM": ["세로 연타"], "04004MXM": ["FX 칩"], "02112EXH": ["원핸드", "계단", "난타"], "02221EXH": ["원핸드", "출장", "세로 연타"], "02167EXH": ["직각", "연속 직각", "계단", "트릴"], "03058EXH": ["원핸드", "출장", "트릴", "동시치기", "복합"], "04194MXM": ["복합"], "05287MXM": ["원핸드", "출장"], "04332MXM": ["원핸드", "직각", "연속 직각", "박자난"], "04293MXM": ["난타"], "06192MXM": ["원핸드"], "06342MXM": ["계단", "세로 연타"], "06032MXM": ["원핸드"], "06572MXM": ["출장"], "06388MXM": ["원핸드", "양노브"], "02109XCD": ["출장", "초견주의", "암기"], "03134GRV": ["출장"], "06108MXM": ["원핸드", "출장", "직각", "초견주의", "회전"], "04306MXM": ["동시치기", "회전"], "05135MXM": ["출장", "계단", "세로 연타"], "06450MXM": ["직각", "연속 직각"], "05160GRV": ["출장", "초견주의"], "02081EXH": ["변속", "박자난"], "03051EXH": ["계단"], "01058GRV": ["원핸드", "트릴"], "04365MXM": ["동시치기"], "06216MXM": ["출장", "계단", "트릴", "동시치기"], "06554MXM": ["직각", "연속 직각"], "06049MXM": ["출장", "계단", "세로 연타"], "04107MXM": ["원핸드"], "06019MXM": ["원핸드", "출장", "트릴", "초견주의"], "06429MXM": ["출장", "복합"], "06310MXM": ["세로 연타", "난타", "복합"], "05271MXM": ["트릴"], "03166EXH": ["세로 연타"], "06434MXM": ["원핸드", "출장"], "01071EXH": ["원핸드", "트릴", "세로 연타", "후살"], "06454MXM": ["세로 연타"], "05132GRV": ["출장", "트릴"], "04150MXM": ["출장", "트릴", "FX 롱"], "02055XCD": ["동시치기", "후살"], "06230MXM": ["동시치기"], "02277EXH": ["트릴", "세로 연타"], "05203MXM": ["세로 연타"], "03401EXH": ["원핸드", "출장", "세로 연타"], "02173EXH": ["출장", "양노브"], "06245MXM": ["출장"], "06136MXM": ["원핸드", "출장", "세로 연타"], "04119MXM": ["교차", "직각", "연속 직각", "양노브"], "06447MXM": ["복합"], "05263MXM": ["원핸드", "트릴"], "06128MXM": ["출장"], "03167EXH": ["양노브"], "06403MXM": ["양노브"], "02169EXH": ["원핸드", "트릴"], "06229MXM": ["출장", "세로 연타"], "03390EXH": ["변속"], "06232MXM": ["출장", "동시치기"], "06432MXM": ["원핸드", "출장", "트릴"], "03074GRV": ["난타"], "03394EXH": ["트릴", "세로 연타"], "06022MXM": ["출장", "양노브"], "03139EXH": ["원핸드", "출장", "직각", "양노브", "폭타"], "06155MXM": ["출장", "직각"], "06538MXM": ["원핸드", "직각", "계단", "겹계단"], "01122INF": ["원핸드", "계단", "세로 연타", "FX 롱", "변속"], "05212VVD": ["출장", "트릴", "세로 연타"], "03077EXH": ["원핸드", "출장", "변속"], "04277MXM": ["원핸드", "양노브", "트릴", "세로 연타", "동시치기", "FX 칩"], "02017VVD": ["원핸드", "출장", "FX 롱", "변속", "암기"], "04367MXM": ["출장", "직각", "트릴", "변속"], "03179EXH": ["트릴", "FX 칩", "폭타", "박자난"], "02203XCD": ["원핸드", "트릴", "박자난"], "04325EXH": ["계단", "박자난"], "04186MXM": ["세로 연타", "롱 복합", "체력"], "04127MXM": ["변속"], "03404EXH": ["계단"], "04278MXM": ["트릴", "체력"], "05191MXM": ["직각"], "05075MXM": ["원핸드", "출장", "세로 연타", "FX 롱", "암기"], "03065EXH": ["원핸드", "계단", "난타"], "05153EXH": ["트릴", "변속", "박자난"], "06637MXM": ["원핸드", "출장", "후살"], "06329EXH": ["계단", "트릴"], "03360GRV": ["원핸드", "양노브"], "03045XCD": ["후살", "복합"], "01114GRV": ["원핸드", "세로 연타", "난타", "FX 칩"], "06011MXM": ["원핸드", "세로 연타"], "02076VVD": ["원핸드", "롱 복합", "폭타"], "01071INF": ["원핸드", "계단", "FX 칩"], "03062XCD": ["초견주의"], "03151GRV": ["트릴"], "06591MXM": ["원핸드", "트릴", "롱 복합", "체력"], "06102MXM": ["트릴", "세로 연타"], "06619MXM": ["원핸드", "계단", "트릴", "롱 복합"], "06593MXM": ["세로 연타", "변속", "박자난"], "06166MXM": ["계단", "난타", "동시치기", "변속"], "06626MXM": ["원핸드", "트릴", "동시치기", "롱 복합"], "06459MXM": ["계단", "폭타"], "06226MXM": ["세로 연타", "변속"], "06546MXM": ["계단", "트릴", "세로 연타", "후살"], "04052MXM": ["트릴"], "04401MXM": ["출장", "세로 연타", "폭타", "변속", "회전", "박자난"], "05117MXM": ["원핸드", "교차", "노브 교대", "직각", "트릴", "폭타", "회전"], "05283MXM": ["출장", "세로 연타", "변속"], "04325MXM": ["직각", "계단", "트릴", "동시치기", "폭타", "후살", "박자난", "복합"], "03242GRV": ["계단", "트릴", "FX 칩", "FX 롱"], "04051MXM": ["계단", "트릴", "롱 복합", "체력"], "04400MXM": ["원핸드", "직각", "연속 직각", "트릴", "세로 연타", "폭타"], "04140MXM": ["원핸드", "계단"], "04238MXM": ["원핸드", "계단", "트릴", "동시치기", "폭타"], "05153MXM": ["변속", "정지"], "06381MXM": ["원핸드", "직각", "계단", "롱 복합"], "03079XCD": ["후살"], "06255MXM": ["원핸드", "계단", "동시치기", "롱 복합", "FX 칩", "체력", "복합"], "06526MXM": ["원핸드", "직각", "FX 칩", "변속"], "06414MXM": ["직각", "계단", "트릴", "롱 복합"], "05240MXM": ["원핸드", "계단", "세로 연타", "난타", "체력"], "06272MXM": ["원핸드", "직각", "계단", "세로 연타", "FX 칩", "시야 방해"], "04141MXM": ["원핸드", "계단", "트릴", "세로 연타", "동시치기", "롱 복합", "FX 칩", "폭타", "체력", "후살"], "06585MXM": ["계단", "폭타"], "06595MXM": ["원핸드", "트릴", "세로 연타", "동시치기", "폭타", "후살"], "06458MXM": ["트릴", "세로 연타", "난타", "롱 복합", "후살", "복합"], "06471MXM": ["왕복", "트릴", "체력"]}];
 const genreOf=c=>note(c).genre||referenceGenres[c.sid]||c.genre||'';
@@ -1698,19 +1672,19 @@ function bridgeMatch(c){
  return c.level===15?['A','B'].includes(source(c).clear):c.level===16&&['F↓','EF'].includes(source(c).clear);
 }
 function bridgeLabel(c,order){
- const g=source(c).clear,b=band(c,'clear'),personal=note(c).personal;
+ const m=val('sxMode'),b=band(c,m),personal=note(c).personal;
  if(order==='my')return personalNumber(personal)?[personal,'내 상수 '+personal.toFixed(1)]:[-1,'내 상수 미입력'];
  if(order!=='grade')return [0,'전체 채보'];
- if(b)return [Math.floor(c.level)*100+b.lo,'Lv.'+Math.floor(c.level)+'　'+describe(c,'clear')];
- const e=estimate16(c);
+ if(b)return [Math.floor(c.level)*100+sortValue(c,m),'Lv.'+(b.raw&&Math.floor(c.level)===17?c.level:Math.floor(c.level))+'　'+describe(c,m)];
+ const e=m==='clear'&&estimate16(c);
  if(e)return [1606+['하위','중위','상위'].indexOf(e),'Lv.16　추정 '+e];
- return [Math.floor(c.level)*100+c.level/100,'Lv.'+Math.floor(c.level)+'　미평가'];
+ return [Math.floor(c.level)*100+c.level/100,'Lv.'+Math.floor(c.level)+(source(c)?.[m]==='?'?'　개인차':'　미평가')];
 }
 function bridgeCard(c,goal){
  const a=source(c),n=note(c),r=rec(c),total=quantity(c,3),ok=hasGoal(c,goal),e=estimate16(c);
  const btn=document.createElement('button');btn.className='bRow'+(ok?' done':'');btn.onclick=()=>openEdit(c.key);
  const tags=[a.category,genreOf(c),a.wiki,personalNumber(n.personal)?'내 상수 '+n.personal.toFixed(1):'',n.feel?feels[n.feel]:''].filter(Boolean);
- btn.innerHTML=`<div class="bLabel"><span>${c.diff} ${c.level} · ${a.clear|| (e?'추정 '+e:'미평가')}</span><span>${ok?'✓ ':''}${esc(r?.lamp||'')}</span></div>
+ btn.innerHTML=`<div class="bLabel"><span>${c.diff} ${c.level} · ${val('sxMode')==='clear'&&e?'추정 '+e:describe(c,val('sxMode'))}</span><span>${ok?'✓ ':''}${esc(r?.lamp||'')}</span></div>
  <strong>${esc(c.title)}</strong><small>${esc(c.artist)} · BPM ${esc(c.bpm)}</small>
  <small>${esc(tags.join(' · '))}</small>
  ${total?`<div class="bMeter">${a.counts.map(x=>`<i style="width:${100*x/total}%"></i>`).join('')}</div><small>${a.counts.join(' / ')}　총 ${total.toLocaleString()}</small>`:'<small>체인 자료 없음</small>'}
@@ -1720,12 +1694,21 @@ function bridgeCard(c,goal){
 function drawBridge(){
  if(!$('sdvxViewBridge').classList.contains('active'))return;
  const [lv,sort,src,goal,status,q,category,genre]=bridgeInputs.map(val);
+ document.querySelector('[data-bridge=step]').hidden=lv!=='pair'||val('sxMode')!=='clear';
+ const m=val('sxMode'),kind=val('sxKind'),min=val('sxLo'),max=val('sxHi');
+ const guess=$('bSource').querySelector('[value=guess]');
+ guess.disabled=guess.hidden=m!=='clear'||!['','16','pair'].includes(lv);
+ if(guess.disabled&&src==='guess'){$('bSource').value='';return drawBridge()}
+ $('bMore').querySelector('summary').textContent='필터 · 정렬'+(bridgeStep||src||kind||min||max||status||category||genre||sort!=='grade'?' • 적용 중':'');
  const words=q.split(/\s+/).map(compact).filter(Boolean),metric=['chip','hold','laser','total'].indexOf(sort);
  const rows=bridgePool.filter(c=>{
    if((lv==="pair"?![15,16].includes(c.level):lv&&Math.floor(c.level)!==+lv)||bridgeStep&&!bridgeMatch(c))return false;
    const a=source(c),n=note(c);
    if(category&&a.category!==category||!genreMatch(genreOf(c),genre))return false;
-   if(src==='rated'&&!a.clear||src==='guess'&&!estimate16(c)||src==='missing'&&a.clear||src==='wiki'&&!a.wiki||src==='self'&&!personalNumber(n.personal))return false;
+   const b=band(c,m);
+    if((min||max)&&(!b||min&&(b.raw?c.level:b.hi)<+min||max&&(b.raw?c.level:b.lo)>+max))return false;
+    if(kind==='easy'&&!(b&&b.pos!=null&&b.pos<=.25)||kind==='hard'&&!(b&&b.pos>=.75)||kind==='known'&&!b||kind==='none'&&(b||source(c)?.[m]==='?')||kind==='var'&&!traits(c).includes('개인차'))return false;
+   if(src==='rated'&&!b||src==='guess'&&!estimate16(c)||src==='missing'&&b||src==='wiki'&&!a.wiki||src==='self'&&!personalNumber(n.personal))return false;
    if(status==='goal'&&!n.goal||status==='unplayed'&&rec(c)?.score||status==='todo'&&hasGoal(c,goal)||status==='done'&&!hasGoal(c,goal))return false;
    return matchesQuery(c,words);
  });
@@ -1737,12 +1720,22 @@ function drawBridge(){
    groups.get(label).items.push(c);
  }
  const list=[...groups.values()].sort((a,b)=>b.value-a.value);
+ if(sort==='grade')tierProgress(list);
+ else{
+  const grades=new Map();
+  for(const c of rows){
+   const [value,label]=bridgeLabel(c,'grade');
+   if(!grades.has(label))grades.set(label,{label,value,items:[]});
+   grades.get(label).items.push(c);
+  }
+  tierProgress([...grades.values()].sort((a,b)=>b.value-a.value));
+ }
  const goalName=$('bGoal').selectedOptions[0].text;
- const caption=(bridgeStep?'경계 비교 · ':'')+goalName+' 달성 '+done(rows)+' / '+rows.length+'개　·　추정 '+rows.filter(c=>estimate16(c)).length+'개';
+ const caption=(bridgeStep?'경계 비교 · ':'')+goalName+' 달성 '+done(rows)+' / '+rows.length+'개'+(m==='clear'?'　·　추정 '+rows.filter(c=>estimate16(c)).length+'개':'');
  $('bInfo').textContent=caption;
  bridgeReport={caption,goalName,groups:list.map(g=>({label:g.label,n:done(g.items),count:g.items.length}))};
  const box=$('bGroups');box.replaceChildren();
- if(!rows.length){box.textContent='일치하는 채보가 없습니다. 전곡 버튼으로 조건을 초기화할 수 있어요.';return}
+ if(!rows.length){box.textContent='일치하는 채보가 없습니다. 검색창 옆 초기화를 눌러 보세요.';return}
  for(const [i,g] of list.entries()){
    const d=document.createElement('details'),head=document.createElement('summary'),grid=document.createElement('div');
    if(g.label.includes('추정'))d.className='estimate';
@@ -1765,11 +1758,19 @@ function drawBridge(){
    if(i===0||bridgeStep)d.open=true;
  }
 }
-for(const id of bridgeInputs)$(id).oninput=()=>{if(id==='bLv')bridgeStep=false;document.querySelectorAll('[data-bridge]').forEach(b=>b.setAttribute('aria-pressed','false'));drawBridge()};
+bridgeInputs.push('sxMode','sxKind','sxLo','sxHi');
+for(const id of bridgeInputs)$(id).oninput=()=>{if(id==='bLv'||id==='sxMode')bridgeStep=false;
+ if(id==='sxMode'){
+  if(val('bSource')==='guess')$('bSource').value='';
+  $('bGoal').value=({p:'puc',s:'s'})[val(id)]||'clear';
+  $('bSort').value='grade';
+ }
+ document.querySelectorAll('[data-bridge]').forEach(b=>b.setAttribute('aria-pressed','false'));drawBridge()};
 document.querySelectorAll('[data-bridge]').forEach(btn=>btn.onclick=()=>{
  const p=btn.dataset.bridge;
- for(const id of bridgeInputs){if(id==='bLv'&&p!=='all')continue;const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''}
+ for(const id of bridgeInputs){if((id==='bLv'||id==='sxMode')&&p!=='all'&&p!=='step')continue;const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''}
  bridgeStep=p==='step';if(bridgeStep)$('bLv').value='pair';
+ if(p!=='step'&&p!=='all')$('bGoal').value=({p:'puc',s:'s'})[val('sxMode')]||'clear';
  if(p==='new')$('bSource').value='missing';
  if(p==='personal'){$('bSort').value='my';$('bSource').value='self'}
  document.querySelectorAll('[data-bridge]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
@@ -1783,7 +1784,7 @@ $('bImage').onclick=()=>{
  ctx.fillStyle='#10182b';ctx.fillRect(0,0,w,h);
  function line(text,x,y,size,color){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(text,x,y,w-x-44)}
  line('RHYTHM ARCHIVE    /    SOUND VOLTEX',50,56,22,'#7be2ff');
- line('SOUND VOLTEX    서열표',50,120,48,'#ffffff');
+ line('SOUND VOLTEX    '+modes[val('sxMode')]+' 서열표',50,120,48,'#ffffff');
  line(r.caption,50,172,27,'#b2cbe4');
  line('선택한 조건 기준　·　달성 / 채보 수',50,222,21,'#b2cbe4');
  for(const [i,g] of r.groups.entries()){
@@ -1798,21 +1799,19 @@ $('bImage').onclick=()=>{
 };
 
 
-const controls=['sxScope','sxCheck','sxVer','sdvxSearch','sdvxDiff','sdvxStatus','sdvxMinLv','sdvxMaxLv','sdvxSort','sxMode','sxCat','sxKind','sxLo','sxHi','sxTags','sxFeel','sxBpm','sxGenre'];
+const controls=['sxScope','sxCheck','sxVer','sdvxSearch','sdvxDiff','sdvxStatus','sdvxMinLv','sdvxMaxLv','sdvxSort','sxCat','sxTags','sxFeel','sxBpm','sxGenre'];
 for(const id of controls)$(id).addEventListener('input',()=>{cards();practice()});
 $('sxLevel').onchange=practice;
-document.querySelectorAll('#sdvxApp [data-preset]').forEach(b=>b.onclick=()=>{
-  const p=b.dataset.preset,l=['hard','fifteen'].includes(p)?15:16;
-  for(const id of controls)$(id).value='';
-  $('sdvxMinLv').value=['all','deleted','new','orphan'].includes(p)?1:l;$('sdvxMaxLv').value=['all','deleted','new','orphan'].includes(p)?20:l;
-  $('sdvxSort').value=p==='all'?'lv-desc':['new','deleted'].includes(p)?'recent':'tier';$('sdvxDiff').value='all';
-  $('sdvxStatus').value=p==='entry'?'unclear':p==='s'?'underS':'all';
-  $('sxMode').value=p==='s'?'s':'clear';
-  $('sxKind').value=p==='entry'?'easy':p==='hard'?'hard':p==='s'?'known':'';
-  $('sxScope').value=['deleted','orphan'].includes(p)?p:'';
-  if(p==='new')$('sxVer').value='7';
-  $('sxBoard').open=p==='fifteen';if(!['all','deleted','new','orphan'].includes(p))$('sxLevel').value=l;$('sxMore').open=false;cards();practice();
-});
+function resetCatalog(scope=''){
+ for(const id of controls){
+  const el=$(id);
+  el.value=el.tagName==='SELECT'?[...el.options].find(o=>o.defaultSelected)?.value??el.options[0].value:el.defaultValue;
+ }
+ $('sxScope').value=scope;
+ $('sxMore').open=$('advanced').open=false;cards();practice();
+}
+document.querySelector('#sdvxApp [data-preset=all]').onclick=()=>resetCatalog();
+$('sxPending').onclick=()=>resetCatalog('orphan');
 function simulate(){
   const c=charts.find(x=>x.key===editing);if(!c)return;
   if(!playable(c)){$('sxResult').textContent='현재 VF 계산에서 제외된 기록입니다.';return}const sc=+val('sxScore'),lamp=val('sxLamp');
@@ -1841,7 +1840,7 @@ if(c.orphan&&val('sxAssign')){
   records.delete(c.key);notes.delete(c.key);c=dest;lv=c.level;
 }
 if(score)records.set(c.key,{...(rec(c)||{}),title:c.title,diff:c.diff,sid:c.sid||'',level:lv,score:Math.min(10000000,Math.round(score)),lamp:lamp||'COMP',artist:c.artist,bpm:c.bpm});else records.delete(c.key);notes.set(c.key,{personal,radar,goal:$('sdvxEditGoal').value==='1',memo:$('sdvxEditMemo').value.trim(),feel:+val('sxMy'),alias:val('sxAlias'),genre:val('sxMyGenre'),tags:val('sxMyTags')});save();$('sdvxEditDialog').close();render()};$('sdvxDeleteOne').onclick=()=>{records.delete(editing);notes.delete(editing);save();$('sdvxEditDialog').close();render()};
-document.querySelectorAll('[data-sview]').forEach(b=>b.onclick=()=>{const type=b.dataset.sview,show=['rating','analysis','summary'].includes(type);$('subRecords').hidden=!show;document.querySelectorAll('[data-sview]').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(show)document.querySelector('[data-sview=summary]').classList.add('active');document.querySelectorAll('#sdvxApp .moduleView').forEach(x=>x.classList.remove('active'));$('sdvxView'+b.dataset.sview[0].toUpperCase()+b.dataset.sview.slice(1)).classList.add('active');render()});window.rhythmHubRefreshExtras=()=>{refreshHub();try{window.__taikoRefreshHub?.()}catch{}};
+document.querySelectorAll('[data-sview]').forEach(b=>b.onclick=()=>{const type=b.dataset.sview,show=['rating','analysis','summary'].includes(type);$('subRecords').hidden=!show;document.querySelectorAll('[data-sview]').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(type!=='bridge')$('bMore').open=false;if(type!=='table')$('sxMore').open=$('advanced').open=false;if(show)document.querySelector('[data-sview=summary]').classList.add('active');document.querySelectorAll('#sdvxApp .moduleView').forEach(x=>x.classList.remove('active'));$('sdvxView'+b.dataset.sview[0].toUpperCase()+b.dataset.sview.slice(1)).classList.add('active');render()});window.rhythmHubRefreshExtras=()=>{refreshHub();try{window.__taikoRefreshHub?.()}catch{}};
 })();
 </script>
 <script>
