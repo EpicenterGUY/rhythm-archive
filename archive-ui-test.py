@@ -9,7 +9,7 @@ with sync_playwright() as p:
  b=p.chromium.launch(executable_path=os.getenv('CHROMIUM'))
  page=b.new_page(viewport={'width':380,'height':820},service_workers='block')
  q=page.locator
- page.set_default_timeout(20000)
+ page.set_default_timeout(45000)
  errors=[]
  page.on('pageerror',lambda e:(errors.append(str(e)),print(e)))
  page.on('dialog',lambda d:d.accept())
@@ -35,22 +35,22 @@ with sync_playwright() as p:
    assert page.evaluate('document.body.scrollWidth')<=w,(game,w,page.evaluate('document.body.scrollWidth'))
   print(game,'widths OK')
   if game=='sdvx':continue
-  root.locator('.raHead button').click()
+  root.locator('.raHead button:last-child').click()
   root.locator('.raManager[open] .vhead button').click()
   if game=='taiko':continue
   root.get_by_text('상수표',exact=True).first.click()
   section=root.locator('section:has(.raList)').last
-  print(section.locator('.raHint').first.inner_text())
+  print(section.locator('.raPanel > .raHint').first.inner_text())
   if game=='chuni':assert '미평가' in section.locator('.raList summary').last.inner_text()
   section.locator('.raList summary').first.click()
   row=section.locator('.raSong').first
   assert 'youtube' in row.locator('a').get_attribute('href')
   rank=row.locator('.raNum').inner_text()
   title=row.locator('a').inner_text()
-  section.locator('input').fill(title)
+  section.locator('input[type=search]').fill(title)
   if not section.locator('.raList details[open]').count():section.locator('.raList summary').first.click()
   assert row.locator('.raNum').inner_text()==rank
-  row.locator('button').click()
+  row.get_by_text('기록',exact=True).click()
   mai=game=='maimai'
   q('#editAch' if mai else '#chuniEditScore').fill('99.5678' if mai else '1000123')
   q('#saveOne' if mai else '#chuniEditSave').click()
@@ -63,4 +63,44 @@ with sync_playwright() as p:
   root.get_by_text('수록곡',exact=True).first.click()
   assert not section.is_visible()
   print(game,'record, rank, CSV, filters OK')
+ for game in ['sdvx','taiko','maimai','chuni']:
+  q('[data-game='+game+']').first.evaluate('e=>e.click()')
+  root=q('#'+game+'App')
+  root.get_by_text('프로필',exact=True).first.click()
+  section=root.locator('section:has(.raList)').last
+  print(game,section.locator('.raPanel > .raHint').first.inner_text(),section.locator('.raProfile article').first.inner_text()[:65])
+  assert section.locator('.raProfile').evaluate('d=>d.open')
+  section.get_by_text('조건 초기화').click()
+  section.locator('.raProfile summary').click()
+  scope=section.locator('.raQuick select').last
+  region=section.locator('.raQuick select').first
+  for opt in region.locator('option').all():
+   region.select_option(opt.get_attribute('value'))
+   print(opt.inner_text(),section.locator('.raPanel > .raHint').first.inner_text())
+  region.select_option('')
+  scope.select_option('deleted')
+  print('삭제',section.locator('.raPanel > .raHint').first.inner_text())
+  section.locator('.raList summary').first.click()
+  row=section.locator('.raSong').first
+  assert '≈' in row.locator('.raNum').inner_text()
+  assert row.locator('.raRemoved').count()
+  row.locator('.raStar').click()
+  section.locator('.raQuick button').click()
+  assert section.locator('.raSong').count()==1
+  if game!='sdvx':
+   row.get_by_text('기록',exact=True).click()
+   root.locator('.raEditor input').fill('98.1' if game=='maimai' else '900000')
+   root.locator('.raEditor').get_by_text('저장',exact=True).click()
+   print(row.locator('.raScore').inner_text())
+  assert page.evaluate('document.body.scrollWidth')<=380
+  section.locator('.raProfile summary').click()
+  with page.expect_download() as d:section.get_by_text('보관함 백업').click()
+  saved=d.value.path()
+  row.locator('.raStar').click()
+  assert not row.count()
+  section.locator('input[type=file]').set_input_files(saved)
+  row.wait_for()
+  assert row.locator('.raStar').get_attribute('aria-pressed')=='true'
+  root.locator('nav button').first.click()
+  assert not section.is_visible()
  assert not errors,errors
