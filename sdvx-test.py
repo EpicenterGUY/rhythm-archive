@@ -135,6 +135,21 @@ with sync_playwright() as p:
  def bcount(n):
   assert f'/ {n}개' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
  bcount(8741)
+ q('#bLv').select_option('7')
+ heads=q('#bGroups summary').all_text_contents()
+ assert len(heads)==47 and len(set(heads))==47
+ h=q('#bGroups summary[data-constant="7.49"]')
+ assert h.count()==1 and '/ 5' in h.inner_text()
+ assert not q('#bGroups .bRow').count()
+ h.click()
+ cells=q('#bGroups details[open] .bRow .bLabel:first-child')
+ cells.first.wait_for()
+ assert cells.count()==5
+ assert all(x in y for x,y in zip(['7.499','7.497','7.495','7.492','7.491'],cells.all_inner_texts())),cells.all_inner_texts()
+ assert page.evaluate('document.body.scrollWidth')<=page.viewport_size['width']
+ h.click()
+ assert not cells.count()
+ print('V20 folded rows PASS')
  for lv in range(1,21):
   q('#bLv').select_option(str(lv));bcount(levels[lv-1])
  q('#sxMode').select_option('clear')
@@ -305,16 +320,16 @@ with sync_playwright() as p:
  lv15={r[0]:r for r in data[1:] if r[10]=='15'}
  assert sum(bool(r[4]) for r in data[1:] if r[10]=='15')==568
  assert sum('첫 클리어표 Lv.15' in r[6] for r in data[1:])==11
- assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.125'
- assert lv15['KISKIL-LILLA'][4]=='16.100'
+ assert lv15['Mind Mapping (hard liquid remix)'][-9]=='15.125'
+ assert lv15['KISKIL-LILLA'][-9]=='16.100'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
  assert sum(r[-4]=='잠정' for r in evaluated)==1612
  assert sum(bool(r[-3]) for r in evaluated)==102
  assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==365
- assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][4]=='15.800'
+ assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][-9]=='15.800'
  assert '胡椒' in lv15['キュリオシティ'][-3]
  q('#bMore').evaluate('el=>el.open=true')
- assert lv15['New Leaf'][4]=='15.800' and lv15['The Formula'][4]=='15.200'
+ assert lv15['New Leaf'][-9]=='15.800' and lv15['The Formula'][-9]=='15.200'
  compared=[r for r in evaluated if r[-1]]
  assert len(compared)==244
  higher=[r for r in evaluated if float(r[4])>=int(r[10])+1]
@@ -322,8 +337,8 @@ with sync_playwright() as p:
  assert len(higher)==106 and len(lower)==138
  assert all(r[-1] and r[5]!='잠정' for r in higher+lower)
  assert all((float(r[-1].split('Lv.')[1].split('~')[0].split()[0])<int(r[10]))==(float(r[4])<int(r[10])) for r in compared)
- assert lv15['BREAKNECK NY☆N! NY★N!'][4]=='14.700'
- assert lv15['HP:1'][4]=='14.900'
+ assert lv15['BREAKNECK NY☆N! NY★N!'][-9]=='14.700'
+ assert lv15['HP:1'][-9]=='14.900'
  q('#sxKind').select_option('lower')
  assert '138채보' in q('#bInfo').inner_text()
  for w in [344,380,780,1200]:
@@ -349,7 +364,7 @@ with sync_playwright() as p:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
  tree=[r for r in evaluated if '결정 트리' in r[6]]
- assert len(tree)==670 and all(r[11]=='낮음' and r[-4]=='모델 추정' and int(r[10])<=14 and r[4][-4:] in ['.400','.600'] for r in tree)
+ assert len(tree)==670 and all(r[11]=='낮음' and r[-4]=='모델 추정' and int(r[10])<=14 and r[-9][-4:] in ['.400','.600'] for r in tree)
  q('#bLv').select_option('15')
  q('#bQ').fill('Spatiotemporal')
  assert q('.rankGrid .recordLink').count()==1
@@ -381,7 +396,7 @@ with sync_playwright() as p:
  print('V18 PASS')
 
  assert sum('두 모델' in r[6] for r in evaluated)==387
- assert sum('ID순' in r[14] for r in evaluated)==2143
+ assert sum('ID순' in r[14] for r in evaluated)==87
  assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
  assert all(('자료 일치' in r[6])==(r[11]=='보통') for r in evaluated)
  assert sum(r[10]=='15' and r[11]=='보통' for r in evaluated)==10
@@ -398,6 +413,22 @@ with sync_playwright() as p:
  assert all(not r[12] and not r[13] for r in data[1:] if not r[4])
  ordered=sorted(evaluated,key=lambda r:int(r[13]))
  assert all(float(a[4])>=float(b[4]) for a,b in zip(ordered,ordered[1:]))
+ assert all(abs(float(r[4])-float(r[-9]))<.04901 and int(float(r[4]))==int(float(r[-9])) for r in evaluated)
+ assert all((a[-9]==b[-9] or float(a[4])>float(b[4])) for a,b in zip(ordered,ordered[1:]))
+ assert len(set(r[4] for r in evaluated))==5568
+ assert len(set(r[4] for r in evaluated if r[-9]=='13.250'))==75
+ q('#bQ').fill('=13.250')
+ assert '236채보' in q('#bInfo').inner_text()
+ assert '13.299' in q('.rankGrid').first.inner_text()
+ q('.rankGrid .recordLink').first.click()
+ q('[data-edit-view=stats]').click()
+ q('.fine20 summary').click()
+ assert '그룹 1위 / 236' in q('.fine20').inner_text()
+ assert q('.fine20 .songTube').count()==1
+ assert q('#sdvxEditDialog').evaluate('el=>el.scrollWidth<=el.clientWidth')
+ q('#sdvxEditCancel').click()
+ q('#bQ').fill('')
+ print('V20 PASS')
  for lv in range(1,21):
   rows=[r for r in data[1:] if int(r[10])==lv]
   local=[int(r[12]) for r in rows if r[4]]
@@ -523,7 +554,7 @@ with sync_playwright() as p:
  personal_edit('큐리오시티','')
  q('#finalSort').select_option('overall')
  q('.rankGrid .recordLink').first.click();q('[data-edit-view=stats]').click()
- assert '16.300' in q('.personalForecast').inner_text(),q('.refNote').inner_text()
+ assert '16.305' in q('.personalForecast').inner_text(),q('.refNote').inner_text()
  q('#sdvxEditCancel').click()
  q('#finalSort').select_option('mine')
  personal_edit('New Leaf','')
