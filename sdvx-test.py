@@ -217,7 +217,7 @@ with sync_playwright() as p:
  q('#sdvxEditScore').fill('9550000')
  q('#sdvxEditSave').click()
  q('.sdvxSong .recordLink').first.click();q('[data-edit-view=near]').click()
- assert '(-0.4)' in q('.nearRow').first.inner_text(),q('.nearRow').first.inner_text()
+ assert '(-0.400)' in q('.nearRow').first.inner_text(),q('.nearRow').first.inner_text()
  q('#nearFresh').check()
  assert other not in q('#nearList').inner_text()
  q('#sdvxEditCancel').click()
@@ -305,16 +305,16 @@ with sync_playwright() as p:
  lv15={r[0]:r for r in data[1:] if r[10]=='15'}
  assert sum(bool(r[4]) for r in data[1:] if r[10]=='15')==568
  assert sum('첫 클리어표 Lv.15' in r[6] for r in data[1:])==11
- assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.13'
- assert lv15['KISKIL-LILLA'][4]=='16.10'
+ assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.125'
+ assert lv15['KISKIL-LILLA'][4]=='16.100'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
  assert sum(r[-4]=='잠정' for r in evaluated)==1612
  assert sum(bool(r[-3]) for r in evaluated)==102
  assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==365
- assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][4]=='15.80'
+ assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][4]=='15.800'
  assert '胡椒' in lv15['キュリオシティ'][-3]
  q('#bMore').evaluate('el=>el.open=true')
- assert lv15['New Leaf'][4]=='15.80' and lv15['The Formula'][4]=='15.20'
+ assert lv15['New Leaf'][4]=='15.800' and lv15['The Formula'][4]=='15.200'
  compared=[r for r in evaluated if r[-1]]
  assert len(compared)==244
  higher=[r for r in evaluated if float(r[4])>=int(r[10])+1]
@@ -322,8 +322,8 @@ with sync_playwright() as p:
  assert len(higher)==106 and len(lower)==138
  assert all(r[-1] and r[5]!='잠정' for r in higher+lower)
  assert all((float(r[-1].split('Lv.')[1].split('~')[0].split()[0])<int(r[10]))==(float(r[4])<int(r[10])) for r in compared)
- assert lv15['BREAKNECK NY☆N! NY★N!'][4]=='14.70'
- assert lv15['HP:1'][4]=='14.90'
+ assert lv15['BREAKNECK NY☆N! NY★N!'][4]=='14.700'
+ assert lv15['HP:1'][4]=='14.900'
  q('#sxKind').select_option('lower')
  assert '138채보' in q('#bInfo').inner_text()
  for w in [344,380,780,1200]:
@@ -349,13 +349,13 @@ with sync_playwright() as p:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
  tree=[r for r in evaluated if '결정 트리' in r[6]]
- assert len(tree)==670 and all(r[11]=='낮음' and r[-4]=='모델 추정' and int(r[10])<=14 and r[4][-3:] in ['.40','.60'] for r in tree)
+ assert len(tree)==670 and all(r[11]=='낮음' and r[-4]=='모델 추정' and int(r[10])<=14 and r[4][-4:] in ['.400','.600'] for r in tree)
  q('#bLv').select_option('15')
  q('#bQ').fill('Spatiotemporal')
  assert q('.rankGrid .recordLink').count()==1
  q('.rankGrid .recordLink').first.click()
  q('[data-edit-view=stats]').click()
- assert '43~330' in q('.guide17').inner_text() and '15.80' in q('.refNote').inner_text()
+ assert '43~330' in q('.guide17').inner_text() and '15.800' in q('.refNote').inner_text()
  q('#sdvxEditCancel').click()
  q('#bQ').fill('')
  q('#bLv').select_option('')
@@ -381,7 +381,7 @@ with sync_playwright() as p:
  print('V18 PASS')
 
  assert sum('두 모델' in r[6] for r in evaluated)==387
- assert sum('ID순' in r[14] for r in evaluated)==2155
+ assert sum('ID순' in r[14] for r in evaluated)==2143
  assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
  assert all(('자료 일치' in r[6])==(r[11]=='보통') for r in evaluated)
  assert sum(r[10]=='15' and r[11]=='보통' for r in evaluated)==10
@@ -407,9 +407,24 @@ with sync_playwright() as p:
   q('#bLv').select_option(str(lv))
   assert str(levels[lv-1])+'채보' in q('#bInfo').inner_text()
   assert len(local)==len(rows)
+ q('#bLv').select_option('');q('#bQ').fill('')
+ q('#bMore').evaluate('el=>el.open=true')
+ for kind,n in [('deltaUp',280),('deltaDown',83)]:
+  q('#sxKind').select_option(kind)
+  assert f'{n}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+  assert ('∇ 대비 +' if kind=='deltaUp' else '∇ 대비 -') in q('.rankGrid').first.inner_text()
+ q('#sxKind').select_option('')
  q('#bLv').select_option('15')
  q('#bQ').fill('큐리오시티')
- assert '16.18' in q('#finalBody').inner_text()
+ q('#sxLo').fill('16.175')
+ q('#sxHi').fill('16.175')
+ assert '16.175' in q('#finalBody').inner_text()
+ q('#sxHi').fill('16.174')
+ assert not q('.rankGrid').count()
+ q('#sxLo').fill('');q('#sxHi').fill('')
+ assert not errors,errors
+ print('V19 precision PASS')
+ assert all(len(r[4].split('.')[1])==3 for r in evaluated)
  q('#finalSort').select_option('overall')
  assert str(next(r[13] for r in evaluated if r[0]=='キュリオシティ' and r[2]=='EXH'))+'위' in q('#finalBody').inner_text()
  q('#finalBody .recordLink').first.click()
@@ -469,7 +484,7 @@ with sync_playwright() as p:
  personal_edit('MAX 300 takamatt MIN REMIX','15.7')
  assert '공통 상수 잠정' in q('#finalBody').inner_text()
  personal_edit('큐리오시티','16.1')
- assert '실질 대비 -0.08' in q('#finalBody').inner_text()
+ assert '실질 대비 -0.075' in q('#finalBody').inner_text()
  q('#bQ').fill('')
  for width in [344,380,780,1200]:
   page.set_viewport_size({'width':width,'height':810})
@@ -484,12 +499,13 @@ with sync_playwright() as p:
  assert sample[-7:-4]==['2','2',''] and sample[5]=='잠정' and sample[13],sample
  personal_edit('MAX 300 takamatt MIN REMIX','16.1')
  assert '동점' in q('.rankGrid').first.inner_text()
- personal_edit('MAX 300 takamatt MIN REMIX','16.2')
+ personal_edit('MAX 300 takamatt MIN REMIX','16.101')
  assert q('.rankGrid td b').first.inner_text()=='1위'
  page.reload()
  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
  q('[data-sview=bridge]').click();q('[data-tier=final]').click()
  q('#finalSort').select_option('mine')
+ assert '16.101' in q('#finalBody').inner_text()
  assert '입력 2 ·' in q('#finalHint').inner_text()
  personal_edit('MAX 300 takamatt MIN REMIX','')
  assert '입력 0 ·' in q('#finalHint').inner_text()
@@ -507,7 +523,7 @@ with sync_playwright() as p:
  personal_edit('큐리오시티','')
  q('#finalSort').select_option('overall')
  q('.rankGrid .recordLink').first.click();q('[data-edit-view=stats]').click()
- assert '16.31' in q('.personalForecast').inner_text(),q('.refNote').inner_text()
+ assert '16.300' in q('.personalForecast').inner_text(),q('.refNote').inner_text()
  q('#sdvxEditCancel').click()
  q('#finalSort').select_option('mine')
  personal_edit('New Leaf','')
