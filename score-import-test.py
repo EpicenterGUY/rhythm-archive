@@ -17,6 +17,7 @@ with sync_playwright() as p:
   url=r.request.url
   path=None
   if url.endswith('index.html'):path='index.html'
+  elif url.endswith('score-tools.js'):path='score-tools.js'
   elif url.endswith('sdvx-data.js'):path='sdvx-data.js'
   elif '/otoge-db/' in url:path=fixtures+'/'+('maimai' if '/maimai/' in url else 'chunithm')+'-'+url.split('/')[-1][:-5]
   elif 'meta.salt' in url:path=fixtures+'/meta'
@@ -40,6 +41,53 @@ with sync_playwright() as p:
   a=page.evaluate("""g=>{const p=archiveProviders[g];const c=p.rows().find(r=>!r.removed&&!r.missing&&r.title&&r.title.length>1&&!r.title.startsWith('#'));return {...c,store:p.external().key}}""",g)
   keys[g]=a
   title,diff=a['title'],a['diff']
+  guide=dialog.locator('.raGuide')
+  href=guide.locator('a').first.get_attribute('href')
+  assert href.startswith('javascript:')
+  page.evaluate("u=>{new Function(decodeURIComponent(u.slice(11)))}",href)
+  if g=='sdvx':
+   import html
+   def markup(song,score,mark='comp',col='nov'):
+    return f"""<select id="search_page"><option value="1">1</option><option value="2">2</option></select>
+    <div id="pc-list"><table><tbody><tr class="data_col">
+    <td class="music"><div class="title"><a>{html.escape(song)}</a></div><div class="artist">Test</div></td>
+    <td class="{col}"><img src="/images/rival_mark_{mark}.png">{score}</td>
+    <td class="exh"><img src="/images/rival_mark_no.png"></td></tr></tbody></table></div>"""
+   sample=markup(title,'9,800,000','comp_ex',diff.lower())
+   dialog.locator('input[type=file]').set_input_files({'name':'score.html','mimeType':'text/html','buffer':sample.encode()})
+   dialog.locator('.extResult').get_by_text('신규 1',exact=False).wait_for()
+   assert '9800000 EXC' in dialog.locator('.extList').inner_text()
+   # Local fixtures only. Never requests the live login or account pages.
+   mock=b.new_page(service_workers='block')
+   requests=[]
+   def fixture(r):
+    u=r.request.url
+    requests.append(u)
+    assert u.startswith('https://p.eagate.573.jp/')
+    if r.request.resource_type=='image':r.abort()
+    else:r.fulfill(content_type='text/html',body=markup("test special",'9987654','uc','inf') if 'page=2' in u else sample)
+   mock.route('**/*',fixture)
+   mock.goto('https://p.eagate.573.jp/game/sdvx/vii/playdata/musicdata/index.html')
+   mock.evaluate('u=>{location.href=u}',href)
+   mock.get_by_text('전체 읽기',exact=True).click(timeout=5000)
+   box=mock.locator('#ra-sdvx-export textarea')
+   rows=json.loads(box.input_value(timeout=6500))['records']
+   assert len(rows)==2 and rows[1]['diff']=='SPECIAL' and rows[1]['lamp']=='UC' and rows[0]['score']==9800000
+   mock.close()
+   print('SDVX mock page collection and HTML passed')
+  entry=dialog.locator('textarea[aria-label="외부 기록 붙여넣기"]')
+  entry.fill(json.dumps([dict(title='unmatched test title',difficulty=diff,score=97 if g=='maimai' else 888888)]))
+  dialog.get_by_text('미리보기',exact=True).click()
+  dialog.locator('.extList > button').first.click()
+  dialog.locator('.raManual input').fill(title)
+  dialog.locator('.raMatches button').first.click()
+  assert '신규 1' in dialog.locator('.extResult').inner_text()
+  assert page.evaluate("g=>archiveProviders[g].external().records.size",g)==0
+  dialog.locator('.extList > button').first.click()
+  dialog.locator('.raManual > button').first.click()
+  assert '제외 1' in dialog.locator('.extResult').inner_text()
+  assert dialog.locator(':scope > button').is_disabled()
+
   out=io.StringIO()
   w=csv.writer(out)
   if g=='sdvx':
@@ -50,14 +98,14 @@ with sync_playwright() as p:
    w.writerow(['없는곡',diff,15,'UC','S','9900000'])
    text=out.getvalue()
   elif g=='maimai':
-   text=json.dumps({'records':[dict(title=title,difficulty=diff,type=a['type'],achievements=99.1234,fc='fc')]})
+   text=json.dumps({'data':{'standard':[dict(song_name=title,level_index=0,type='standard',achievements=99.1234,fc='fc')],'dx':[]}}) if diff=='BASIC' and a['type']=='STD' else json.dumps([dict(title=title,difficulty=diff,type=a['type'],achievements=99.1234,fc='fc')])
   elif g=='chuni':
    text=title+'\t'+diff+'\t1000345\tAJ'
   else:
    w.writerow(['곡명','코스','점수','왕관'])
    w.writerow([title,diff,'941,223','gold'])
    text=out.getvalue()
-  dialog.locator('input').set_input_files({'name':'test.csv','mimeType':'text/csv','buffer':text.encode()})
+  dialog.locator('input[type=file]').set_input_files({'name':'test.csv','mimeType':'text/csv','buffer':text.encode()})
   save=dialog.locator(':scope > button')
   page.wait_for_timeout(500)
   print(dialog.locator('.extResult').inner_text(),dialog.locator('.extList').inner_text()[:180],flush=True)
@@ -65,22 +113,25 @@ with sync_playwright() as p:
   assert page.evaluate("g=>archiveProviders[g].external().records.size",g)==0
   if g=='sdvx':
    assert '제외 2' in dialog.locator('.extResult').inner_text()
-   page.screenshot(path='v25/preview.png')
+   assert page.evaluate('document.body.scrollWidth')<=380
   save.click()
   assert '저장 완료' in dialog.locator('.extResult').inner_text()
-  dialog.locator('textarea').fill(text)
+  entry.fill(text)
   dialog.get_by_text('미리보기',exact=True).click()
   assert save.is_disabled()
   assert '유지 1' in dialog.locator('.extResult').inner_text()
   if g=='sdvx':
-   dialog.locator('textarea').fill(json.dumps([dict(title=title,diff=diff,score=9950000,lamp='COMP')]))
+   entry.fill(json.dumps([dict(title=title,diff=diff,score=9950000,lamp='COMP')]))
    dialog.get_by_text('미리보기',exact=True).click()
    assert '갱신 1' in dialog.locator('.extResult').inner_text()
    assert '9950000 UC' in dialog.locator('.extList').inner_text()
-   dialog.locator('textarea').fill('bad')
+   entry.fill('bad')
    assert save.is_disabled()
   if g=='chuni':
-   dialog.locator('select').select_option('jp')
+   entry.fill(json.dumps({'data':{'bests':[dict(song_name=title,level_index=['BAS','ADV','EXP','MAS','ULT'].index(diff),score=1000345,clear='normal',full_combo='alljusticecritical')],'selections':[],'new_bests':[]}}))
+   dialog.get_by_text('미리보기',exact=True).click()
+   assert '유지 1' in dialog.locator('.extResult').inner_text()
+   dialog.locator('select[aria-label="저장할 판본"]').select_option('jp')
    assert save.is_disabled()
    dialog.get_by_text('미리보기',exact=True).click()
    assert '보관 전용 1' in dialog.locator('.extResult').inner_text()

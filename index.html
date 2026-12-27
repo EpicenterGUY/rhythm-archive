@@ -434,6 +434,14 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .extScores .extList p{padding:5px 0;margin:0}
 .extScores>.btn{margin:12px 0 0;width:100%}
 .extScores button:disabled{opacity:.48}
+</style><style>
+.raGuide .btn,.raLinks .btn{display:inline-block;margin:3px;padding:8px 10px;font-size:13px;text-decoration:none}
+.raGuide textarea[hidden],.raManual[hidden]{display:none}
+.extScores .vhead{flex-wrap:wrap;gap:6px}
+.extScores .raManual .btn{width:100%;margin-bottom:4px;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.extScores .raManual p{color:var(--muted);font-size:12px}
+.extScores .raManual select{min-width:0}
+.extScores .extList:has(.raManual:not([hidden])){max-height:45dvh}
 </style></head>
 <body>
 
@@ -664,7 +672,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
   <section id="taikoViewAnalysis" class="moduleView"><div id="taikoAnalysis"></div></section>
 </section>
 
-<dialog id="sdvxImportDialog"><div class="modalHead"><h3>SOUND VOLTEX 기록 가져오기</h3><p>JSON 또는 TSV/CSV 기록을 붙여넣습니다. e-amusement 자동 수집기는 사이트 구조를 검증한 뒤 추가할 예정입니다.</p></div><div class="modalBody"><div class="wide help"><b>간단 TSV 형식</b><br><code>곡명[TAB]난이도[TAB]레벨[TAB]스코어[TAB]램프</code><br>예: <code>曲名[TAB]MXM[TAB]18.5[TAB]9912345[TAB]EXC</code><br>램프: PUC / UC / MXC / EXC / COMP / CRASH</div><div class="field wide"><label>기록 붙여넣기</label><textarea id="sdvxPaste" placeholder="곡명&#9;MXM&#9;18.5&#9;9912345&#9;EXC"></textarea></div><div id="sdvxImportResult" class="wide help">아직 적용하지 않았습니다.</div></div><div class="modalFoot"><button id="applySdvxPaste" class="btn primary" type="button">기록 적용</button><button id="closeSdvxImport" class="btn ghost" type="button">닫기</button></div></dialog>
+<dialog id="sdvxImportDialog"><div class="modalHead"><h3>SOUND VOLTEX 기록 가져오기</h3><p>JSON 또는 TSV/CSV 기록을 붙여넣습니다. 곡별 수집기와 공식 CSV는 기록 관리의 ‘외부 기록 가져오기’에서 이용하세요.</p></div><div class="modalBody"><div class="wide help"><b>간단 TSV 형식</b><br><code>곡명[TAB]난이도[TAB]레벨[TAB]스코어[TAB]램프</code><br>예: <code>曲名[TAB]MXM[TAB]18.5[TAB]9912345[TAB]EXC</code><br>램프: PUC / UC / MXC / EXC / COMP / CRASH</div><div class="field wide"><label>기록 붙여넣기</label><textarea id="sdvxPaste" placeholder="곡명&#9;MXM&#9;18.5&#9;9912345&#9;EXC"></textarea></div><div id="sdvxImportResult" class="wide help">아직 적용하지 않았습니다.</div></div><div class="modalFoot"><button id="applySdvxPaste" class="btn primary" type="button">기록 적용</button><button id="closeSdvxImport" class="btn ghost" type="button">닫기</button></div></dialog>
 <datalist id="sxGenres"></datalist><dialog id="sdvxEditDialog"><div class="modalHead"><button id="nearBack" class="btn ghost" hidden>‹ 기준곡으로</button><h3 id="sdvxEditTitle">기록 수정</h3><p id="sdvxEditMeta"></p></div><nav id="editTabs">
 <button data-edit-view="record" aria-controls="editRecord" autofocus>기록</button>
 <button data-edit-view="stats" aria-controls="editStats">채보 분석</button>
@@ -1100,7 +1108,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
       const old=document.getElementById('mai-score-copy-box');if(old)old.remove();
       const box=document.createElement('div');box.id='mai-score-copy-box';box.style.cssText='position:fixed;z-index:999999;left:12px;right:12px;top:12px;max-height:90vh;overflow:auto;background:#101827;color:white;border:2px solid #65d6ff;border-radius:12px;padding:12px;font:14px sans-serif;box-shadow:0 8px 30px #0008';box.innerHTML='<b>maimai 기록 수집 중…</b><div id="mai-score-msg" style="margin-top:6px;white-space:pre-wrap">잠시만 기다려주세요.</div>';document.body.appendChild(box);
       const msg=box.querySelector('#mai-score-msg'),out=[],logs=[];
-      const defs=[['ADVANCED',1],['EXPERT',2],['MASTER',3],['Re:MASTER',4]];
+      const defs=[['BASIC',0],['ADVANCED',1],['EXPERT',2],['MASTER',3],['Re:MASTER',4]];
       const clean=t=>(t||'').replace(/\s+/g,' ').trim();
       const scoreValue=t=>{const m=clean(t).match(/(\d+(?:\.\d+)?)\s*%/);return m?Number(m[1]):null};
       const findSafeRow=nameEl=>{
@@ -1191,7 +1199,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
       }catch(e){msg.textContent=logs.concat('수집 실패: '+e.message).join('\n');console.error(e)}
     })();
   }
-  function mobileDxCollector(){(async()=>{if(!/^(maimaidx-eng\.com|maimaidx\.jp)$/.test(location.host))return alert('DX NET에서 실행');let O=[],L=[],C=s=>(s||'').replace(/\s+/g,' ').trim(),A=s=>{let m=C(s).match(/(\d+(?:\.\d+)?)\s*%/);return m?+m[1]:0},T=r=>/standard/i.test(r.querySelector('.music_kind_icon')?.src||'')?'STANDARD':'DX',D=(r,d)=>{let s=r.className||'';if(/remaster|re_master/i.test(s))return'Re:MASTER';if(/master/i.test(s))return'MASTER';if(/expert/i.test(s))return'EXPERT';if(/advanced/i.test(s))return'ADVANCED';return d},F=r=>{let f='',g='';for(let i of r.querySelectorAll('img')){let s=(i.src||'').toLowerCase();if(!f){if(/applus|ap_plus|app\./.test(s))f='app';else if(/music_icon_ap/.test(s))f='ap';else if(/fcplus|fc_plus|fcp\./.test(s))f='fcp';else if(/music_icon_fc/.test(s))f='fc'}if(!g){if(/fdxplus|fdx_plus|fsdp/.test(s))g='fsdp';else if(/music_icon_fdx|fsd\./.test(s))g='fsd';else if(/fsplus|fs_plus|fsp\./.test(s))g='fsp';else if(/music_icon_fs/.test(s))g='fs'}}return[f,g]},R=(r,d,b='',n='')=>{let x=r.querySelector('.music_name_block'),q=r.querySelector('.music_score_block'),a=A(q?.textContent);if(!x||!a)return;let z=F(r);O.push([C(x.textContent),'',D(r,d),C(r.querySelector('.music_lv_block')?.textContent),T(r),a.toFixed(4)+'%',z[0],z[1],b,n].join('\t'))};for(let[d,n]of[['ADVANCED',1],['EXPERT',2],['MASTER',3],['Re:MASTER',4]]){let h=await(await fetch('/maimai-mobile/record/musicGenre/search/?genre=99&diff='+n,{credentials:'include'})).text(),p=new DOMParser().parseFromString(h,'text/html'),k=0;for(let x of p.querySelectorAll('.music_name_block')){let r=x.closest('[class*="_score_back"]');if(r){let z=O.length;R(r,d);if(O.length>z)k++}}L.push(d+': '+k)}let rt=0,b15=0,b35=0;try{let h=await(await fetch('/maimai-mobile/home/ratingTargetMusic/',{credentials:'include'})).text(),p=new DOMParser().parseFromString(h,'text/html');rt=+(C(p.querySelector('.rating_block')?.textContent).replace(/\D/g,''))||0;let S=(name,b)=>{let h=[...p.querySelectorAll('.screw_block')].find(x=>C(x.textContent)===name),r=h?.nextElementSibling,n=0;while(r&&!r.classList.contains('screw_block')){if(r.querySelector('.music_name_block'))R(r,'MASTER',b,++n);r=r.nextElementSibling}return n};b15=S('Songs for Rating(New)','B15');b35=S('Songs for Rating(Others)','B35')}catch(e){}let M=[];if(rt)M.push('#DXRATING\t'+rt);if(b15||b35)M.push('#B50\tB15='+b15+'\tB35='+b35);let v=M.concat(O).join('\n'),old=document.getElementById('mxl');if(old)old.remove();let box=document.createElement('div');box.id='mxl';box.style='position:fixed;z-index:999999;inset:10px;background:#111;color:#fff;padding:10px;overflow:auto';let info=document.createElement('div');info.textContent=L.join(' · ')+' · B15 '+b15+' · B35 '+b35+(rt?' · Rating '+rt:'');let ta=document.createElement('textarea');ta.value=v;ta.style='width:100%;height:70vh';let bt=document.createElement('button');bt.textContent='기록 복사';bt.style='padding:12px;margin-top:8px';bt.onclick=async()=>{try{await navigator.clipboard.writeText(v);bt.textContent='복사 완료'}catch(e){ta.focus();ta.select();document.execCommand('copy');bt.textContent='복사 완료'}};box.append(info,ta,bt);document.body.append(box)})()}
+  function mobileDxCollector(){(async()=>{if(!/^(maimaidx-eng\.com|maimaidx\.jp)$/.test(location.host))return alert('DX NET에서 실행');document.getElementById('mxl')?.remove();let O=[],L=[],C=s=>(s||'').replace(/\s+/g,' ').trim(),A=s=>{let m=C(s).match(/(\d+(?:\.\d+)?)\s*%/);return m?+m[1]:0},T=r=>/standard/i.test(r.querySelector('.music_kind_icon')?.src||'')?'STANDARD':'DX',D=(r,d)=>{let s=r.className||'';if(/remaster|re_master/i.test(s))return'Re:MASTER';if(/master/i.test(s))return'MASTER';if(/expert/i.test(s))return'EXPERT';if(/advanced/i.test(s))return'ADVANCED';return d},F=r=>{let f='',g='';for(let i of r.querySelectorAll('img')){let s=(i.src||'').toLowerCase();if(!f){if(/applus|ap_plus|app\./.test(s))f='app';else if(/music_icon_ap/.test(s))f='ap';else if(/fcplus|fc_plus|fcp\./.test(s))f='fcp';else if(/music_icon_fc/.test(s))f='fc'}if(!g){if(/fdxplus|fdx_plus|fsdp/.test(s))g='fsdp';else if(/music_icon_fdx|fsd\./.test(s))g='fsd';else if(/fsplus|fs_plus|fsp\./.test(s))g='fsp';else if(/music_icon_fs/.test(s))g='fs'}}return[f,g]},R=(r,d,b='',n='')=>{let x=r.querySelector('.music_name_block'),q=r.querySelector('.music_score_block'),a=A(q?.textContent);if(!x||!a)return;let z=F(r);O.push([C(x.textContent),'',D(r,d),C(r.querySelector('.music_lv_block')?.textContent),T(r),a.toFixed(4)+'%',z[0],z[1],b,n].join('\t'))};for(let[d,n]of[['BASIC',0],['ADVANCED',1],['EXPERT',2],['MASTER',3],['Re:MASTER',4]]){let h=await(await fetch('/maimai-mobile/record/musicGenre/search/?genre=99&diff='+n,{credentials:'include'})).text(),p=new DOMParser().parseFromString(h,'text/html'),k=0;for(let x of p.querySelectorAll('.music_name_block')){let r=x.closest('[class*="_score_back"]');if(r){let z=O.length;R(r,d);if(O.length>z)k++}}L.push(d+': '+k)}let rt=0,b15=0,b35=0;try{let h=await(await fetch('/maimai-mobile/home/ratingTargetMusic/',{credentials:'include'})).text(),p=new DOMParser().parseFromString(h,'text/html');rt=+(C(p.querySelector('.rating_block')?.textContent).replace(/\D/g,''))||0;let S=(name,b)=>{let h=[...p.querySelectorAll('.screw_block')].find(x=>C(x.textContent)===name),r=h?.nextElementSibling,n=0;while(r&&!r.classList.contains('screw_block')){if(r.querySelector('.music_name_block'))R(r,'MASTER',b,++n);r=r.nextElementSibling}return n};b15=S('Songs for Rating(New)','B15');b35=S('Songs for Rating(Others)','B35')}catch(e){}let M=[];if(rt)M.push('#DXRATING\t'+rt);if(b15||b35)M.push('#B50\tB15='+b15+'\tB35='+b35);let v=M.concat(O).join('\n'),old=document.getElementById('mxl');if(old)old.remove();let box=document.createElement('div');box.id='mxl';box.style='position:fixed;z-index:999999;inset:10px;background:#111;color:#fff;padding:10px;overflow:auto';let info=document.createElement('div');info.textContent=L.join(' · ')+' · B15 '+b15+' · B35 '+b35+(rt?' · Rating '+rt:'');let ta=document.createElement('textarea');ta.value=v;ta.style='width:100%;height:70vh';let bt=document.createElement('button');bt.textContent='기록 복사';bt.style='padding:12px;margin-top:8px';bt.onclick=async()=>{try{await navigator.clipboard.writeText(v);bt.textContent='복사 완료'}catch(e){ta.focus();ta.select();document.execCommand('copy');bt.textContent='복사 완료'}};const close=document.createElement('button');close.textContent='닫기';close.onclick=()=>box.remove();box.append(info,ta,bt,close);document.body.append(box)})()}
   const MOBILE_BOOKMARKLET='javascript:('+mobileDxCollector.toString()+')()';
 
   const BOOKMARKLET='javascript:('+dxCollector.toString().replace(/\s+/g,' ')+')()';
@@ -1232,6 +1240,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
   [els.importDialog,els.editDialog,els.settingsDialog].forEach(d=>d.addEventListener('click',e=>{const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close()}));
 
   window.archiveProviders.maimai={
+ collector:MOBILE_BOOKMARKLET,
  external:()=>({records:scores,key:STORAGE_SCORES,refresh:render}),
     key:c=>keyOf(c.title,c.type,c.idx),rating:()=>{
       const n=Number(settings.dxnetRating)||Number(settings.actualRating)||computeRating().total;
@@ -1379,6 +1388,7 @@ function chArchiveValue(c){
  return {ds,origin,signal,reason:basis+' · '+detail};
 }
 window.archiveProviders.chuni={
+ collector:CHUNI_BOOKMARKLET,
  external:()=>({records:chScores,key:CK_SCORES,refresh:chRender}),
  key:c=>chKey(c.title,c.diff),rating:()=>{const d=computeChRating();return '레이팅 '+((d.official||d.estimated||0).toFixed(2))},
  diffs:DIFFS.map(d=>d[0]),catalog:()=>chCharts,edit:openChEdit,
@@ -1393,6 +1403,7 @@ loadChLocal();loadChMusic(false);updateHub();let last=localStorage.getItem('rhyt
 })();
 </script>
 
+<script src="./score-tools.js"></script>
 <script src="./sdvx-data.js"></script>
 <script>
 /* SOUND VOLTEX module */
@@ -3078,10 +3089,11 @@ function openEdit(k){let c=charts.find(x=>x.key===k);if(!c)return;editing=k;wind
 function importText(t){let ok=0;for(const ln of String(t||'').split(/\r?\n/)){if(!ln.trim()||ln.startsWith('#'))continue;const p=ln.split('\t');if(p.length<3)continue;let title=norm(p[0]),diff=String(p[1]||'').toLowerCase(),score=Number(String(p[2]||0).replace(/,/g,''));if(!['easy','normal','hard','oni','ura'].includes(diff)||!score)continue;let c=charts.find(x=>x.key===key(title,diff)||norm(x.titleKo).toLowerCase()===title.toLowerCase()&&x.diff===diff);let crown=String(p[3]||'').toLowerCase(),badge=String(p[4]||'').toLowerCase();if(!['played','silver','gold','donderfull'].includes(crown))crown='played';let r={title:c?.title||title,diff,score,crown,badge,good:Number(p[5])||0,ok:Number(p[6])||0,bad:Number(p[7])||0,maxCombo:Number(p[8])||0,roll:Number(p[9])||0,playCount:Number(p[10])||0};let k=c?.key||key(r.title,diff),prev=records.get(k);if(!prev||score>=prev.score)records.set(k,{...prev,...r});else records.set(k,{...prev,crown:rankCrown(crown)>rankCrown(prev.crown)?crown:prev.crown});ok++}save();render();return ok}
 const rankCrown=c=>({donderfull:4,gold:3,silver:2,played:1}[c]||0);
 function backup(){let o={app:'Rhythm Archive',game:'TAIKO',records:[...records.values()],notes:[...notes.entries()].map(([key,v])=>({key,...v}))};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='taiko_rhythm_archive_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-const BOOKMARK=`javascript:(async()=>{if(location.host!=='donderhiroba.jp'){alert('동더히로바에서 실행해주세요.');return}let B=document.getElementById('rh-taiko-box');B?.remove();B=document.createElement('div');B.id='rh-taiko-box';B.style='position:fixed;z-index:999999;left:10px;right:10px;top:10px;max-height:90vh;overflow:auto;background:#2a1714;color:white;border:2px solid #ff7866;border-radius:12px;padding:12px;font:14px sans-serif';B.innerHTML='<b>태고 기록 수집 중…</b><div id="rtm">최근 이력 1페이지</div>';document.body.appendChild(B);const O=[],seen=new Set(),D=c=>c==='5'?'ura':c==='4'?'oni':c==='3'?'hard':c==='2'?'normal':'easy',C=x=>({'01':'played','03':'silver','02':'gold','04':'donderfull'}[x]||'played'),BG=x=>({8:'rainbow',7:'purple',6:'pink',5:'gold',4:'silver',3:'bronze',2:'white'}[x]||'');try{for(let page=1;page<=100;page++){document.getElementById('rtm').textContent='최근 이력 '+page+'페이지 읽는 중…';const h=await(await fetch('/history_recent_score.php?page='+page,{credentials:'include',cache:'no-store'})).text(),d=new DOMParser().parseFromString(h,'text/html'),els=[...d.querySelectorAll('.scoreUser')];if(!els.length)break;let sig='';for(const e of els){const n=(e.querySelector('.songNameTitleScore h2')?.textContent||'').trim(),ds=e.querySelector('.levelIcon')?.getAttribute('src')||'',dc=(/icon_course02_(\\d+)_640/.exec(ds)||[])[1]||'1',df=D(dc),cr=e.querySelectorAll('.crownIcon'),cc=(/crown_(\\d+)_640/.exec(cr[0]?.getAttribute('src')||'')||[])[1],bi=(/best_score_rank_(\\d+)_640/.exec(cr[1]?.getAttribute('src')||'')||[])[1],sc=Number((e.querySelector('.scoreScore')?.textContent||'').replace(/[^0-9]/g,''))||0,v=[...e.querySelectorAll('.scoreDataArea .playDataScore')].map(x=>Number((x.textContent||'').replace(/[^0-9]/g,''))||0);if(!n||!sc)continue;sig+=n+'|'+df+';';const k=n+'|'+df;if(seen.has(k))continue;seen.add(k);O.push([n,df,sc,C(cc),BG(Number(bi)),v[0]||0,v[2]||0,v[4]||0,v[1]||0,v[3]||0,v[5]||0].join('\\t'))}if(!sig||page>1&&sig===window.__rhTaikoPrev)break;window.__rhTaikoPrev=sig;await new Promise(r=>setTimeout(r,120))}const v=O.join('\\n');B.innerHTML='<b>수집 완료: '+O.length+'개 기록</b><textarea id="rtt" style="width:100%;height:220px;margin-top:8px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button id="rtc">기록 복사</button><button id="rtx">닫기</button></div><div id="rts"></div>';document.getElementById('rtt').value=v;document.getElementById('rtc').onclick=async()=>{const t=document.getElementById('rtt');try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}document.getElementById('rts').textContent='복사 완료! Rhythm Archive에 붙여넣으세요.'};document.getElementById('rtx').onclick=()=>B.remove()}catch(e){document.getElementById('rtm').textContent='실패: '+e.message}})()`;
+const BOOKMARK=`javascript:(async()=>{if(location.host!=='donderhiroba.jp'){alert('동더히로바에서 실행해주세요.');return}let B=document.getElementById('rh-taiko-box');B?.remove();B=document.createElement('div');B.id='rh-taiko-box';B.style='position:fixed;z-index:999999;left:10px;right:10px;top:10px;max-height:90vh;overflow:auto;background:#2a1714;color:white;border:2px solid #ff7866;border-radius:12px;padding:12px;font:14px sans-serif';B.innerHTML='<b>태고 기록 수집 중…</b><div id="rtm">최근 이력 1페이지</div>';document.body.appendChild(B);const O=[],seen=new Set(),D=c=>c==='5'?'ura':c==='4'?'oni':c==='3'?'hard':c==='2'?'normal':'easy',C=x=>({'01':'played','03':'silver','02':'gold','04':'donderfull'}[x]||'played'),BG=x=>({8:'rainbow',7:'purple',6:'pink',5:'gold',4:'silver',3:'bronze',2:'white'}[x]||'');try{for(let page=1;page<=100;page++){document.getElementById('rtm').textContent='최근 이력 '+page+'페이지 읽는 중…';const h=await(await fetch('/history_recent_score.php?page='+page,{credentials:'include',cache:'no-store'})).text(),d=new DOMParser().parseFromString(h,'text/html'),els=[...d.querySelectorAll('.scoreUser')];if(!els.length)break;let sig='';const start=O.length;for(const e of els){const n=(e.querySelector('.songNameTitleScore h2')?.textContent||'').trim(),ds=e.querySelector('.levelIcon')?.getAttribute('src')||'',dc=(/icon_course02_(\\d+)_640/.exec(ds)||[])[1]||'1',df=D(dc),cr=e.querySelectorAll('.crownIcon'),cc=(/crown_(\\d+)_640/.exec(cr[0]?.getAttribute('src')||'')||[])[1],bi=(/best_score_rank_(\\d+)_640/.exec(cr[1]?.getAttribute('src')||'')||[])[1],sc=Number((e.querySelector('.scoreScore')?.textContent||'').replace(/[^0-9]/g,''))||0,v=[...e.querySelectorAll('.scoreDataArea .playDataScore')].map(x=>Number((x.textContent||'').replace(/[^0-9]/g,''))||0);if(!n||!sc)continue;sig+=n+'|'+df+'|'+sc+'|'+cc+';';O.push([n,df,sc,C(cc),BG(Number(bi)),v[0]||0,v[2]||0,v[4]||0,v[1]||0,v[3]||0,v[5]||0].join('\\t'))}if(!sig||seen.has(sig)){O.length=start;break}seen.add(sig);await new Promise(r=>setTimeout(r,120))}const v=O.join('\\n');B.innerHTML='<b>수집 완료: '+O.length+'개 기록</b><textarea id="rtt" style="width:100%;height:220px;margin-top:8px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button id="rtc">기록 복사</button><button id="rtx">닫기</button></div><div id="rts"></div>';document.getElementById('rtt').value=v;document.getElementById('rtc').onclick=async()=>{const t=document.getElementById('rtt');try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}document.getElementById('rts').textContent='복사 완료! Rhythm Archive에 붙여넣으세요.'};document.getElementById('rtx').onclick=()=>B.remove()}catch(e){document.getElementById('rtm').textContent='실패: '+e.message}})()`;
 function copy(id){let t=$(id);t.focus();t.select();t.setSelectionRange(0,t.value.length);if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'));else document.execCommand('copy')}
 function refreshHub(){const e=$('hubTaikoRating'),m=$('hubTaikoMeta');if(!e||!m)return;let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score),fc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).length,df=p.filter(c=>rec(c).crown==='donderfull').length;e.textContent=p.length?`★10 ${p.filter(c=>c.star===10&&['silver','gold','donderfull'].includes(rec(c).crown)).length}`:'—';m.textContent=`저장 기록 ${records.size}채보 · FC ${fc} · 전량 ${df}`}
 window.archiveProviders.taiko={
+ collector:BOOKMARK,
  external:()=>({records:records,key:KR,refresh:render}),
  diffs:Object.keys(courseNames),catalog:()=>charts,edit:openEdit,
  explain:'태고위키 ★6~10 클리어 등급을 우선하고 같은 등급 안에서 평균 밀도·최대 밀도·콤보·분기를 보조로 쓴 비공식 추정이에요. 등급 없는 채보는 별점 안에서만 비교하며 신뢰도가 낮아요. 국제판은 NAC 아시아 제한, 한국은 아시아·한국 제한을 적용한 추정 범위예요.',
@@ -3539,22 +3551,27 @@ function externalScores(){
  const controls=el('div','vhead'),result=el('div','extResult'),info=el('p','raHint'),list=el('div','extList');
  controls.append(example,preview);result.setAttribute('role','status');
  modal.append(head,el('p','raHint','CSV · TSV · JSON 파일을 열거나 아래에 붙여넣으세요. 이 기기에서만 처리해요.'),target,info,file,input,controls,result,list,apply);
+ if(mai||game==='chuni')modal.querySelector('p').append(' LXNS 점수 JSON도 지원해요.'+(mai?'':' AJC는 AJ로 저장해요.'));
  root.append(modal);
+ window.archiveTools?.setup({game,api,modal,input,file,preview,before:target});
+ const bindings=new Map();
+ let htmlSkipped=0;
  let plan=null,pending=0,stale=false;
  window.addEventListener('storage',e=>{
   if(e.key===null||e.key===storage||e.key===api.external().key){
    stale=true;reset();result.textContent='다른 탭의 변경을 반영하려면 새로고침해 주세요.'
   }
  });
- function reset(){
+ function reset(keep=false){
+  if(keep!==true)bindings.clear();
   plan=null;apply.textContent='미리보기 후 저장';apply.disabled=true;list.replaceChildren();result.textContent='';
   info.textContent=target.value?'판본별 점수만 보관해요. 통합 기록과 레이팅은 유지돼요.':'최고 기록과 더 높은 달성 표시를 유지해요. 보관 전용 채보는 점수만 저장해요.'+(sd?' 신규 기록에 램프가 없으면 CRASH로 계산해요.':'');
  }
- open.onclick=()=>{manager.close();target.value='';input.value=file.value='';pending++;reset();modal.showModal()};
+ open.onclick=()=>{manager.close();htmlSkipped=0;target.value='';input.value=file.value='';pending++;reset();modal.showModal()};
  close.onclick=()=>modal.close();modal.onclose=()=>{pending++;input.value=file.value='';reset()};
- target.onchange=reset;input.oninput=()=>{pending++;file.value='';reset()};
+ target.onchange=reset;input.oninput=()=>{htmlSkipped=0;pending++;file.value='';reset()};
  file.onchange=async()=>{
-  const f=file.files[0],n=++pending;input.value='';reset();if(!f)return;
+  htmlSkipped=0;const f=file.files[0],n=++pending;input.value='';reset();if(!f)return;
   try{
    if(f.size>12*1024*1024)throw Error('12 MB 이하로 나눠 주세요.');
    const bytes=await f.arrayBuffer();if(n!==pending)return;
@@ -3562,6 +3579,11 @@ function externalScores(){
    const sig=new Uint8Array(bytes,0,Math.min(2,bytes.byteLength)),encoding=sig[0]===255&&sig[1]===254?'utf-16le':sig[0]===254&&sig[1]===255?'utf-16be':'utf-8';
    try{text=new TextDecoder(encoding,{fatal:true}).decode(bytes)}
    catch{if(!sd)throw Error('UTF-8 형식으로 저장해 주세요.');text=new TextDecoder('shift_jis',{fatal:true}).decode(bytes)}
+   if(sd&&/\.html?$/i.test(f.name)){
+    const parsed=window.archiveTools.htmlToJSON(text);
+    if(!parsed.records.length)throw Error('점수를 읽지 못했어요. 곡 목록 또는 CSV를 확인하세요.');
+    text=JSON.stringify(parsed.records);htmlSkipped=parsed.skipped
+   }
    input.value=text;preview.click();
   }catch(e){if(n===pending)result.textContent='파일 읽기 실패 · '+e.message}
  };
@@ -3585,9 +3607,16 @@ function externalScores(){
    if(obj){
     const labels=mai?['MAIMAI','MAIMAIDX']:sd?['SDVX','SOUNDVOLTEX']:taiko?['TAIKO','TAIKONOTATSUJIN']:['CHUNI','CHUNITHM'];
     if(obj.game&&!labels.includes(tag(obj.game)))throw Error('파일의 게임과 선택한 게임이 달라요.');
-    const a=Array.isArray(obj)?obj:obj.records??obj.scores??obj.data?.records??obj.data?.scores??(Array.isArray(obj.data)?obj.data:null)??(obj.charts?[...(obj.charts.sd||[]),...(obj.charts.dx||[])]:[obj]);
+    const bundle=obj.data??obj.records??obj;
+    const names=mai?['standard','dx']:game==='chuni'?['bests','selections','new_bests','b30','r10']:[];
+    const groups=names.filter(k=>Array.isArray(bundle?.[k]));
+    const a=groups.length?groups.flatMap(k=>bundle[k]):Array.isArray(obj)?obj:obj.records??obj.scores??obj.data?.records??obj.data?.scores??(Array.isArray(obj.data)?obj.data:null)??(obj.charts?[...(obj.charts.sd||[]),...(obj.charts.dx||[])]:[obj]);
     if(!Array.isArray(a))throw Error('기록 배열을 확인해 주세요.');
-    return a.map(x=>Object.fromEntries(Object.entries(x||{}).map(([k,v])=>[field(k),v])));
+    return a.map(x=>{
+     const row=Object.fromEntries(Object.entries(x||{}).map(([k,v])=>[field(k),v]));
+     if(game==='chuni'&&x&&Object.hasOwn(x,'full_combo'))row.lamp=x.full_combo||'';
+     return row
+    });
    }
   }
   const line=t.split(/\r?\n/).find(l=>!/^#(DXRATING|B50|CHUNI_|PLAYER)/.test(l))||'';
@@ -3620,7 +3649,7 @@ function externalScores(){
  const convert=x=>Object.hasOwn(aliases,tag(x))?aliases[tag(x)]:tag(x);
  const flags=sd?['CRASH','COMP','EXC','MXC','UC','PUC']:taiko?['played','silver','gold','donderfull']:['','FC','AJ'];
  const symbols=sd?{TRACKCRASH:'CRASH',FAILED:'CRASH',TRACKCOMPLETE:'COMP',COMPLETE:'COMP',CLEAR:'COMP',EXCESSIVECOMPLETE:'EXC',EXCESSIVE:'EXC',MAXXIVECOMPLETE:'MXC',MAXXIVE:'MXC',ULTIMATECHAIN:'UC',PERFECTULTIMATECHAIN:'PUC',PERFECT:'PUC'}:
- taiko?{클리어:'silver',풀콤보:'gold',전량:'donderfull',CLEAR:'silver',FC:'gold',FULLCOMBO:'gold',全良:'donderfull'}:{ALLJUSTICE:'AJ',FULLCOMBO:'FC',CLEAR:'',PLAYED:''};
+ taiko?{클리어:'silver',풀콤보:'gold',전량:'donderfull',CLEAR:'silver',FC:'gold',FULLCOMBO:'gold',全良:'donderfull'}:{ALLJUSTICE:'AJ',ALLJUSTICECRITICAL:'AJ',AJC:'AJ',FULLCOMBO:'FC',CLEAR:'',PLAYED:''};
  function best(a,b,order){return order.indexOf(b)>order.indexOf(a)?b:a}
  function build(){
   if(stale)throw Error('다른 탭에서 기록을 바꿨어요. 새로고침해 주세요.');
@@ -3633,17 +3662,28 @@ function externalScores(){
     const k=title+'\n'+tag(c.diff);if(!index.has(k))index.set(k,[]);index.get(k).push(c);
    }
   }
-  const changes=new Map(),errors=[],grouped=new Map();
+  const changes=new Map(),errors=[],grouped=new Map(),missing=[],byUid=new Map(catalog.map(c=>[c.uid,c]));
   let duplicates=0,kept=0,created=0,extra=0;
   const scoreKey=mai?'achievements':'score',flagKey=sd?'lamp':taiko?'crown':'clear';
   rows.forEach((x,i)=>{
    const reject=why=>errors.push((i+1)+'행 · '+String(x.title||'곡명 없음').slice(0,95)+' · '+why);
    let candidates=index.get(clean(x.title)+'\n'+convert(x.diff))||[];
+   if(sd&&!candidates.length&&/\(EXIT TUNES\)$/.test(clean(x.title)))candidates=index.get(clean(x.title).replace(/\(EXIT TUNES\)$/,'').trim()+'\n'+convert(x.diff))||[];
+   const special=sd&&convert(x.diff)==='SPECIAL';
+   if(special)candidates=['INF','GRV','HVN','VVD','XCD','NBL'].flatMap(d=>index.get(clean(x.title)+'\n'+d)||[]);
    if(mai&&x.type){const type=({SD:'STD',STANDARD:'STD',0:'STD',1:'DX'})[tag(x.type)]||tag(x.type);candidates=candidates.filter(c=>c.type===type)}
    if(sd&&x.sid)candidates=candidates.filter(c=>String(c.sid)===String(x.sid));
    if(candidates.length>1&&x.artist)candidates=candidates.filter(c=>clean(c.artist)===clean(x.artist));
    if(candidates.length>1&&x.level)candidates=candidates.filter(c=>parseInt(c.level)===parseInt(x.level));
-   if(candidates.length!==1)return reject(candidates.length?'동명곡 · 추가 정보 필요':'곡명·난이도 미일치');
+   if(bindings.has(i)){
+    const linked=byUid.get(bindings.get(i).uid);
+    if(!linked)return reject('선택한 채보를 다시 확인하세요.');
+    candidates=[linked]
+   }
+   if(candidates.length!==1){
+    if(x.title&&x.score!=null)missing.push({i,title:x.title,diff:convert(x.diff),level:x.level,score:x.score,special});
+    return reject(candidates.length?'동명곡 · 추가 정보 필요':'곡명·난이도 미일치')
+   }
    const c=candidates[0],raw=clean(x.score).replace(mai?/%$/:/$/,'');
    if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,4})?$/.test(raw))return reject('점수 형식 오류');
    const num=Number(raw.replaceAll(',',''));
@@ -3691,10 +3731,10 @@ function externalScores(){
    const detail=r=>r?(c.extra?'':[r[flagKey],r.fc,r.fs].filter(Boolean).join(' ')):'';
    changes.set(c.uid,{c,next,label:c.title+' · '+[c.type,c.diff].filter(Boolean).join(' ')+'  '+(oldNum||'—')+' '+detail(old)+' → '+newNum+' '+detail(next)+(c.extra?' · 보관':'')});
   }
-  return {source,changes,errors,kept,created,duplicates,extra,baseline:[localStorage.getItem(source.key),localStorage.getItem(storage)]}
+  return {catalog,missing,source,changes,errors,kept,created,duplicates,extra,baseline:[localStorage.getItem(source.key),localStorage.getItem(storage)]}
  }
  preview.onclick=()=>{
-  reset();
+  reset(true);
   try{
    plan=build();
    const {changes,errors,kept,created,duplicates,extra}=plan;
@@ -3705,6 +3745,8 @@ function externalScores(){
     for(const line of values.slice(0,100))block.append(el('p','',line));
     if(values.length>100)block.append(el('p','','첫 100건 표시'));list.append(block)
    };
+   if(htmlSkipped)result.textContent+=' · HTML 판독 제외 '+htmlSkipped;
+   window.archiveTools?.manual({catalog:plan.catalog,missing:plan.missing,bindings,redraw:()=>preview.click(),host:list,clean});
    renderSet('제외 사유',errors);renderSet('변경 예정',[...changes.values()].map(v=>v.label));
    apply.textContent=changes.size+'건 저장';apply.disabled=!changes.size;
   }catch(e){result.textContent='미리보기 실패 · '+e.message}
