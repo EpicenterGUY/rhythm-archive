@@ -41,12 +41,21 @@ with sync_playwright() as p:
   root.get_by_text('상수표',exact=True).first.click()
   section=root.locator('section:has(.raList)').last
   print(section.locator('.raPanel > .raHint').first.inner_text())
-  if game=='chuni':assert '미평가' in section.locator('.raList summary').last.inner_text()
+  if game=='chuni':
+   import csv,re
+   with page.expect_download() as archive:section.get_by_text('CSV 저장').click()
+   with archive.value.path().open(encoding='utf-8-sig') as stream:entries=list(csv.DictReader(stream))
+   rated=[r for r in entries if r['세부 상수']]
+   assert len(entries)-len(rated)<100
+   assert all(re.fullmatch(r'\d+\.\d{3}',r['세부 상수']) and int(r['전체 순위'])==i for i,r in enumerate(rated,1))
+   assert all(float(r['기준 상수'])==int(r['레벨'].rstrip('+'))+0.5*r['레벨'].endswith('+') for r in entries if int(r['레벨'].rstrip('+'))<10)
+   assert entries[len(rated):]==[r for r in entries if not r['세부 상수']]
+   if len(entries)>len(rated):assert '미평가' in section.locator('.raList summary').last.inner_text()
   section.locator('.raList summary').first.click()
   row=section.locator('.raSong').first
-  assert 'youtube' in row.locator('a').get_attribute('href')
+  assert 'youtube' in row.locator('a').first.get_attribute('href')
   rank=row.locator('.raNum').inner_text()
-  title=row.locator('a').inner_text()
+  title=row.locator('a').first.inner_text()
   section.locator('input[type=search]').fill(title)
   if not section.locator('.raList details[open]').count():section.locator('.raList summary').first.click()
   assert row.locator('.raNum').inner_text()==rank
