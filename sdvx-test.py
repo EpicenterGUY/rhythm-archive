@@ -137,15 +137,15 @@ with sync_playwright() as p:
  bcount(8741)
  q('#bLv').select_option('7')
  heads=q('#bGroups summary').all_text_contents()
- assert len(heads)==47 and len(set(heads))==47
+ assert len(heads)==48 and len(set(heads))==48
  h=q('#bGroups summary[data-constant="7.49"]')
- assert h.count()==1 and '/ 5' in h.inner_text()
+ assert h.count()==1 and '/ 4' in h.inner_text()
  assert not q('#bGroups .bRow').count()
  h.click()
  cells=q('#bGroups details[open] .bRow .bLabel:first-child')
  cells.first.wait_for()
- assert cells.count()==5
- assert all(x in y for x,y in zip(['7.499','7.497','7.495','7.492','7.491'],cells.all_inner_texts())),cells.all_inner_texts()
+ assert cells.count()==4
+ assert all(x in y for x,y in zip(['7.497','7.495','7.492','7.491'],cells.all_inner_texts())),cells.all_inner_texts()
  assert page.evaluate('document.body.scrollWidth')<=page.viewport_size['width']
  h.click()
  assert not cells.count()
@@ -323,7 +323,7 @@ with sync_playwright() as p:
  assert lv15['Mind Mapping (hard liquid remix)'][-9]=='15.125'
  assert lv15['KISKIL-LILLA'][-9]=='16.100'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
- assert sum(r[-4]=='잠정' for r in evaluated)==1612
+ assert sum(r[-4]=='잠정' for r in evaluated)==1605
  assert sum(bool(r[-3]) for r in evaluated)==102
  assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==365
  assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][-9]=='15.800'
@@ -360,9 +360,23 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  q('#sxKind').select_option('')
- for source,n in [('agree',1237),('gap',198),('single',1634),('tree',670),('aligned',1185),('opposed',134),('external',102),('missing',1612),('documented',3066),('model',4063),('',8741)]:
+ for source,n in [('agree',1237),('gap',198),('single',1661),('tree',670),('aligned',1176),('opposed',132),('external',102),('missing',1605),('documented',3093),('model',4043),('',8741)]:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+ for key,n in [('archive',27),('unstable',43),('rawGap',164),('guideGap',17)]:
+  q('#bSource').select_option(key)
+  assert f'{n}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+  print(key,q('#bInfo').inner_text())
+  q('.rankGrid .recordLink').first.click()
+  q('[data-edit-view=stats]').click()
+  if key=='archive':
+   assert q('.archive21').get_attribute('href').startswith('https://bemaniwiki.com/')
+   assert '구버전 의견' in q('.refNote').inner_text()
+  else:
+   assert {'unstable':'판정 변경','rawGap':'첫 클리어 환산이','guideGap':'공략 의견 포함'}[key] in q('.refNote').inner_text()
+  q('#sdvxEditCancel').click()
+ q('#bSource').select_option('')
+ print('V21 audit PASS')
  tree=[r for r in evaluated if '결정 트리' in r[6]]
  assert len(tree)==670 and all(r[11]=='낮음' and r[-4]=='모델 추정' and int(r[10])<=14 and r[-9][-4:] in ['.400','.600'] for r in tree)
  q('#bLv').select_option('15')
@@ -395,7 +409,7 @@ with sync_playwright() as p:
  assert not errors,errors
  print('V18 PASS')
 
- assert sum('두 모델' in r[6] for r in evaluated)==387
+ assert sum('두 모델' in r[6] for r in evaluated)==384
  assert sum('ID순' in r[14] for r in evaluated)==87
  assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
  assert all(('자료 일치' in r[6])==(r[11]=='보통') for r in evaluated)
@@ -415,15 +429,15 @@ with sync_playwright() as p:
  assert all(float(a[4])>=float(b[4]) for a,b in zip(ordered,ordered[1:]))
  assert all(abs(float(r[4])-float(r[-9]))<.04901 and int(float(r[4]))==int(float(r[-9])) for r in evaluated)
  assert all((a[-9]==b[-9] or float(a[4])>float(b[4])) for a,b in zip(ordered,ordered[1:]))
- assert len(set(r[4] for r in evaluated))==5568
+ assert len(set(r[4] for r in evaluated))==5559
  assert len(set(r[4] for r in evaluated if r[-9]=='13.250'))==75
  q('#bQ').fill('=13.250')
- assert '236채보' in q('#bInfo').inner_text()
+ assert '232채보' in q('#bInfo').inner_text()
  assert '13.299' in q('.rankGrid').first.inner_text()
  q('.rankGrid .recordLink').first.click()
  q('[data-edit-view=stats]').click()
  q('.fine20 summary').click()
- assert '그룹 1위 / 236' in q('.fine20').inner_text()
+ assert '그룹 1위 / 232' in q('.fine20').inner_text()
  assert q('.fine20 .songTube').count()==1
  assert q('#sdvxEditDialog').evaluate('el=>el.scrollWidth<=el.clientWidth')
  q('#sdvxEditCancel').click()
