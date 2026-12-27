@@ -360,8 +360,28 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  print('V17 PASS')
+ q('#coverage18 summary').click()
+ assert q('#coverageBody tr').count()==20
+ for width in [344,380,780]:
+  page.set_viewport_size({'width':width,'height':810})
+  assert page.evaluate('document.body.scrollWidth')<=width
+ for kind,n in [('sEasy',238),('sHard',278),('pEasy',341),('pHard',338)]:
+  q('#sxKind').select_option(kind)
+  print(kind,q('#bInfo').inner_text(),q('#coverageBody tr').all_inner_texts())
+  assert q('#coverageBody tr').count()==5 and f'{n}채보' in q('#bInfo').inner_text()
+  assert ('쉬운' if kind.endswith('Easy') else '어려운') in q('.rankGrid').first.inner_text()
+  q('.rankGrid .recordLink').first.click()
+  q('[data-edit-view=stats]').click()
+  q('.goalCompare summary').click()
+  assert '목표 상위' in q('.goalCompare').inner_text()
+  q('#sdvxEditCancel').click()
+ q('#sxKind').select_option('')
+ q('#coverage18 summary').click()
+ assert not errors,errors
+ print('V18 PASS')
+
  assert sum('두 모델' in r[6] for r in evaluated)==387
- assert sum('ID순' in r[14] for r in evaluated)==2251
+ assert sum('ID순' in r[14] for r in evaluated)==2155
  assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
  assert all(('자료 일치' in r[6])==(r[11]=='보통') for r in evaluated)
  assert sum(r[10]=='15' and r[11]=='보통' for r in evaluated)==10
