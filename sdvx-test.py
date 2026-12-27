@@ -194,6 +194,12 @@ with sync_playwright() as p:
  assert q('.nearRow').count()==5
  assert '1,724' in q('#nearBase').inner_text()
  assert len(set(q('.nearRow').evaluate_all('rows=>rows.map(x=>x.dataset.near)')))==5
+ q('#nearLevel').select_option('prep')
+ assert q('.nearRow').count()==3,q('#nearList').inner_text()
+ print('선행곡',q('.nearRow .songTube').all_text_contents())
+ for row in q('.nearRow').all():
+  text=row.inner_text()
+  assert '잠정' not in text and 14.68<=float(text.split('실질 ')[1].strip('≈').split(' ')[0])<=16.08,text
  for lv in [-1,1,0]:
   q('#nearLevel').select_option(str(lv))
   assert q('.nearRow em').count()>0
@@ -221,7 +227,7 @@ with sync_playwright() as p:
   q('.sdvxSong .recordLink').first.click()
   q('[data-edit-view=near]').click()
   if q('#nearOptions').is_visible():
-   assert q('#nearLevel option').evaluate_all('els=>els.map(x=>x.value)')==opts
+   assert q('#nearLevel option').evaluate_all('els=>els.map(x=>x.value)')==opts+['prep']
   q('#sdvxEditCancel').click()
  assert not errors,errors
  print('V5 PASS')
@@ -298,7 +304,7 @@ with sync_playwright() as p:
  assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.13'
  assert lv15['KISKIL-LILLA'][4]=='16.10'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
- assert sum(r[-4]=='잠정' for r in evaluated)==2670
+ assert sum(r[-4]=='잠정' for r in evaluated)==2283
  assert sum(bool(r[-3]) for r in evaluated)==102
  assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==366
  assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][4]=='15.80'
@@ -335,9 +341,12 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  q('#sxKind').select_option('')
- for source,n in [('external',102),('missing',2670),('documented',3065),('model',3006),('',8741)]:
+ for source,n in [('external',102),('missing',2283),('documented',3065),('model',3393),('',8741)]:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+ assert sum('두 모델' in r[6] for r in evaluated)==387
+ assert sum('ID순' in r[14] for r in evaluated)==2245
+ assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
  assert len(evaluated)==8741,len(evaluated)
  assert all(r[5]!='물량 추정' and int(r[10])==int(float(r[3])) for r in data[1:])
  for column in [13,15,16]:
@@ -385,7 +394,7 @@ with sync_playwright() as p:
  q('[data-tier=list]').click()
  assert q('#sxMode').is_visible()
  assert not errors,errors
- print('V13 PASS')
+ print('V14 PASS')
  page.reload()
  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
  q('[data-sview=bridge]').click();q('[data-tier=final]').click()
@@ -399,7 +408,7 @@ with sync_playwright() as p:
  q('#sdvxEditCancel').click()
  assert '평가 0 ·' in q('#finalHint').inner_text()
  assert not errors,errors
- print('V13 persistence PASS')
+ print('V14 persistence PASS')
  # Personal ranks use only entered constants, including provisional charts.
  page.evaluate("localStorage.clear()")
  page.reload()
@@ -447,4 +456,22 @@ with sync_playwright() as p:
  q('#finalSort').select_option('overall')
  assert '2701위' in q('#finalBody').inner_text()
  assert not errors,errors
- print('V13 personal PASS')
+ print('V14 personal PASS')
+
+ # A personal estimate requires three distinct, non-provisional local peers.
+ for name,x in [('Belly Flopper','15.7'),('New Leaf','16.1'),('Aragami','15.5')]:
+  q('#finalSort').select_option('mine')
+  personal_edit(name,x)
+ personal_edit('큐리오시티','')
+ q('#finalSort').select_option('overall')
+ q('.rankGrid .recordLink').first.click();q('[data-edit-view=stats]').click()
+ assert '16.31' in q('.personalForecast').inner_text(),q('.refNote').inner_text()
+ q('#sdvxEditCancel').click()
+ q('#finalSort').select_option('mine')
+ personal_edit('New Leaf','')
+ q('#bQ').fill('큐리오시티')
+ q('#finalSort').select_option('overall')
+ q('.rankGrid .recordLink').first.click()
+ assert q('.personalForecast').count()==0
+ assert not errors,errors
+ print('V14 forecast PASS')
