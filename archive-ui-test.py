@@ -99,8 +99,27 @@ with sync_playwright() as p:
   section=root.locator('section:has(.raList)').last
   print(game,section.locator('.raPanel > .raHint').first.inner_text(),section.locator('.raProfile article').first.inner_text()[:65])
   assert section.locator('.raProfile').evaluate('d=>d.open')
+  panel=section.locator('.profile29')
+  assert panel.count()==1
+  key='rhythm-profile:v29:'+game
+  val={'maimai':'15250','chuni':'16.00','sdvx':'18.500','taiko':'14'}[game]
+  if game=='taiko':panel.locator('select').select_option(val)
+  else:panel.locator('input').fill(val)
+  panel.get_by_text('적용',exact=True).click()
+  assert '상위' in panel.locator('.p29top').inner_text()
+  if game=='maimai':assert '50%' in panel.locator('.p29top').inner_text()
+  print(game,panel.locator('.p29top').inner_text())
+  panel.get_by_text('오늘 기록 남기기').click()
+  panel.get_by_text('오늘 기록 갱신').click()
+  assert panel.locator('.p29graph button').count()==1
+  page.set_viewport_size(dict(width=344,height=820))
+  assert page.evaluate("document.body.scrollWidth")<=344
+  page.set_viewport_size(dict(width=380,height=820))
+  panel.locator('details').first.locator('summary').click()
+  panel.get_by_text('해제',exact=True).click()
+  assert page.evaluate("k=>JSON.parse(localStorage.getItem(k)).manual",key)==0
   section.get_by_text('조건 초기화').click()
-  section.locator('.raProfile summary').click()
+  section.locator('.raProfile > summary').click()
   trust=section.get_by_label('신뢰도',exact=True)
   trust.evaluate('e=>e.closest("details").open=true')
   trust.select_option('support')
@@ -131,7 +150,7 @@ with sync_playwright() as p:
    root.locator('.raEditor').get_by_text('저장',exact=True).click()
    print(row.locator('.raScore').inner_text())
   assert page.evaluate('document.body.scrollWidth')<=380
-  section.locator('.raProfile summary').click()
+  section.locator('.raProfile > summary').click()
   with page.expect_download() as d:section.get_by_text('보관함 백업').click()
   saved=d.value.path()
   row.locator('.raStar').click()
