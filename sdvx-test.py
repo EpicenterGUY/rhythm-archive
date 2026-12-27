@@ -485,3 +485,33 @@ with sync_playwright() as p:
  assert q('.personalForecast').count()==0
  assert not errors,errors
  print('V14 forecast PASS')
+
+ # Synthetic scores test gating, never used in the deployed model.
+ page.set_viewport_size({"width":380,"height":840})
+ from pathlib import Path
+ charts=json.loads(Path('sdvx-data.js').read_text().split(' = ',1)[1].split(';\nwindow.SDVX_META')[0])
+ candidates=[r for r in charts if r[2]==15 and r[7] and r[1]=='EXH']
+ candidates.sort(key=lambda r:r[7][0]/sum(r[7]))
+ fixture=[dict(title=r[0],diff=r[1],sid=r[12],level=15,score=score,lamp='COMP') for rows,score in [(candidates[:30],9200000),(candidates[-30:],9800000)] for r in rows]
+ def load_sample(rows):
+  page.evaluate("""rows=>{localStorage.clear();localStorage.setItem('rhythm-hub:sdvx:records:v1',JSON.stringify(rows))}""",rows)
+  page.reload()
+  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
+  q('[data-sview=practice]').click()
+  q('#planGoal').select_option('localScore')
+  assert '선택' in q('.localCheck').inner_text()
+  q('#sxLevel').select_option('15')
+  print(q('.localCheck').inner_text())
+ load_sample(fixture[:11])
+ assert '/12곡' in q('.localCheck').inner_text() and not q('.sxPick').count()
+ load_sample([dict(r,score=9500000) for r in fixture])
+ assert '보류' in q('.localCheck').inner_text() and not q('.sxPick').count()
+ load_sample(fixture)
+ assert q('.sxPick').count()==10
+ assert '9,800,000' in q('.sxPick strong').first.inner_text()
+ assert page.evaluate('document.body.scrollWidth')<=380
+ q('.courseRow .recordLink').first.click()
+ q('[data-edit-view=stats]').click()
+ assert '9,800,000' in q('.scoreCheck').inner_text()
+ assert not errors,errors
+ print('V16 local validation PASS')
