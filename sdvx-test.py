@@ -296,7 +296,7 @@ with sync_playwright() as p:
  assert sum(bool(r[4]) for r in data[1:] if r[10]=='15')==568
  assert sum('첫 클리어표 Lv.15' in r[6] for r in data[1:])==11
  assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.13'
- assert lv15['KISKIL-LILLA'][4]=='15.90'
+ assert lv15['KISKIL-LILLA'][4]=='16.10'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
  assert sum(r[-4]=='잠정' for r in evaluated)==2670
  assert sum(bool(r[-3]) for r in evaluated)==102
@@ -305,8 +305,26 @@ with sync_playwright() as p:
  assert '胡椒' in lv15['キュリオシティ'][-3]
  q('#bMore').evaluate('el=>el.open=true')
  assert lv15['New Leaf'][4]=='15.80' and lv15['The Formula'][4]=='15.20'
- assert sum(bool(r[-1]) for r in evaluated)==106
- assert all(int(float(r[-1].split('Lv.')[1].split('~')[0].split()[0]))>int(r[10]) for r in evaluated if r[-1])
+ compared=[r for r in evaluated if r[-1]]
+ assert len(compared)==244
+ higher=[r for r in evaluated if float(r[4])>=int(r[10])+1]
+ lower=[r for r in evaluated if float(r[4])<int(r[10])]
+ assert len(higher)==106 and len(lower)==138
+ assert all(r[-1] and r[5]!='잠정' for r in higher+lower)
+ assert all((float(r[-1].split('Lv.')[1].split('~')[0].split()[0])<int(r[10]))==(float(r[4])<int(r[10])) for r in compared)
+ assert lv15['BREAKNECK NY☆N! NY★N!'][4]=='14.70'
+ assert lv15['HP:1'][4]=='14.90'
+ q('#sxKind').select_option('lower')
+ assert '138채보' in q('#bInfo').inner_text()
+ for w in [344,380,780,1200]:
+  page.set_viewport_size({'width':w,'height':810})
+  q('#bLv').select_option('15')
+  assert '3채보' in q('#bInfo').inner_text()
+  assert '공략 Lv.14 하위' in q('#finalBody').inner_text()
+  assert page.evaluate('document.body.scrollWidth')<=w,w
+ q('#bLv').select_option('16')
+ assert '15.90' in q('#finalBody').inner_text()
+ q('#bLv').select_option('')
  q('#sxKind').select_option('higher')
  assert '106채보' in q('#bInfo').inner_text()
  for lv,title,label in [(14,'Cross Fire','15 중위'),(16,'VICTIM','17 하위'),(17,'Masterstroke','18.1~18.2'),(19,'Nebula Dysorder','20.0')]:
@@ -367,7 +385,7 @@ with sync_playwright() as p:
  q('[data-tier=list]').click()
  assert q('#sxMode').is_visible()
  assert not errors,errors
- print('V12 PASS')
+ print('V13 PASS')
  page.reload()
  q('[data-game=sdvx]').first.evaluate('el=>el.click()')
  q('[data-sview=bridge]').click();q('[data-tier=final]').click()
@@ -381,7 +399,7 @@ with sync_playwright() as p:
  q('#sdvxEditCancel').click()
  assert '평가 0 ·' in q('#finalHint').inner_text()
  assert not errors,errors
- print('V12 persistence PASS')
+ print('V13 persistence PASS')
  # Personal ranks use only entered constants, including provisional charts.
  page.evaluate("localStorage.clear()")
  page.reload()
@@ -427,6 +445,6 @@ with sync_playwright() as p:
  q('#bQ').fill('큐리오시티')
  assert q('.rankGrid td b').first.inner_text()=='1위'
  q('#finalSort').select_option('overall')
- assert '2702위' in q('#finalBody').inner_text()
+ assert '2701위' in q('#finalBody').inner_text()
  assert not errors,errors
- print('V12 personal PASS')
+ print('V13 personal PASS')
