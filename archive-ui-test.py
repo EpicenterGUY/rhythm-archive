@@ -101,6 +101,15 @@ with sync_playwright() as p:
   assert section.locator('.raProfile').evaluate('d=>d.open')
   section.get_by_text('조건 초기화').click()
   section.locator('.raProfile summary').click()
+  trust=section.get_by_label('신뢰도',exact=True)
+  trust.evaluate('e=>e.closest("details").open=true')
+  trust.select_option('support')
+  print(game,'additional evidence',section.locator('.raPanel > .raHint').first.inner_text())
+  assert section.locator('.raList summary').count()
+  section.locator('.raList summary').first.evaluate('e=>e.parentNode.open=true')
+  assert '신뢰도' in section.locator('.raSong').first.inner_text()
+  trust.select_option('')
+  trust.evaluate('e=>e.closest("details").open=false')
   scope=section.locator('.raQuick select').last
   region=section.locator('.raQuick select').first
   for opt in region.locator('option').all():
