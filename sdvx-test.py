@@ -272,6 +272,10 @@ with sync_playwright() as p:
  assert '목표 달성' not in q('#sxPlan').inner_text()
  assert not errors,errors
  print('V7 goal PASS')
+ q('#planGoal').select_option('ucNear')
+ assert '9,900,000점 · COMP' in q('#sxPlan').inner_text()
+ assert all('미플레이' not in x and 'UC' not in x for x in q('.sxPick strong').all_text_contents())
+ print('V15 UC PASS')
  import csv
  from urllib.parse import urlparse,parse_qs
  q('[data-sview=table]').click();reset()
@@ -341,12 +345,18 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  q('#sxKind').select_option('')
- for source,n in [('external',102),('missing',2283),('documented',3065),('model',3393),('',8741)]:
+ for source,n in [('agree',1237),('gap',198),('single',1633),('aligned',1185),('opposed',134),('external',102),('missing',2283),('documented',3065),('model',3393),('',8741)]:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
  assert sum('두 모델' in r[6] for r in evaluated)==387
  assert sum('ID순' in r[14] for r in evaluated)==2245
  assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
+ assert all(('자료 일치' in r[6])==(r[11]=='보통') for r in evaluated)
+ assert sum(r[10]=='15' and r[11]=='보통' for r in evaluated)==10
+ assert all(r[11]!='보통' for r in evaluated if r[-4]!='자료 기반')
+ assert any('환산 폭 0.30 · 자료 일치' in r[6] for r in evaluated)
+ assert any(r[0]=='take a step forward' and '자료 차이' in r[6] and r[11]=='낮음' for r in evaluated)
+ print('V15 evidence PASS')
  assert len(evaluated)==8741,len(evaluated)
  assert all(r[5]!='물량 추정' and int(r[10])==int(float(r[3])) for r in data[1:])
  for column in [13,15,16]:

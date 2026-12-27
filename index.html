@@ -502,7 +502,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <div id="tierSelect"><label><select aria-label="난이도 기준" id="sxMode"><option value="allDS">통합 상수</option><option value="clear">첫 클리어</option><option value="s">S 달성 · 16~20</option><option value="p">PUC · 16~20</option><option value="ds">∇ 소수 레벨</option></select></label><select id="finalSort" aria-label="순위 기준" hidden><option value="level">레벨별 순위</option><option value="overall">전체 순위</option><option value="s">S 순위</option><option value="p">PUC 순위</option><optgroup label="내 KSH 패턴"><option value="keys">건반</option><option value="knob">노브</option><option value="mix">복합</option><option value="sustain">지속 밀도</option><option value="visual">시각 변화</option></optgroup><option value="low">상수 낮은 순</option><optgroup label="내 체감"><option value="mine">내 상수 전체 순위</option><option value="mineLevel">내 상수 레벨별 순위</option><option value="my">내 상수 낮은 순</option></optgroup></select><select aria-label="서열표 레벨" id="bLv"><option value="">전체 레벨</option><option value="pair">15 + 16</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option></select></div>
 <div class="vsearch tierSearch"><input aria-label="서열표 검색" id="bQ" placeholder="곡명 · 별칭 · 아티스트"><button class="btn ghost" data-bridge="all">초기화</button></div>
 <details id="bMore"><summary>필터 · 정렬</summary><div class="sxGrid"> <label>정렬<select id="bSort"><option value="grade">등급별</option><option value="my">내 체감 상수</option><option value="chip">칩 많은 순</option><option value="hold">롱 많은 순</option><option value="laser">레이저 많은 순</option><option value="total">총 체인 많은 순</option><option value="score">내 점수 낮은 순</option></select></label><label>구간<select id="sxKind"><option value="">전체</option><option value="easy">하위 · 입문</option><option value="hard">상위 · 도전</option><option value="higher">상위 레벨급 · 공략</option><option value="lower">하위 레벨급 · 공략</option><option value="var">개인차 태그</option><option value="known">수치 있음</option><option value="none">미평가</option></select></label>
-<label>최소 상수 / Lv<input id="sxLo" type="number" step=".01" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".01" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="documented">자료 기반</option><option value="external">한·일 추가 공략</option><option value="restored">Lv.15 원표 복원 11개</option><option value="direct">∇ 표기</option><option value="grade">등급 환산</option><option value="model">모델 추정</option><option value="guide">공략 평가</option><option value="combined">교차 평가</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
+<label>최소 상수 / Lv<input id="sxLo" type="number" step=".01" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".01" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="documented">자료 기반</option><option value="agree">자료 일치</option><option value="single">단일 자료</option><option value="gap">자료 차이</option><option value="aligned">모델 일치</option><option value="opposed">모델 엇갈림</option><option value="external">한·일 추가 공략</option><option value="restored">Lv.15 원표 복원 11개</option><option value="direct">∇ 표기</option><option value="grade">등급 환산</option><option value="model">모델 추정</option><option value="guide">공략 평가</option><option value="combined">교차 평가</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
  <label>목표<select id="bGoal"><option value="clear">클리어</option><option value="ex">EX 이상</option><option value="s">S</option><option value="uc">UC 이상</option><option value="puc">PUC</option></select></label>
  <label>달성 상태<select id="bStatus"><option value="">전체</option><option value="todo">미달성</option><option value="done">달성</option><option value="unplayed">미플레이</option><option value="goal">목표곡</option></select></label>
  <label>수록 분류<select id="bCategory"></select></label>
@@ -513,7 +513,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <div class="vhead"><small>≈ 실질 상수 · VF 제외</small><button class="btn ghost" id="finalCSV">CSV 저장</button></div>
 <p id="finalHint" aria-live="polite"></p><table id="finalGrid"><thead><tr><th>순위</th><th>곡명 · 채보</th><th>내 상수</th></tr></thead><tbody id="finalBody"></tbody></table>
 <button class="btn ghost" id="finalMore">더 보기</button></section><div id="tierProgress" hidden><table class="moduleTable"><thead><tr><th>평가</th><th>채보</th><th>클리어</th><th>S</th><th>UC+</th></tr></thead><tbody id="sxRows"></tbody></table></div></div>
-<div id="tierAbout" class="sxPanel" hidden><h3>V14 · 실질 상수와 순위</h3>
+<div id="tierAbout" class="sxPanel" hidden><h3>V15 · 실질 상수와 순위</h3><p>신뢰도는 첫 클리어 방향을 비교해요. ∇ 표기, 첫 클리어 등급 중앙값, 공략 의견을 레벨 안에서 비교해 두 자료 이상이 0.30 이내면 보통이에요. 다른 레벨급은 상단 0.95 또는 하단 0.05로 비교해요. 자료끼리 영향을 주고받을 수 있어요. 소수점이나 순위의 정확도를 보장하지 않아요. S·PUC와 모델은 직접 평가 수에 포함하지 않아요.</p>
 <p>Lv.1~14에서 기존 모델 판단이 애매할 때 채보 구성 모델이 같은 방향으로 0.8 표준편차 이상 벗어나면 하위 +0.35, 상위 +0.65로 추정해요. 공략 표본 23개 중 17개에서 방향이 일치했어요. 표본이 작아 신뢰도는 낮아요.</p>
 <p>필터 · 정렬 → 구간에서 상위·하위 레벨급을 선택하세요. 일반 클리어 공략에서 다른 레벨에 비유한 채보만 보정해요. 일부 구간이나 점수 난이도만으로 조정하지 않아요.</p>
 <p>공략의 비교 레벨과 앱 상수는 구분해요. 예를 들어 15의 14 하위 평가는 14.70, 16 하위 평가는 16.10으로 표시해요. 소수 레벨이 명시되면 그 값 또는 범위 중앙값을 씁니다. 큐리오시티·준비운동 EXH는 기존 첫 클리어 A와 공략의 평균을 유지해요. 공식 레벨과 VF에는 영향이 없어요.</p>
@@ -538,7 +538,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <section id="sdvxViewPractice" class="moduleView">
 <div class="vhead"><b>오늘의 연습</b><button class="btn ghost" id="planAgain">다시 뽑기</button></div>
 <button id="planScope" aria-label="수록곡 조건 변경"></button>
-<div class="sxGrid" id="planOptions"><label>연습 목표<select id="planGoal"><option value="mix">균형 연습</option><option value="ladder">미클리어 · 상수 낮은 순</option><option value="fresh">미플레이</option><option value="clear">첫 클리어</option><option value="ex">EX 도전</option><option value="s">S 도전</option><option value="uc">UC 도전</option><option value="puc">PUC 도전</option></select></label><label>레벨<select id="sxLevel"></select></label></div>
+<div class="sxGrid" id="planOptions"><label>연습 목표<select id="planGoal"><option value="mix">균형 연습</option><option value="ucNear">내 UC 후보 · 클리어 점수순</option><option value="ladder">미클리어 · 상수 낮은 순</option><option value="fresh">미플레이</option><option value="clear">첫 클리어</option><option value="ex">EX 도전</option><option value="s">S 도전</option><option value="uc">UC 도전</option><option value="puc">PUC 도전</option></select></label><label>레벨<select id="sxLevel"></select></label></div>
 <button id="planResume" class="btn ghost" hidden>오늘 체크한 코스와 필터 복원</button>
 <div class="vhead"><strong id="planCount" aria-live="polite"></strong><small>체크는 전적에 반영되지 않아요</small></div>
 <div class="bBar"><i id="planBar"></i></div><small id="planWarn" hidden>저장 공간을 확인해 줘. 현재 화면에만 체크가 남아.</small>
@@ -1574,7 +1574,7 @@ function selectPlan(pool,goal,prior=[]){
  const picked=[],used=new Set(),old=new Set(prior);
  const seed=localDay()+':'+(prior.length?Math.random():'');
  const rank=c=>{let h=0;for(const x of seed+c.key)h=Math.imul(h^x.charCodeAt(0),16777619);return h>>>0};
- const eligible=pool.filter(c=>goal==='ladder'?overview.has(c.key)&&!cleared(c):goal==='mix'||(goal==='fresh'?!rec(c)?.score:!hasGoal(c,goal)));
+ const eligible=pool.filter(c=>goal==='ucNear'?cleared(c)&&rec(c)?.score&&!hasGoal(c,'uc'):goal==='ladder'?overview.has(c.key)&&!cleared(c):goal==='mix'||(goal==='fresh'?!rec(c)?.score:!hasGoal(c,goal)));
  const pos=(c,m='clear')=>band(c,m)?.pos??.55;
  function take(n,test,score){
   const candidates=eligible.filter(c=>!used.has(c.key)&&test(c)).map(c=>({c,value:score(c),tie:rank(c)}));
@@ -1630,6 +1630,11 @@ function practice(shuffle=false){
  $('planBar').style.width=(items.length?done/items.length*100:0)+'%';
  $('planAgain').disabled=!items.length&&!choices.length;
  const box=$('sxPlan');box.replaceChildren();
+ if(goal==='ucNear'){
+  const tip=document.createElement('small');
+  tip.textContent='클리어한 미UC 채보를 점수순으로 추천해요. 점수만으로 체인 끊김 횟수는 알 수 없어요.';
+  box.append(tip);
+ }
  for(const c of items){
   const r=rec(c),checked=p.done.includes(c.key);
   const hit=!['mix','fresh'].includes(goal)&&hasGoal(c,goal);
@@ -1708,7 +1713,7 @@ function finalTable(rows){
   const tr=host.insertRow();
   const score=personal?r?.x.toFixed(1):metric==='s'||metric==='p'?describe(c,metric):patternNames[metric]?r?.x:refText(c);
   tr.innerHTML=`<td><b>${r?(global?r.all:r.lv)+'위':'—'}</b><small>${r?score:personal?'미입력':'미평가'}</small></td>
-   <td>${songLink(c)}<small>Lv.${level(c)} ${esc(c.diff)} · ${esc(c.artist)}</small><small>${personal?personalGap(c):metric==='overall'||metric==='level'?esc(b?sourceNames[b.from]+' · '+b.confidence:'근거 부족'):esc(rankNames[metric])}${r?.tie?' · 동점':''}</small>${guideBadge(c)?`<small class="higherGuide">${guideBadge(c)}</small>`:''}<div class="tagLine">${tagLinks(c,1)}</div></td>
+   <td>${songLink(c)}<small>Lv.${level(c)} ${esc(c.diff)} · ${esc(c.artist)}</small><small>${personal?personalGap(c):metric==='overall'||metric==='level'?esc(b?(evidenceTypes[b.state]||sourceNames[b.from])+' · '+b.confidence:'근거 부족'):esc(rankNames[metric])}${r?.tie?' · 동점':''}</small>${guideBadge(c)?`<small class="higherGuide">${guideBadge(c)}</small>`:''}<div class="tagLine">${tagLinks(c,1)}</div></td>
    <td>${personal?refText(c):personalNumber(n.personal)?n.personal.toFixed(1):'—'}<br>${editButton()}</td>`;
   tr.querySelector('button').onclick=()=>{
    openEdit(c.key);
@@ -1765,7 +1770,7 @@ $('finalCSV').onclick=()=>{
  const rows=[['곡명','아티스트','채보','VF 기준','실질 상수','출처 구분','산출 근거','내 상수','채보 특징','YouTube 검색','공식 레벨','신뢰도','레벨 순위','전체 순위','동점 보조','S 순위','PUC 순위',...Object.values(patternNames).map(x=>x+' 순위'),'내 레벨 순위','내 전체 순위','내 상수 − 실질 상수','평가 유형','추가 공략','공략 링크','레벨 비교 공략']];
  for(const c of finalRows){
   const b=overview.get(c.key);
-  rows.push([c.title,c.artist,c.diff,c.level,b?.label,sourceNames[b?.from],b?.why,note(c).personal,traits(c).join(' / '),yt(c),Math.floor(c.level),b?.confidence,ranked(c)?.lv,ranked(c)?.all,ranked(c)?.tie?ranked(c).reason:'',...['s','p',...Object.keys(patternNames)].map(id=>ranked(c,id)?.all),ranked(c,'mine')?.lv,ranked(c,'mine')?.all,personalDelta(c),basisName[basis(b)],reviews(c).map(([id,k])=>reviewSites[id][0]+' '+k).join(' / '),reviews(c).map(([id])=>reviewSites[id][1]).join(' '),guideBadge(c)]);
+  rows.push([c.title,c.artist,c.diff,c.level,b?.label,sourceNames[b?.from],[b?.why,b?.reason].filter(Boolean).join(' / '),note(c).personal,traits(c).join(' / '),yt(c),Math.floor(c.level),b?.confidence,ranked(c)?.lv,ranked(c)?.all,ranked(c)?.tie?ranked(c).reason:'',...['s','p',...Object.keys(patternNames)].map(id=>ranked(c,id)?.all),ranked(c,'mine')?.lv,ranked(c,'mine')?.all,personalDelta(c),basisName[basis(b)],reviews(c).map(([id,k])=>reviewSites[id][0]+' '+k).join(' / '),reviews(c).map(([id])=>reviewSites[id][1]).join(' '),guideBadge(c)]);
  }
  const csv='\ufeff'+rows.map(row=>row.map(cells).join(',')).join('\r\n');
  const a=document.createElement('a');
@@ -1869,13 +1874,14 @@ const higherGuide=c=>guideEntry(c,crossLevel12);
 const lowerLevel13={"02029EXH":[14.0,"13 상위"],"04227EXH":[14.0,"13 상위~최상위"],"04183EXH":[14.0,"13 상위"],"04396EXH":[14.0,"13 상위~최상위"],"04392EXH":[14.0,"13 중위"],"05025EXH":[14.0,"13 상위"],"05143EXH":[14.0,"13 중위"],"05039EXH":[14.0,"13 상위~최상위"],"05166EXH":[14.0,"13 상위"],"05138EXH":[14.0,"13 상위"],"07029ADV":[13.0,"12 상위"],"04265ADV":[11.0,"10 중위"],"02020ADV":[11.0,"10 중위~상위"],"02313ADV":[11.0,"10 중위"],"02308ADV":[11.0,"10 상위"],"05171ADV":[11.0,"10 중위"],"04217ADV":[11.0,"10 중위"],"02023ADV":[11.0,"10 중위"],"02073ADV":[11.0,"10 상위"],"01156ADV":[11.0,"10 상위"],"03182ADV":[11.0,"10 하위"],"01135ADV":[11.0,"10 중위"],"03230ADV":[11.0,"10 중위"],"02217ADV":[12.0,"11 상위"],"02316ADV":[12.0,"11 상위"],"03133ADV":[12.0,"11 중위~상위"],"03229ADV":[12.0,"11 중위~상위"],"03173ADV":[12.0,"11 상위"],"04267ADV":[12.0,"11 중위"],"04329ADV":[12.0,"11 상위"],"04190ADV":[12.0,"11 하위~중위"],"04264ADV":[12.0,"11 중위~상위"],"04225ADV":[12.0,"11 중위"],"04306ADV":[12.0,"11 중위~상위"],"04305ADV":[12.0,"11 중위"],"04286ADV":[12.0,"11 하위~중위"],"05267ADV":[12.0,"11 중위"],"05015ADV":[12.0,"11 중위"],"05138ADV":[12.0,"11 하위"],"06080ADV":[12.0,"11 상위"],"02099EXH":[12.0,"11 하위"],"02048EXH":[12.0,"11 중위~상위"],"05218EXH":[12.0,"11 중위"],"04191ADV":[13.0,"12 상위"],"04268ADV":[13.0,"12 상위"],"02162EXH":[13.0,"12 상위"],"03233EXH":[13.0,"12 중위~상위"],"03003EXH":[13.0,"12 중위~상위"],"04272EXH":[13.0,"12 중위~상위"],"04385EXH":[13.0,"12 상위"],"04220EXH":[13.0,"12 중위"],"04163EXH":[13.0,"12 상위"],"04346EXH":[13.0,"12 상위"],"04122EXH":[13.0,"12 중위~상위"],"01131NOV":[2.0,"1 상위"],"02047NOV":[2.0,"1 중위"],"02038NOV":[2.0,"1 중위~상위"],"04107NOV":[2.0,"1 중위"],"01081NOV":[2.0,"1 중위"],"02133NOV":[2.0,"1 상위"],"02307NOV":[3.0,"2 중위"],"04083NOV":[3.0,"2 상위"],"03287NOV":[3.0,"2 중위~상위"],"05175NOV":[3.0,"2 하위"],"02029NOV":[3.0,"2 상위"],"03086NOV":[3.0,"2 중위~상위"],"03393NOV":[3.0,"2 상위"],"02066NOV":[3.0,"2 상위"],"01109NOV":[3.0,"2 상위"],"03327NOV":[3.0,"2 상위"],"04163NOV":[3.0,"2 중위~상위"],"03346NOV":[3.0,"2 상위"],"02028NOV":[3.0,"2 상위"],"03315NOV":[4.0,"3 하위"],"03321NOV":[4.0,"3 상위"],"02130NOV":[4.0,"3 중위"],"03094NOV":[4.0,"3 중위~상위"],"04183NOV":[4.0,"3 중위"],"02203NOV":[4.0,"3 상위"],"01158NOV":[4.0,"3 중위"],"01079NOV":[4.0,"3 중위"],"01151NOV":[4.0,"3 중위"],"02212NOV":[5.0,"4 중위~상위"],"04188NOV":[5.0,"4 중위"],"04375NOV":[5.0,"4 중위"],"01156NOV":[5.0,"4 중위"],"03272NOV":[5.0,"4 중위~상위"],"02119NOV":[5.0,"4 중위"],"03099NOV":[5.0,"4 중위"],"02120NOV":[5.0,"4 중위"],"01135NOV":[5.0,"4 중위"],"02111NOV":[5.0,"4 상위"],"02144NOV":[5.0,"4 상위"],"01142NOV":[5.0,"4 중위"],"03296NOV":[6.0,"5 상위"],"05085NOV":[6.0,"5 중위"],"04264NOV":[6.0,"5 상위"],"03394NOV":[6.0,"5 상위"],"04253NOV":[6.0,"5 상위"],"04142NOV":[6.0,"5 하위"],"03395NOV":[6.0,"5 상위"],"01144NOV":[6.0,"5 상위"],"04016NOV":[6.0,"5 상위"],"03371NOV":[6.0,"5 중위"],"04339NOV":[6.0,"5 상위"],"04259NOV":[6.0,"5 중위"],"04386NOV":[6.0,"5 중위"],"05154NOV":[7.0,"6 상위"],"04242NOV":[7.0,"6 상위"],"04324NOV":[7.0,"6 상위"],"02066ADV":[7.0,"6 하위"],"03031ADV":[7.0,"6 상위"],"05074NOV":[7.0,"6 상위"],"03103ADV":[7.0,"6 중위"],"03253NOV":[7.0,"6 중위"],"02168NOV":[7.0,"6 상위"],"04180ADV":[9.0,"8 상위"],"01080ADV":[9.0,"8 상위"],"02035ADV":[9.0,"8 중위"],"04148ADV":[9.0,"8 상위"],"02090ADV":[10.0,"9 중위~상위"],"01143EXH":[10.0,"9 중위"],"04163ADV":[10.0,"9 하위~중위"],"02085ADV":[10.0,"9 중위"],"02040ADV":[10.0,"9 중위"],"05100ADV":[10.0,"9 중위~상위"],"04226EXH":[15.0,"14 하위"],"04179EXH":[15.0,"14 상위"],"06138EXH":[15.0,"14 중위"],"02091EXH":[16.0,"15 상당"],"04295MXM":[17.0,"16 상당"],"04267MXM":[17.0,"16 상당"],"04143MXM":[17.0,"16 상당"],"03051EXH":[18.2,"17.5 개인차"],"06461MXM":[19.0,"18 강등 후보"],"06637MXM":[19.0,"18 강등 후보"],"07035ADV":[14.0,"13 상당"],"07067EXH":[13.0,"12 상당"]};
 const lowerGuide=c=>guideEntry(c,lowerLevel13);
 const guideBadge=c=>{const target=higherGuide(c)||lowerGuide(c);return target?'공략 Lv.'+target:''};
+const boundaryOrigins={'02091EXH':'hatena','04295MXM':'note','04267MXM':'note','04143MXM':'note'};
 function boundaryAdjustment(c){
  const up=higherGuide(c),label=up||lowerGuide(c);
  if(!label)return null;
  const level=Math.floor(c.level),key=c.sid+c.diff;
  // Preserve the two original first-clear A + guide blends.
  if(key==='04039EXH'||key==='04041EXH')return null;
- const origin=({ '02091EXH':'雑記帳','04295MXM':'胡椒 · note','04267MXM':'胡椒 · note','04143MXM':'胡椒 · note' })[key]||'BEMANIWiki';
+ const origin=reviewSites[boundaryOrigins[key]]?.[0]||'BEMANIWiki';
  const extra=key==='04226EXH'?' · 고속 BPM 적응 시':key==='04179EXH'?' · 변속 숙지에 따라 차이':'';
  const [number,band]=label.split(' ');
  const limits=number.split('~').map(Number);
@@ -1905,17 +1911,17 @@ function direction(c){
 for(const c of bridgePool){
  const level=Math.floor(c.level),a=source(c),clear=band(c,'clear'),w=guide9(c);
  const prior=clear?(clear.lo+clear.hi)/2:null;
- let index,from,why,confidence='낮음';
+ let index,from,why;
  if(level>=17){
   index=c.level;from='direct';why='∇ 표기 '+c.level.toFixed(1)+' 기준 · 첫 클리어 평가 없음';
   if(clear){
    index=.6*c.level+.4*prior;from='combined';
    why='∇ '+c.level.toFixed(1)+' 60% + 첫 클리어 '+clear.rank+' 환산 '+clear.label+' 40%';
-   if(Math.abs(c.level-prior)<=.3)confidence='보통';
+
   }
  }else if(c.level===15&&c.diff==='EXH'&&['キュリオシティ','準備運動'].includes(c.title)&&clear?.rank==='A'&&w==='불렙'){
   const guideValue=c.title==='キュリオシティ'?16.5:16.3;
-  index=(prior+guideValue)/2;from='combined';confidence='보통';
+  index=(prior+guideValue)/2;from='combined';
   why='첫 클리어 A와 BEMANIWiki의 Lv.16'+(guideValue===16.5?' 중위':' 상당')+' 평가를 동등 반영한 앱 환산';
  }else if(clear){
   index=prior;from='grade';why='첫 클리어 '+clear.rank+' · '+clear.label+' 중간값';
@@ -1953,11 +1959,11 @@ for(const c of bridgePool){
  const shift=boundaryAdjustment(c);
  if(shift){
   why=shift.why+' · 보정 전 '+index.toFixed(2);
-  index=shift.value;from='guide';confidence='낮음';
+  index=shift.value;from='guide';
  }
  if(a.cell)why+=" · 첫 클리어표 Lv.15 "+a.cell;
  const value=Math.round((index+1e-9)*100)/100;
- overview.set(c.key,{lo:value,hi:value,rank:'',label:value.toFixed(2),from,why,confidence,pos:Math.max(0,Math.min(1,value-level))});
+ overview.set(c.key,{lo:value,hi:value,rank:'',label:value.toFixed(2),from,why,pos:Math.max(0,Math.min(1,value-level))});
 }
 // Only fill remaining gaps in the combined table. Source grades and VF stay intact.
 for(const c of bridgePool){
@@ -1970,6 +1976,45 @@ for(const c of bridgePool){
  else if(q!=null){offset=.45+q/1000;why='같은 레벨의 칩 수 백분위로 중앙값을 ±0.05 안에서만 조정'}
  const value=Math.round((level+offset+1e-9)*100)/100;
  overview.set(c.key,{lo:value,hi:value,label:value.toFixed(2),rank:'',from:'provisional',confidence:'매우 낮음',why:'잠정 · '+why+' · 실제 난이도 차이는 미검증',pos:value-level});
+}
+// Confidence concerns first-clear direction only. Do not count a guide's derived value twice.
+const evidenceTypes={agree:'자료 일치',single:'단일 자료',gap:'자료 차이',aligned:'모델 일치',opposed:'모델 엇갈림'};
+function assessEvidence(c,b){
+ const a=source(c),level=Math.floor(c.level),key=c.sid+c.diff;
+ const result=(state,reason,confidence='낮음')=>({state,reason,confidence});
+ if(a.conflict)return result('gap','출처별 표기 레벨이 달라 직접 비교가 어려워요.',b.from==='provisional'?'매우 낮음':'낮음');
+ if(b.from==='provisional')return result('provisional','일반 클리어 평가가 없어 임시로 배치했어요. 순위만으로 난이도를 판단하기 어려워요.','매우 낮음');
+ if(b.from==='model'){
+  if(level===16)return result('model','직접 평가 없음 · 세 구간 검증 정확도 53.6%');
+  const p=direction(c),z=auxiliary14[key];
+  if(Math.abs(z)>=800&&Math.abs(p-.5)>=.2){
+   const same=(z>0)===(p>.5);
+   return result(same?'aligned':'opposed',(same?'모델 일치':'모델 엇갈림')+' · 구성 예측 '+(p>.5?'상위':'하위')+' / 보조 예측 '+(z>0?'상위':'하위')+' · 비슷한 공략 표본에서 방향 일치 '+(same?'105/110':'9/13')+' · 개별 성공률 아님');
+  }
+  return result('model','직접 평가 없음 · '+(Math.abs(p-.5)<.2?'기본 모델의 판단이 약해요.':'보조 모델에서 뚜렷한 방향을 확인하지 못했어요.'));
+ }
+ const points=new Map(),clear=band(c,'clear');
+ const add=(id,value,label)=>points.set(id,{value,label});
+ const offsets={불렙:.95,최상위:.95,상위:.8,중위:.5,하위:.2,입문:.15,물렙:.05};
+ if(level>=17)add('ds',c.level-level,'∇ '+c.level.toFixed(1));
+ if(clear)add('clear',(clear.lo+clear.hi)/2-level,'첫 클리어 '+clear.rank);
+ for(const [id,k] of reviews(c))if(Object.hasOwn(offsets,k))add(id,offsets[k],reviewSites[id][0]+' '+k);
+ const w=guide9(c),k=Object.hasOwn(offsets,w)?w:guideEntry(c,guideBand12);
+ if(Object.hasOwn(offsets,k))add('wiki',offsets[k],'BEMANIWiki '+k);
+ const up=higherGuide(c),target=up||lowerGuide(c);
+ if(target){
+  const id=boundaryOrigins[key]||'wiki';
+  add(id,up ? .95 : .05,(reviewSites[id]?.[0]||'BEMANIWiki')+' Lv.'+target);
+ }
+ const entries=[...points.values()],list=entries.map(e=>e.label).join(' · ');
+ if(entries.length<2)return result('single',(list||'평가')+' 한 곳만 있어 비교할 수 없어요.');
+ const values=entries.map(e=>e.value),spread=Math.round((Math.max(...values)-Math.min(...values))*100);
+ const match=spread<=30;
+ return result(match?'agree':'gap',list+' → 환산 폭 '+(spread/100).toFixed(2)+(match?' · 자료 일치':' · 자료 차이 0.30 초과'),match?'보통':'낮음');
+}
+for(const c of bridgePool){
+ const b=overview.get(c.key);
+ if(b)Object.assign(b,assessEvidence(c,b));
 }
 const stable=(a,b)=>a.sid.localeCompare(b.sid,'en')||a.diff.localeCompare(b.diff,'en');
 // Same displayed constant only. Missing evidence stays at the center.
@@ -2057,7 +2102,7 @@ function referenceHTML(c){
  const dataLink=c.version===7?'https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87/%E8%A9%90%E7%A7%B0%E3%83%BB%E9%80%86%E8%A9%90%E7%A7%B0%E3%83%BB%E5%80%8B%E4%BA%BA%E5%B7%AE%E8%AD%9C%E9%9D%A2%E3%83%AA%E3%82%B9%E3%83%88/新曲':'https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87/'+encodeURIComponent('詐称・逆詐称・個人差譜面リスト')+'/'+encodeURIComponent(c.level<=10?'旧曲全般・Lv1～10':c.level<=13?'旧曲Lv11～13':c.level<=16?'旧曲Lv14～16':c.level<19?'旧曲Lv17～18':'旧曲Lv19～20');
  const other=['s','p',...Object.keys(patternNames)].filter(id=>ranked(c,id)).map(id=>{const t=ranked(c,id);return rankNames[id]+' '+t.all+' / '+t.total+(patternNames[id]?' · '+t.x:'')+(t.tie?' (동점)':'')});
  return `<div class="refNote"><b>공식 Lv.${Math.floor(c.level)} · VF 기준 ${c.level.toFixed(1)} · 실질 ${refText(c)}</b>
- ${b?`<small>${sourceNames[b.from]} · 신뢰도 ${b.confidence} · ${esc(b.why)}</small><p>Lv.${Math.floor(c.level)}　${r.lv}위 / ${r.size}　·　전체 ${r.all}위 / ${r.total}<br>평가 채보 중 상위 ${(Math.ceil(r.all*1000/r.total)/10).toFixed(1)}%${r.tie?' · 동점 정렬 '+esc(r.reason):''}</p>`:'<small>근거 부족 · 실질 상수와 종합 순위 보류</small>'}
+ ${b?`<small>${sourceNames[b.from]} · 신뢰도 ${b.confidence} · ${esc(b.why)}</small><small>판정 근거 · ${esc(b.reason)}</small><p>Lv.${Math.floor(c.level)}　${r.lv}위 / ${r.size}　·　전체 ${r.all}위 / ${r.total}<br>평가 채보 중 상위 ${(Math.ceil(r.all*1000/r.total)/10).toFixed(1)}%${r.tie?' · 동점 정렬 '+esc(r.reason):''}</p>`:'<small>근거 부족 · 실질 상수와 종합 순위 보류</small>'}
  ${expected14(c)}
  ${mine?`<p>내 상수 ${mine.x.toFixed(1)} · ${personalGap(c)}<br>내 Lv.${Math.floor(c.level)} 순위 ${mine.lv}위 / ${mine.size} · 내 전체 ${mine.all}위 / ${mine.total}${mine.tie?' · 동점':''}</p>`:''}
  ${reviews(c).map(([id,op])=>`<a target="_blank" rel="noopener noreferrer" href="${reviewSites[id][1]}">${reviewSites[id][0]} · ${op} ↗</a>`).join(' · ')}
@@ -2316,7 +2361,7 @@ function hasGoal(c,goal){
  const r=rec(c);
  if(goal==='s')return r?.score>=9900000;
  if(goal==='ex')return ['EXC','MXC','UC','PUC'].includes(r?.lamp);
- if(goal==='uc')return ['UC','PUC'].includes(r?.lamp);
+ if(goal==='uc'||goal==='ucNear')return ['UC','PUC'].includes(r?.lamp);
  if(goal==='puc')return r?.lamp==='PUC';
  return cleared(c);
 }
@@ -2359,7 +2404,7 @@ function drawBridge(){
  $('sxKind').querySelector('[value=none]').textContent=m==='allDS'?'잠정':'미평가';
  for(const opt of $('bSource').options){
   if(opt.value==='restored')opt.hidden=opt.disabled=!['allDS','clear'].includes(m);
-  if(sourceNames[opt.value]||opt.value==='documented')opt.hidden=opt.disabled=m!=='allDS';
+  if(sourceNames[opt.value]||evidenceTypes[opt.value]||opt.value==='documented')opt.hidden=opt.disabled=m!=='allDS';
   if(opt.value==='rated')opt.hidden=opt.disabled=m==='allDS';
  }
  if($('bSource').selectedOptions[0]?.disabled){$('bSource').value='';return drawBridge()}
@@ -2376,6 +2421,7 @@ function drawBridge(){
     if((min||max)&&(!b||min&&(b.raw?c.level:b.hi)<+min||max&&(b.raw?c.level:b.lo)>+max))return false;
     if(kind==='higher'&&!higherGuide(c)||kind==='lower'&&!lowerGuide(c))return false;
     if(kind==='easy'&&!(b&&b.pos!=null&&b.pos<=.25)||kind==='hard'&&!(b&&b.pos>=.75)||kind==='known'&&!b||kind==='none'&&(b&&b.from!=='provisional'||source(c)?.[m]==='?')||kind==='var'&&!traits(c).includes('개인차'))return false;
+   if(evidenceTypes[src]&&b?.state!==src)return false;
    if(src==='external'&&!reviews(c).length||src==='documented'&&basis(b)!=='documented')return false;
    if(src==='restored'&&!a.cell)return false;
    if(sourceNames[src]&&b?.from!==src)return false;

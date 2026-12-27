@@ -34,6 +34,14 @@ p=cross_val_predict(LogisticRegression(C=.15,class_weight='balanced'),v[ix],y[ix
 scores=np.rint(pred*1000).astype(int)
 j=(abs(p-.5)<.2)&(abs(scores[ix])>=800)&((scores[ix]>0)==(p>.5))
 print('Ambiguous guide subset',j.sum(),np.sum((scores[ix][j]>0)==y[ix][j]),balanced_accuracy_score(y[ix][j],scores[ix][j]>0))
+# V15 exploratory strata. The hit is the primary classifier's direction.
+z=scores[ix]
+signal=np.where(abs(z)>=800,np.sign((p-.5)*z),0)
+for flag,label,expected in [(1,'aligned',(105,110)),(-1,'opposed',(9,13)),(0,'weak auxiliary',(94,110))]:
+ k=(abs(p-.5)>=.2)&(signal==flag)
+ result=(int(np.sum((p[k]>.5)==y[ix][k])),int(k.sum()))
+ print('V15',label,*result)
+ assert result==expected
 for l,grades in [(15,'E D C B A'),(16,'F↓ EF CD AB S'),(17,'F- F E D C B B+ A A+'),(18,'F E D C B A A+ S SS'),(19,'F E D C B A A+ S'),(20,'B A A+ S')]:
  idx=[i for i,r in enumerate(a) if lv[i]==l and r[3] in grades.split()]
  target=np.array([grades.split().index(a[i][3]) for i in idx])
