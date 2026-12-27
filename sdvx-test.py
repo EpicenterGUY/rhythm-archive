@@ -431,6 +431,9 @@ with sync_playwright() as p:
  assert all((a[-9]==b[-9] or float(a[4])>float(b[4])) for a,b in zip(ordered,ordered[1:]))
  assert len(set(r[4] for r in evaluated))==5559
  assert len(set(r[4] for r in evaluated if r[-9]=='13.250'))==75
+ from collections import Counter
+ crowded=Counter(r[4] for r in evaluated if r[-9]=='17.500')
+ assert sum(crowded.values())==91 and max(crowded.values())<=5,crowded
  q('#bQ').fill('=13.250')
  assert '232채보' in q('#bInfo').inner_text()
  assert '13.299' in q('.rankGrid').first.inner_text()

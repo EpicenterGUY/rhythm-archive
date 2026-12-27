@@ -37,7 +37,27 @@ with sync_playwright() as p:
   if game=='sdvx':continue
   root.locator('.raHead button:last-child').click()
   root.locator('.raManager[open] .vhead button').click()
-  if game=='taiko':continue
+  if game=='taiko':
+   root.get_by_text('상수표',exact=True).first.click()
+   section=root.locator('section:has(.raList)').last
+   import csv
+   results=[]
+   for mode,label in [('clear','클리어'),('fc','풀콤보'),('dfc','전량')]:
+    section.get_by_label('목표',exact=True).select_option(mode)
+    with page.expect_download() as dl:section.get_by_text('CSV 저장').click()
+    with dl.value.path().open(encoding='utf-8-sig') as stream:rows=list(csv.DictReader(stream))
+    assert rows and all(r['목표']==label and int(r['전체 순위'])==i and r['신뢰도'] for i,r in enumerate(rows,1))
+    tiers=[r for r in rows if '태고위키' in r['근거']]
+    assert tiers and (mode=='clear' or all(r['레벨']=='10' for r in tiers))
+    print(mode,len(rows),len(tiers))
+    results.append([(r['곡명'],r['세부 상수']) for r in rows])
+   assert results[0]!=results[1]!=results[2] and results[0]!=results[2]
+   section.get_by_text('필터 · 정렬').first.click()
+   section.get_by_label('신뢰도',exact=True).select_option('보통')
+   assert section.locator('.raList summary').count()
+   section.get_by_text('조건 초기화').click()
+   assert section.get_by_label('목표',exact=True).input_value()=='clear'
+   continue
   root.get_by_text('상수표',exact=True).first.click()
   section=root.locator('section:has(.raList)').last
   print(section.locator('.raPanel > .raHint').first.inner_text())
