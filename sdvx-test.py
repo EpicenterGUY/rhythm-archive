@@ -308,9 +308,9 @@ with sync_playwright() as p:
  assert lv15['Mind Mapping (hard liquid remix)'][4]=='15.13'
  assert lv15['KISKIL-LILLA'][4]=='16.10'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
- assert sum(r[-4]=='잠정' for r in evaluated)==2283
+ assert sum(r[-4]=='잠정' for r in evaluated)==1612
  assert sum(bool(r[-3]) for r in evaluated)==102
- assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==366
+ assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==365
  assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][4]=='15.80'
  assert '胡椒' in lv15['キュリオシティ'][-3]
  q('#bMore').evaluate('el=>el.open=true')
@@ -345,11 +345,23 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  q('#sxKind').select_option('')
- for source,n in [('agree',1237),('gap',198),('single',1633),('aligned',1185),('opposed',134),('external',102),('missing',2283),('documented',3065),('model',3393),('',8741)]:
+ for source,n in [('agree',1237),('gap',198),('single',1634),('tree',670),('aligned',1185),('opposed',134),('external',102),('missing',1612),('documented',3066),('model',4063),('',8741)]:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
+ tree=[r for r in evaluated if '결정 트리' in r[6]]
+ assert len(tree)==670 and all(r[11]=='낮음' and r[-4]=='모델 추정' and int(r[10])<=14 and r[4][-3:] in ['.40','.60'] for r in tree)
+ q('#bLv').select_option('15')
+ q('#bQ').fill('Spatiotemporal')
+ assert q('.rankGrid .recordLink').count()==1
+ q('.rankGrid .recordLink').first.click()
+ q('[data-edit-view=stats]').click()
+ assert '43~330' in q('.guide17').inner_text() and '15.80' in q('.refNote').inner_text()
+ q('#sdvxEditCancel').click()
+ q('#bQ').fill('')
+ q('#bLv').select_option('')
+ print('V17 PASS')
  assert sum('두 모델' in r[6] for r in evaluated)==387
- assert sum('ID순' in r[14] for r in evaluated)==2245
+ assert sum('ID순' in r[14] for r in evaluated)==2251
  assert all(r[-4]=='모델 추정' and int(r[10])<=14 for r in evaluated if '두 모델' in r[6])
  assert all(('자료 일치' in r[6])==(r[11]=='보통') for r in evaluated)
  assert sum(r[10]=='15' and r[11]=='보통' for r in evaluated)==10
