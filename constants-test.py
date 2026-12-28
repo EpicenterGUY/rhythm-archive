@@ -39,6 +39,22 @@ with sync_playwright() as p:
    with page.expect_download() as dl:panel.get_by_text('CSV 저장',exact=True).evaluate('e=>e.click()')
    with open(dl.value.path(),encoding='utf-8-sig') as f:return list(csv.DictReader(f))
   data=export()
+  if g=='sdvx':
+   assert sum(bool(r['평균 점수 20261228']) for r in data)==767
+   assert sum(bool(r['메달 출처']) for r in data)==13
+   sort=panel.locator('select:has(option[value=vf870])')
+   for i,name in enumerate(['Coral','Argento','Eldora','Crimson']):
+    sort.evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change"))}','vf87'+str(i))
+    medals=export()
+    assert len(medals)==13
+    rates=[int(r[name+' 보유자 20261225'])/int(r[name+' 등록자']) for r in medals]
+    assert rates==sorted(rates)
+    assert panel.locator('.medal87').count()==52
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+   sort.evaluate('e=>{e.value="avg87";e.dispatchEvent(new Event("change"))}')
+   means=[int(r['평균 점수 20261228']) for r in export()]
+   assert len(means)==767 and means==sorted(means)
+   sort.evaluate('e=>{e.selectedIndex=0;e.dispatchEvent(new Event("change"))}')
   levels=collections.defaultdict(list)
   for r in data:
    if r['세부 상수']:levels[r['레벨']].append(round(float(r['세부 상수'])*1000))
