@@ -137,7 +137,7 @@ with sync_playwright() as p:
  bcount(8741)
  q('#bLv').select_option('7')
  heads=q('#bGroups summary').all_text_contents()
- assert len(heads)==48 and len(set(heads))==48
+ assert len(heads)==49 and len(set(heads))==49
  h=q('#bGroups summary[data-constant="7.49"]')
  assert h.count()==1 and '/ 4' in h.inner_text()
  assert not q('#bGroups .bRow').count()
@@ -323,7 +323,9 @@ with sync_playwright() as p:
  assert lv15['Mind Mapping (hard liquid remix)'][-9]=='15.125'
  assert lv15['KISKIL-LILLA'][-9]=='16.100'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
- assert sum(r[-4]=='잠정' for r in evaluated)==1605
+ assert sum(r[-4]=='잠정' for r in evaluated)==1314
+ assert sum('곡 단위 5분할' in r[6] and r[-4]=='모델 추정' and r[11]=='낮음' for r in evaluated)==281
+ assert sum('구작 평가를 중앙 쪽' in r[6] and '구작 참고' in r[6] for r in evaluated)==10
  assert sum(bool(r[-3]) for r in evaluated)==102
  assert sum(r[-4]=='잠정' and r[10]=='15' for r in evaluated)==365
  assert lv15['緋色月下、狂咲ノ絶 (nayuta 2017 ver)'][-9]=='15.800'
@@ -360,7 +362,7 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  q('#sxKind').select_option('')
- for source,n in [('agree',1237),('gap',198),('single',1661),('tree',670),('aligned',1176),('opposed',132),('external',102),('missing',1605),('documented',3093),('model',4043),('',8741)]:
+ for source,n in [('agree',1237),('gap',198),('single',1671),('tree',670),('aligned',1176),('opposed',132),('external',102),('missing',1314),('documented',3103),('model',4324),('',8741)]:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
  for key,n in [('archive',27),('unstable',43),('rawGap',164),('guideGap',17)]:
@@ -429,7 +431,7 @@ with sync_playwright() as p:
  assert all(float(a[4])>=float(b[4]) for a,b in zip(ordered,ordered[1:]))
  assert all(abs(float(r[4])-float(r[-9]))<.04901 and int(float(r[4]))==int(float(r[-9])) for r in evaluated)
  assert all((a[-9]==b[-9] or float(a[4])>float(b[4])) for a,b in zip(ordered,ordered[1:]))
- assert len(set(r[4] for r in evaluated))==5559
+ assert len(set(r[4] for r in evaluated))==5556
  assert len(set(r[4] for r in evaluated if r[-9]=='13.250'))==75
  from collections import Counter
  crowded=Counter(r[4] for r in evaluated if r[-9]=='17.500')
