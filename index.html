@@ -616,6 +616,21 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
  .raPanel .raLine,.vsearch{grid-template-columns:minmax(0,1fr) 98px}
  .raSong .raActions .btn{min-height:36px}
 }
+</style><style>
+.tools50{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.tools50 .btn{margin:0;font-size:14px;min-height:42px;flex:1 0 auto;padding:9px 12px}
+body .panel50 .tools50 button.btn:first-child,body .panel50>button.btn:last-of-type,body .hubHero .tools50 button.btn:first-child{background:#156783!important;color:white!important;border-color:#157c98}
+.tools50 strong{font-size:18px;flex:1}
+.tools50 strong+.btn{flex:none}
+.panel50{overflow:auto;overflow-wrap:anywhere;text-align:left}
+.panel50 canvas{width:100%;display:block;border-radius:14px;margin:12px 0}
+.panel50>input:not([hidden]){box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);padding:11px}
+.panel50 small{display:block;color:var(--muted);line-height:1.55;margin:6px 0}
+.game51{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.game51 input{width:20px;height:20px;flex:none;accent-color:#1686a6}
+.game51 small{margin:2px 0}
+.panel50>button,.panel50>div:last-child>button{width:100%}
+@media(max-width:480px){.hubHero .tools50 .btn{font-size:13px;padding:8px}}
 </style></head>
 <body>
 
@@ -3595,6 +3610,207 @@ async function read38(canvas,box,mai,status,session){
   return (await worker.recognize(work)).data.text
  }finally{session.worker=null;await worker.terminate()}
 }
+const games50=new Map(),hero50=document.querySelector('.hubHero');
+const launch50=button('종합 실력 카드'),launch51=button('통합 백업 · 복원'),tools50=el('div','tools50');
+tools50.append(launch50,launch51);hero50.append(tools50);
+const names50={maimai:'maimai DX',chuni:'CHUNITHM',sdvx:'SOUND VOLTEX',taiko:'태고의 달인'};
+const ids50=Object.keys(names50);
+function panel50(title){
+ const box=el('dialog','arcade41 panel50'),head=el('div','tools50'),close=button('닫기');
+ box.setAttribute('aria-label',title);head.append(el('strong','',title),close);
+ box.append(head);document.body.append(box);
+ close.onclick=()=>box.close();box.onclose=()=>box.remove();return box
+}
+function send50(blob,name){
+ const a=el('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+launch50.onclick=()=>{
+ const box=panel50('종합 실력 카드'),canvas=el('canvas'),save=button('카드 이미지 저장'),nick=el('input');
+ nick.placeholder='카드에 넣을 닉네임 (선택)';nick.maxLength=18;nick.setAttribute('aria-label','카드 닉네임');
+ canvas.width=1080;canvas.height=1320;canvas.setAttribute('role','img');
+ const ctx=canvas.getContext('2d'),data=ids50.map(g=>games50.get(g)());
+ const total=k=>data.reduce((s,r)=>s+r[k],0).toLocaleString('ko-KR');
+ function paint(){
+  function text50(t,x,y,size,color='#f2f6ff',limit=980){
+   ctx.font='bold '+size+'px system-ui,sans-serif';ctx.fillStyle=color;ctx.fillText(t,x,y,limit)
+  }
+  ctx.fillStyle='#0b1121';ctx.fillRect(0,0,1080,1320);
+  text50('RHYTHM ARCHIVE',55,77,34,'#70e7eb');text50(korea37(),815,77,31,'#bacbe3');
+  text50(nick.value.trim()||'나의 리듬 기록',55,165,63);
+  text50('통합 기록 '+total('count')+'채보    ·    북마크 '+total('stars')+'개',55,230,34,'#c0cee6');
+  data.forEach((r,i)=>{
+   const y=278+i*231,color=['#56dae3','#ffcd68','#c6aeff','#ff927e'][i];
+   ctx.fillStyle='#16213a';ctx.beginPath();ctx.roundRect(50,y,980,211,28);ctx.fill();
+   text50(r.name,84,y+52,37,color);
+   text50(r.unit,645,y+52,30,'#bcc9de',342);
+   text50(r.value,84,y+124,56,'#f2f6ff',485);text50(r.pctText,645,y+121,40,color,345);
+   text50(r.origin,84,y+177,27,'#bcc9de',510);
+   text50('기록 '+r.count.toLocaleString()+'   ·   ★ '+r.stars.toLocaleString(),645,y+177,28,'#bcc9de',340)
+  });
+  text50('상위 비율은 각 게임의 공개 표본 기준 추정치입니다.',56,1260,30,'#becbe1');
+  canvas.setAttribute('aria-label',data.map(r=>[r.name,r.unit,r.value,r.origin,r.pctText,'기록 '+r.count,'북마크 '+r.stars].join(' ')).join(' / '))
+ }
+ nick.oninput=paint;paint();
+ save.onclick=()=>canvas.toBlob(b=>{if(b)send50(b,'Rhythm-Card-'+korea37()+'.png')});
+ box.append(nick,canvas,save,el('small','','닉네임은 이미지에만 넣어요. 메모와 계정 정보는 포함하지 않아요.'));
+ box.showModal()
+};
+const keys51={
+ maimai:['scores:v2','notes:v1','history:v1','settings:v1','last-import:v1'].map(k=>'maimai-dxnet-tracker:'+k),
+ chuni:['scores','notes','history','settings'].map(k=>'rhythm-hub:chuni:'+k+':v1'),
+ sdvx:['records:v1','notes:v1','practice:v1','structure:v9'].map(k=>'rhythm-hub:sdvx:'+k),
+ taiko:['records','notes'].map(k=>'rhythm-hub:taiko:'+k+':v1')
+};
+for(const g of ids50)for(const p of ['archive23','rhythm-profile:v29','rhythm-daily:v41','rhythm-practice:v33','rhythm-axes:v44'])keys51[g].push(p+':'+g);
+const stores51=[['rhythm-scores-v49','scores'],['rhythm-fine-v43','tables']];
+const owner51=(i,k)=>i?k.split('|')[0]:k[0];
+async function open51([name,table]){
+ return new Promise((ok,no)=>{
+  const req=indexedDB.open(name,1);req.onupgradeneeded=()=>req.result.createObjectStore(table);
+  req.onerror=()=>no(Error('이력 저장소를 열 수 없어요.'));req.onsuccess=()=>ok(req.result)
+ })
+}
+async function store51(i,selected,source){
+ const db=await open51(stores51[i]),name=stores51[i][1];
+ try{return await new Promise((ok,no)=>{
+  const tx=db.transaction(name,source?'readwrite':'readonly'),store=tx.objectStore(name),found=[];
+  tx.onabort=()=>no(Error('이력 저장소 오류 · 남은 용량을 확인하세요.'));
+  tx.oncomplete=()=>ok(found);
+  const scan=store.openCursor();
+  scan.onsuccess=()=>{
+   const c=scan.result;
+   if(c){
+    if(selected.includes(owner51(i,c.key))){
+     if(source)c.delete();else found.push([c.key,c.value])
+    }
+    c.continue()
+   }else if(source){
+    try{for(const [k,v] of source)if(selected.includes(owner51(i,k)))store.put(v,k)}
+    catch{tx.abort()}
+   }
+  }
+ })}finally{db.close()}
+}
+async function collect51(){
+ const local={};
+ for(const k of Object.values(keys51).flat()){
+  const v=localStorage.getItem(k);
+  if(v!==null)local[k]=v
+ }
+ const stores=await Promise.all(stores51.map((_,i)=>store51(i,ids50)));
+ return {local,stores}
+}
+async function digest51(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')
+}
+const format51='Rhythm Archive / 51';
+function validate51(data){
+ function check(v){if(!v)throw Error('백업 형식 또는 데이터가 올바르지 않아요.')}
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),arr=Array.isArray,str=v=>typeof v==='string';
+ check(obj(data)&&obj(data.local)&&arr(data.stores)&&data.stores.length===2);
+ for(const [k,s] of Object.entries(data.local)){
+  const g=ids50.find(g=>keys51[g].includes(k));check(g&&str(s));
+  const v=JSON.parse(s);
+  if(k===keys51[g][0]){
+   check(arr(v)&&v.every(r=>obj(r)&&str(r.title)&&r.title.length>0&&(g==='maimai'?
+    Number.isFinite(r.achievements)&&r.achievements>=0&&r.achievements<=101&&Number.isInteger(r.idx)&&r.idx>=0&&r.idx<=4:
+    str(r.diff)&&Number.isFinite(r.score)&&r.score>=0&&r.score<=(g==='chuni'?1010000:g==='sdvx'?10000000:Number.MAX_SAFE_INTEGER))))
+  }else if(k.startsWith('archive23:')){
+   check(arr(v)&&v.every(p=>arr(p)&&str(p[0])&&obj(p[1])&&(p[1].feel46==null||[-2,-1,0,1,2].includes(p[1].feel46))&&(p[1].score==null||Number.isFinite(p[1].score))))
+  }else if(k.includes(':notes:')||k.includes(':history:')||k.includes(':structure:')||k.startsWith('rhythm-axes:'))check(arr(v)&&v.every(x=>x&&typeof x==='object'));
+  else if(k.includes(':last-import:'))check(v===null||obj(v));
+  else check(obj(v))
+ }
+ data.stores.forEach((rows,i)=>{
+  check(arr(rows));
+  const seen=new Set();
+  for(const p of rows){
+   check(arr(p)&&p.length===2);
+   const [k,v]=p,key=JSON.stringify(k);
+   check(!seen.has(key));seen.add(key);
+   if(i)check(str(k)&&ids50.includes(owner51(i,k))&&obj(v)&&arr(v.values)&&v.values.every(x=>arr(x)&&str(x[0])&&Number.isFinite(x[1]))&&arr(v.log)&&v.log.every(x=>arr(x)&&str(x[2])&&Number.isFinite(x[4])&&Number.isFinite(x[5])));
+   else check(arr(k)&&k.length===3&&ids50.includes(k[0])&&['main','archive'].includes(k[1])&&str(k[2])&&arr(v)&&v.length<=60&&v.every(x=>arr(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1])))
+  }
+ })
+}
+async function export51(data,prefix){
+ validate51(data);
+ const file={format:format51,date:new Date().toISOString(),data,checksum:await digest51(data)};
+ send50(new Blob([JSON.stringify(file)],{type:'application/json'}),prefix+'-'+korea37()+'.json')
+}
+function local51(data,selected){
+ const keys=selected.flatMap(g=>keys51[g]);
+ for(const k of keys)localStorage.removeItem(k);
+ for(const k of keys)if(Object.hasOwn(data.local,k))localStorage.setItem(k,data.local[k])
+}
+async function restore51(data,prior,selected){
+ let done=0;
+ try{
+  local51(data,selected);
+  for(let i=0;i<2;i++){await store51(i,selected,data.stores[i]);done++}
+ }catch(e){
+  try{
+   local51(prior,selected);
+   for(let i=0;i<done;i++)await store51(i,selected,prior.stores[i])
+  }catch{throw Error('자동 복구 실패 · 복원 전 백업 파일을 확인해 주세요.')}
+  throw Error('기존 데이터를 복구했어요. 저장 공간과 파일을 확인해 주세요.')
+ }
+}
+launch51.onclick=()=>{
+ const box=panel50('통합 백업 · 복원'),save=button('4게임 백업 저장'),choose=button('백업 파일 열기'),file=el('input'),actions=el('div','tools50'),preview=el('div'),status=el('p','raHint');
+ file.type='file';file.accept='.json,application/json';file.hidden=true;status.setAttribute('role','status');
+ const busy=v=>{for(const b of box.querySelectorAll('button,input'))b.disabled=v;box.oncancel=e=>{if(v)e.preventDefault()}};
+ const message=e=>{status.textContent=e instanceof SyntaxError?'JSON 파일을 읽지 못했어요.':e.message||'백업을 처리하지 못했어요.'};
+ actions.append(save,choose);
+ box.append(el('small','','점수·메모·북마크·체감 평가·프로필·연습·그래프·상수 이력을 한 파일에 저장해요. 곡 목록과 캐시는 제외해요. 개인정보가 포함될 수 있어요. 직접 저장한 파일만 복원하세요.'),actions,file,status,preview);
+ save.onclick=async()=>{
+  busy(true);status.textContent='이력 수집 중…';
+  try{await export51(await collect51(),'Rhythm-Archive');status.textContent='다운로드를 요청했어요. 새 기기에서 전체 → 통합 백업 · 복원 → 백업 파일 열기를 선택하세요.'}
+  catch(e){message(e)}finally{busy(false)}
+ };
+ choose.onclick=()=>file.click();
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  file.value='';preview.replaceChildren();busy(true);status.textContent='파일 검사 중…';
+  try{
+   const pack=JSON.parse(await f.text());
+   if(pack?.format!==format51||!Number.isFinite(Date.parse(pack.date))||await digest51(pack.data)!==pack.checksum)throw Error('통합 백업 파일이 아니거나 파일 내용이 변경됐어요.');
+   const data=pack.data;validate51(data);
+   const prior=await collect51(),before=await digest51(prior);
+   const count=(d,g)=>JSON.parse(d.local[keys51[g][0]]||'[]').length;
+   const stars=(d,g)=>JSON.parse(d.local['archive23:'+g]||'[]').filter(x=>x[1].star).length;
+   status.textContent=new Date(pack.date).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST 백업 · 현재 → 복원 후';
+   const apply=button('선택한 게임 복원');
+   for(const g of ids50){
+    const row=el('label','game51'),check=el('input'),summary=el('span');
+    check.type='checkbox';check.value=g;
+    check.checked=keys51[g].some(k=>Object.hasOwn(data.local,k))||data.stores.some((rows,i)=>rows.some(([k])=>owner51(i,k)===g));
+    if(!check.checked)continue;
+    if(count(data,g)<count(prior,g)||stars(data,g)<stars(prior,g))check.checked=false;
+    summary.append(el('b','',names50[g]),el('small','','점수 '+count(prior,g)+' → '+count(data,g)+' · ★ '+stars(prior,g)+' → '+stars(data,g)+' · 그래프 '+data.stores[0].filter(([k])=>k[0]===g).length+'개'));
+    row.append(check,summary);preview.append(row)
+   }
+   if(!preview.childElementCount){status.textContent='복원할 데이터가 없어요.';return}
+   preview.append(el('p','raHint','점수나 북마크 수가 줄어드는 게임은 기본 선택에서 제외했어요. 선택한 게임의 기존 데이터 전체를 교체해요. 복원 전 현재 백업을 내려받고 완료 후 새로고침해요. 다른 탭은 먼저 닫아 주세요.'),apply);
+   apply.onclick=async()=>{
+    const selected=[...preview.querySelectorAll('input:checked')].map(b=>b.value);
+    if(!selected.length){status.textContent='복원할 게임을 선택해 주세요.';return}
+    if(!confirm(selected.map(g=>names50[g]).join(', ')+'의 점수와 이력을 백업으로 교체할까요?'))return;
+    busy(true);
+    try{
+     if(await digest51(await collect51())!==before)throw Error('미리보기 이후 기록이 바뀌었어요. 파일을 다시 열어 주세요.');
+     await export51(prior,'Rhythm-Before-Restore');
+     await restore51(data,prior,selected);
+     location.reload()
+    }catch(e){message(e);busy(false)}
+   }
+  }catch(e){preview.replaceChildren();message(e)}finally{busy(false)}
+ };
+ box.showModal()
+};
+
 const games37=new Map();
 function picker37(change){
  const bar=el('div','period37');bar.setAttribute('role','group');bar.setAttribute('aria-label','성장 기록 기간');
@@ -4033,6 +4249,10 @@ function mountConstants(game,nav,first,table){
   (practice&&panel?panel:profile).scrollIntoView({block:'start'})
  }
  personal.onclick=()=>enter32(false);train.onclick=()=>enter32(true);
+ games50.set(game,()=>{
+  const {unit,value,origin,pctText}=profile29(true);
+  return {name:names50[game],unit,value:value?format29(value):'—',origin,pctText,count:api.external().records.size,stars:[...db.values()].filter(r=>r.star).length}
+ });
  function hub32(){
   if(!id('hubApp').classList.contains('active'))return;
   const {value,unit,pctText,points,origin}=profile29(true);
