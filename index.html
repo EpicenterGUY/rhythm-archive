@@ -564,6 +564,58 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .feel46>div:last-child{display:grid;gap:6px;margin-top:12px}
 .change43 .btn{justify-self:start}
 .raSong .open46{padding:4px 7px}
+</style><style>
+.games48,.daily48,.gameShell>nav.moduleTabs .more48{display:none}
+.detail49{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:12px;font-weight:750;padding:5px 10px;min-height:32px;background:color-mix(in srgb,var(--game) 10%,var(--panel));color:var(--text);border:1px solid var(--line);border-radius:10px;cursor:pointer;margin:6px 0}
+.raNum .detail49{width:100%;padding:4px}
+.sheet49 .vhead{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sheet49 strong{min-width:0;overflow-wrap:anywhere;font-size:18px}
+.sheet49 .vhead button{flex:none}
+.sheet49 select,.games48{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;min-height:44px}
+.body49,.chart49{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow-wrap:anywhere}
+.body49{margin-top:12px}.body49 small{color:var(--muted);line-height:1.5}
+.facts49{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.facts49>div{display:grid;padding:10px;gap:3px;border-radius:12px;background:rgba(129,149,187,.11)}
+.buttons49{display:flex;flex-wrap:wrap;gap:5px}.buttons49>*{flex:1 0 auto;text-align:center}
+.chart49 svg{width:100%;color:var(--accent);background:rgba(129,149,187,.07);border-radius:10px}
+.chart49 .raFold div{font-size:13px;font-variant-numeric:tabular-nums;line-height:1.85}
+@media(max-width:800px){
+ .gameNavWrap .gameNav .gameNavScroller,.gameNavWrap .brandMini{display:none}
+ .gameNavWrap .gameNav{display:flex;padding:6px 12px;align-items:center;gap:8px}
+ .gameNav .games48{display:block;flex:1;font-size:15px}
+ .gameNavWrap .navTools{display:flex;gap:6px;width:auto;flex:none}
+ :is(#maimaiApp,#chuniApp,#taikoApp,#sdvxApp)>nav.moduleTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0 12px;overflow:visible}
+ #sdvxApp.gameShell>nav.moduleTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .gameShell>nav.moduleTabs:not(.expanded48) .extra48{display:none}
+ .gameShell>nav.moduleTabs .more48{display:block;order:1}
+ .gameShell>nav.moduleTabs .extra48{order:2}
+ .gameShell>nav.moduleTabs .current48{box-shadow:inset 0 -3px var(--game)}
+ :is(#maimaiApp,#chuniApp,#taikoApp,#sdvxApp)>nav.moduleTabs button{padding:6px 2px;min-height:42px;white-space:normal}
+ .gameShell>.vhead strong{font-size:clamp(14px,4.2vw,18px);gap:5px}
+ .gameShell>.vhead{gap:4px;flex-wrap:wrap;margin:2px 0 8px}
+ .gameShell>.vhead .btn{padding:6px 8px;margin:0;min-height:38px}
+ .gameShell>.vhead strong{display:none}
+ .gameShell>.vhead .daily48{display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--game) 12%,var(--panel))}
+ .gameShell>.vhead .btn{flex:1;white-space:nowrap}
+ .gameShell .raPanel:has(>.raLine+details):not(:has(.raQuick)){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:7px;align-items:center}
+ .raPanel>.raLine,.raPanel>.raLine+details{grid-column:1/-1}
+ .raPanel:has(>.raLine+details)>.vhead{justify-content:flex-start;gap:4px}
+ .raPanel:has(>.raLine+details)>.vhead .btn{padding:6px}
+ .raPanel>.vhead+details:not([open]) summary{font-size:11px;padding:6px 0}
+ .raPanel>.vhead+details[open]{grid-column:1/-1}
+ .raPanel>.vhead+details:not([open]) summary span{font-size:10px}
+ .raPanel>.vhead+details{min-width:0}
+ .card .detail49{float:right}
+ #chuniContent .chuniSong .detail49,#taikoContent .taikoSong .detail49{float:right;margin-top:4px}
+ #sdvxContent .vtitle .detail49{float:right;margin-top:4px}
+ #sdvxContent .vtitle .tagLine{flex-wrap:wrap;gap:3px}
+ .hubCard .actions32{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hubCard .actions32 .btn{min-height:42px;white-space:normal}
+ .raQuick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+ .raQuick select{padding:6px;font-size:12px}
+ .raPanel .raLine,.vsearch{grid-template-columns:minmax(0,1fr) 98px}
+ .raSong .raActions .btn{min-height:36px}
+}
 </style></head>
 <body>
 
@@ -1085,7 +1137,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   }
   function maiRankColorClass(a){if(a==null||!Number.isFinite(Number(a)))return'';a=Number(a);if(a>=100.5)return'rk-sssp';if(a>=100)return'rk-sss';if(a>=99.5)return'rk-ssp';if(a>=99)return'rk-ss';if(a>=98)return'rk-sp';if(a>=97)return'rk-s';if(a>=80)return'rk-a';return'rk-low'}
   function cardClass(c){const a=c.rec?.achievements;let cls='card';if(a==null)return cls;cls+=' played '+maiRankColorClass(a);if(a>=80)cls+=' clear';if(a>=97)cls+=' s';if(a>=99)cls+=' ss';if(a>=100)cls+=' sss';if(a>=100.5)cls+=' sssp';if(isAP(c.rec?.fc))cls+=' ap';return cls}
-  function cardHTML(c,groupRank=null){const r=rankOf(c.rec?.achievements),ach=c.rec?.achievements,marks=[],meta=c.note||noteFor(c);if(fcLabel(c.rec?.fc))marks.push(`<span class="mark ${isAP(c.rec?.fc)?'ap':'fc'}">${fcLabel(c.rec.fc)}</span>`);if(fsLabel(c.rec?.fs))marks.push(`<span class="mark fs">${fsLabel(c.rec.fs)}</span>`);if(groupRank!=null)marks.unshift(`<span class="mark">#${groupRank}</span>`);return `<article class="${cardClass(c)}" data-key="${esc(keyOf(c.title,c.type,c.idx))}"><div class="cardTop"><div class="tags"><span class="tag ${c.idx===4?'remaster':c.idx===3?'master':''}">${esc(DIFF[c.idx])}</span><span class="tag ${c.type==='DX'?'dx':'sd'}">${esc(c.type)}</span>${regionTagHTML(c)}</div><div class="rank ${r.cls}">${r.name}</div></div><div class="title"><a class="ytLink" href="${youtubeUrl(c)}" target="_blank" rel="noopener" title="YouTube에서 이 곡 검색">${esc(c.title)}<span class="ytIcon">▶</span></a></div><div class="meta"><div><div class="ach">${ach==null?'미플레이':`${ach.toFixed(4)}%`}</div><div class="sub">${esc(genreLabel(c.genre))} · 표기 ${esc(c.level||'—')} · 상수 ${c.ds.toFixed(1)}</div>${ach!=null?`<div class="ratingMini">단곡 Rt ${chartRating(c,ach,c.rec?.fc)}</div>`:''}</div><div class="marks">${marks.join('')}</div></div><div class="chartTraits">${maiChartTraits(c).slice(0,3).map(traitChipHTML).join('')}</div>${meta.goal?'<span class="goalStar" title="목표곡">★</span>':''}${meta.memo?'<span class="memoDot" title="메모 있음"></span>':''}</article>`}
+  function cardHTML(c,groupRank=null){const r=rankOf(c.rec?.achievements),ach=c.rec?.achievements,marks=[],meta=c.note||noteFor(c);if(fcLabel(c.rec?.fc))marks.push(`<span class="mark ${isAP(c.rec?.fc)?'ap':'fc'}">${fcLabel(c.rec.fc)}</span>`);if(fsLabel(c.rec?.fs))marks.push(`<span class="mark fs">${fsLabel(c.rec.fs)}</span>`);if(groupRank!=null)marks.unshift(`<span class="mark">#${groupRank}</span>`);return `<article class="${cardClass(c)}" data-key="${esc(keyOf(c.title,c.type,c.idx))}"><div class="cardTop"><div class="tags"><span class="tag ${c.idx===4?'remaster':c.idx===3?'master':''}">${esc(DIFF[c.idx])}</span><span class="tag ${c.type==='DX'?'dx':'sd'}">${esc(c.type)}</span>${regionTagHTML(c)}</div><div class="rank ${r.cls}">${r.name}</div></div><div class="title"><a class="ytLink" href="${youtubeUrl(c)}" target="_blank" rel="noopener" title="YouTube에서 이 곡 검색">${esc(c.title)}<span class="ytIcon">▶</span></a></div><div class="meta"><div><div class="ach">${ach==null?'미플레이':`${ach.toFixed(4)}%`}</div><div class="sub">${esc(genreLabel(c.genre))} · 표기 ${esc(c.level||'—')} · 상수 ${c.ds.toFixed(1)}</div>${ach!=null?`<div class="ratingMini">단곡 Rt ${chartRating(c,ach,c.rec?.fc)}</div>`:''}</div><div class="marks">${marks.join('')}</div></div><button type="button" class="detail49">곡 상세</button><div class="chartTraits">${maiChartTraits(c).slice(0,3).map(traitChipHTML).join('')}</div>${meta.goal?'<span class="goalStar" title="목표곡">★</span>':''}${meta.memo?'<span class="memoDot" title="메모 있음"></span>':''}</article>`}
   function renderTable(){
     window.archiveProviders.maimai?.updated?.();
     document.body.classList.toggle('compact',els.compact.value==='compact');if(!charts.length)return;const arr=filteredCharts();updateStats(arr);if(!arr.length){els.content.innerHTML='<div class="empty"><b>조건에 맞는 채보가 없습니다.</b>필터 범위나 기록 상태를 바꿔 보세요.</div>';return}
@@ -1464,7 +1516,7 @@ function chTraitChip(t){return `<span class="traitChip ${t.kind||''}" title="${e
 function chChartTraits(c){const total=Number(c?.notes)||0,ratio=k=>total>0?(Number(c?.[k])||0)/total:0,ts=[];const push=(label,kind,detail,weight=1)=>ts.push({label,kind,detail,weight}),bpm=Number(c?.bpm)||0;if(bpm>=220)push('초고속','hot',`BPM ${bpm}`,3);else if(bpm>=185)push('고속','hot',`BPM ${bpm}`,2);else if(bpm>0&&bpm<=125)push('저속','tech',`BPM ${bpm}`,2);const ta=ratio('tap'),ho=ratio('hold'),sl=ratio('slide'),ai=ratio('air'),fl=ratio('flick');if(ai>=.27)push('AIR 중심','special',`AIR ${(ai*100).toFixed(1)}%`,3);else if(ai>=.20)push('AIR 많음','special',`AIR ${(ai*100).toFixed(1)}%`,2);if(sl>=.34)push('SLIDE 중심','tech',`SLIDE ${(sl*100).toFixed(1)}%`,3);else if(sl>=.27)push('SLIDE 많음','tech',`SLIDE ${(sl*100).toFixed(1)}%`,2);if(fl>=.075)push('FLICK 많음','hot',`FLICK ${(fl*100).toFixed(1)}%`,3);else if(fl>=.045)push('FLICK 주의','hot',`FLICK ${(fl*100).toFixed(1)}%`,2);if(ho>=.19)push('HOLD 많음','tech',`HOLD ${(ho*100).toFixed(1)}%`,2);if(ta>=.58)push('TAP 중심','note',`TAP ${(ta*100).toFixed(1)}%`,2);if(total>=1900)push('초고물량','hot',`${total.toLocaleString()} notes`,3);else if(total>=1500)push('고물량','hot',`${total.toLocaleString()} notes`,2);if(c?.diff==='ULT')push('ULTIMA','special','ULTIMA 채보',1);if(total>0){const parts=[ta,ho,sl,ai,fl].filter(x=>x>=.08).length;if(parts>=4&&!ts.some(x=>/중심/.test(x.label)))push('복합형','special','여러 노트 타입이 고르게 섞인 편',1.5)}return ts.sort((a,b)=>b.weight-a.weight).slice(0,5)}
 function chChartReview(c){const total=Number(c?.notes)||0,ratio=k=>total>0?(Number(c?.[k])||0)/total:0,bpm=Number(c?.bpm)||0,ta=ratio('tap'),ho=ratio('hold'),sl=ratio('slide'),ai=ratio('air'),fl=ratio('flick'),parts=[];if(!total&&!bpm)return '노트 구성 데이터가 부족해 자동 총평을 만들기 어렵습니다.';if(bpm>=220&&total>=1700)parts.push('빠른 BPM과 높은 물량이 동시에 걸려 있어 체력과 연속 처리 안정성이 핵심인 채보입니다.');else if(bpm>=190)parts.push('고속 구간에서 손 이동과 판정 안정성을 유지하는 능력이 중요합니다.');else if(bpm>0&&bpm<=125)parts.push('저속 계열이라 순수 속도보다 박자 인식과 리듬 정확도가 점수에 더 크게 작용하는 편입니다.');else parts.push('속도보다는 노트 종류의 조합과 손 배치 전환에서 난도가 형성되는 타입에 가깝습니다.');if(ai>=.25&&sl>=.28)parts.push('AIR와 SLIDE가 함께 많이 나와 지상 입력과 공중 동작을 끊김 없이 연결하는 능력이 중요합니다.');else if(ai>=.25)parts.push('AIR 비중이 높아 손을 들어 올리고 다시 키보드 면으로 복귀하는 타이밍 관리가 핵심입니다.');else if(sl>=.32)parts.push('SLIDE 비중이 높아 손가락을 고정하기보다 넓게 이동시키는 동선 설계가 중요합니다.');else if(ta>=.56)parts.push('TAP 중심의 정공형에 가까워 기본 처리력과 세밀한 판정력이 그대로 성적에 반영되기 쉽습니다.');if(fl>=.07)parts.push('FLICK 비중도 높아 순간적인 방향 전환에서 MISS나 판정 손실이 나기 쉽습니다.');else if(fl>=.045)parts.push('FLICK가 적지 않아 복합 구간에서 손가락 전환이 꼬이지 않게 주의할 필요가 있습니다.');if(ho>=.18)parts.push('HOLD 비중이 높아 한쪽 손이 묶인 상태에서 다른 입력을 처리하는 독립성이 요구됩니다.');if(c?.diff==='ULT')parts.push('ULTIMA답게 일반 MASTER보다 변칙적인 해석이나 특수 패턴 적응이 중요할 가능성이 큽니다.');if(total>=1900&&!parts.some(x=>x.includes('체력')))parts.push('총 노트 수가 매우 많아 후반 집중력과 체력 유지가 성적 안정에 직접 연결됩니다.');return parts.slice(0,4).join(' ')}
 function chFeatureHTML(c){const ts=chChartTraits(c),total=Number(c?.notes)||0,pct=v=>total?((Number(v)||0)/total*100).toFixed(1)+'%':'—',cells=[['TAP',c.tap],['HOLD',c.hold],['SLIDE',c.slide],['AIR',c.air],['FLICK',c.flick]].map(([k,v])=>`<div class="noteCell"><b>${Number(v||0).toLocaleString()}</b><span>${k} · ${pct(v)}</span></div>`).join('');return `<div class="chartFeatureTitle">채보 특징</div><div class="chartFeatureSummary">${ts.length?ts.map(chTraitChip).join(''):'<span class="muted">특징 데이터 부족</span>'}</div><div class="chartReview"><b>보면 총평</b><br>${esc(chChartReview(c))}<span class="reviewNote">※ BPM·노트 구성·상수·난이도를 이용한 자동 총평입니다. 실제 패턴 배치를 직접 분석한 평가는 아닙니다.</span></div><div class="noteBreakdown">${cells}</div><div class="featureExplain"><b>BPM ${c.bpm||'—'}</b> · 총 ${total?total.toLocaleString():'—'} notes${c.designer?` · 채보 제작 ${esc(c.designer)}`:''}<br>태그는 BPM과 노트 구성 비율 기반 자동 분류입니다. 손배치, 에어 방향, 계단·트릴 같은 실제 패턴 형태는 별도 채보 패턴 DB를 붙이면 더 정밀하게 확장할 수 있습니다.</div>`}
-function chRenderTable(){window.archiveProviders.chuni?.updated?.();if(!chCharts.length)return;const a=chFiltered(),p=a.filter(c=>chRec(c)?.score>0),sssp=p.filter(c=>chRec(c).score>=1009000).length,fc=p.filter(c=>['FC','AJ'].includes(chRec(c).clear)).length,aj=p.filter(c=>chRec(c).clear==='AJ').length,avg=p.length?Math.round(p.reduce((s,c)=>s+chRec(c).score,0)/p.length):0,rd=computeChRating();$('chuniStatTotal').textContent=a.length.toLocaleString();$('chuniStatPlayed').textContent=p.length.toLocaleString();$('chuniStatSSSP').textContent=sssp.toLocaleString();$('chuniStatFcAj').textContent=`${fc} / ${aj}`;$('chuniStatAvg').textContent=avg?avg.toLocaleString():'—';$('chuniStatRating').textContent=(rd.official??rd.estimated).toFixed(2);$('chuniContent').innerHTML=a.length?`<div class="chuniCardGrid">${a.map(c=>{let r=chRec(c),n=chNote(c),rank=r?chRank(r.score):'',cl=r?.clear||'',cls=r?.score?('played '+chRankColorClass(r.score)+(r.score>=1009000?' sssp':r.score>=1007500?' sss':'')):'';if(cl==='AJ')cls+=' aj';return `<article class="chuniSong ${cls}" data-ckey="${esc(c.key)}"><div class="chuniSongTop"><div class="chuniDs">${c.ds.toFixed(1)}</div><div class="chuniDiff">${c.diff}</div>${chRegionTag(c)}</div><div class="chuniTitle"><a href="${yt(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.title)} <span class="ytIcon">▶</span></a></div><div class="chuniArtist">${esc(c.artist)}</div><div class="chuniScore">${r?r.score.toLocaleString():'—'}</div><div class="chuniBadges">${rank?`<span class="cBadge gold">${rank}</span>`:''}${cl?`<span class="cBadge ${cl==='AJ'?'aj':''}">${cl}</span>`:''}<span class="cBadge">Rt ${r?chRating(c.ds,r.score).toFixed(2):'—'}</span>${n.goal?'<span class="cBadge">⭐ 목표</span>':''}</div><div class="chartTraits">${chChartTraits(c).slice(0,3).map(chTraitChip).join('')}</div><div class="chuniMinor">${esc(c.genre)} · BPM ${c.bpm||'—'}${n.memo?' · 📝 '+esc(n.memo):''}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b></div>';document.querySelectorAll('[data-ckey]').forEach(el=>el.addEventListener('click',()=>openChEdit(el.dataset.ckey)))}
+function chRenderTable(){window.archiveProviders.chuni?.updated?.();if(!chCharts.length)return;const a=chFiltered(),p=a.filter(c=>chRec(c)?.score>0),sssp=p.filter(c=>chRec(c).score>=1009000).length,fc=p.filter(c=>['FC','AJ'].includes(chRec(c).clear)).length,aj=p.filter(c=>chRec(c).clear==='AJ').length,avg=p.length?Math.round(p.reduce((s,c)=>s+chRec(c).score,0)/p.length):0,rd=computeChRating();$('chuniStatTotal').textContent=a.length.toLocaleString();$('chuniStatPlayed').textContent=p.length.toLocaleString();$('chuniStatSSSP').textContent=sssp.toLocaleString();$('chuniStatFcAj').textContent=`${fc} / ${aj}`;$('chuniStatAvg').textContent=avg?avg.toLocaleString():'—';$('chuniStatRating').textContent=(rd.official??rd.estimated).toFixed(2);$('chuniContent').innerHTML=a.length?`<div class="chuniCardGrid">${a.map(c=>{let r=chRec(c),n=chNote(c),rank=r?chRank(r.score):'',cl=r?.clear||'',cls=r?.score?('played '+chRankColorClass(r.score)+(r.score>=1009000?' sssp':r.score>=1007500?' sss':'')):'';if(cl==='AJ')cls+=' aj';return `<article class="chuniSong ${cls}" data-ckey="${esc(c.key)}"><div class="chuniSongTop"><div class="chuniDs">${c.ds.toFixed(1)}</div><div class="chuniDiff">${c.diff}</div>${chRegionTag(c)}</div><div class="chuniTitle"><a href="${yt(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.title)} <span class="ytIcon">▶</span></a></div><div class="chuniArtist">${esc(c.artist)}</div><div class="chuniScore">${r?r.score.toLocaleString():'—'}</div><div class="chuniBadges">${rank?`<span class="cBadge gold">${rank}</span>`:''}${cl?`<span class="cBadge ${cl==='AJ'?'aj':''}">${cl}</span>`:''}<span class="cBadge">Rt ${r?chRating(c.ds,r.score).toFixed(2):'—'}</span>${n.goal?'<span class="cBadge">⭐ 목표</span>':''}</div><div class="chartTraits">${chChartTraits(c).slice(0,3).map(chTraitChip).join('')}</div><button type="button" class="detail49">곡 상세</button><div class="chuniMinor">${esc(c.genre)} · BPM ${c.bpm||'—'}${n.memo?' · 📝 '+esc(n.memo):''}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b></div>';document.querySelectorAll('[data-ckey]').forEach(el=>el.addEventListener('click',()=>openChEdit(el.dataset.ckey)))}
 function chBest(candidates,n){return candidates.sort((a,b)=>b.ra-a.ra||b.r.score-a.r.score).slice(0,n)}
 const CH_PRACTICE_RULES={
 '고속 BPM':c=>Number(c.bpm)>=190,'저속 BPM':c=>Number(c.bpm)>0&&Number(c.bpm)<=130,
@@ -1592,7 +1644,7 @@ const lo=val('sdvxMinLv'),hi=val('sdvxMaxLv');
 $('vLevel').value=lo===hi&&Number.isInteger(+lo)&&+lo>=1&&+lo<=20?lo:lo==='1'&&hi==='20'?'':'range';
 $('sxState').textContent=[a.length.toLocaleString()+'채보',val('vLevel')==='range'?lo+'–'+hi:'',val('sxCat'),val('sxGenre'),val('sxTags'),val('sxScope')==='deleted'?'삭제곡':''].filter(Boolean).join(' · ');
 $('sxMore').querySelector('summary').textContent='필터 · 정렬'+(controls.some(id=>!['sdvxMinLv','sdvxMaxLv','sdvxSearch'].includes(id)&&val(id)!==({sdvxDiff:'all',sdvxStatus:'all',sdvxSort:'lv-desc',}[id]||''))?' • 적용 중':'');
-const p=a.filter(c=>rec(c)?.score),sct=p.filter(c=>rec(c).score>=9900000).length,uc=p.filter(c=>['UC','PUC'].includes(rec(c).lamp)).length,puc=p.filter(c=>rec(c).lamp==='PUC').length,av=p.length?Math.round(p.reduce((z,c)=>z+rec(c).score,0)/p.length):0,v=vfData();$('sdvxStatTotal').textContent=a.length;$('sdvxStatPlayed').textContent=p.length;$('sdvxStatS').textContent=sct;$('sdvxStatUcPuc').textContent=`${uc} / ${puc}`;$('sdvxStatAvg').textContent=av?av.toLocaleString():'—';$('sdvxStatVf').textContent=v.vf?v.vf.toFixed(3):'—';$('sdvxContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.slice(0,limit).map(c=>{let r=rec(c),n=note(c),g=r?grade(r.score):'',lamp=r?.lamp||'',cls=r?.score?'played '+(g==='S'?'grade-s':g.startsWith('AAA')?'grade-aaa':'')+' '+(lamp==='PUC'?'lamp-puc':lamp==='UC'?'lamp-uc':lamp==='EXC'||lamp==='MXC'?'lamp-exc':''):'';return `<article class="moduleSong sdvxSong ${cls}" data-skey="${esc(c.key)}"><span class="vbadge" data-d="${esc(c.diff)}">${c.level}<small>${esc(c.diff)}</small></span><div class="vtitle"><strong>${n.goal?'★ ':''}${songLink(c)}</strong><small>${esc([c.artist,genreOf(c),n.memo].filter(Boolean).join(' · '))}</small><div class="tagLine">${tagLinks(c)}</div></div><div class="vscore">${r?esc(g+' '+lamp):esc(n.personal?'내 '+formatDS(n.personal):refText(c))}<small>${r?r.score.toLocaleString():n.feel?esc(feels[n.feel]):sourceNames[overview.get(c.key)?.from]||''}</small>${editButton()}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b>검색어와 레벨 범위를 확인하거나 조건을 초기화해 주세요.</div>';if(a.length>limit){const more=document.createElement('button');more.className='btn ghost';more.textContent='더 보기 · '+limit+' / '+a.length;more.onclick=()=>cards(limit+80);$('sdvxContent').append(more)}document.querySelectorAll('[data-skey]').forEach(e=>e.onclick=event=>{if(!event.target.closest('a'))openEdit(e.dataset.skey)})}
+const p=a.filter(c=>rec(c)?.score),sct=p.filter(c=>rec(c).score>=9900000).length,uc=p.filter(c=>['UC','PUC'].includes(rec(c).lamp)).length,puc=p.filter(c=>rec(c).lamp==='PUC').length,av=p.length?Math.round(p.reduce((z,c)=>z+rec(c).score,0)/p.length):0,v=vfData();$('sdvxStatTotal').textContent=a.length;$('sdvxStatPlayed').textContent=p.length;$('sdvxStatS').textContent=sct;$('sdvxStatUcPuc').textContent=`${uc} / ${puc}`;$('sdvxStatAvg').textContent=av?av.toLocaleString():'—';$('sdvxStatVf').textContent=v.vf?v.vf.toFixed(3):'—';$('sdvxContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.slice(0,limit).map(c=>{let r=rec(c),n=note(c),g=r?grade(r.score):'',lamp=r?.lamp||'',cls=r?.score?'played '+(g==='S'?'grade-s':g.startsWith('AAA')?'grade-aaa':'')+' '+(lamp==='PUC'?'lamp-puc':lamp==='UC'?'lamp-uc':lamp==='EXC'||lamp==='MXC'?'lamp-exc':''):'';return `<article class="moduleSong sdvxSong ${cls}" data-skey="${esc(c.key)}"><span class="vbadge" data-d="${esc(c.diff)}">${c.level}<small>${esc(c.diff)}</small></span><div class="vtitle"><strong>${n.goal?'★ ':''}${songLink(c)}</strong><small>${esc([c.artist,genreOf(c),n.memo].filter(Boolean).join(' · '))}</small><button type="button" class="detail49">곡 상세</button><div class="tagLine">${tagLinks(c)}</div></div><div class="vscore">${r?esc(g+' '+lamp):esc(n.personal?'내 '+formatDS(n.personal):refText(c))}<small>${r?r.score.toLocaleString():n.feel?esc(feels[n.feel]):sourceNames[overview.get(c.key)?.from]||''}</small>${editButton()}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b>검색어와 레벨 범위를 확인하거나 조건을 초기화해 주세요.</div>';if(a.length>limit){const more=document.createElement('button');more.className='btn ghost';more.textContent='더 보기 · '+limit+' / '+a.length;more.onclick=()=>cards(limit+80);$('sdvxContent').append(more)}document.querySelectorAll('[data-skey]').forEach(e=>e.onclick=event=>{if(!event.target.closest('a'))openEdit(e.dataset.skey)})}
 const scoreTargets=[[6500000,'C'],[7500000,'B'],[8700000,'A'],[9000000,'A+'],[9300000,'AA'],[9500000,'AA+'],[9700000,'AAA'],[9800000,'AAA+'],[9900000,'S'],[10000000,'PUC']];
 function highRecs(limit=6){const totals=new Map();
 for(const c of charts){const r=rec(c);if(!playable(c)||!r?.score)continue;
@@ -3337,7 +3389,7 @@ function traits(c){let a=[];let bpm=c.bpmMax||c.bpmMin;if(bpm>=220)a.push('고�
 function review(c){let p=[];let bpm=c.bpmMax||c.bpmMin;if(bpm>=220)p.push('빠른 BPM에서 복합을 끊지 않고 처리하는 속도 적응이 중요합니다.');if(c.maxDensity>=8)p.push('최대 밀도가 높아 순간 복합 처리와 체력 유지가 점수에 크게 영향을 줍니다.');else if(c.maxCombo>=900)p.push('노트 수가 많아 후반까지 팔 힘과 판정 안정성을 유지하는 것이 핵심입니다.');if(c.branched)p.push('보면 분기가 있어 조건에 따라 체감 패턴이 달라질 수 있습니다.');if(!p.length)p.push(`★${c.star}에서 요구되는 기본 복합과 판정력을 균형 있게 확인하기 좋은 채보입니다.`);return p.slice(0,2).join(' ')}
 function featureHTML(c){return `<div class="chartFeatureTitle">채보 특징 · ${courseNames[c.diff]} ★${c.star}</div><div class="chartTraits">${traits(c).map(x=>`<span class="traitChip hot">${x}</span>`).join('')}</div><div class="noteBreakdown"><div class="noteCell"><b>${c.maxCombo||'—'}</b><span>최대 콤보</span></div><div class="noteCell"><b>${c.maxDensity?c.maxDensity.toFixed(2):'—'}</b><span>최대 밀도</span></div><div class="noteCell"><b>${c.bpmMin||'—'}${c.bpmMax&&c.bpmMax!==c.bpmMin?'~'+c.bpmMax:''}</b><span>BPM</span></div><div class="noteCell"><b>${c.branched?'있음':'없음'}</b><span>보면 분기</span></div><div class="noteCell"><b>${c.balloon?.length||0}</b><span>풍선 구간</span></div></div><div class="chartReview taikoReview"><b>보면 총평</b><br>${esc(review(c))}</div>`}
 function crownCls(r){return r?.crown?'crown-'+r.crown:''}
-function cards(){const a=filtered(),p=a.filter(c=>rec(c)?.score),cl=p.filter(c=>['silver','gold','donderfull'].includes(rec(c).crown)).length,fc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).length,dfc=p.filter(c=>rec(c).crown==='donderfull').length,accs=p.map(c=>accuracy(rec(c))).filter(x=>x!=null),av=accs.length?accs.reduce((s,x)=>s+x,0)/accs.length:null,t10=p.filter(c=>c.star===10&&['silver','gold','donderfull'].includes(rec(c).crown)).length;$('taikoStatTotal').textContent=a.length;$('taikoStatPlayed').textContent=p.length;$('taikoStatClear').textContent=cl;$('taikoStatFcDfc').textContent=`${fc} / ${dfc}`;$('taikoStatAcc').textContent=av!=null?av.toFixed(2)+'%':'—';$('taikoStat10').textContent=t10;$('taikoContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.map(c=>{let r=rec(c),n=note(c),ac=accuracy(r);return `<article class="moduleSong taikoSong ${crownCls(r)} ${r?.badge?'badge-'+r.badge:''}" data-tkey="${esc(c.key)}"><div class="moduleSongTop"><div class="moduleLevel">★${c.star}</div><div class="moduleDiff">${courseNames[c.diff]}</div></div><div class="moduleTitle"><a href="${yt(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.title)} ▶</a></div><div class="moduleArtist">${esc(c.artists)}</div><div class="moduleScore">${r?r.score.toLocaleString():'—'}</div><div class="moduleBadges">${r?.crown?`<span class="mBadge">${crownLabel[r.crown]||r.crown}</span>`:''}${r?.badge?`<span class="mBadge">${r.badge}</span>`:''}${ac!=null?`<span class="mBadge">정확도 ${ac.toFixed(2)}%</span>`:''}${n.goal?'<span class="mBadge">⭐ 목표</span>':''}</div><div class="chartTraits">${traits(c).map(x=>`<span class="traitChip hot">${x}</span>`).join('')}</div><div class="moduleMinor">BPM ${c.bpmMin||'—'}${c.bpmMax&&c.bpmMax!==c.bpmMin?'~'+c.bpmMax:''}${n.memo?' · 📝 '+esc(n.memo):''}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b></div>';document.querySelectorAll('[data-tkey]').forEach(e=>e.onclick=()=>openEdit(e.dataset.tkey))}
+function cards(){const a=filtered(),p=a.filter(c=>rec(c)?.score),cl=p.filter(c=>['silver','gold','donderfull'].includes(rec(c).crown)).length,fc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).length,dfc=p.filter(c=>rec(c).crown==='donderfull').length,accs=p.map(c=>accuracy(rec(c))).filter(x=>x!=null),av=accs.length?accs.reduce((s,x)=>s+x,0)/accs.length:null,t10=p.filter(c=>c.star===10&&['silver','gold','donderfull'].includes(rec(c).crown)).length;$('taikoStatTotal').textContent=a.length;$('taikoStatPlayed').textContent=p.length;$('taikoStatClear').textContent=cl;$('taikoStatFcDfc').textContent=`${fc} / ${dfc}`;$('taikoStatAcc').textContent=av!=null?av.toFixed(2)+'%':'—';$('taikoStat10').textContent=t10;$('taikoContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.map(c=>{let r=rec(c),n=note(c),ac=accuracy(r);return `<article class="moduleSong taikoSong ${crownCls(r)} ${r?.badge?'badge-'+r.badge:''}" data-tkey="${esc(c.key)}"><div class="moduleSongTop"><div class="moduleLevel">★${c.star}</div><div class="moduleDiff">${courseNames[c.diff]}</div></div><div class="moduleTitle"><a href="${yt(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.title)} ▶</a></div><div class="moduleArtist">${esc(c.artists)}</div><div class="moduleScore">${r?r.score.toLocaleString():'—'}</div><div class="moduleBadges">${r?.crown?`<span class="mBadge">${crownLabel[r.crown]||r.crown}</span>`:''}${r?.badge?`<span class="mBadge">${r.badge}</span>`:''}${ac!=null?`<span class="mBadge">정확도 ${ac.toFixed(2)}%</span>`:''}${n.goal?'<span class="mBadge">⭐ 목표</span>':''}</div><div class="chartTraits">${traits(c).map(x=>`<span class="traitChip hot">${x}</span>`).join('')}</div><button type="button" class="detail49">곡 상세</button><div class="moduleMinor">BPM ${c.bpmMin||'—'}${c.bpmMax&&c.bpmMax!==c.bpmMin?'~'+c.bpmMax:''}${n.memo?' · 📝 '+esc(n.memo):''}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b></div>';document.querySelectorAll('[data-tkey]').forEach(e=>e.onclick=()=>openEdit(e.dataset.tkey))}
 function highRecs(limit=8){let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score);return p.map(c=>{let r=rec(c),peers=p.filter(x=>x.key!==c.key&&x.star===c.star&&rec(x)?.score),avg=peers.length?peers.reduce((s,x)=>s+rec(x).score,0)/peers.length:r.score,recover=Math.max(0,avg-r.score),lamp=r.crown==='gold'?'전량':r.crown==='silver'?'풀콤보':r.crown==='donderfull'?'고점 회수':'클리어',priority=(recover/5000)+(r.crown==='played'?3:r.crown==='silver'?2:r.crown==='gold'?1:0)+c.star*.03;return{c,r,recover,lamp,priority}}).filter(x=>x.recover>1000||x.r.crown!=='donderfull').sort((a,b)=>b.priority-a.priority).slice(0,limit)}
 function practiceRecs(limit=8){let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score);if(p.length<4)return[];let withAcc=p.map(c=>({c,r:rec(c),a:accuracy(rec(c))})).filter(x=>x.a!=null),base=withAcc.length?withAcc.reduce((s,x)=>s+x.a,0)/withAcc.length:null;return p.map(c=>{let r=rec(c),a=accuracy(r),reason='',score=0;if(a!=null&&base!=null){score=base-a;reason=`전체 평균보다 정확도 ${(base-a).toFixed(2)}%p 낮음`}else{let peers=p.filter(x=>x.star===c.star),avg=peers.reduce((s,x)=>s+rec(x).score,0)/Math.max(1,peers.length);score=(avg-r.score)/10000;reason=`같은 ★${c.star} 평균 대비 ${Math.max(0,Math.round(avg-r.score)).toLocaleString()}점 회수 여지`}return{c,r,score,reason}}).sort((a,b)=>b.score-a.score).slice(0,limit)}
 function recBox(title,sub,a,kind){if(!a.length)return'';return `<div class="recommendBox"><h2>${title}</h2><div class="recommendSub">${sub}</div><div class="recommendGrid">${a.map((x,i)=>`<a class="recommendItem" href="${yt(x.c)}" target="_blank" rel="noopener"><div class="recommendTop"><div class="recommendTitle">${i+1}. ${esc(x.c.title)}</div><div class="recommendValue">${kind==='high'?x.lamp:'연습'}</div></div><div class="recommendReason">${kind==='high'?(x.recover>1000?`같은 ★${x.c.star} 평균보다 약 ${Math.round(x.recover).toLocaleString()}점 낮아 회수 여지 · 현재 ${crownLabel[x.r.crown]||'플레이'}`:`현재 ${crownLabel[x.r.crown]||'플레이'} → ${x.lamp} 목표`):x.reason}</div><div class="recommendBadges"><span class="recommendBadge gain">★${x.c.star}</span>${traits(x.c).map(t=>`<span class="recommendBadge">${t}</span>`).join('')}</div></a>`).join('')}</div></div>`}
@@ -3576,6 +3628,13 @@ const config=[
  ['chuni','CHUNITHM','chuniViewTable','chuniSearch','chuniMinDs','chuniMaxDs','chuniRandom','chuniStatTotal',16],
  ['taiko','태고의 달인','taikoViewTable','taikoSearch','taikoMinStar','taikoMaxStar','taikoRandom','taikoStatTotal',10]
 ];
+const games48=el('select','games48'),scroller48=document.querySelector('.gameNavScroller');
+games48.setAttribute('aria-label','게임 선택');
+for(const b of scroller48.children)games48.add(new Option(b.lastElementChild.textContent,b.dataset.game||'osu'));
+const sync48=()=>{games48.value=scroller48.querySelector('.active')?.dataset.game||'home'};
+games48.onchange=()=>{if(games48.value==='osu'){sync48();scroller48.querySelector('a').click()}else scroller48.querySelector('[data-game="'+games48.value+'"]').click()};
+scroller48.after(games48);sync48();
+new MutationObserver(sync48).observe(scroller48,{subtree:true,attributes:true,attributeFilter:['class']});
 for(const [game,title,view,search,min,max,random,total,top] of config){
  const root=id(game+'App'),table=id(view),nav=root.querySelector('nav.moduleTabs'),hero=root.querySelector('.hero');
  const head=el('div','vhead raHead'),manage=button('기록 관리');
@@ -3666,7 +3725,7 @@ function mountConstants(game,nav,first,table){
    try{localStorage.removeItem('maimai-dxnet-tracker:community:v1');localStorage.setItem(storage,value)}
    catch{alert('저장 공간이 부족해 변경사항을 저장하지 못했어요.');return false}
   }
-  db=next;return true
+  db=next;schedule49();return true
  }
  function write(r,patch){
   const next=new Map(db),v={...next.get(r.uid),...patch};
@@ -4945,20 +5004,20 @@ function mountConstants(game,nav,first,table){
    el('p','raHint','현행 기록 '+live.length+' · 삭제곡 기록 '+(played.length-live.length)+' · 평균 '+(avg==null?'—':mai?avg.toFixed(4)+'%':Math.round(avg).toLocaleString())),
    el('b','','레벨별 플레이 비율 · '+(scope.value==='live'?'현행곡':'삭제 포함')),stats)
  }
- function rows23(area=region.value,importing=false){
+ function rows23(area=region.value,importing=false,detail=false){
   const ed=api.editions;
-  if(!importing){
+  if(!importing&&!detail){
   if(taiko)status.options[4].disabled=!!area;
   status.options[3].disabled=!!area;
   if(status.selectedOptions[0]?.disabled)status.selectedIndex=0;
   }
-  let list=api.rows(taiko?goalMode.value:undefined);
+  let list=api.rows(taiko?(detail?'clear':goalMode.value):undefined);
   if(!taiko&&!sd){
    const current=new Set(list.map(r=>r.key));
    const jp=new Set(ed?.jp.map(api.key)),intl=new Set(ed?.intl.map(api.key));
    if(area&&!ed)return [];if(area)list=ed?api.rows(ed[area].filter(c=>area!=='intl'||!c.dateIntl||String(c.dateIntl).replace(/\D/g,'').slice(0,8)<=new Date().toISOString().slice(0,10).replaceAll('-',''))):[];
    for(const r of list)r.place=area?region.selectedOptions[0].text:ed?[jp.has(r.key)?'일본':'',intl.has(r.key)?(r.region==='upcoming'?'국제 예정':'국제'):''].filter(Boolean).join('·'):'통합 저장본';
-   if(importing||scope.value!=='live')for(const [title,artist,i,type,lv,base,date,version,genre,wasIntl] of archive23[game]){
+   if(!detail&&(importing||scope.value!=='live'))for(const [title,artist,i,type,lv,base,date,version,genre,wasIntl] of archive23[game]){
     const diff=api.diffs[i],key=api.key({title,type,idx:i,diff});
     if(area==='intl'&&(!wasIntl||intl.has(key))||area==='jp'&&jp.has(key)||!area&&current.has(key))continue;
     list.push({key,title,type,diff,level:lv,ds:base,removed:true,genre,version,place:area==='intl'?'국제 삭제 추정 · 날짜 미확인':'일본 삭제 '+date,
@@ -4968,7 +5027,7 @@ function mountConstants(game,nav,first,table){
   if(taiko)list=list.filter(r=>!area||r.nac&&(area==='jp'||r.asia&&(area!=='kr'||r.kr)));
   const seen=new Set(),result=[];
   for(const r of list){
-   if(!importing&&scope.value==='live'&&r.removed)continue;
+   if((detail||!importing&&scope.value==='live')&&r.removed)continue;
    if(seen.has(r.key)){if(r.removed)continue;r.extra=true;r.key+='|'+(r.version||'')+'|'+r.title+'|'+r.level}
    if(seen.has(r.key))continue;
    seen.add(r.key);
@@ -4977,7 +5036,7 @@ function mountConstants(game,nav,first,table){
     if(game==='chuni')r.origin='archive';
     r.ds=parseInt(r.level)+(String(r.level).includes('+')?.8:sd?.45:.3);r.approx=true;r.reason+=' · 레벨 중앙 추정 (신뢰도 낮음)'
    }
-   r.place=r.place||region.selectedOptions[0].text;
+   r.place=r.place||(detail?'통합 현행':region.selectedOptions[0].text);
    if(taiko&&!area&&r.nac)r.place=['일본',r.asia?'국제':'',r.asia&&r.kr?'한국':''].filter(Boolean).join('·');
    if(taiko&&r.checked&&!r.removed){
     const places=area?r.checked.filter(x=>x===({jp:'일본',intl:'국제',kr:'한국'})[area]):r.checked;
@@ -5087,6 +5146,13 @@ function mountConstants(game,nav,first,table){
   sort.querySelector('[value=personal39]').disabled=restricted;
   if(restricted&&sort.value==='personal39')sort.value='group';
   all=rows23();
+  common49(all);
+  track43();
+  updateProfile();const prev=genre.value;genre.length=1;
+  for(const g of [...new Set(all.map(r=>r.genre).filter(Boolean))].sort())genre.add(new Option(g,g));
+  genre.value=prev;if(genre.selectedIndex<0)genre.selectedIndex=0;
+ }
+ function common49(all){
   if(basis)addCohortEstimates(all);
   const groups=new Map();
   for(const r of all){
@@ -5128,11 +5194,157 @@ function mountConstants(game,nav,first,table){
     for(;i<j;i++)rows[i].range43=range
    }
   }
-  track43();
-  updateProfile();const prev=genre.value;genre.length=1;
-  for(const g of [...new Set(all.map(r=>r.genre).filter(Boolean))].sort())genre.add(new Option(g,g));
-  genre.value=prev;if(genre.selectedIndex<0)genre.selectedIndex=0;
+
  }
+ // Keep the original tab buttons and their game-specific handlers.
+ const daily48=button('오늘의 숙제');
+ daily48.classList.add('daily48');daily48.onclick=()=>launch41('daily');
+ profileBtn.before(daily48);
+ const more48=button('더보기'),primary48=[first,tab];
+ if(sd)primary48.push(nav.querySelector('[data-sview=bridge]'));
+ for(const b of nav.children)b.classList.toggle('extra48',!primary48.includes(b));
+ more48.classList.add('more48');nav.append(more48);
+ function expand48(open){
+  nav.classList.toggle('expanded48',open);
+  more48.setAttribute('aria-expanded',String(open));
+  const active=nav.querySelector('.extra48.active');
+  more48.textContent=open?'접기':active?active.textContent+' ▾':'더보기 ▾';
+  more48.classList.toggle('current48',!!active)
+ }
+ more48.onclick=()=>expand48(!nav.classList.contains('expanded48'));
+ nav.addEventListener('click',e=>{if(e.target.closest('button')!==more48)expand48(false)});
+ const watch48=new MutationObserver(()=>{if(!nav.classList.contains('expanded48'))expand48(false)});
+ for(const b of nav.querySelectorAll('.extra48'))watch48.observe(b,{attributes:true,attributeFilter:['class']});
+ expand48(false);
+
+ const sheet49=el('dialog','arcade41 sheet49');
+ sheet49.setAttribute('aria-label','곡 상세');document.body.append(sheet49);
+ const historyDB49=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('rhythm-scores-v49',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('scores');
+  req.onsuccess=()=>resolve(req.result);req.onerror=reject
+ }).catch(()=>null);
+ let previous49=new Map(),failed49=false,queued49=false;
+ const id49=(k,extra)=>[game,extra?'archive':'main',k];
+ function capture49(){
+  const next=new Map(),updates=[];
+  function observe(k,extra,v){
+   if(!Number.isFinite(v))return;
+   const id=id49(k,extra),key=JSON.stringify(id);
+   next.set(key,v);
+   if(previous49.get(key)!==v)updates.push([id,v])
+  }
+  for(const [k,r] of records40())observe(k,false,mai?r.achievements:r.score);
+  for(const [k,r] of db)observe(k,true,r.score);
+  const deleted=[];
+  for(const key of previous49.keys())if(!next.has(key))deleted.push(JSON.parse(key));
+  previous49=next;
+  if(!updates.length&&!deleted.length)return;
+  const time=Date.now();
+  historyDB49.then(database=>{
+   if(!database){failed49=true;return}
+   const tx=database.transaction('scores','readwrite'),store=tx.objectStore('scores');
+   tx.onabort=()=>{failed49=true;previous49=new Map()};
+   for(const key of deleted)store.delete(key);
+   for(const [id,v] of updates){
+    const get=store.get(id);
+    get.onsuccess=()=>{
+     const points=get.result||[];
+     if(points.at(-1)?.[1]!==v)store.put([...points.slice(-59),[time,v]],id)
+    }
+   }
+  }).catch(()=>{failed49=true})
+ }
+ function schedule49(){
+  if(queued49)return;
+  queued49=true;queueMicrotask(()=>{queued49=false;capture49()})
+ }
+ async function graph49(r,host){
+  const say=t=>host.append(el('small','',t));
+  try{
+   const database=await historyDB49;
+   if(!database)throw Error();
+   const points=await new Promise((ok,fail)=>{
+    const req=database.transaction('scores').objectStore('scores').get(id49(r.extra?r.uid:r.key,!!r.extra));
+    req.onsuccess=()=>ok(req.result||[]);req.onerror=fail
+   });
+   if(failed49)say('저장 공간을 확인해 주세요. 일부 변화가 누락될 수 있어요.');
+   if(!points.length){say('저장된 점수가 없어요.');return}
+   const date=t=>new Date(t+32400000).toISOString().slice(0,16).replace('T',' ');
+   const scores=points.map(p=>p[1]),lo=Math.min(...scores),hi=Math.max(...scores);
+   const delta=scores.at(-1)-scores[0];
+   if(points.length>1){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 300 92');svg.setAttribute('role','img');svg.setAttribute('aria-label','기록 순서별 '+scores.map(format40).join(' → '));
+    const add=(tag,props)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(props))n.setAttribute(k,v);svg.append(n)};
+    const coords=scores.map((v,i)=>[7+286*i/(scores.length-1),hi===lo?46:82-72*(v-lo)/(hi-lo)]);
+    for(const y of [10,46,82])add('line',{x1:7,x2:293,y1:y,y2:y,stroke:'currentColor',opacity:.16});
+    add('polyline',{points:coords.map(p=>p.join(',')).join(' '),fill:'none',stroke:'currentColor','stroke-width':2.5,'stroke-linejoin':'round'});
+    for(const [cx,cy] of coords)add('circle',{cx,cy,r:2.7,fill:'currentColor'});
+    host.append(el('b','','첫 기록 대비 '+(delta>0?'+':'')+(mai?delta.toFixed(4)+'%p':delta.toLocaleString()+'점')),svg);
+    say('최저 '+format40(lo)+' · 최고 '+format40(hi))
+   }else say('첫 기록 '+format40(lo)+' · 점수가 바뀌면 그래프가 표시돼요.');
+   const log=fold('변경 내역 '+points.length+'건');
+   for(const [t,v] of points.slice().reverse())log.append(el('div','',date(t)+'　'+format40(v)));
+   host.append(log);say('이 기기에서 확인한 순서 · 한국 시간 · 최근 60건. 점수를 삭제하면 해당 이력도 지워져요.')
+  }catch{say('기록 이력을 불러올 수 없어요.')}
+ }
+ function detail49(origin,list,unified){
+  capture49();
+  const head=el('div','vhead'),close=button('닫기'),pick=el('select'),body=el('div','body49');
+  const charts=new Map(api.catalog().map(c=>[key40(c),c]));
+  const songID=r=>{const c=charts.get(r.key);return taiko?c?.songNo:sd?c?.id:null};
+  const siblings=list.filter(r=>r.title===origin.title&&!!r.removed===!!origin.removed&&(!songID(origin)||songID(origin)===songID(r))).sort((a,b)=>parseFloat(a.level)-parseFloat(b.level));
+  pick.setAttribute('aria-label','상세 채보 선택');
+  for(const r of siblings)pick.add(new Option([r.type,r.diff,(taiko?'★':'Lv.')+r.level,r.label].filter(Boolean).join(' · '),r.key));
+  pick.value=origin.key;
+  head.append(el('strong','',origin.title),close);close.onclick=()=>sheet49.close();
+  sheet49.replaceChildren(head,pick,body);
+  function paint(){
+   const r=siblings[pick.selectedIndex],c=charts.get(r.key),item={uid:r.uid||JSON.stringify(['',r.key])};
+   const rec=r.extra?null:records40().get(r.key),score=r.extra?r.score:(mai?rec?.achievements:rec?.score);
+   const facts=el('div','facts49'),actions=el('div','buttons49'),video=el('a','btn ghost','YouTube ↗'),edit=button('기록 입력'),star=button('');
+   video.href=r.url;video.target='_blank';video.rel='noopener noreferrer';
+   edit.onclick=()=>{sheet49.close();if(r.extra)editExtra(r);else api.edit(r.key)};
+   const mark=()=>{const on=!!db.get(item.uid)?.star;star.textContent=on?'★ 저장됨':'☆ 북마크';star.setAttribute('aria-pressed',String(on))};
+   mark();star.onclick=()=>{if(write(item,{star:!db.get(item.uid)?.star})){mark();draw(true)}};
+   actions.append(edit,star,video);
+   const fact=(title,text)=>{const cell=el('div');cell.append(el('small','',title),el('b','',text));facts.append(cell)};
+   fact(mai?'달성률':'저장 점수',score==null?'미기록':format40(score));
+   fact('공통 상수',r.fine?(r.fine/1000).toFixed(3):'미평가');
+   fact('전체 순위',r.rank?r.rank.toLocaleString()+'위':'—');
+   fact('레벨 순위',r.local?r.local.toLocaleString()+'위':'—');
+   if(unified&&r.fine){
+    const feel=manual46(item),a=skills39().adjustment.get(r.key);
+    fact(feel!=null?'개인 · '+labels46[feel+2]:'개인 상수',((r.fine+(feel!=null?feel*100:a?.delta||0))/1000).toFixed(3))
+   }
+   const flag=taiko?({played:'플레이',silver:'클리어',gold:'풀콤보',donderfull:'전량'})[rec?.crown]:sd?rec?.lamp:rec?.fc;
+   if(flag)fact(taiko?'왕관':sd?'램프':'콤보',flag);
+   else if(unified&&r.fine)fact('공통 대비',signed39(manual46(item)!=null?manual46(item)*100:skills39().adjustment.get(r.key)?.delta||0));
+   const meta=[r.removed?'삭제곡':'',r.place||'통합 현행',mai&&/^\d+$/.test(r.version)?'':r.version,r.genre,c?.artist||c?.artists,c?.bpm?'BPM '+c.bpm:c?.bpmMin?'BPM '+c.bpmMin+(c.bpmMax>c.bpmMin?'~'+c.bpmMax:''):'',c?.effector?'이펙터 '+c.effector:''].filter(Boolean).join(' · ');
+   const chart=el('div','chart49'),why=fold('상수 근거 · '+(r.confidence||'참고'));
+   why.append(el('p','raHint',[r.reason,r.range43,r.tieRange?'동점 '+r.tieRange:''].filter(Boolean).join(' · ')));
+   body.replaceChildren(el('small','',meta),facts,actions);
+   if(c&&!r.removed&&!r.missing){const tags=api.tags32(c);if(tags.length)body.append(el('small','',tags.join(' · ')))}
+   if(unified&&enabled46()&&!r.removed&&all.includes(r)){
+    const feel=button('내 체감 · 유사곡');feel.onclick=()=>{sheet49.close();edit46(r)};body.append(feel)
+   }
+   body.append(el('b','','기록 변화'),chart,why);graph49(r,chart)
+  }
+  pick.onchange=paint;paint();sheet49.showModal();sheet49.scrollTop=0
+ }
+ table.addEventListener('click',e=>{
+  if(!e.target.closest('.detail49'))return;
+  e.preventDefault();e.stopPropagation();
+  const card=e.target.closest('article'),key=card.dataset[mai?'key':sd?'skey':taiko?'tkey':'ckey'];
+  let list=rows23('',false,true),r=list.find(x=>x.key===key);
+  if(!r){
+   list=rows23('',true);r=list.find(x=>x.key===key)
+  }
+  common49(list);
+  if(r)detail49(r,list,!r.removed);
+  else if(card)api.edit(key)
+ },true);
  function card(r){
   const row=el('article','raSong'),left=el('div','raNum'),middle=el('div','raText'),link=el('a','',r.title);
   left.append(el('strong','',r.fine?'≈'+(r.fine/1000).toFixed(3):'미평가'),el('small','',r.rank?'전체 '+r.rank.toLocaleString()+'위':'Lv.'+r.level));
@@ -5166,6 +5378,8 @@ function mountConstants(game,nav,first,table){
   }
   middle.append(el('small',r.removed?'raRemoved':'',[r.removed?'삭제곡':'',r.place,r.version].filter(Boolean).join(' · ')));
   if(r.score!=null)middle.append(el('small','raScore',r.label));
+  const details=button('상세');details.classList.add('detail49');
+  details.onclick=()=>detail49(r,all,enabled46());left.append(details);
   row.append(left,middle,actions);return row;
  }
  function fill(host,items){
@@ -5243,7 +5457,7 @@ function mountConstants(game,nav,first,table){
  };
  let hubFrame;
  api.updated=()=>{
-  draw(true);
+  model39=null;data47=null;schedule49();draw(true);
   if(id('hubApp').classList.contains('active')){
    cancelAnimationFrame(hubFrame);hubFrame=requestAnimationFrame(hub32)
   }
@@ -5618,7 +5832,7 @@ function externalScores(){
   source.refresh()
  };
 }
-externalScores();
+externalScores();schedule49();
 
 }
 })();
