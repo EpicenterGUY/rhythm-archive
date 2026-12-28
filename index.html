@@ -547,6 +547,10 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .grid42 .won42{background:rgba(27,189,160,.13);box-shadow:inset 3px 0 #21b39b}
 .trophy42 select,.history43 input,.trophy42 progress{display:block;width:100%;min-width:0;margin:8px 0;accent-color:#16b6ab}
 .trophy42 details>summary,.history43 .change43{margin-top:8px}
+.constantStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;text-align:center;font-variant-numeric:tabular-nums;margin-top:10px}
+.constantStats>div{border:1px solid var(--line);border-radius:8px;padding:7px 0;font-size:clamp(11px,3.1vw,14px)}
+.constantStats strong{display:block;margin-top:3px}
+.constantStats>p{grid-column:1/-1;text-align:left}
 .raSong .range43>summary{font-size:12px;cursor:pointer;padding:5px 0;opacity:.85}
 .trophy42,.history43{min-width:0;overflow-wrap:anywhere}
 </style><style>
@@ -4308,6 +4312,13 @@ function mountConstants(game,nav,first,table){
  q.placeholder='곡명 · 아티스트 검색';q.type='search';q.setAttribute('aria-label','상수표 검색');
  level.setAttribute('aria-label','상수표 레벨');level.add(new Option('전체 레벨',''));
  for(let i=mai?15:taiko?10:sd?20:16;i>=1;i--)level.add(new Option('Lv.'+i,i));
+ if(mai||game==='chuni'){
+  for(const o of [...level.options]){
+   if(!o.value||+o.value<7||+o.value>=(mai?15:16))continue;
+   const n=o.value;o.text='Lv.'+n+' 전체';
+   o.after(new Option('Lv.'+n+'만','='+n),new Option('Lv.'+n+'+', '='+n+'+'))
+  }
+ }
  line.append(q,level);
  const filter=fold('필터 · 정렬'),fields=el('div','raFields');filter.append(fields);
  function select(label,items){
@@ -5727,7 +5738,25 @@ function mountConstants(game,nav,first,table){
  if(sd)about.append(el('p','','III 공략은 같은 레벨·난이도의 잠정 채보에만 방향을 반영해요. 개인차 표시는 상수에 반영하지 않아요.'));
  if(taiko)about.append(el('p','','일본 난이도 토론 위키는 현행 오니·우라 클리어에서만 참고해요. 태고위키 등급이 있으면 최대 ±0.020만 조정해요. 환산 위치가 0.40 넘게 차이 나면 기존값을 유지하고 신뢰도를 낮춰요. 기존 등급이 없으면 일본 구간과 구성으로 추정해요.'));
  if(taiko)about.append(el('p','','별점과 콤보 대조는 채보 정보 확인용이에요. 클리어·풀콤보·전량의 난이도 평가에는 합산하지 않아요.'));
- bar.append(csv,reset);box.append(line,quick,filter,profile,bar,hint,history43,about);
+ const distribution=fold('공통 상수 분포 · 순위 변화'),stats=el('div','constantStats');
+ distribution.append(stats,el('p','raHint','분포는 검색 결과의 평가 채보 기준이에요. 상위 비율과 순위는 검색 전 같은 레벨 전체에서 계산해요. 곡마다 공통 상수 간격을 열면 해당 채보만 ±0.050 조정한 가상 순위를 볼 수 있어요. 이 폭은 오차 추정치가 아니에요.'));
+ function showStats(){
+  if(!distribution.open)return;
+  const values=shown.filter(r=>r.fine).map(r=>r.fine).sort((a,b)=>a-b),n=values.length;
+  stats.replaceChildren();
+  if(!n){stats.append(el('p','raHint','평가된 채보가 없어요.'));return}
+  const quant=p=>{
+   const x=p*(n-1),a=values[Math.floor(x)],b=values[Math.ceil(x)];
+   return ((a+Math.round((b-a)*(x%1)))/1000).toFixed(3)
+  };
+  for(const [i,name] of ['최저','25%','중앙값','75%','최고'].entries()){
+   const cell=el('div');cell.append(el('small','',name),el('strong','',quant(i/4)));stats.append(cell)
+  }
+  const count=t=>shown.filter(r=>r.confidence===t&&r.fine).length;
+  stats.append(el('p','raHint','평가 '+n+' · 미평가 '+(shown.length-n)+' · 신뢰도 보통 '+count('보통')+' / 낮음 '+count('낮음')+' / 매우 낮음 '+count('매우 낮음')))
+ }
+ distribution.ontoggle=showStats;
+ bar.append(csv,reset);box.append(line,quick,filter,profile,bar,hint,distribution,history43,about);
  if(taiko){const goals=el('div','raFields');goals.append(goalMode.parentElement);filter.before(goals)}
  const out=el('div','raList');section.append(box,out);
  let all=[],shown=[],cache=null,expanded=new Set();
@@ -5814,6 +5843,8 @@ function mountConstants(game,nav,first,table){
    byLevel.get(r.level).push(r)
   }
   for(const rows of byLevel.values()){
+   // Only the selected chart moves. Exclude it from both lower-bound counts.
+   let higher=0,lower=0;
    for(let i=0;i<rows.length;){
     let j=i+1;
     while(j<rows.length&&rows[j].fine===rows[i].fine)j++;
@@ -5822,7 +5853,12 @@ function mountConstants(game,nav,first,table){
     if(i)label.push('위 '+signed39(rows[i-1].fine-f));
     if(j<rows.length)label.push('아래 '+signed39(rows[j].fine-f));
     const range=label.join(' · ');
-    for(;i<j;i++)rows[i].range43=range
+    while(higher<rows.length&&rows[higher].fine>f+50)higher++;
+    while(lower<rows.length&&rows[lower].fine>f-50)lower++;
+    const pct=k=>(100*k/rows.length).toFixed(2);
+    const band={first:i+1,last:j,n:rows.length,up:higher+1,down:lower,
+     top:(i+1===j?'':pct(i+1)+'~')+pct(j)+'%'};
+    for(;i<j;i++){rows[i].range43=range;rows[i].levelBand=band}
    }
   }
 
@@ -6205,7 +6241,11 @@ function mountConstants(game,nav,first,table){
    middle.prepend(el('b','mine39',r.tags39?r.tags39+' '+signed39(r.personal39-r.fine):'공통값 유지'),el('small','','공통 '+(r.fine/1000).toFixed(3)+' · 전체 '+r.rank.toLocaleString()+'위'))
   }
   if(r.range43){
-   const d=el('details','range43');d.append(el('summary','','공통 상수 간격'),el('small','',r.range43));middle.append(d)
+   const d=el('details','range43'),b=r.levelBand;
+   d.append(el('summary','','공통 상수 간격 · 상위 '+b.top),el('small','',r.range43),
+    el('small','','이 채보만 조정한 Lv.'+r.level+' 공동 순위'),
+    el('small','','+0.050 → '+b.up+'위 · 현재 '+b.first+'위 · −0.050 → '+b.down+'위'));
+   middle.append(d)
   }
   if(r.tie)middle.append(el('small','','동점 내 정렬 기준 · '+r.tieReason));
   const edit=button('기록');edit.onclick=()=>r.extra?editExtra(r):api.edit(r.key);
@@ -6237,13 +6277,14 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!trust.value||(trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||parseInt(r.level)===+level.value)&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
+  shown=all.filter(r=>(!trust.value||(trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
   if(sort.value==='low')shown.sort((a,b)=>(a.fine||Infinity)-(b.fine||Infinity));
   const played=shown.filter(r=>r.score!=null).length,missing=shown.filter(r=>!r.fine).length;
   hint.textContent=shown.length.toLocaleString()+'채보 · 플레이 '+played.toLocaleString()+' · 미평가 '+missing.toLocaleString();
+  showStats();
   if(enabled46()&&sort.value!=='personal39')hint.append(el('div','','체감에서 직접 평가·유사곡 확인 · 보기에서 개인 상수 순위 선택'));
   if(basis){
    const n=key=>shown.filter(r=>r.origin===key).length;
@@ -6290,6 +6331,10 @@ function mountConstants(game,nav,first,table){
  csv.onclick=()=>{
   const safe=v=>{let t=String(v??'');return '"'+(/^[=+@\-\t\r]/.test(t)?"'":"")+t.replaceAll('"','""')+'"'};
   const data=[['곡명','종류','난이도','레벨',basis?'기준 상수':'원상수','세부 상수','전체 순위','레벨 순위','근거','내 기록','판본','삭제곡','북마크','순위 기준','신뢰도','목표','전체 동점 범위','동점 정렬','상수 근거'],...shown.map(r=>[r.title,r.type,r.diff,r.level,r.origin==='cohort'?'':r.ds,r.fine?(r.fine/1000).toFixed(3):'',r.rank,r.local,r.reason,r.label,r.place,r.removed?1:0,r.star?1:0,scope.value==="live"?"현행":"삭제 포함",r.confidence,goalMode?.selectedOptions[0].text||"",r.tieRange||"",r.tieReason||"",r.origin==="cohort"?"중앙값 추정":r.approx?"레벨 추정":({db:"수록 DB",rule:"고정 규칙",reference:"타 자료 참고",disputed:"표기 불일치",unknown:"미평가"})[r.origin]||""])];
+  data[0].push('레벨 공동 순위','레벨 동점 끝','레벨 평가 수','레벨 상위 비율','0.050 상승 시 공동 순위','0.050 하락 시 공동 순위');
+  shown.forEach((r,i)=>{
+   const b=r.levelBand;data[i+1].push(...(b?[b.first,b.last,b.n,b.top,b.up,b.down]:Array(6).fill('')))
+  });
   if(sort.value==='personal39'){
    data[0].push('개인 상수','개인 순위','보정 유형');
    shown.forEach((r,i)=>data[i+1].push(r.personal39?(r.personal39/1000).toFixed(3):'',r.rank39||'',r.tags39||''))
