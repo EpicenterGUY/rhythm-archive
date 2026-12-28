@@ -39,6 +39,56 @@ with sync_playwright() as p:
    with page.expect_download() as dl:panel.get_by_text('CSV 저장',exact=True).evaluate('e=>e.click()')
    with open(dl.value.path(),encoding='utf-8-sig') as f:return list(csv.DictReader(f))
   data=export()
+  if g=="sdvx":
+   # Exclude thirteen charts with conflicting level metadata even when S tiers match.
+   assert sum("maya2 12/29" in r["고득점 · 근거"] for r in data)==1885
+   assert sum(r["통계 기준일"]=="2026.12.29" for r in data)==1940
+  from statistics import median
+  cohorts=collections.defaultdict(list)
+  for r in data:
+   if r['세부 상수']:cohorts[r['레벨'],r['난이도'] if g=='taiko' else r['종류'] if g=='maimai' else ''].append(r)
+  for rows in cohorts.values():
+   values=sorted(round(float(r['세부 상수'])*1000) for r in rows)
+   mid=median(values)
+   for r in rows:
+    if len(rows)<10:
+     assert r['불렙 지수']==r['물렙 지수']==''
+     continue
+    x=round(float(r['세부 상수'])*1000)
+    signed=100*(bisect.bisect_left(values,x)+bisect.bisect_right(values,x)-len(rows))/len(rows)*min(1,abs(x-mid)/50)
+    assert abs(float(r['불렙 지수'])-max(signed,0))<.051
+    assert abs(float(r['물렙 지수'])-max(-signed,0))<.051
+  print('indices',g,[sum(bool(r[k]) for r in data) for k in ['불렙 지수','논란 지수','개인차 표기']],flush=True)
+  lab=panel.locator('.lab90')
+  lab.locator('summary').first.click()
+  for j in [2,3,1,0]:
+   lab.locator('.tabs90 button').nth(j).click()
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  lab.locator('.goalRow88').first.wait_for()
+  assert lab.locator('.goalRow88').count()
+  if g=='chuni':
+   line=lab.locator('.goalRow88').first
+   line.locator('summary').click()
+   line.get_by_text('임시 표본 입력').click()
+   line.locator('textarea').fill('80 90')
+   line.get_by_text('계산',exact=True).click()
+   assert '개수와 범위' in line.inner_text()
+   line.locator('textarea').fill('80 90 '*5)
+   line.get_by_text('계산',exact=True).click()
+   assert '50.0' in line.inner_text()
+   line.locator('summary').click()
+   line.get_by_text('임시 표본 입력').click()
+   line.get_by_label('자료 종류').select_option('gap')
+   line.locator('textarea').fill('14.1 14.6')
+   line.get_by_text('계산',exact=True).click()
+   assert '50.0' in line.inner_text()
+   assert any(r['개인차 지수']==r['논란 지수']=='50.0' for r in export())
+   page.reload()
+   page.wait_for_function("window.archiveProviders?.maimai?.catalog().length && window.archiveProviders.chuni.catalog().length && document.querySelector('.taikoSong')")
+   q('.gameBtn[data-game="chuni"]').evaluate('e=>e.click()')
+   q('[data-cview=constants]').first.evaluate('e=>e.click()')
+   assert not any(r['논란 지수'] for r in export())
+  else:lab.locator('summary').first.click()
   names=['종합','클리어','고득점','풀콤보','퍼펙트','개인 체감']
   print(g,[sum(bool(r[name+' · 상수']) for r in data) for name in names],flush=True)
   for name in names:
@@ -48,6 +98,7 @@ with sync_playwright() as p:
     assert int(r[name+' · 전체 순위'])==len(v)-bisect.bisect_right(v,float(r[name+' · 상수']))+1
   box=panel.locator('.goal88')
   box.locator('summary').first.click()
+  box.locator('.six88 button').nth(5).wait_for()
   assert box.locator('.six88 button').count()==6
   for j in [1,2,3,4,5,0]:
    box.locator('.six88 button').nth(j).click()
@@ -61,6 +112,7 @@ with sync_playwright() as p:
    box.locator('.six88 button').nth(0).click()
   first=box.locator('.goalRow88').first
   first.locator('.strip88 summary').click()
+  first.locator('.strip88 small').nth(5).wait_for()
   assert first.locator('.strip88 small').count()>=6
   if g=='chuni':
    first.get_by_text('미확인 목표 직접 평가',exact=True).click()
