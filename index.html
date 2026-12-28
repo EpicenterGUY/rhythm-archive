@@ -658,6 +658,29 @@ body .guideDialog52 .tools50 button.btn[aria-pressed=true]{background:#156783!im
 body .report54 .days54 .won55{color:white;background:#116f82;border-color:#116f82}
 .report54 .days54 .btn[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
 .days54 .won55:after{content:'';position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;background:white;border-radius:50%}
+</style><style>
+.library56 :is(input,select){box-sizing:border-box;width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px;min-height:42px;color:var(--text);background:var(--panel);font-size:14px}
+.library56 .grid52,.picker57,.name57:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.picker57{grid-template-columns:minmax(0,1fr) auto;position:sticky;top:0;z-index:1;background:var(--bg);padding:6px 0}
+.name57:not([hidden]){grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto auto}
+.library56 .song56{border-bottom:1px solid var(--line);padding:4px 0}
+.library56 .song56 summary{padding:9px 0;font-weight:750;cursor:pointer}
+.library56 .song56 summary small{margin:3px 0 0;font-weight:500}
+.library56 .song56>b{display:block;color:var(--accent);margin-top:15px}
+.library56 .track56{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;background:rgba(127,147,184,.1);padding:10px;margin:6px 0;border-radius:12px}
+.track56 a{font-weight:750;color:var(--text)}
+.track56 small{margin:4px 0}
+.actions56{display:flex;gap:5px;flex-wrap:wrap}
+.library56 .actions56 .btn{min-height:38px;height:auto;flex:1 0 auto;padding:6px;font-size:13px}
+.compare56{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.library56 .compare56 .btn{display:grid;height:auto;gap:4px;white-space:normal;padding:8px 3px;font-size:12px}
+.library56 .compare56 span{font-variant-numeric:tabular-nums}
+.library56 .song56>b{scroll-margin-top:72px}
+.library56 progress{width:100%;accent-color:#168594}
+body .library56 button.btn[aria-pressed=true]{background:#156783!important;color:white!important}
+body .panel50.library56 .tools50 button.btn[aria-pressed=false],body .library56 button.btn[aria-pressed=false]{background:var(--panel)!important;color:var(--muted)!important;border-color:var(--line)}
+.hubHero .tools50{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hubHero .tools50 button.btn{padding:6px;min-width:0;white-space:normal;height:auto}
 </style></head>
 <body>
 
@@ -3682,7 +3705,217 @@ launch50.onclick=()=>{
  box.append(nick,canvas,save,el('small','','닉네임은 이미지에만 넣어요. 메모와 계정 정보는 포함하지 않아요.'));
  box.showModal()
 };
+const folderKey57='rhythm-folders:v57',library56=new Map();
+const lookup56=button('통합 검색 · 연습 폴더');
+tools50.prepend(lookup56);
+const id57=x=>JSON.stringify([x.game,x.key]);
+function valid57(v){
+ return v&&typeof v==='object'&&typeof v.current==='string'&&Array.isArray(v.folders)&&
+  v.folders.every(f=>f&&typeof f.name==='string'&&f.name.trim()&&f.name.length<=40&&Array.isArray(f.items)&&
+   f.items.every(x=>x&&ids50.includes(x.game)&&typeof x.key==='string'&&typeof x.title==='string'&&typeof x.label==='string'&&typeof x.done==='boolean')&&
+   new Set(f.items.map(id57)).size===f.items.length)&&new Set(v.folders.map(f=>f.name)).size===v.folders.length&&
+  (v.folders.length?v.folders.some(f=>f.name===v.current):v.current==='')
+}
+function folders57(){
+ let raw=localStorage.getItem(folderKey57);
+ function read(){
+  const v=raw?JSON.parse(raw):{folders:[],current:''};
+  if(!valid57(v))throw Error('연습 폴더 형식을 확인해 주세요.');
+  return v
+ }
+ let state=read();
+ const current=()=>state.folders.find(f=>f.name===state.current);
+ function change(fn){
+  if(localStorage.getItem(folderKey57)!==raw){alert('다른 화면에서 폴더가 변경됐어요. 창을 닫고 다시 열어 주세요.');return false}
+  const next=read(),f=next.folders.find(x=>x.name===next.current);
+  fn(next,f);
+  if(!valid57(next)){alert('이름이 겹치거나 항목이 올바르지 않아요.');return false}
+  const s=JSON.stringify(next);
+  try{localStorage.setItem(folderKey57,s)}catch{alert('폴더를 저장할 공간이 부족해요.');return false}
+  raw=s;state=next;return true
+ }
+ return {current,change,all:()=>state.folders,reload:()=>{raw=localStorage.getItem(folderKey57);state=read()}}
+}
+function picker57(store,update){
+ const controls=el('div','picker57'),select=el('select'),create=button('새 폴더'),editor=el('form','name57'),name=el('input'),save=button('저장'),cancel=button('취소');
+ select.setAttribute('aria-label','연습 폴더 선택');
+ name.placeholder='폴더 이름';name.setAttribute('aria-label','폴더 이름');name.maxLength=40;name.required=true;
+ editor.hidden=true;cancel.type='button';editor.append(name,save,cancel);
+ cancel.onclick=()=>editor.hidden=true;
+ function paint(){
+  select.replaceChildren();
+  for(const f of store.all())select.add(new Option(f.name+' · '+f.items.length,f.name));
+  if(!store.current())select.add(new Option('폴더 없음',''));
+  select.value=store.current()?.name||'';select.disabled=!store.all().length
+ }
+ function edit(rename){
+  name.value=rename?store.current().name:'';editor.hidden=false;name.setCustomValidity('');name.focus();
+  editor.onsubmit=e=>{
+   e.preventDefault();
+   const title=name.value.trim();
+   if(!title||store.all().some(f=>f.name===title&&(!rename||f!==store.current()))){
+    name.setCustomValidity('다른 이름을 입력해 주세요.');name.reportValidity();return
+   }
+   if(store.change((s,f)=>{
+    if(rename)f.name=title;else s.folders.push({name:title,items:[]});
+    s.current=title
+   })){editor.hidden=true;paint();update()}
+  }
+ }
+ name.oninput=()=>name.setCustomValidity('');
+ select.onchange=()=>{editor.hidden=true;if(store.change(s=>s.current=select.value))update();paint()};
+ create.onclick=()=>edit(false);controls.append(select,create,editor);paint();
+ return {controls,paint,rename:()=>edit(true)}
+}
+function add57(store,item){
+ return store.change((s,f)=>{
+  if(!f){f={name:'내 연습곡',items:[]};s.current=f.name;s.folders.push(f)}
+  if(!f.items.some(x=>id57(x)===id57(item)))f.items.push({game:item.game,key:item.key,title:item.title,label:item.label,done:false})
+ })
+}
+function item56(game,r){
+ return {game,key:r.key,title:r.title,label:[r.type,r.diff,(game==='taiko'?'★':'Lv.')+r.level].filter(Boolean).join(' ')}
+}
+function quick57(item){
+ const box=panel50('연습 폴더에 담기'),store=folders57(),add=button('담기');
+ const pick=picker57(store,paint);
+ function paint(){
+  const saved=store.current()?.items.some(x=>id57(item)===id57(x));
+  add.disabled=!!saved;add.textContent=saved?'이미 담은 채보':store.current()?'이 폴더에 담기':'내 연습곡에 담기'
+ }
+ add.onclick=()=>{if(add57(store,item))box.close()};
+ box.classList.add('library56');box.append(el('b','',item.title),el('small','',names50[item.game]+' · '+item.label),pick.controls,add);paint();box.showModal()
+}
+const norm56=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
+lookup56.onclick=()=>{
+ const box=panel50('통합 검색 · 연습 폴더'),tabs=el('div','tools50'),find=button('곡 검색'),manage=button('연습 폴더'),results=el('div'),bar=el('div'),q=el('input'),scope=el('select'),area=el('select'),filters=el('div','grid52'),note=el('small','');
+ box.classList.add('library56');
+ const collator=new Intl.Collator('ja');
+ const store=folders57(),pick=picker57(store,render),byId=new Map(),songs=new Map(),sources=new Map();
+ let folder=false,limit=15;
+ q.type='search';q.placeholder='곡명 · 아티스트 검색';q.setAttribute('aria-label','통합 곡 검색');
+ scope.setAttribute('aria-label','공통 수록 조건');area.setAttribute('aria-label','검색 기종');
+ for(const [v,t] of [['any','전체 수록곡'],['multi','2게임 이상'],['same','아티스트 일치'],['four','4게임 공통']])scope.add(new Option(t,v));
+ area.add(new Option('모든 게임',''));
+ for(const g of ids50)area.add(new Option(names50[g],g));
+ filters.append(scope,area);bar.append(q,filters,note);
+ tabs.append(find,manage);box.append(tabs,bar,pick.controls,results);
+ results.textContent='현행 채보를 불러오고 있어요…';box.showModal();
+ function index(){
+  sources.clear();byId.clear();songs.clear();
+  const missing=[];
+  for(const game of ids50){
+   const source=library56.get(game)();sources.set(game,source);
+   if(!source.rows.length)missing.push(names50[game]);
+   for(const r of source.rows){
+    const title=norm56(r.title);if(!title)continue;
+    const s=songs.get(title)||{title:r.title,groups:new Map(),artists:new Set(),terms:new Set([title]),unknown:false};
+    const c=source.charts.get(r.key),artist=String(c?.artist||c?.artists||r.artist||'').trim();
+    if(artist){s.artists.add(norm56(artist));s.terms.add(norm56(artist))}else s.unknown=true;
+    for(const t of [c?.titleKo,c?.aliasKo,c?.reading,c?.yomigana,r.korean])if(t)s.terms.add(norm56(t));
+    if(!s.groups.has(game))s.groups.set(game,[]);
+    const x={...item56(game,r),r,artist};
+    s.groups.get(game).push(x);byId.set(id57(x),x);songs.set(title,s)
+   }
+  }
+  note.textContent=(missing.length?'목록 대기 · '+missing.join(', ')+' · ':'')+'현행 통합 목록 · 곡명과 아티스트 표기로 비교해요. 동명 후보는 다른 곡일 수 있어요.'
+ }
+ function added(x){return store.current()?.items.some(a=>id57(a)===id57(x))}
+ function chart(x,idx){
+  const row=el('div','track56'),r=x.r,desc=el('div'),actions=el('div','actions56');
+  if(r){
+   const title=el('a','',folder?x.title+' ↗':x.label+' ↗');title.href=r.url;title.target='_blank';title.rel='noopener noreferrer';
+   desc.append(title,el('small','',[folder?names50[x.game]+' · '+x.label:'',r.fine?'상수 '+(r.fine/1000).toFixed(3):'미평가',r.rank?'전체 '+r.rank+'위':'',r.label||'미기록'].filter(Boolean).join(' · ')));
+   const detail=button('상세');
+   detail.onclick=()=>sources.get(x.game).open(r,()=>{if(box.open){
+    const pos=box.scrollTop;
+    const expanded=[...results.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
+    store.reload();pick.paint();index();render();
+    const ds=results.querySelectorAll('details');for(const i of expanded)if(ds[i])ds[i].open=true;
+    requestAnimationFrame(()=>box.scrollTop=pos)
+   }});
+   actions.append(detail)
+  }else desc.append(el('b','',x.title),el('small','',names50[x.game]+' · '+x.label+' · 현재 목록에 없음'));
+  if(folder){
+   const f=store.current(),done=button(f.items[idx].done?'완료 ✓':'완료'),up=button('↑'),down=button('↓'),remove=button('빼기');
+   done.setAttribute('aria-pressed',String(f.items[idx].done));
+   up.setAttribute('aria-label','위로 이동');down.setAttribute('aria-label','아래로 이동');
+   up.disabled=idx===0;down.disabled=idx===f.items.length-1;
+   function patch(fn){if(store.change((_,a)=>fn(a.items))){pick.paint();render()}}
+   done.onclick=()=>patch(a=>a[idx].done=!a[idx].done);
+   up.onclick=()=>patch(a=>a.splice(idx-1,0,a.splice(idx,1)[0]));
+   down.onclick=()=>patch(a=>a.splice(idx+1,0,a.splice(idx,1)[0]));
+   remove.onclick=()=>patch(a=>a.splice(idx,1));
+   actions.append(done,up,down,remove)
+  }else{
+   const add=button('');
+   function paint(){add.disabled=!!added(x);add.textContent=add.disabled?'담음 ✓':'담기'}
+   add.onclick=()=>{if(add57(store,x)){pick.paint();paint()}};paint();actions.append(add)
+  }
+  row.append(desc,actions);return row
+ }
+ function render(){
+  bar.hidden=folder;find.setAttribute('aria-pressed',String(!folder));manage.setAttribute('aria-pressed',String(folder));
+  results.replaceChildren();
+  if(folder){
+   const f=store.current();
+   if(!f){results.append(el('p','','새 폴더를 만들거나 곡 검색에서 채보를 담아 주세요.'));return}
+   const rename=button('이름 변경'),remove=button('폴더 삭제'),reset=button('완료 초기화'),buttons=el('div','actions56');
+   rename.onclick=pick.rename;
+   remove.onclick=()=>{if(confirm('“'+f.name+'” 폴더와 목록을 삭제할까요? 게임 기록은 유지돼요.')&&store.change(s=>{s.folders=s.folders.filter(a=>a.name!==s.current);s.current=s.folders[0]?.name||''})){pick.paint();render()}};
+   reset.onclick=()=>{if(store.change((_,a)=>a.items.forEach(x=>x.done=false)))render()};
+   const n=f.items.filter(x=>x.done).length;
+   reset.disabled=!n;buttons.append(rename,reset,remove);
+   const progress=el('progress');progress.max=f.items.length||1;progress.value=n;
+   results.append(buttons,el('p','',n+' / '+f.items.length+'채보 완료'),progress,el('small','','완료 체크는 게임 점수를 바꾸지 않아요.'));
+   f.items.forEach((x,i)=>results.append(chart(byId.get(id57(x))||x,i)));
+   if(!f.items.length)results.append(el('p','','곡 검색에서 채보를 담아 주세요.'));
+   return
+  }
+  const terms=q.value.trim().split(/\s+/).map(norm56).filter(Boolean);
+  const matches=[];
+  for(const s of songs.values()){
+   const n=s.groups.size,same=n>=2&&!s.unknown&&s.artists.size===1;
+   if(area.value&&!s.groups.has(area.value)||scope.value==='multi'&&n<2||scope.value==='same'&&!same||scope.value==='four'&&n!==4)continue;
+   if(terms.some(term=>![...s.terms].some(t=>t.includes(term))))continue;
+   matches.push({s,n,same,exact:terms.length&&norm56(s.title)===terms.join('')?1:0})
+  }
+  matches.sort((a,b)=>b.exact-a.exact||b.n-a.n||collator.compare(a.s.title,b.s.title));
+  results.append(el('small','',matches.length.toLocaleString()+'개 제목 · 펼쳐서 채보 비교'));
+  if(!matches.length)results.append(el('p','','검색 조건에 맞는 곡이 없어요.'));
+  for(const {s,n,same} of matches.slice(0,limit)){
+   const d=el('details','song56'),h=el('summary','',s.title);
+   h.append(el('small','',n+'게임 · '+(n===1?names50[[...s.groups.keys()][0]]:same?'아티스트 일치':'동명 후보 · 아티스트 확인')));
+   d.append(h);
+   d.ontoggle=()=>{
+    if(!d.open||d.children.length>1)return;
+    const compare=el('div','compare56');
+    if(n>1)d.append(el('small','','기종별 최고 상수 · 기록 채보 수 / 전체 · 눌러서 이동'),compare,el('small','','게임마다 상수 척도가 달라요.'));
+    for(const [g,charts] of s.groups){
+     const artists=[...new Set(charts.map(x=>x.artist).filter(Boolean))];
+     const anchor=el('b','',names50[g]);
+     if(n>1){
+      const jump=button(''),top=Math.max(...charts.map(x=>x.r.fine||0));
+      jump.append(el('b','',names50[g]),el('span','',(top?(top/1000).toFixed(3):'미평가')+' · '+charts.filter(x=>x.r.score!=null).length+'/'+charts.length));
+      jump.onclick=()=>anchor.scrollIntoView({block:'start'});
+      compare.append(jump)
+     }
+     d.append(anchor,el('small','','아티스트 · '+(artists.join(' / ')||'미확인')));
+     for(const x of charts.sort((a,b)=>(b.r.fine||0)-(a.r.fine||0)))d.append(chart(x))
+    }
+   };
+   results.append(d)
+  }
+  if(matches.length>limit){const more=button('15개 더 보기');more.onclick=()=>{limit+=15;render()};results.append(more)}
+ }
+ function change(){limit=15;render()}
+ q.oninput=change;scope.onchange=area.onchange=change;
+ find.onclick=()=>{folder=false;render()};manage.onclick=()=>{folder=true;render()};
+ setTimeout(()=>{if(box.open){index();render()}},30)
+};
+
 const keys51={
+ folders:[folderKey57],
  maimai:['scores:v2','notes:v1','history:v1','settings:v1','last-import:v1'].map(k=>'maimai-dxnet-tracker:'+k),
  chuni:['scores','notes','history','settings'].map(k=>'rhythm-hub:chuni:'+k+':v1'),
  sdvx:['records:v1','notes:v1','practice:v1','structure:v9'].map(k=>'rhythm-hub:sdvx:'+k),
@@ -3738,6 +3971,7 @@ function validate51(data){
  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),arr=Array.isArray,str=v=>typeof v==='string';
  check(obj(data)&&obj(data.local)&&arr(data.stores)&&data.stores.length===2);
  for(const [k,s] of Object.entries(data.local)){
+  if(k===folderKey57){check(str(s)&&valid57(JSON.parse(s)));continue}
   const g=ids50.find(g=>keys51[g].includes(k));check(g&&str(s));
   const v=JSON.parse(s);
   if(k===keys51[g][0]){
@@ -3791,7 +4025,7 @@ launch51.onclick=()=>{
  const busy=v=>{for(const b of box.querySelectorAll('button,input'))b.disabled=v;box.oncancel=e=>{if(v)e.preventDefault()}};
  const message=e=>{status.textContent=e instanceof SyntaxError?'JSON 파일을 읽지 못했어요.':e.message||'백업을 처리하지 못했어요.'};
  actions.append(save,choose);
- box.append(el('small','','점수·메모·북마크·체감 평가·프로필·연습·그래프·상수 이력을 한 파일에 저장해요. 곡 목록과 캐시는 제외해요. 개인정보가 포함될 수 있어요. 직접 저장한 파일만 복원하세요.'),actions,file,status,preview);
+ box.append(el('small','','점수·메모·북마크·체감 평가·프로필·연습 폴더·그래프·상수 이력을 한 파일에 저장해요. 곡 목록과 캐시는 제외해요. 개인정보가 포함될 수 있어요. 직접 저장한 파일만 복원하세요.'),actions,file,status,preview);
  save.onclick=async()=>{
   busy(true);status.textContent='이력 수집 중…';
   try{await export51(await collect51(),'Rhythm-Archive');status.textContent='다운로드를 요청했어요. 새 기기에서 전체 → 통합 백업 · 복원 → 백업 파일 열기를 선택하세요.'}
@@ -3819,12 +4053,20 @@ launch51.onclick=()=>{
     summary.append(el('b','',names50[g]),el('small','','점수 '+count(prior,g)+' → '+count(data,g)+' · ★ '+stars(prior,g)+' → '+stars(data,g)+' · 그래프 '+data.stores[0].filter(([k])=>k[0]===g).length+'개'));
     row.append(check,summary);preview.append(row)
    }
+   if(Object.hasOwn(data.local,folderKey57)){
+    const row=el('label','game51'),check=el('input'),summary=el('span');
+    check.type='checkbox';check.value='folders';
+    const old=JSON.parse(prior.local[folderKey57]||'null')?.folders||[],fresh=JSON.parse(data.local[folderKey57]).folders;
+    check.checked=!old.length;
+    summary.append(el('b','','연습 폴더 전체'),el('small','',old.length+' → '+fresh.length+'개 · 게임 선택과 별도로 교체해요.'));
+    row.append(check,summary);preview.append(row)
+   }
    if(!preview.childElementCount){status.textContent='복원할 데이터가 없어요.';return}
    preview.append(el('p','raHint','점수나 북마크 수가 줄어드는 게임은 기본 선택에서 제외했어요. 선택한 게임의 기존 데이터 전체를 교체해요. 복원 전 현재 백업을 내려받고 완료 후 새로고침해요. 다른 탭은 먼저 닫아 주세요.'),apply);
    apply.onclick=async()=>{
     const selected=[...preview.querySelectorAll('input:checked')].map(b=>b.value);
-    if(!selected.length){status.textContent='복원할 게임을 선택해 주세요.';return}
-    if(!confirm(selected.map(g=>names50[g]).join(', ')+'의 점수와 이력을 백업으로 교체할까요?'))return;
+    if(!selected.length){status.textContent='복원할 항목을 선택해 주세요.';return}
+    if(!confirm(selected.map(g=>g==='folders'?'연습 폴더':names50[g]).join(', ')+' 데이터를 백업으로 교체할까요?'))return;
     busy(true);
     try{
      if(await digest51(await collect51())!==before)throw Error('미리보기 이후 기록이 바뀌었어요. 파일을 다시 열어 주세요.');
@@ -5874,6 +6116,17 @@ function mountConstants(game,nav,first,table){
    host.append(log);say('이 기기에서 확인한 순서 · 한국 시간 · 최근 60건. 점수를 삭제하면 해당 이력도 지워져요.')
   }catch{say('기록 이력을 불러올 수 없어요.')}
  }
+ library56.set(game,()=>{
+  const rows=rows23('',false,true);
+  common49(rows);
+  return {rows,charts:new Map(api.catalog().map(c=>[key40(c),c])),open:(r,done)=>{
+   detail49(r,rows,true);
+   sheet49.addEventListener('close',()=>{
+    const editor=r.extra?dialog:id(mai?'editDialog':game+'EditDialog');
+    if(editor.open)editor.addEventListener('close',done,{once:true});else done()
+   },{once:true})
+  }}
+ });
  function detail49(origin,list,unified){
   capture49();
   const head=el('div','vhead'),close=button('닫기'),pick=el('select'),body=el('div','body49');
@@ -5894,6 +6147,9 @@ function mountConstants(game,nav,first,table){
    const mark=()=>{const on=!!db.get(item.uid)?.star;star.textContent=on?'★ 저장됨':'☆ 북마크';star.setAttribute('aria-pressed',String(on))};
    mark();star.onclick=()=>{if(write(item,{star:!db.get(item.uid)?.star})){mark();draw(true)}};
    actions.append(edit,star,video);
+   if(!r.removed&&(!r.extra||r.missing&&unified)){
+    const folder=button('폴더 담기');folder.onclick=()=>quick57(item56(game,r));actions.append(folder)
+   }
    const fact=(title,text)=>{const cell=el('div');cell.append(el('small','',title),el('b','',text));facts.append(cell)};
    fact(mai?'달성률':'저장 점수',score==null?'미기록':format40(score));
    fact('공통 상수',r.fine?(r.fine/1000).toFixed(3):'미평가');
