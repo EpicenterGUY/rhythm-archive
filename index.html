@@ -1525,7 +1525,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
      const compareJP=ref&&c.ds===ref[0]&&window.archiveProviders.maimai.editions?.jp&&jpRefs.get([c.title,c.type,c.idx,c.note?.total].join('|'))===ref[3];
      return {key:keyOf(c.title,c.type,c.idx),title:c.title,type:c.type,diff:DIFF[c.idx],genre:c.genre,version:c.version,region:c.regionStatus,level:c.level||String(Math.floor(c.ds)),ds:c.ds,signal,
       confidence:signal==null||st.cnt<300?'낮음':'보통',
-      support:!!(cross||compareJP),reason:(compareJP?'일본판 '+ref[3].toFixed(1)+' · 중국판 '+ref[0].toFixed(1)+' · ':'')+(cross?'중국판 '+ref[0].toFixed(1)+' · 체감 '+ref[1].toFixed(3)+' ('+ref[2]+'건) · 판본 차이로 순위 미반영':signal==null?'원상수 · '+(st?.cnt>=30?'판본 상수·노트 일치 미확인':'체감 표본 부족'):'체감 '+st.fitDiff.toFixed(3)+' → 보정 '+signal.toFixed(3)+' · '+st.cnt.toLocaleString()+'건'),
+      gap:!!((cross||compareJP)&&ref[0]!==ref[3]),support:!!(cross||compareJP),reason:(compareJP?'일본판 '+ref[3].toFixed(1)+' · 중국판 '+ref[0].toFixed(1)+' · ':'')+(cross?'중국판 '+ref[0].toFixed(1)+' · 체감 '+ref[1].toFixed(3)+' ('+ref[2]+'건) · 판본 차이로 순위 미반영':signal==null?'원상수 · '+(st?.cnt>=30?'판본 상수·노트 일치 미확인':'체감 표본 부족'):'체감 '+st.fitDiff.toFixed(3)+' → 보정 '+signal.toFixed(3)+' · '+st.cnt.toLocaleString()+'건'),
       url:youtubeUrl(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.achievements,label:r?.achievements!=null?Number(r.achievements).toFixed(4)+'%':'',sss:r?.achievements>=100,goal:noteFor(c).goal};
     })}
   };
@@ -1661,7 +1661,7 @@ function chArchiveValue(c){
  }
  const detail=signal==null?'세부 자료 없음':'구성 추정 · '+t.toLocaleString()+'노트';
  const supported=origin==='reference'&&ra28.ch[(Number(c.id)*10+DIFFS.findIndex(d=>d[0]===c.diff))+'-'+t]===ds;
- return {ds,origin,signal,support:supported,confidence:supported?'보통':null,reason:basis+' · '+detail+(supported?' · LXNS·Diving Fish 상수 일치 / 노트 수 대조':'')};
+ return {ds,origin,signal,gap:origin==='disputed',support:supported,confidence:origin==='disputed'||signal==null?'낮음':supported?'보통':null,reason:basis+' · '+detail+(supported?' · LXNS·Diving Fish 상수 일치 / 노트 수 대조':'')};
 }
 window.archiveProviders.chuni={
  collector:CHUNI_BOOKMARKLET,
@@ -2359,11 +2359,16 @@ for(const c of bridgePool){
 }
 const reviews11={"01002NOV":[["kr","불렙"]],"01043NOV":[["kr","불렙"]],"01012NOV":[["kr","불렙"]],"01010NOV":[["kr","불렙"]],"01031NOV":[["kr","불렙"]],"01001NOV":[["kr","불렙"]],"02127NOV":[["kr","불렙"]],"01033ADV":[["kr","불렙"]],"01013ADV":[["kr","불렙"]],"04243NOV":[["kr","불렙"]],"01039ADV":[["kr","불렙"]],"01004EXH":[["kr","불렙"]],"02038NOV":[["kr","물렙"]],"02047NOV":[["kr","물렙"]],"02049NOV":[["kr","물렙"]],"02120NOV":[["kr","물렙"]],"02062NOV":[["kr","물렙"]],"02257NOV":[["kr","물렙"]],"04004NOV":[["kr","물렙"]],"05077NOV":[["kr","물렙"]],"02066ADV":[["kr","물렙"]],"02168NOV":[["kr","물렙"]],"01042ADV":[["kr","불렙"]],"01101ADV":[["kr","불렙"]],"01113ADV":[["kr","불렙"]],"01041ADV":[["kr","불렙"]],"03073ADV":[["kr","불렙"]],"05023ADV":[["kr","불렙"]],"01008EXH":[["kr","불렙"]],"01038ADV":[["kr","불렙"]],"03154ADV":[["kr","불렙"]],"01143EXH":[["kr","물렙"]],"02111ADV":[["kr","물렙"]],"04130ADV":[["kr","물렙"]],"01046EXH":[["kr","물렙"]],"01135ADV":[["kr","물렙"]],"01095ADV":[["kr","불렙"]],"02261EXH":[["kr","불렙"]],"01096EXH":[["kr","불렙"]],"03139ADV":[["kr","불렙"]],"01001EXH":[["kr","불렙"]],"03152ADV":[["kr","불렙"]],"04403ADV":[["kr","불렙"]],"04039EXH":[["kr","불렙"],["note","불렙"]],"04041EXH":[["kr","불렙"]],"04093MXM":[["kr","불렙"]],"04187EXH":[["kr","불렙"]],"06595ADV":[["kr","불렙"]],"02099EXH":[["kr","물렙"]],"05267ADV":[["kr","물렙"]],"02256ADV":[["kr","물렙"]],"04068ADV":[["kr","불렙"]],"02175EXH":[["note","하위"]],"03185EXH":[["note","하위"]],"04092MXM":[["note","하위"]],"03364EXH":[["note","하위"]],"03349EXH":[["note","하위"]],"02166EXH":[["note","하위"]],"03210EXH":[["note","하위"]],"01160EXH":[["note","하위"]],"05111EXH":[["note","하위"]],"03023EXH":[["note","하위"]],"03183EXH":[["note","하위"]],"04022MXM":[["note","하위"]],"02243EXH":[["note","하위"]],"05160EXH":[["note","하위"]],"01057INF":[["note","중위"]],"04185MXM":[["note","중위"]],"04018MXM":[["note","중위"]],"04181MXM":[["note","중위"]],"03355EXH":[["note","중위"]],"02174EXH":[["note","중위"]],"02181EXH":[["note","중위"]],"01121EXH":[["note","중위"]],"04120MXM":[["note","중위"]],"05100MXM":[["note","중위"]],"02135EXH":[["note","중위"]],"02310EXH":[["note","중위"]],"05019MXM":[["note","상위"]],"03223EXH":[["note","상위"]],"03241EXH":[["note","상위"]],"02160EXH":[["note","상위"]],"01118GRV":[["note","상위"]],"02122EXH":[["note","상위"]],"04320EXH":[["note","상위"]],"02276EXH":[["note","상위"]],"01123EXH":[["note","상위"]],"03040EXH":[["note","상위"]],"03342EXH":[["note","상위"]],"02157EXH":[["note","상위"]],"04025MXM":[["note","상위"]],"02161EXH":[["note","불렙"]],"05066EXH":[["note","불렙"]],"04295MXM":[["note","물렙"]],"04143MXM":[["note","물렙"]],"04267MXM":[["note","물렙"]],"01078EXH":[["hatena","입문"]],"03189EXH":[["hatena","상위"]],"06022EXH":[["hatena","상위"]],"02291EXH":[["hatena","최상위"]],"03329EXH":[["hatena","입문"]],"02091EXH":[["hatena","물렙"]]};
 const reviewSites={
+ player22:['33514 · 2022 개인 평가','https://note.com/mysteriousacco5/n/n06c6db6cf410'],
  kr:['나무위키','https://namu.moe/w/사운드%20볼텍스/난이도%20표기%20문제'],
  note:['胡椒 · note','https://note.com/035sk_o/n/n84f008e3e3ba'],
  hatena:['雑記帳','https://novelgames.hatenablog.com/entry/2021/12/16/171156']
 };
-const reviews=c=>reviews11[c.sid+c.diff]||[];
+const player22={'02220EXH':'중위','02098EXH':'상위','02056EXH':'최상위','03222EXH':'하위','03071EXH':'하위','04377EXH':'상위','04345MXM':'중위','04320EXH':'입문','04251GRV':'최상위','05160EXH':'하위','02122EXH':'상위'};
+function reviews(c){
+ const k=c.sid+c.diff,base=reviews11[k]||[];
+ return c.level===16&&player22[k]?[...base,['player22',player22[k]]]:base
+}
 const basis=b=>b?.from==='provisional'?'provisional':b?.from==='model'?'model':'documented';
 const basisName={documented:'자료 기반',model:'모델 추정',provisional:'잠정'};
 // Explicit chart-wide guide comparisons. Section-specific spikes are excluded.
@@ -2441,7 +2446,7 @@ for(const c of bridgePool){
  }else if(['불렙','물렙','입문'].includes(w)){
   index=level+({불렙:.9,물렙:.05,입문:.15})[w];from='guide';
   why='BEMANIWiki '+w+' 분류를 레벨 안에서 보수적으로 환산';
- }else if(reviews(c).length&&!a.conflict){
+ }else if(reviews(c).length&&!a.conflict&&reviews(c)[0][0]!=='player22'){
   const [site,opinion]=reviews(c)[0];
   index=level+({불렙:.9,물렙:.05,입문:.15,하위:.2,중위:.5,상위:.8,최상위:.95})[opinion];
   from='guide';why=reviewSites[site][0]+' '+opinion+' 의견을 앱 구간으로 환산';
@@ -2482,17 +2487,33 @@ for(const c of bridgePool){
  const value=roundDS(index);
  overview.set(c.key,{lo:value,hi:value,rank:'',label:formatDS(value),from,why,pos:Math.max(0,Math.min(1,value-level))});
 }
+// Coefficients and validation groups are reproduced by calibrate.py.
+const clearFit={
+ 15:[-0.7925066350458903,0.10538352248081748,0.05630735599741342,0.026805217620578473,-0.2532529805971146,-0.06788540289159345,0.00026494773831339704],
+ 16:[-1.3724724349801174,0.013306314439035601,0.0759216981843446,0.1703794207793158,0.48332703971048774,-0.1998734257350967,0.0001405869284029579]
+};
+function provisionalFit(c){
+ const w=clearFit[c.level],a=countsFor(c);
+ if(!matchingSnapshot||!w||a.length!==3||source(c).conflict)return null;
+ const [x,h,l]=a,n=x+h+l;
+ if(!n)return null;
+ const bpm=Math.min(300,Math.max(...(String(c.bpm).match(/[0-9]+/g)||['160']).map(Number)));
+ const f=[1,...a.map(Math.log1p),x/n,h/n,bpm];
+ return Math.min(.8,Math.max(.2,f.reduce((sum,v,i)=>sum+v*w[i],0)))
+}
 // Only fill remaining gaps in the combined table. Source grades and VF stay intact.
 for(const c of bridgePool){
  if(overview.has(c.key))continue;
  const level=Math.floor(c.level),q=quantiles.get(c.key)?.[0];
  const p=level<=14?direction(c):null;
+ const fit=provisionalFit(c);
  let offset=.5,why='비교 자료 부족 · 레벨 중앙값';
  if(source(c).conflict)why='레벨 출처 불일치 · 레벨 중앙값';
  else if(p!=null){offset=.5+(p-.5)*.5;why='방향이 불확실해 모델 출력을 레벨 중앙 부근으로 축소'}
+ else if(fit!=null){offset=fit;why='칩·롱·레이저·BPM 회귀 추정'}
  else if(q!=null){offset=.45+q/1000;why='같은 레벨의 칩 수 백분위로 중앙값을 ±0.05 안에서만 조정'}
  const value=roundDS(level+offset);
- overview.set(c.key,{lo:value,hi:value,label:formatDS(value),rank:'',from:'provisional',confidence:'매우 낮음',why:'잠정 · '+why+' · 실제 난이도 차이는 미검증',pos:value-level});
+ overview.set(c.key,{lo:value,hi:value,label:formatDS(value),rank:'',from:'provisional',fit:fit!=null,confidence:'매우 낮음',why:'잠정 · '+why+' · 실제 난이도 차이는 미검증',pos:value-level});
 }
 // Apply older guide opinions only after current sources have been exhausted.
 for(const c of bridgePool){
@@ -2574,6 +2595,7 @@ function assessEvidence(c,b){
  if(b.model36)return result('model','직접 평가 없음 · '+b.validation36);
  if(b.refined31)return b.from==='guide'?result('single','구작 참고 · 현재 버전 클리어 평가 미확인'):result('model','직접 평가 없음 · 방향이 불명확한 공략 표본 중 예측 기준을 통과한 85개에서 방향 일치 56개 · 개별 확률 아님');
  if(b.archive)return result('single','구작 공략 한 곳 · 현재 버전의 일반 클리어 평가는 미확인');
+ if(b.fit)return result('provisional','잠정 · 칩·롱·레이저·BPM 회귀 추정 · 곡별 / 시리즈별 검증 평균 절대 오차 '+(level===15?'0.151 / 0.158':'0.143 / 0.145')+' · 개별 클리어 평가 없음','매우 낮음');
  if(b.from==='provisional')return result('provisional','일반 클리어 평가가 없어 임시로 배치했어요. 순위만으로 난이도를 판단하기 어려워요.','매우 낮음');
  if(b.from==='model'){
   if(level===16)return result('model','직접 평가 없음 · 세 구간 검증 정확도 53.6%');
@@ -2619,13 +2641,18 @@ for(const c of bridgePool){
   evidence35(c,b);
   evidence36(c,b);
   Object.assign(b,assessEvidence(c,b));
+  if(b.from==='model'&&c.level===16&&player22[c.sid+c.diff]){
+   const opinion=player22[c.sid+c.diff];
+   b.reason+=' · 33514 개인 평가 '+opinion+' (2022, 비교용)';
+   b.support=true
+  }
   if(b.detail31)b.reason+=' · '+b.detail31;
   if(b.history35)b.reason+=' · '+b.history35;
   if(c.level<=14&&b.from==='provisional'){
    const q=quantiles.get(c.key);
    if(q)b.reason+=' · 같은 레벨 내 구성 백분위 (칩 '+q[0]+' · 롱 '+q[1]+' · 레이저 '+q[2]+')'
   }
-  if(b.from==='provisional'&&matchingSnapshot&&!source(c).conflict){
+  if(b.from==='provisional'&&!b.fit&&matchingSnapshot&&!source(c).conflict){
    const check=comparison28(ra28.sd[c.sid+c.diff],c.level);
    if(check){b.reason+=' · '+check;b.support=true}
   }
@@ -2677,6 +2704,7 @@ const baseGroups=new Map();
 for(const c of bridgePool){
  const b=overview.get(c.key);
  b.base=b.lo;
+ if(b.fit)continue; // A continuous prediction must not compress the spacing of rated charts.
  const k=Math.round(b.base*1000);
  if(!baseGroups.has(k))baseGroups.set(k,[]);
  baseGroups.get(k).push(c);
@@ -3421,7 +3449,7 @@ window.archiveProviders.sdvx={
  rows:()=>charts.filter(c=>!c.orphan).map(c=>{
   const b=overview.get(c.key),r=rec(c);
   return {key:c.key,title:c.title,type:'',diff:c.diff,genre:c.genre,level:String(Math.floor(c.level)),version:c.ver,
-    model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
+    fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
     url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=9900000,goal:note(c).goal}
  })
 };
@@ -3493,7 +3521,7 @@ window.archiveProviders.taiko={
    const w=c.maxCombo&&c.playTime?
     mode==='fc'?peak*.55+avg*.25+length*.42+(c.branched?.25:0):
     mode==='dfc'?avg*.45+peak*.25+length*.68+Math.min(2,Math.max(0,c.bpmMax-c.bpmMin)/100):
-    c.maxCombo/c.playTime*.68+c.maxDensity*.22+Math.log1p(c.maxCombo)*.18+(c.branched?.2:0):null;
+    avg*.68+peak*.22+Math.log1p(c.maxCombo)*.18+(c.branched?.2:0):null;
    weights.set(c,w);
    if(!stats.has(group(c)))stats.set(group(c),[]);
    if(w!=null)stats.get(group(c)).push(w);
@@ -3518,7 +3546,7 @@ window.archiveProviders.taiko={
    }
    return {key:c.key,title:c.title,type:'',diff:c.diff,level:String(c.star),genre:c.genres,ds,
    korean:c.titleKo,artist:c.artists,checked:archive23.checked[c.songNo],removed:!!c.removed,nac:c.nac,asia:c.asia,kr:c.kr,version:c.nac?'NAC':'기타·미확인',
-   history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
+   gap:!!conflict,history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
    confidence:conflict?'낮음':valid?'보통':match||p!=null?'낮음':'매우 낮음',signal:weights.get(c),
    support:!!(match||check||verified||wikiOnly),verified,reason:label+(valid?' · 태고위키 '+t[1]:match?'':' · 외부 등급 없음')+(match?' · '+history35:'')+' · '+(p!=null?'밀도·콤보 추정':valid||match?'등급 추정':'별점 중앙 추정')+(check?' · '+check:'')+(specs?' · '+specs:''),
    url:'https://www.youtube.com/results?search_query='+encodeURIComponent('太鼓の達人 '+c.title+' '+({oni:'おに',ura:'裏',easy:'かんたん',normal:'ふつう',hard:'むずかしい'})[c.diff]),
@@ -5708,6 +5736,8 @@ function mountConstants(game,nav,first,table){
  const trust=select('신뢰도',['전체','보통','낮음','매우 낮음','미평가'].map((t,i)=>[i?t:'',t]));
  const goalMode=taiko?select('목표',[['clear','클리어'],['fc','풀콤보'],['dfc','전량']]):null;
  status.add(new Option('직접 체감 평가','manual46'));
+ if(sd)trust.add(new Option('Lv.15~16 구성 회귀 추정','fit'));
+ trust.add(new Option('자료 차이 · 판본 주의','gap'));
  if(sd)trust.add(new Option('곡별·시리즈별 검증 추정','model36'));
  if(sd||taiko)trust.add(new Option(sd?'III 구작 대조':'일본 난이도 대조 · 클리어','history35'));
  trust.add(new Option('동점 구간','ties'));
@@ -5723,7 +5753,8 @@ function mountConstants(game,nav,first,table){
  if(basis)links.push(['레벨 규칙','https://wikiwiki.jp/chunithmwiki/レーティング・OVER%20POWER'],['2025 DB','https://github.com/zvuc/otoge-db/tree/207f90f178dd9d86a22c0ce06563a60e11feb272/chunithm/data'],['LXNS','https://maimai.lxns.net/api/v0/chunithm/song/list'],['Diving Fish','https://www.diving-fish.com/api/chunithmprober/music_data']);
  if(basis)for(const [day,sha] of Object.entries({"2026-12-11":"591412a590145ff9268275368038c72a83c9e485","2024-05-24": "34b890e6f7f8b45c4f0b88c0dcf40499ae27567a", "2026-06-12": "6c3f5a902ba6122bb85558303c0838d299896db4", "2026-11-25": "257be6bc631b09e2d89cd51a1445af95ccd756d8"}))links.push([day,'https://github.com/zvuc/otoge-db/blob/'+sha+'/chunithm/data/music-ex.json']);
  if(mai)links.push(['Diving Fish','https://www.diving-fish.com/api/maimaidxprober/chart_stats'],['체감 표본','https://meta.salt.realtvop.top/meta.next.json'],['maishift','https://maimai.shiftpsh.com/ko/stats']);
- if(sd)links.push(['VF Tool','https://github.com/yuuya1202/sdvx-vf-tool']);
+ if(sd)about.append(el('p','','Lv.15·16 미평가 채보는 칩·롱·레이저 수와 비율, BPM으로 첫 클리어 등급 중앙값을 추정해요. 각각 172개·533개를 곡별 5분할 및 시리즈별 제외로 검증했어요. 레벨 내 0.200~0.800으로 제한하며 신뢰도는 매우 낮음이에요. 2022년 개인 평가는 기존 등급이 있으면 대조에만 사용해요.'));
+ if(sd)links.push(['33514 · Lv.16','https://note.com/mysteriousacco5/n/n06c6db6cf410'],['VF Tool','https://github.com/yuuya1202/sdvx-vf-tool']);
  if(taiko)links.push(['풀콤보','https://taiko.wiki/diffchart/fc/10'],['전량','https://taiko.wiki/diffchart/dfc/10'],['공식 일본','https://taiko.namco-ch.net/taiko/songlist/namco.php'],['국제','https://taiko.namco-ch.net/taiko/en/songlist/namco.php'],['한국','https://taiko.namco-ch.net/taiko/kr/songlist/namco.php']);
  if(sd)links.push(['구작 투표','https://w.atwiki.jp/sdvx/pages/168.html'],['구작 난이도표','https://w.atwiki.jp/sdvx/pages/3006.html']);
  if(taiko)for(const [label,path] of [['간단','かんたん'],['보통','ふつう'],['어려움','むずかしい'],['오니·우라','おに']])links.push([label,'https://wikiwiki.jp/taiko-fumen/収録曲/'+path]);
@@ -5732,7 +5763,7 @@ function mountConstants(game,nav,first,table){
  about.append(sources);
  if(!sd&&!taiko)about.append(el('p','','원상수 내 세부 조정은 최대 ±0.049예요. 삭제곡은 과거 상수 우선, 없으면 레벨 중앙 추정이에요. 국제 삭제 이력은 과거 수록 표시와 현 목록 부재로 추정해요. 전체 판본은 중복 시 국제판 상수를 우선해요.'));
  about.append(el('p','','신뢰도는 근거의 양과 일치도에 따른 참고 표시예요. 세 번째 자리나 동점 순서까지 검증된 값은 아니에요.'+(sd?' 표기 레벨 대조는 클리어 평가에 합산하지 않아요.':'')));
- about.append(el('p','',sd||taiko?'구성 보조 추정은 기존 순위와 별도로 표시해요. 평가가 있는 곡으로 같은 레벨에서 5분할 교차검증했어요. 중앙값보다 평균 절대 오차가 10% 이상 줄어든 구간에서만 제공해요. 개별 채보의 실제 오차는 달라질 수 있어요.':mai?'노트 구성이 같은 중국판도 원상수가 다르면 통계만 참고로 표시해요.':'참고 상수 중 LXNS와 Diving Fish의 곡 ID·난이도·레벨·상수가 같고 Diving Fish 노트 수도 일치하면 신뢰도 보통으로 구분해요.'));
+ about.append(el('p','',sd||taiko?'구성 보조 추정은 기존 순위와 별도로 표시해요. 평가가 있는 곡으로 같은 레벨에서 5분할 교차검증했어요. 중앙값보다 평균 절대 오차가 10% 이상 줄어든 구간에서만 제공해요. 개별 채보의 실제 오차는 달라질 수 있어요.':mai?'표본 수로 보정한 체감과 원상수 차이의 10%를 반영해요. 노트 구성이 같은 중국판도 원상수가 다르면 통계만 참고로 표시해요.':'참고 상수 중 LXNS와 Diving Fish의 곡 ID·난이도·레벨·상수가 같고 Diving Fish 노트 수도 일치하면 신뢰도 보통으로 구분해요.'));
  if(sd)about.append(el('p','','Lv.1~14 잠정 채보에는 구작 난이도표와 5표 이상인 투표 중 경향이 뚜렷한 결과를 참고해요. 채보 구성 모델은 곡별 분할과 시리즈 제외 검증에서 방향이 유지된 경우에만 낮은 신뢰도로 표시해요.'));
  if(sd)about.append(el('p','','곡별·시리즈별 검증 추정은 Lv.1~14의 기존 공략 416개로 평가했어요. 회귀와 트리 모델이 곡별 분할과 시리즈 제외에서 같은 방향을 보인 검증 표본 292개 중 252개가 공략 방향과 일치했어요. 상수는 레벨에 0.35 또는 0.65를 더한 뒤 동점 보정을 적용해요. 직접 평가가 없어 신뢰도는 낮음이에요.'));
  if(sd)about.append(el('p','','III 공략은 같은 레벨·난이도의 잠정 채보에만 방향을 반영해요. 개인차 표시는 상수에 반영하지 않아요.'));
@@ -5827,7 +5858,15 @@ function mountConstants(game,nav,first,table){
    const values=[...new Set(known.map(r=>r.signal))].sort((a,b)=>a-b);
    const ticks=Math.min(49,Math.floor((x-(bases[i-1]??0))*500-0.001),Math.floor(((bases[i+1]??99)-x)*500-0.001),Math.ceil((values.length-1)/2));
    const pos=new Map(values.map((v,j)=>[v,values.length>1?Math.round(ticks*(2*j/(values.length-1)-1)):0]));
-   for(const r of rows)r.fine=Math.round(1000*x)+(pos.get(r.signal)||0);
+   for(const r of rows){
+    let delta=pos.get(r.signal)||0;
+    // A one-sided sample must not push an easier maimai chart above its base.
+    if(mai&&Number.isFinite(r.signal)){
+     const limit=Math.min(49,Math.floor((x-(bases[i-1]??0))*500-.001),Math.floor(((bases[i+1]??99)-x)*500-.001));
+     delta=Math.max(-limit,Math.min(limit,Math.round((r.signal-x)*100)))
+    }
+    r.fine=Math.round(1000*x)+delta
+   }
   });
   all.sort((a,b)=>(b.fine||0)-(a.fine||0)||(!sd&&a.ds===b.ds?(b.signal??-Infinity)-(a.signal??-Infinity):0)||((a.original||Infinity)-(b.original||Infinity))||(!a.fine?parseInt(b.level)-parseInt(a.level):0)||a.title.localeCompare(b.title,'ja')||a.diff.localeCompare(b.diff));
   const counts=new Map();
@@ -6232,6 +6271,9 @@ function mountConstants(game,nav,first,table){
    page.href='https://wikiwiki.jp/chunithmwiki/'+encodeURIComponent(r.title.replaceAll('[','［').replaceAll(']','］'));
    page.target='_blank';page.rel='noopener noreferrer';middle.append(page);
   }
+  if(r.player22){
+   const a=el('a','raWiki','2022 개인 평가 ↗');a.href='https://note.com/mysteriousacco5/n/n06c6db6cf410';a.target='_blank';a.rel='noopener noreferrer';middle.append(a)
+  }
   if(r.link35){
    const a=el('a','raWiki',sd?'III 평가 ↗':'일본 난이도표 ↗');
    a.href=r.link35;a.target='_blank';a.rel='noopener noreferrer';middle.append(a)
@@ -6277,7 +6319,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!trust.value||(trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
+  shown=all.filter(r=>(!trust.value||(trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
