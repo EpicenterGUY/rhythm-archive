@@ -47,6 +47,12 @@ with sync_playwright() as p:
     with page.expect_download() as dl:section.get_by_text('CSV 저장').click()
     with dl.value.path().open(encoding='utf-8-sig') as stream:rows=list(csv.DictReader(stream))
     assert rows and all(r['목표']==label and int(r['전체 순위'])==i and r['신뢰도'] for i,r in enumerate(rows,1))
+    compared=[r for r in rows if '일본 난이도 토론 위키' in r['근거']]
+    if mode=='clear':
+     assert compared and all(r['난이도'] in ('oni','ura') for r in compared)
+     assert all(r['신뢰도']=='낮음' for r in compared if '평가 차이 큼' in r['근거'])
+     print('Japanese clear ratings',len(compared))
+    else:assert not compared
     tiers=[r for r in rows if '태고위키' in r['근거']]
     assert tiers and (mode=='clear' or all(r['레벨']=='10' for r in tiers))
     checked=[r for r in rows if '일본 위키 별점·콤보 일치' in r['근거']]

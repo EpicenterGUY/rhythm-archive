@@ -323,7 +323,7 @@ with sync_playwright() as p:
  assert lv15['Mind Mapping (hard liquid remix)'][-9]=='15.125'
  assert lv15['KISKIL-LILLA'][-9]=='16.100'
  assert lv15['L (SDVX ver.)'][5]=='잠정'
- assert sum(r[-4]=='잠정' for r in evaluated)==1314
+ assert sum(r[-4]=='잠정' for r in evaluated)==1312
  assert sum('곡 단위 5분할' in r[6] and r[-4]=='모델 추정' and r[11]=='낮음' for r in evaluated)==281
  assert sum('구작 평가를 중앙 쪽' in r[6] and '구작 참고' in r[6] for r in evaluated)==10
  assert sum(bool(r[-3]) for r in evaluated)==102
@@ -362,7 +362,7 @@ with sync_playwright() as p:
  q('#bQ').fill('')
  q('#bLv').select_option('')
  q('#sxKind').select_option('')
- for source,n in [('agree',1237),('gap',198),('single',1671),('tree',670),('aligned',1176),('opposed',132),('external',102),('missing',1314),('documented',3103),('model',4324),('',8741)]:
+ for source,n in [('agree',1237),('gap',198),('history35',184),('single',1673),('tree',670),('aligned',1176),('opposed',132),('external',102),('missing',1312),('documented',3105),('model',4324),('',8741)]:
   q('#bSource').select_option(source)
   assert f'{n:,}채보' in q('#bInfo').inner_text(),q('#bInfo').inner_text()
  for key,n in [('archive',27),('unstable',43),('rawGap',164),('guideGap',17)]:
