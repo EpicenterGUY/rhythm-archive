@@ -443,6 +443,10 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .number32{color:var(--text);font-size:27px;font-weight:900;letter-spacing:-.03em}
 .actions32{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
 .hubCard .actions32 .btn,.rec32 button{margin:0;min-height:38px;padding:8px 10px;font-size:13px}
+.plan33{display:grid;gap:9px;padding:12px;border:1px solid var(--accent);border-radius:14px;grid-template-columns:minmax(0,1fr)}
+.plan33 small{color:var(--muted);line-height:1.6}
+.plan33 b{font-size:13px;color:var(--accent)}
+.plan33 .rec32{grid-template-columns:minmax(0,1fr) auto}
 .coach32{scroll-margin-top:104px;margin:10px 0}
 .practice32{display:grid;gap:10px;min-width:0;margin-top:10px}
 .practice32>*{min-width:0}
@@ -3661,6 +3665,8 @@ function mountConstants(game,nav,first,table){
   const growth=prev?'저장 기록 '+format29(prev[1])+' → '+format29(last[1]):last?'최근 저장 '+format29(last[1]):'성장 기록 없음';
   snapshot.replaceChildren(el('small','',unit+' · '+origin),main,el('b','',pctText),
    el('div','','통합 기록 '+count.toLocaleString()+' · ★ '+stars.toLocaleString()),el('div','',growth));
+  const plan=readPlan();
+  if(plan)snapshot.append(el('div','',progress33(plan).label));
  }
  window.addEventListener('archive-home',hub32);
  queueMicrotask(hub32);
@@ -3721,6 +3727,61 @@ function mountConstants(game,nav,first,table){
   focus.sort((a,b)=>b.gap-a.gap||b.n-a.n);
   return {played,fresh,focus}
  }
+ // One opt-in practice set per game. Keep the baseline independent of live scores.
+ const planKey='rhythm-practice:v33:'+game;
+ function readPlan(){
+  try{
+   const p=JSON.parse(localStorage.getItem(planKey));
+   if(p?.rows?.length>0&&p.rows.length<=3&&Array.isArray(p.rows)&&p.rows.every(r=>r&&typeof r.title==='string'))return p
+  }catch{}
+  return null
+ }
+ const crowns33=['played','silver','gold','donderfull'];
+ function current33(r){
+  const score=Number(mai?r?.achievements:r?.score);
+  return score>0?{score,crown:taiko?crowns33.indexOf(r.crown):-1}:null
+ }
+ function progress33(plan){
+  const records=api.external().records;
+  const rows=plan.rows.map(row=>{
+   const now=current33(records.get(row.key)),before=row.before;
+   const improved=!!(now&&before&&(now.score>before.score||taiko&&now.crown>before.crown&&before.crown>=0));
+   return {...row,now,improved,first:!!now&&!before}
+  });
+  return {rows,label:'연습 '+rows.length+'곡 · 첫 기록 '+rows.filter(x=>x.first).length+' · 향상 '+rows.filter(x=>x.improved).length}
+ }
+ function format33(v){
+  if(!v)return '기록 없음';
+  if(mai)return v.score.toFixed(4)+'%';
+  return v.score.toLocaleString()+(taiko&&v.crown>=0?' '+['플레이','클리어','풀콤보','전량'][v.crown]:'')
+ }
+ function plan33(content,plan,refresh){
+  const {rows,label}=progress33(plan),group=el('div','plan33');
+  group.append(el('b','',label),el('small','',plan.date+' 시작 · '+plan.tag+' · 저장 당시 → 현재'));
+  const keys=new Map(api.catalog().map(c=>[mai?api.key(c):c.key,c]));
+  for(const r of rows){
+   const c=keys.get(r.key),valid=c&&c.title===r.title;
+   const row=el('div','rec32'),left=el('div'),link=el(valid?'a':'span','',r.title+(valid?' ↗':''));
+   if(valid){link.href=api.url32(c);link.target='_blank';link.rel='noopener noreferrer'}
+   const delta=r.now&&r.before?Math.round((r.now.score-r.before.score)*10000)/10000:0;
+   const change=delta?(delta>0?'+':'')+(mai?delta.toFixed(4)+'%p':delta.toLocaleString()+'점'):'';
+   const state=r.first?'첫 기록':r.improved?'향상':!r.now?'기록 대기':delta<0?'점수 하락':'유지';
+   const status=el('b','',state+(change?' '+change:''));
+   left.append(el('small','',r.diff+' · '+r.why),link,el('small','',format33(r.before)+' → '+format33(r.now)),status);
+   row.append(left);
+   if(valid){
+    const edit=button('기록');edit.onclick=()=>api.edit(r.key);row.append(edit)
+   }else left.append(el('small','','현재 곡 목록에서 확인할 수 없어요.'));
+   group.append(row)
+  }
+  const finish=button('연습 목록 비우기'),msg=el('small','','이 브라우저에만 저장돼요. 곡별 점수와 북마크는 그대로 유지돼요.');
+  finish.onclick=()=>{
+   if(!confirm('연습 목록과 시작 기준을 지울까요? 곡별 기록은 유지돼요.'))return;
+   try{localStorage.removeItem(planKey)}catch{msg.textContent='목록을 지우지 못했어요.';return}
+   refresh()
+  };
+  group.append(finish,msg);content.append(group)
+ }
  let coachOpen=false,selectedTag='';
  function coach32(){
   const box=fold('약점 분석 · 연습 추천');box.classList.add('coach32');
@@ -3730,6 +3791,11 @@ function mountConstants(game,nav,first,table){
    result??=workout32();
    const {played,fresh,focus}=result;
    content.replaceChildren();
+   const plan=readPlan();
+   if(plan){
+    plan33(content,plan,paint);
+    content.append(el('b','','다음 추천'))
+   }
    const hint=t=>content.append(el('div','raHint',t));
    hint((taiko?'한국판 왕관':sd?'현행곡 점수':mai?'국제판 달성률':'국제판 점수')+' · 비교 대상 '+played.length.toLocaleString()+'채보');
    if(!played.length){
@@ -3773,6 +3839,20 @@ function mountConstants(game,nav,first,table){
     const current=x===retry?' · '+(mai?x.score.toFixed(4)+'%':taiko?['플레이','클리어','풀콤보','전량'][x.score]:x.score.toLocaleString()):' · 미플레이';
     left.append(el('small','',why+' · '+(taiko?'★':'Lv.')+x.lv+' '+x.diff+current),link);
     row.append(left,mark,edit);content.append(row)
+   }
+   if(choices.length&&!plan){
+    const start=button('추천 '+choices.length+'곡으로 연습 시작');
+    start.className='btn primary start33';
+    start.onclick=()=>{
+     const records=api.external().records;
+     const rows=choices.map(({x,why})=>({key:x.key,title:x.title,diff:(taiko?'★':'Lv.')+x.lv+' '+x.diff,why,before:current33(records.get(x.key))}));
+     try{
+      if(!readPlan())localStorage.setItem(planKey,JSON.stringify({rows,date:new Date().toLocaleDateString('ko-KR'),tag:weak?.tag||'맞춤 연습'}))
+     }catch{hint('저장 공간을 확인해 주세요.');return}
+     paint();box.scrollIntoView({block:'start'})
+    };
+    content.append(start);
+    hint('현재 기록을 이 브라우저에 저장하고 이후 점수와 비교해요.')
    }
    const detail=fold('분석 기준');
    detail.append(el('p','raHint',(taiko?'같은 코스·별점에서 플레이, 클리어, 풀콤보, 전량 순으로 비교해요.':sd?'같은 표기 레벨에서 비교해요.':(mai?'같은 채보 종류에서 ':'')+'원상수 차이 0.2 이내에서 비교해요.')+' 같은 유형 3곡 이상과 각 곡마다 해당 유형이 없는 다른 3곡 이상이 필요해요. 3분의 2 이상에서 뒤처지고 차이의 중앙값이 '+(mai?'0.25%p':sd?'50,000점':taiko?'0.5단계':'3,000점')+' 이상이면 연습 대상으로 표시해요. 미플레이 추천은 북마크를 우선해요.'));

@@ -59,6 +59,28 @@ with sync_playwright() as p:
   box.locator('.rec32').first.get_by_text('기록',exact=True).click()
   q('dialog[open]').first.evaluate('e=>e.close()')
   assert '★ 1' in home().locator('.snapshot32').inner_text()
+  card.get_by_text('연습 추천',exact=True).click()
+  box.locator('.start33').click()
+  plan=box.locator('.plan33')
+  assert '첫 기록 0 · 향상 0' in plan.inner_text()
+  page.evaluate("""g=>{
+   const api=archiveProviders[g],m=api.external().records;
+   const [a,b]=JSON.parse(localStorage.getItem('rhythm-practice:v33:'+g)).rows;
+   const old=m.get(a.key);
+   m.set(a.key,{...old,achievements:old.achievements+.125,score:old.score+(g==='taiko'?0:10000),crown:'gold'});
+   m.set(b.key,{...old,title:b.title});api.updated()
+  }""",game)
+  plan.get_by_text('첫 기록 1 · 향상 1',exact=False).first.wait_for()
+  assert ('+0.1250%p' if game=='maimai' else '풀콤보' if game=='taiko' else '+10,000점') in plan.inner_text()
+  assert '첫 기록 1 · 향상 1' in home().locator('.snapshot32').inner_text()
+  card.get_by_text('연습 추천',exact=True).click()
+  page.set_viewport_size(dict(width=344,height=820))
+  assert plan.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+  plan.get_by_text('연습 목록 비우기',exact=True).click()
+  assert not plan.count()
+  assert page.evaluate("g=>archiveProviders[g].external().records.size",game)==10
+  home()
+  print(game,'practice pass')
   page.evaluate("""g=>{const m=archiveProviders[g].external().records;for(const k of [...m.keys()].slice(1))m.delete(k)}""",game)
   card.get_by_text('연습 추천',exact=True).click()
   box.get_by_text('약점 판단을 보류',exact=False).wait_for()
