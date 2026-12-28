@@ -644,7 +644,7 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 <div id="tierSelect"><label><select aria-label="난이도 기준" id="sxMode"><option value="allDS">통합 상수</option><option value="clear">첫 클리어</option><option value="s">S 달성 · 16~20</option><option value="p">PUC · 16~20</option><option value="ds">∇ 소수 레벨</option></select></label><select id="finalSort" aria-label="순위 기준" hidden><option value="level">레벨별 순위</option><option value="overall">전체 순위</option><option value="s">S 순위</option><option value="p">PUC 순위</option><optgroup label="내 KSH 패턴"><option value="keys">건반</option><option value="knob">노브</option><option value="mix">복합</option><option value="sustain">지속 밀도</option><option value="visual">시각 변화</option></optgroup><option value="low">상수 낮은 순</option><optgroup label="내 체감"><option value="mine">내 상수 전체 순위</option><option value="mineLevel">내 상수 레벨별 순위</option><option value="my">내 상수 낮은 순</option></optgroup></select><select aria-label="서열표 레벨" id="bLv"><option value="">전체 레벨</option><option value="pair">15 + 16</option><option value="20">Lv.20</option><option value="19">Lv.19</option><option value="18">Lv.18</option><option value="17">Lv.17</option><option value="16">Lv.16</option><option value="15">Lv.15</option><option value="14">Lv.14</option><option value="13">Lv.13</option><option value="12">Lv.12</option><option value="11">Lv.11</option><option value="10">Lv.10</option><option value="9">Lv.9</option><option value="8">Lv.8</option><option value="7">Lv.7</option><option value="6">Lv.6</option><option value="5">Lv.5</option><option value="4">Lv.4</option><option value="3">Lv.3</option><option value="2">Lv.2</option><option value="1">Lv.1</option></select></div>
 <div class="vsearch tierSearch"><input aria-label="서열표 검색" id="bQ" placeholder="곡명 · 아티스트 · =13.250"><button class="btn ghost" data-bridge="all">초기화</button></div>
 <details id="bMore"><summary>필터 · 정렬</summary><div class="sxGrid"> <label>정렬<select id="bSort"><option value="grade">등급별</option><option value="my">내 체감 상수</option><option value="chip">칩 많은 순</option><option value="hold">롱 많은 순</option><option value="laser">레이저 많은 순</option><option value="total">총 체인 많은 순</option><option value="score">내 점수 낮은 순</option></select></label><label>구간<select id="sxKind"><option value="">전체</option><option value="easy">하위 · 입문</option><option value="hard">상위 · 도전</option><option value="higher">상위 레벨급 · 공략</option><option value="lower">하위 레벨급 · 공략</option><option data-gap value="deltaUp">∇ 대비 +0.100 이상</option><option data-gap value="deltaDown">∇ 대비 −0.100 이하</option><option data-gap value="sEasy">S 상대 쉬움 · 20%p↑</option><option data-gap value="sHard">S 상대 어려움 · 20%p↑</option><option data-gap value="pEasy">PUC 상대 쉬움 · 20%p↑</option><option data-gap value="pHard">PUC 상대 어려움 · 20%p↑</option><option value="var">개인차 태그</option><option value="known">수치 있음</option><option value="none">미평가</option></select></label>
-<label>최소 상수 / Lv<input id="sxLo" type="number" step=".001" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".001" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="documented">자료 기반</option><option value="agree">자료 일치</option><option value="single">단일 자료</option><option value="gap">자료 차이</option><option value="history35">III 구작 대조</option><option value="archive">구작 공략 보완</option><option value="unstable">시리즈 제외 시 변경</option><option value="rawGap">∇·첫 클리어 차이</option><option value="guideGap">공략 포함 시 차이</option><option value="tree">방향 추정 · V17</option><option value="aligned">모델 일치</option><option value="opposed">모델 엇갈림</option><option value="external">한·일 추가 공략</option><option value="restored">Lv.15 원표 복원 11개</option><option value="direct">∇ 표기</option><option value="grade">등급 환산</option><option value="model">모델 추정</option><option value="guide">공략 평가</option><option value="combined">교차 평가</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
+<label>최소 상수 / Lv<input id="sxLo" type="number" step=".001" placeholder="제한 없음"></label><label>최대 상수 / Lv<input id="sxHi" type="number" step=".001" placeholder="제한 없음"></label> <label>평가 출처<select id="bSource"><option value="">전체</option><option value="documented">자료 기반</option><option value="agree">자료 일치</option><option value="single">단일 자료</option><option value="gap">자료 차이</option><option value="model36">곡별·시리즈별 검증 추정</option><option value="history35">III 구작 대조</option><option value="archive">구작 공략 보완</option><option value="unstable">시리즈 제외 시 변경</option><option value="rawGap">∇·첫 클리어 차이</option><option value="guideGap">공략 포함 시 차이</option><option value="tree">방향 추정 · V17</option><option value="aligned">모델 일치</option><option value="opposed">모델 엇갈림</option><option value="external">한·일 추가 공략</option><option value="restored">Lv.15 원표 복원 11개</option><option value="direct">∇ 표기</option><option value="grade">등급 환산</option><option value="model">모델 추정</option><option value="guide">공략 평가</option><option value="combined">교차 평가</option><option value="rated">원표 등급</option><option value="guess">16 추정 후보</option><option value="missing">원표 미평가</option><option value="wiki">위키 평가 있음</option><option value="self">내 상수 입력</option></select></label>
  <label>목표<select id="bGoal"><option value="clear">클리어</option><option value="ex">EX 이상</option><option value="s">S</option><option value="uc">UC 이상</option><option value="puc">PUC</option></select></label>
  <label>달성 상태<select id="bStatus"><option value="">전체</option><option value="todo">미달성</option><option value="done">달성</option><option value="unplayed">미플레이</option><option value="goal">목표곡</option></select></label>
  <label>수록 분류<select id="bCategory"></select></label>
@@ -2291,6 +2291,17 @@ for(const c of bridgePool){
  Object.assign(b,{lo:value,hi:value,label:formatDS(value),pos:offset,from:'guide',archive:id,why:'BEMANIWiki '+links21[id][0]+' '+op+' · 구버전 의견을 레벨 내 '+(high?'상위':'하위')+'로 환산 · '+prev});
 }
 // Only promote provisional charts. Archive votes are not current clear rates.
+const cohort36={"01161ADV":[9,65],"01149ADV":[10,65],"01142ADV":[10,65],"01073NOV":[3,65],"02281NOV":[5,65],"02253ADV":[9,65],"02240ADV":[9,65],"02228NOV":[6,65],"02155ADV":[8,65],"02071NOV":[3,65],"02040EXH":[13,65],"02037NOV":[3,65],"02019ADV":[11,65],"03337ADV":[10,65],"03317ADV":[12,65],"03309ADV":[10,65],"03306NOV":[4,35],"03236ADV":[12,65],"03225ADV":[12,65],"03174EXH":[14,65],"03163NOV":[3,65],"03138NOV":[5,35],"03104ADV":[8,65],"03090ADV":[10,65],"03054ADV":[9,65],"03050ADV":[9,65],"03027ADV":[10,65],"04371NOV":[6,35],"04218EXH":[14,65],"04136ADV":[13,35],"04050ADV":[12,65],"04045ADV":[12,35],"05282ADV":[14,35],"05246ADV":[13,65],"05209NOV":[6,35],"05191ADV":[13,65],"05107ADV":[11,65],"05074ADV":[14,65],"05066NOV":[6,35],"05043ADV":[11,65],"05015EXH":[14,65],"06647ADV":[12,65],"06616NOV":[4,35],"06603NOV":[6,35],"06564NOV":[5,35],"06508ADV":[13,65],"06476EXH":[13,35],"06442ADV":[13,65],"06430NOV":[6,35],"06410ADV":[12,65],"06405ADV":[12,65],"06392ADV":[13,65],"06391NOV":[6,35],"06388ADV":[13,65],"06383ADV":[12,35],"06346ADV":[13,65],"06311NOV":[6,35],"06296ADV":[12,65],"06249ADV":[13,65],"06204NOV":[6,35],"06088EXH":[14,35],"07115ADV":[14,65],"07096ADV":[13,65],"07054NOV":[6,35]};
+function evidence36(c,b){
+ if(b.from!=='provisional'||!matchingSnapshot||source(c).conflict)return;
+ const row=cohort36[c.sid+c.diff];
+ if(!row||row[0]!==c.level||b.detail31?.includes('엇갈려'))return;
+ const pos=row[1]/100,value=roundDS(c.level+pos);
+ const sample=c.level<=6?'Lv.1~6 · 101/112':c.level<=10?'Lv.7~10 · 51/58':'Lv.11~14 · 100/122';
+ Object.assign(b,{lo:value,hi:value,pos,label:formatDS(value),from:'model',model36:true,
+  why:'같은 곡의 다른 채보와 칩·롱·레이저 구성 비교 · '+(pos>.5?'상위':'하위')+' 쪽 추정',
+  validation36:sample+' 방향 일치 · 곡별 5분할 및 시리즈 제외 검증 · 개별 확률 아님'})
+}
 function evidence35(c,b){
  const row=ra35.s[c.sid+c.diff];
  if(!matchingSnapshot||!row||row[0]!==c.level||source(c).conflict)return;
@@ -2341,12 +2352,13 @@ function evidence31(c,b){
 }
 
 // Confidence concerns first-clear direction only. Do not count a guide's derived value twice.
-const audit21={history35:b=>!!b?.history35,archive:c=>!!c?.archive,unstable:c=>c?.unstable,rawGap:c=>c?.dispute==='rawGap',guideGap:c=>c?.dispute==='guideGap'};
+const audit21={model36:b=>!!b?.model36,history35:b=>!!b?.history35,archive:c=>!!c?.archive,unstable:c=>c?.unstable,rawGap:c=>c?.dispute==='rawGap',guideGap:c=>c?.dispute==='guideGap'};
 const evidenceTypes={tree:'방향 추정',agree:'자료 일치',single:'단일 자료',gap:'자료 차이',aligned:'모델 일치',opposed:'모델 엇갈림'};
 function assessEvidence(c,b){
  const a=source(c),level=Math.floor(c.level),key=c.sid+c.diff;
  const result=(state,reason,confidence='낮음')=>({state,reason,confidence});
  if(a.conflict)return result('gap','출처별 표기 레벨이 달라 직접 비교가 어려워요.',b.from==='provisional'?'매우 낮음':'낮음');
+ if(b.model36)return result('model','직접 평가 없음 · '+b.validation36);
  if(b.refined31)return b.from==='guide'?result('single','구작 참고 · 현재 버전 클리어 평가 미확인'):result('model','직접 평가 없음 · 방향이 불명확한 공략 표본 중 예측 기준을 통과한 85개에서 방향 일치 56개 · 개별 확률 아님');
  if(b.archive)return result('single','구작 공략 한 곳 · 현재 버전의 일반 클리어 평가는 미확인');
  if(b.from==='provisional')return result('provisional','일반 클리어 평가가 없어 임시로 배치했어요. 순위만으로 난이도를 판단하기 어려워요.','매우 낮음');
@@ -2392,6 +2404,7 @@ for(const c of bridgePool){
  if(b){
   evidence31(c,b);
   evidence35(c,b);
+  evidence36(c,b);
   Object.assign(b,assessEvidence(c,b));
   if(b.detail31)b.reason+=' · '+b.detail31;
   if(b.history35)b.reason+=' · '+b.history35;
@@ -2403,14 +2416,14 @@ for(const c of bridgePool){
    const check=comparison28(ra28.sd[c.sid+c.diff],c.level);
    if(check){b.reason+=' · '+check;b.support=true}
   }
-  if(b.from==='model'&&!b.refined31){
+  if(b.from==='model'&&!b.refined31&&!b.model36){
    const alt=holdout21[c.sid+c.diff];
    if(Number.isFinite(alt)){
     b.unstable=Math.sign(b.pos-.5)!==alt;
     b.reason+=' · 같은 시리즈를 학습에서 제외하면 '+['하위','중위','상위'][alt+1]+' ('+(b.unstable?'판정 변경':'판정 유지')+')';
    }
   }
-  if(b.from==='model'&&c.level<=14&&Math.abs(direction(c)-.5)>=.2){
+  if(b.from==='model'&&!b.model36&&c.level<=14&&Math.abs(direction(c)-.5)>=.2){
    const summary=c.level<=6?'Lv.1~6 90/97':c.level<=10?'Lv.7~10 44/52':'Lv.11~14 74/84';
    b.reason+=' · 기본 모델의 뚜렷한 방향 예측과 공략 일치 '+summary+' (개별 확률 아님)';
   }
@@ -3191,7 +3204,7 @@ window.archiveProviders.sdvx={
  rows:()=>charts.filter(c=>!c.orphan).map(c=>{
   const b=overview.get(c.key),r=rec(c);
   return {key:c.key,title:c.title,type:'',diff:c.diff,genre:c.genre,level:String(Math.floor(c.level)),version:c.ver,
-    history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
+    model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
     url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=9900000,goal:note(c).goal}
  })
 };
@@ -3973,6 +3986,7 @@ function mountConstants(game,nav,first,table){
  const type=mai?select('채보 종류',[['','전체'],['DX','DX'],['STD','STANDARD']]):null;
  const trust=select('신뢰도',['전체','보통','낮음','매우 낮음','미평가'].map((t,i)=>[i?t:'',t]));
  const goalMode=taiko?select('목표',[['clear','클리어'],['fc','풀콤보'],['dfc','전량']]):null;
+ if(sd)trust.add(new Option('곡별·시리즈별 검증 추정','model36'));
  if(sd||taiko)trust.add(new Option(sd?'III 구작 대조':'일본 난이도 대조 · 클리어','history35'));
  trust.add(new Option('동점 구간','ties'));
  trust.add(new Option('추가 근거 있음','support'));
@@ -3998,6 +4012,7 @@ function mountConstants(game,nav,first,table){
  about.append(el('p','','신뢰도는 근거의 양과 일치도에 따른 참고 표시예요. 세 번째 자리나 동점 순서까지 검증된 값은 아니에요.'+(sd?' 표기 레벨 대조는 클리어 평가에 합산하지 않아요.':'')));
  about.append(el('p','',sd||taiko?'구성 보조 추정은 기존 순위와 별도로 표시해요. 평가가 있는 곡으로 같은 레벨에서 5분할 교차검증했어요. 중앙값보다 평균 절대 오차가 10% 이상 줄어든 구간에서만 제공해요. 개별 채보의 실제 오차는 달라질 수 있어요.':mai?'노트 구성이 같은 중국판도 원상수가 다르면 통계만 참고로 표시해요.':'참고 상수 중 LXNS와 Diving Fish의 곡 ID·난이도·레벨·상수가 같고 Diving Fish 노트 수도 일치하면 신뢰도 보통으로 구분해요.'));
  if(sd)about.append(el('p','','Lv.1~14 잠정 채보에는 구작 난이도표와 5표 이상인 투표 중 경향이 뚜렷한 결과를 참고해요. 채보 구성 모델은 곡별 분할과 시리즈 제외 검증에서 방향이 유지된 경우에만 낮은 신뢰도로 표시해요.'));
+ if(sd)about.append(el('p','','곡별·시리즈별 검증 추정은 Lv.1~14의 기존 공략 416개로 평가했어요. 회귀와 트리 모델이 곡별 분할과 시리즈 제외에서 같은 방향을 보인 검증 표본 292개 중 252개가 공략 방향과 일치했어요. 상수는 레벨에 0.35 또는 0.65를 더한 뒤 동점 보정을 적용해요. 직접 평가가 없어 신뢰도는 낮음이에요.'));
  if(sd)about.append(el('p','','III 공략은 같은 레벨·난이도의 잠정 채보에만 방향을 반영해요. 개인차 표시는 상수에 반영하지 않아요.'));
  if(taiko)about.append(el('p','','일본 난이도 토론 위키는 현행 오니·우라 클리어에서만 참고해요. 태고위키 등급이 있으면 최대 ±0.020만 조정해요. 환산 위치가 0.40 넘게 차이 나면 기존값을 유지하고 신뢰도를 낮춰요. 기존 등급이 없으면 일본 구간과 구성으로 추정해요.'));
  if(taiko)about.append(el('p','','별점과 콤보 대조는 채보 정보 확인용이에요. 클리어·풀콤보·전량의 난이도 평가에는 합산하지 않아요.'));
@@ -4110,7 +4125,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!trust.value||(trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||parseInt(r.level)===+level.value)&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
+  shown=all.filter(r=>(!trust.value||(trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||parseInt(r.level)===+level.value)&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
   if(sort.value==='low')shown.sort((a,b)=>(a.fine||Infinity)-(b.fine||Infinity));
   const played=shown.filter(r=>r.score!=null).length,missing=shown.filter(r=>!r.fine).length;
   hint.textContent=shown.length.toLocaleString()+'채보 · 플레이 '+played.toLocaleString()+' · 미평가 '+missing.toLocaleString();
