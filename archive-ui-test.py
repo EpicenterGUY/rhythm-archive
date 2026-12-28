@@ -113,6 +113,19 @@ with sync_playwright() as p:
   panel.get_by_text('오늘 기록 갱신').click()
   assert panel.locator('.p29graph button').count()==1
   page.set_viewport_size(dict(width=344,height=820))
+  comparison=panel.locator('.p30')
+  comparison.locator('summary').click()
+  assert comparison.locator('.p30grid > *').count()==18
+  if game=='sdvx':
+   assert '19명 / 100명' in panel.inner_text()
+   assert '14,624명' in comparison.inner_text()
+   assert '56,136명' in comparison.inner_text()
+  if game=='chuni':
+   assert '125명 / 260명' in panel.inner_text()
+   assert '37명' in comparison.inner_text()
+  if game=='taiko':assert '달인' in comparison.inner_text()
+  assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth")
+  comparison.locator('summary').click()
   assert page.evaluate("document.body.scrollWidth")<=344
   page.set_viewport_size(dict(width=380,height=820))
   panel.locator('details').first.locator('summary').click()
