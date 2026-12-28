@@ -494,6 +494,24 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .extScores :is(select,input,textarea){width:100%;max-width:100%;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--text);background:var(--panel);margin:4px 0}
 .extScores .btn{font-size:13px;padding:10px 12px}
 .extScores .extResult{font-weight:700;font-size:14px;line-height:1.7}
+.arcade41{box-sizing:border-box;width:min(94vw,530px);max-height:92dvh;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:19px;padding:16px;overscroll-behavior:contain}
+.arcade41::backdrop{background:#020816bd}
+.arcade41 .btn{padding:10px 8px;font-size:14px;min-height:44px;margin:0;white-space:normal}
+.arcade41 .btn:disabled{opacity:.42}
+.top41,.tabs41,.fields41,.nav41{display:flex;gap:6px;align-items:center}
+.top41{justify-content:space-between;margin-bottom:10px}
+.tabs41>*:not(:disabled)[aria-pressed=true],.stage41{color:var(--accent);border-color:var(--accent)}
+.fields41>*,.tabs41>*,.nav41>*{flex:1;min-width:0}
+.arcade41 .nav41 .btn{min-height:58px;font-size:17px}
+.nav41 .primary{flex:1.6}
+.body41,.out41{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.body41{margin-top:15px;overflow-wrap:anywhere}
+.body41 input,.body41 select,.body41 progress{width:100%;min-width:0;accent-color:var(--accent)}
+.body41 small{color:var(--muted);font-size:13px;line-height:1.55}
+.body41 .song41{white-space:pre-line;text-align:left;line-height:1.65;padding-left:12px}
+.name41{font-size:21px;font-weight:900;line-height:1.25;color:var(--text)}
+.out41{padding:14px;border-radius:13px;background:#55cde513;border:1px solid var(--line);gap:5px}
+.out41 strong{color:var(--accent);font-size:17px}
 .ocr38:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:10px 0}
 .crop38{position:relative;width:100%;margin:auto}
 .crop38 canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
@@ -1344,6 +1362,14 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
     key:c=>keyOf(c.title,c.type,c.idx),rating:()=>{
       const n=Number(settings.dxnetRating)||Number(settings.actualRating)||computeRating().total;
       return '레이팅 '+(n||'—')+' · '+((n>=4000&&(Number(settings.dxnetRating)||Number(settings.actualRating)||computeRating().b15.length+computeRating().b35.length>=50))?fmtPercentile(percentileFor(n))+' (maishift '+PERCENTILE_DATE+' · '+PERCENTILE_SAMPLE+'명)':'백분위 산출 불가')},
+    sim40:c=>{
+     const d=computeRating(),key=x=>keyOf(x.title,x.type,x.idx),k=key(c);
+     const fresh=d.b15.some(x=>key(x)===k)||(!d.b35.some(x=>key(x)===k)&&d.newSet.has(versionMajor(c.version)));
+     const group=fresh?d.b15:d.b35,cap=fresh?15:35;
+     return {group:fresh?'B15':'B35',filled:group.length,cap,full:d.b15.length>=15&&d.b35.length>=35,base:d.total,
+      cut:group.find(x=>key(x)===k)?.rt??(fresh?d.b15Cut:d.b35Cut),
+      calc:(score,fc)=>chartRating(c,score,isAP(scoreFor(c)?.fc)?'ap':fc)}
+    },
     eligible32:releasedChart,url32:youtubeUrl,tags32:c=>maiChartTraits(c).map(t=>t.label).filter(t=>t!=='Re:MASTER'),
     diffs:DIFF,catalog:()=>charts,edit:openEdit,
     explain:'마이마이 · Diving Fish 표본 30건 이상이고 중국판과 원상수가 같고 노트 수도 맞을 때만 체감을 반영해요. 편차를 ±0.5로 제한하고 표본 수/(표본 수+100)를 곱해 같은 상수 안에서 정렬해요. 300건 미만은 신뢰도 낮음이에요.',
@@ -1499,6 +1525,11 @@ window.archiveProviders.chuni={
  external:()=>({records:chScores,key:CK_SCORES,refresh:chRender}),
  measure:()=>{const d=computeChRating();return {value:d.official||Math.floor(d.estimated*100+1e-7)/100,ready:!!d.official||d.cur.length===20&&d.old.length===30,origin:d.official?'공식 기록':'신곡 20 + 구곡 30 추정',need:'신곡 20개와 구곡 30개를 채우거나 레이팅을 입력하세요.'}},
  key:c=>chKey(c.title,c.diff),rating:()=>{const d=computeChRating();return '레이팅 '+((d.official||d.estimated||0).toFixed(2))},
+ sim40:c=>{
+  const d=computeChRating(),fresh=c.version===d.cv,group=fresh?d.cur:d.old,cap=fresh?20:30;
+  return {group:fresh?'신곡 20':'구곡 30',filled:group.length,cap,full:d.cur.length>=20&&d.old.length>=30,base:d.estimated*50,
+   cut:group.find(x=>x.c.key===c.key)?.ra??(group.length<cap?0:group.at(-1).ra),calc:s=>chRating(c.ds,s)}
+ },
  eligible32:c=>chPlayable(c)&&!c.missing&&c.ds>0,url32:yt,
  tags32:c=>[c.bpm>=190?'고속':c.bpm&&c.bpm<=130?'저속':'',c.notes&&c.tap/c.notes>=.48?'탭 중심':'',c.notes&&c.slide/c.notes>=.3?'슬라이드 중심':'',c.notes&&c.air/c.notes>=.12?'에어 중심':'',c.notes&&c.hold/c.notes>=.16?'홀드 중심':'',c.notes&&c.flick/c.notes>=.055?'플릭 중심':''].filter(Boolean),
  diffs:DIFFS.map(d=>d[0]),catalog:()=>chCharts,edit:openChEdit,
@@ -3236,6 +3267,11 @@ $('manage').onclick=()=>$('manager').showModal();
 $('vDone').onclick=()=>$('sxMore').open=false;
 window.archiveProviders.sdvx={
  external:()=>({records:records,key:KR,refresh:render}),
+ sim40:c=>{
+  const d=vfData();
+  return {group:'상위 50',filled:d.top.length,cap:50,full:d.top.length===50,base:d.vf,
+   cut:d.top.find(x=>x.c.key===c.key)?.v??d.cut,calc:(score,lamp)=>force(c.level,score,lamp)}
+ },
  eligible32:playable,url32:yt,tags32:c=>traits(c).filter(t=>/중심|칩 상위|롱 상위|레이저 상위|원핸드|노브|건반|교차|트릴|손교대|복합|직각|연타/.test(t)),
  diffs:[...new Set([...catalog.values()].map(a=>a.c.diff))],catalog:()=>charts,edit:openEdit,
  measure:()=>{const d=vfData();return {value:Number(d.vf.toFixed(3)),ready:d.top.length===50,origin:'상위 '+d.top.length+'채보 추정',need:'50채보를 채우거나 VOLFORCE를 입력하세요.'}},
@@ -3926,6 +3962,8 @@ function mountConstants(game,nav,first,table){
    el('div','','통합 기록 '+count.toLocaleString()+' · ★ '+stars.toLocaleString()),graph37(points,true));
   const plan=readPlan();
   if(plan)snapshot.append(el('div','',progress33(plan).label));
+  const today=read41();
+  if(today)snapshot.append(el('div','','오늘 숙제 '+today.items.filter(x=>x.done).length+' / '+today.items.length+'곡 완료'));
  }
  games37.set(homeCard.querySelector('h2').textContent,()=>{
   try{
@@ -3941,6 +3979,243 @@ function mountConstants(game,nav,first,table){
  });
  window.addEventListener('archive-home',hub32);
  queueMicrotask(hub32);
+ // Forecast and simulate from integrated records without changing them.
+ const arcade=el('dialog','arcade41'),daily=button('오늘의 숙제');
+ const gameTitle=homeCard.querySelector('h2').textContent;
+ const store41='rhythm-daily:v41:'+game;
+ const records40=()=>api.external().records;
+ const key40=c=>mai?api.key(c):c.key;
+ const level40=c=>Number(mai||game==='chuni'?c.ds:sd?Math.floor(c.level):c.star);
+ const diff40=c=>mai?c.type+' '+api.diffs[c.idx]:c.diff;
+ const course40=c=>mai?c.type:taiko?c.diff:'';
+ const display40=c=>(taiko?'★':'Lv.')+level40(c)+' '+diff40(c);
+ const value40=r=>Number(mai?r?.achievements:r?.score)||0;
+ const format40=v=>mai?v.toFixed(4)+'%':Math.round(v).toLocaleString('ko-KR');
+ let library40=[],lookup40,played40,session41,mode41='daily',picked40='',error41='';
+ document.body.append(arcade);homeActions.append(daily);
+ daily.onclick=()=>launch41('daily');
+ function load40(){
+  const records=records40();
+  lookup40=new Map(api.catalog().filter(c=>api.eligible32(c)&&level40(c)>0).map(c=>[key40(c),c]));
+  library40=[...lookup40.values()];
+  played40=library40.filter(c=>value40(records.get(key40(c)))>0)
+ }
+ function forecast40(c,host){
+  const records=records40(),tags=api.tags32(c);
+  const peers=played40.filter(b=>b.title!==c.title&&course40(c)===course40(b)&&Math.abs(level40(c)-level40(b))<=(sd||taiko?0:.201));
+  const same=peers.filter(b=>api.tags32(b).some(t=>tags.includes(t)));
+  function unique(arr){
+   const titles=new Map();
+   for(const b of arr.sort((a,b)=>Math.abs(level40(a)-level40(c))-Math.abs(level40(b)-level40(c))))
+    if(!titles.has(b.title))titles.set(b.title,records.get(key40(b)));
+   return [...titles.values()]
+  }
+  const matched=unique(same),similar=matched.length>=5;
+  const sample=similar?matched:unique(peers);
+  const line=s=>host.append(el('small','',s));
+  if(sample.length<5){line('예상 보류 · 비교 가능한 다른 곡 '+sample.length+'/5');return}
+  const scores=sample.map(value40).sort((a,b)=>a-b),n=scores.length;
+  host.append(el('strong','', '예상 '+format40(median32(scores))));
+  line((similar?'유형이 겹치는 ':'비슷한 난이도 ')+n+'곡 · 중간 50% '+format40(scores[Math.floor((n-1)*.25)])+' ~ '+format40(scores[Math.ceil((n-1)*.75)]));
+  const eligible=sample.filter(r=>taiko?crowns33.includes(r.crown):sd?['CRASH','COMP','EXC','MXC','UC','PUC'].includes(r.lamp):true);
+  const pass=eligible.filter(r=>mai?value40(r)>=80:taiko?r.crown!=='played':sd?r.lamp!=='CRASH':value40(r)>=975000).length;
+  if(eligible.length>=5)line((game==='chuni'?'S 이상':'클리어')+' 기록 '+pass+'/'+eligible.length+'곡 · '+Math.round(100*pass/eligible.length)+'%');
+  else line('클리어 표시가 있는 곡이 부족해요.')
+ }
+ function simulate40(c,host){
+  const records=records40(),rec=records.get(key40(c)),current=value40(rec);
+  const fields=el('div','fields41'),num=el('input'),mark=el('select'),output=el('div','out41');
+  const max=mai?101:sd?10000000:taiko?9999999:1010000;
+  num.type='number';num.inputMode=mai?'decimal':'numeric';num.step=mai?'.0001':'1';num.min=num.step;num.max=String(max);
+  num.setAttribute('aria-label',mai?'목표 달성률':'목표 점수');
+  const targets=mai?[97,99,100,100.5,101]:sd?[9000000,9500000,9700000,9800000,9900000,10000000]:taiko?[800000,900000,950000,1000000]:[975000,1000000,1005000,1007500,1009000,1010000];
+  num.value=String(targets.find(v=>v>current)??current);
+  fields.append(num);
+  const marks=mai?['','ap']:sd?['CRASH','COMP','EXC','MXC','UC','PUC']:taiko?crowns33:[];
+  const names=mai?['AP 미적용','AP 달성']:taiko?['플레이','클리어','풀콤보','전량']:marks;
+  mark.setAttribute('aria-label','목표 달성 표시');
+  marks.forEach((v,i)=>mark.add(new Option(names[i],v)));
+  if(marks.length){
+   const index=mai?Number(/^ap/i.test(rec?.fc||'')):Math.max(1,marks.indexOf(sd?rec?.lamp:rec?.crown));
+   mark.selectedIndex=sd&&+num.value===max?5:taiko?Math.min(3,Math.max(1,marks.indexOf(rec?.crown)+1)):index;
+   fields.append(mark)
+  }
+  const sim=taiko?null:api.sim40(c);
+  function evaluate(){
+   output.replaceChildren();const score=Number(num.value);
+   if(!(score>0)||!num.checkValidity()){output.textContent='점수 범위와 자릿수를 확인해 주세요.';return}
+   if(sd&&((score===max)!==(mark.value==='PUC'))){output.textContent='PUC는 10,000,000점과 함께 선택해 주세요.';return}
+   const flag=marks[Math.max(mark.selectedIndex,marks.indexOf(taiko?rec?.crown:rec?.lamp))];
+   const best=Math.max(current,score);
+   if(current>score)output.append(el('small','','입력 점수가 낮아 기존 최고점을 적용했어요.'));
+   if(taiko){
+    const i=Math.max(1,mark.selectedIndex),count=played40.filter(b=>course40(b)===course40(c)&&marks.indexOf(records.get(key40(b))?.crown)>=i).length;
+    const gain=Number(marks.indexOf(flag)>=i&&marks.indexOf(rec?.crown)<i);
+    output.append(el('strong','',c.diff+' '+names[i]+' 이상 '+count+' → '+(count+gain)+'곡'),el('small','','예상 최고점 '+format40(best)+' · 단위도장은 별도예요.'));
+    return
+   }
+   const value=sim.calc(best,flag),now=sim.base,after=now+Math.max(0,value-sim.cut);
+   const unit=sd?'VOLFORCE':'레이팅',fmt=n=>sd?n.toFixed(3):mai?String(n):(Math.floor(n*2+1e-7)/100).toFixed(2);
+   const gain=Number(fmt(after))-Number(fmt(now));
+   output.append(el('strong','',unit+' '+fmt(now)+' → '+fmt(after)+' (+'+gain.toFixed(mai?0:sd?3:2)+')'),
+    el('small','',sim.group+' · '+sim.filled+'/'+sim.cap+'칸 · '+(!sim.full?'미완성 기록 기준':'저장 기록 기준')),
+    el('small','','채보 기여값 '+value.toFixed(mai?0:3)+' · 교체 기준 '+sim.cut.toFixed(mai?0:3)))
+  }
+  num.oninput=()=>{
+   if(sd){if(+num.value===max)mark.value='PUC';else if(mark.value==='PUC')mark.value='UC'}
+   evaluate()
+  };
+  mark.onchange=evaluate;
+  host.append(el('b','',mai?'목표 달성률 (%)':'목표 점수'),fields,output,el('small','','현재 최고 기록과 더 높은 달성 표시를 유지해 계산해요. 실제 기록은 바뀌지 않아요.'));evaluate()
+ }
+ function read41(){
+  try{
+   const state=JSON.parse(localStorage.getItem(store41));
+   if(state?.date===korea37()&&state.settings&&Number.isInteger(state.index)&&state.index>=0&&Array.isArray(state.items)&&state.index<state.items.length&&state.items.length<=20&&state.items.every(x=>x&&typeof x.key==='string'))return state
+  }catch{}
+  return null
+ }
+ function save41(){
+  try{localStorage.setItem(store41,JSON.stringify(session41));error41=''}
+  catch{error41='저장 공간 부족 · 이번 화면에서만 유지돼요.'}
+ }
+ function default41(){
+  const group=played40.length?played40:library40;
+  const courses=new Map();
+  for(const c of group)courses.set(course40(c),(courses.get(course40(c))||0)+1);
+  const course=[...courses.keys()].sort((a,b)=>courses.get(b)-courses.get(a))[0];
+  const lv=played40.length?median32(group.filter(c=>course40(c)===course).map(level40)):mai?10:sd?12:taiko?5:10;
+  return {course,lv,count:5}
+ }
+ function build41(settings){
+  const {lv,course,count}=settings,unit=sd||taiko?1:.3;
+  const seed=korea37()+game;
+  const hash=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0};
+  const weak=played40.length?workout32().focus[0]?.tag:'';
+  const candidates=library40.filter(c=>course40(c)===course&&Math.abs(level40(c)-lv)<=2*unit+.001).map(c=>{
+   const k=key40(c);
+   return {c,k,level:level40(c),star:!!db.get(JSON.stringify(['',k]))?.star,weak:weak&&api.tags32(c).includes(weak),fresh:!value40(records40().get(k)),order:hash(k+seed)}
+  });
+  const used=new Set(),items=[];
+  for(let i=0;i<count;i++){
+   const warm=i<Math.ceil(count*.2),hard=i>=count-Math.ceil(count*.2);
+   const goal=lv+(warm?-unit:hard?unit:0);
+   const cost=x=>Math.abs(x.level-goal)/unit-(x.star?.25:0)-(x.fresh?.14:0)-(!warm&&x.weak?.32:0);
+   const x=candidates.filter(x=>!used.has(x.c.title)&&(!warm||x.level<=lv)&&(!hard||x.level>=lv)).sort((a,b)=>cost(a)-cost(b)||a.order-b.order)[0];
+   if(!x)continue;
+   used.add(x.c.title);
+   items.push({key:x.k,stage:warm?'워밍업':hard?'도전':x.weak?'약점 연습':'기본 연습',tag:x.weak?weak:'',done:false})
+  }
+  session41={date:korea37(),settings,items,index:0};save41()
+ }
+ function launch41(mode='daily',key=''){
+  const fromHome=id('hubApp').classList.contains('active');
+  if(fromHome){
+   document.querySelector('.gameBtn[data-game="'+game+'"]').click();
+   arcade.addEventListener('close',()=>document.querySelector('.gameBtn[data-game="home"]').click(),{once:true})
+  }
+  load40();session41=read41();mode41=mode;picked40=key;
+  render41();if(!arcade.open)arcade.showModal()
+ }
+ function render41(){
+  const top=el('div','top41'),close=button('닫기'),body=el('div','body41');
+  close.onclick=()=>arcade.close();
+  top.append(el('strong','',gameTitle),close);
+  const tabs=el('div','tabs41');
+  for(const [m,label] of [['daily','오늘의 숙제'],['play','오락실 모드'],['sim','예상 · 시뮬']]){
+   const btn=button(label);btn.setAttribute('aria-pressed',String(mode41===m));
+   btn.disabled=m==='play'&&!session41?.items.length;
+   btn.onclick=()=>{mode41=m;render41()};tabs.append(btn)
+  }
+  arcade.replaceChildren(top,tabs,body);arcade.scrollTop=0;
+  const hint=s=>body.append(el('small','',s));
+  if(error41)hint(error41);
+  if(!library40.length){hint('곡 목록을 불러온 후 다시 열어 주세요.');return}
+  const jump=(i,mode)=>{session41.index=i;save41();mode41=mode;render41()};
+  const items=session41?.items||[],index=session41?.index||0;
+  const edit=c=>{
+   const dlg=id(mai?'editDialog':game+'EditDialog');
+   api.edit(key40(c));
+   if(dlg.open)dlg.addEventListener('close',()=>{if(arcade.open){load40();render41()}},{once:true})
+  };
+  function title(c){
+   const a=el('a','name41',c.title+' ↗');a.href=api.url32(c);a.target='_blank';a.rel='noopener noreferrer';
+   body.append(el('small','',display40(c)),a);
+   const value=value40(records40().get(key40(c)));
+   hint(value?'내 최고 '+format40(value):'미플레이');
+   const forecast=el('div','out41');forecast40(c,forecast);body.append(forecast)
+  }
+  if(mode41==='sim'){
+   const query=el('input'),choose=el('select'),detail=el('div');
+   query.type='search';query.placeholder='다른 곡 검색';query.setAttribute('aria-label','예상 곡 검색');choose.setAttribute('aria-label','예상 채보');
+   const initial=lookup40.get(picked40)||lookup40.get(items[index]?.key)||played40[0]||library40[0];
+   const fill=()=>{
+    const term=query.value.trim().normalize('NFKC').toLowerCase();
+    const matches=term?library40.filter(c=>(c.title+' '+(c.titleKo||'')+' '+(c.artist||'')).normalize('NFKC').toLowerCase().includes(term)).slice(0,100):[initial];
+    choose.replaceChildren();for(const c of matches)choose.add(new Option(display40(c)+' · '+c.title,key40(c)));
+    choose.onchange()
+   };
+   choose.onchange=()=>{
+    detail.replaceChildren();while(body.lastChild!==detail)body.lastChild.remove();
+    const c=lookup40.get(choose.value);if(!c){hint('일치하는 채보가 없어요.');return}
+    picked40=choose.value;title(c);simulate40(c,body);
+    const record=button('실제 기록 입력');record.onclick=()=>edit(c);body.append(record)
+   };
+   query.oninput=fill;body.append(query,choose,detail);fill();
+   hint('예상값은 같은 난이도 부근의 다른 곡 최고 기록 중앙값이에요. 클리어·S 비율은 비교곡 중 달성한 비중으로, 한 번에 성공할 확률과 달라요.');return
+  }
+  if(mode41==='daily'){
+   const defaults=session41?.settings||default41();
+   if(!played40.length)hint('기록이 없어 기본 레벨로 시작해요. 연습할 레벨을 직접 골라 주세요.');
+   const fields=el('div','fields41'),lv=el('select'),course=el('select'),count=el('select'),start=button(items.length?'코스 다시 짜기':'오늘 코스 만들기');
+   lv.setAttribute('aria-label','연습 레벨');count.setAttribute('aria-label','숙제 곡 수');course.setAttribute('aria-label','연습 채보 종류');
+   for(const v of new Set(library40.map(course40)))course.add(new Option(({easy:'간단',normal:'보통',hard:'어려움',oni:'오니',ura:'우라'})[v]||v,v));
+   course.value=defaults.course;if(course.selectedIndex<0)course.selectedIndex=0;
+   function levels(){
+    const values=[...new Set(library40.filter(c=>course40(c)===course.value).map(level40))].sort((a,b)=>a-b);
+    lv.replaceChildren();for(const x of values)lv.add(new Option((taiko?'★':'Lv.')+x,x));
+    lv.value=String(values.reduce((a,b)=>Math.abs(a-defaults.lv)<=Math.abs(b-defaults.lv)?a:b))
+   }
+   course.onchange=levels;levels();
+   for(const n of [5,10,20])count.add(new Option(n+'곡',n));count.value=String(defaults.count);
+   if(mai||taiko)fields.append(course);
+   fields.append(lv,count);body.append(fields,start);
+   start.onclick=()=>{
+    if(items.some(x=>x.done)&&!confirm('오늘의 체크 표시를 지우고 코스를 다시 짤까요? 곡별 기록은 유지돼요.'))return;
+    build41({lv:+lv.value,course:course.value,count:+count.value});render41()
+   };
+   hint('워밍업 → 기본·약점 연습 → 도전 순서예요. 북마크와 미플레이곡을 우선하고 한국 날짜 기준으로 오늘까지 유지해요.');
+   if(!items.length)return;
+   if(items.length<defaults.count)hint('조건에 맞는 서로 다른 곡 '+items.length+'개로 구성했어요.')
+  }
+  const done=items.filter(x=>x.done).length,progress=el('progress');progress.max=items.length;progress.value=done;
+  body.append(el('strong','',done===items.length?'오늘 숙제 완료!':done+' / '+items.length+'곡 완료'),progress);
+  if(mode41==='daily'){
+   items.forEach((x,i)=>{
+    const c=lookup40.get(x.key),row=button((x.done?'✓ ':'')+(i+1)+'. '+x.stage+' · '+(c?display40(c)+'\n'+c.title:'목록에서 찾지 못한 곡'));
+    row.classList.add('song41');row.onclick=()=>jump(i,'play');body.append(row)
+   });return
+  }
+  const x=items[index],c=lookup40.get(x.key);
+  body.append(el('strong','stage41',(index+1)+' / '+items.length+' · '+x.stage+(x.tag?' · '+x.tag:'')));
+  if(c){
+   title(c);
+   const entry=button('기록 입력'),sim=button('목표 점수 계산'),pair=el('div','fields41');
+   entry.onclick=()=>edit(c);sim.onclick=()=>{picked40=x.key;mode41='sim';render41()};
+   pair.append(entry,sim);body.append(pair)
+  }else hint('현재 목록에서 곡을 찾지 못했어요.');
+  const prev=button('이전'),next=button('다음'),check=button(x.done?'완료 취소':'완료 ✓'),nav=el('div','nav41');
+  check.className='btn primary';
+  prev.disabled=index===0;next.disabled=index===items.length-1;
+  prev.onclick=()=>jump(index-1,'play');next.onclick=()=>jump(index+1,'play');
+  check.onclick=()=>{
+   x.done=!x.done;
+   let i=x.done?items.findIndex((v,j)=>!v.done&&j>index):-1;
+   if(x.done&&i<0)i=items.findIndex(v=>!v.done);
+   jump(i<0?index:i,'play')
+  };
+  nav.append(prev,check,next);body.append(nav);hint('완료 체크는 점수를 바꾸지 않아요.')
+ }
  const median32=xs=>{
   const a=xs.slice().sort((x,y)=>x-y),i=Math.floor(a.length/2);
   return a.length%2?a[i]:(a[i-1]+a[i])/2
@@ -4062,6 +4337,9 @@ function mountConstants(game,nav,first,table){
    result??=workout32();
    const {played,fresh,focus}=result;
    content.replaceChildren();
+   const dayButton=button('오늘의 숙제'),simButton=button('예상 · 시뮬'),tools41=el('div','fields41');
+   dayButton.onclick=()=>launch41('daily');simButton.onclick=()=>launch41('sim');
+   tools41.append(dayButton,simButton);content.append(tools41);
    const plan=readPlan();
    if(plan){
     plan33(content,plan,paint);
