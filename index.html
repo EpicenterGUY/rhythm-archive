@@ -644,6 +644,20 @@ body .guideDialog52 .tools50 button.btn[aria-pressed=false]{background:var(--pan
 body .guideDialog52 .tools50 button.btn[aria-pressed=true]{background:#156783!important;color:white!important}
 .guide52 .stage53{margin-top:10px;border-top:1px solid var(--line)}
 .stage53 summary{padding:12px 0;cursor:pointer;font-weight:750}
+</style><style>
+.report54 .grid52{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+.report54 .grid52 select{font-size:13px}
+.report54 .change43{margin:9px 0;gap:4px}
+.report54 .change43 small{margin:0}
+.report54 .feed55 a{font-weight:750;color:var(--text)}
+.report54 .feed55 article b{color:var(--accent);font-size:14px}
+.report54 input[type=search]{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px;width:100%;color:inherit}
+.report54 .days54{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;margin-top:14px}
+.report54 .days54 button.btn{padding:0;height:36px;min-height:36px;position:relative;font-size:13px}
+.days54 .btn:disabled{opacity:.4}
+body .report54 .days54 .won55{color:white;background:#116f82;border-color:#116f82}
+.report54 .days54 .btn[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.days54 .won55:after{content:'';position:absolute;bottom:3px;left:calc(50% - 2px);width:4px;height:4px;background:white;border-radius:50%}
 </style></head>
 <body>
 
@@ -3744,7 +3758,7 @@ function validate51(data){
    const [k,v]=p,key=JSON.stringify(k);
    check(!seen.has(key));seen.add(key);
    if(i)check(str(k)&&ids50.includes(owner51(i,k))&&obj(v)&&arr(v.values)&&v.values.every(x=>arr(x)&&str(x[0])&&Number.isFinite(x[1]))&&arr(v.log)&&v.log.every(x=>arr(x)&&str(x[2])&&Number.isFinite(x[4])&&Number.isFinite(x[5])));
-   else check(arr(k)&&k.length===3&&ids50.includes(k[0])&&['main','archive'].includes(k[1])&&str(k[2])&&arr(v)&&v.length<=60&&v.every(x=>arr(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1])))
+   else check(arr(k)&&k.length===3&&ids50.includes(k[0])&&['main','archive'].includes(k[1])&&str(k[2])&&arr(v)&&v.length<=60&&v.every(x=>arr(x)&&Number.isFinite(x[0])&&Number.isFinite(x[1])&&(x.length===2||x.length===3&&Number.isFinite(x[2]))&&Number.isFinite(new Date(x[0]+32400000).getTime())))
   }
  })
 }
@@ -3823,6 +3837,132 @@ launch51.onclick=()=>{
  };
  box.showModal()
 };
+
+const reports54=new Map(),launch54=button('월간 결산 · 최고 기록');
+tools50.append(launch54);
+launch54.onclick=()=>open54('');
+function events55(points){
+ let peak=null;
+ return points.map(([t,v,prior])=>{
+  if(Number.isFinite(prior))peak=Math.max(peak??prior,prior);
+  const old=peak;
+  peak=Math.max(peak??v,v);
+  const time=new Date(t+32400000).toISOString().slice(0,16).replace('T',' ');
+  return {t,time,day:time.slice(0,10),v,old,pb:old!=null&&v>old}
+ })
+}
+async function open54(initial){
+ const box=panel50('월간 결산 · 최고 기록'),status=el('p','raHint','기록을 읽고 있어요.');
+ box.classList.add('report54');box.append(status);box.showModal();
+ const area=el('select'),period=el('select'),fields=el('div','grid52'),out=el('div');
+ area.setAttribute('aria-label','결산 게임');period.setAttribute('aria-label','결산 기간');
+ area.add(new Option('4게임 전체',''));
+ for(const g of ids50)area.add(new Option(names50[g],g));
+ area.value=initial;
+ let events=[],meta={},months=new Set([korea37().slice(0,7)]),bad=false;
+ try{
+  const history=await store51(0,ids50);
+  for(const [id,points] of history){
+   const [g,type,k]=id;
+   if(type!=='main')continue;
+   for(const e of events55(points)){
+    events.push({...e,g,k});months.add(e.day.slice(0,7))
+   }
+  }
+  events.sort((a,b)=>b.t-a.t)
+ }catch{bad=true}
+ if(!box.isConnected)return;
+ for(const g of ids50){
+  meta[g]=reports54.get(g)();
+  for(const [day] of meta[g].days)months.add(day.slice(0,7))
+ }
+ status.textContent='한국 시간 · 이 기기에 저장된 통합 기록 기준. 가져오기와 수정도 포함하며 실제 플레이 횟수는 알 수 없어요.';
+ if(bad)status.textContent+=' 점수 이력을 읽을 수 없어 프로필만 표시해요.';
+ for(const m of [...months].sort().reverse())period.add(new Option(m.replace('-','년 ')+'월',m));
+ period.add(new Option('전체 기간',''));
+ fields.append(period,area);box.append(fields,out);
+ const methods=fold('결산 기준');
+ methods.append(el('p','raHint','채보마다 최근 60개 점수와 프로필 기록 최대 90개를 사용해요. 첫 저장은 기준점이에요. 이전 최고점을 넘어야 갱신으로 집계하고 하락·동점·이전 최고점 회복은 제외해요. 점수 삭제 시 해당 이력과 업적 진행도도 사라져요. 레이팅과 단위는 이전 마지막 저장값과 해당 월 마지막 값을 비교해요. 이전 기록이 없으면 월내 첫 값부터 비교해요.'));
+ box.append(methods);
+ function paint(){
+  const month=period.value,games=area.value?[area.value]:ids50;
+  const selected=events.filter(e=>games.includes(e.g)&&e.day.startsWith(month)),pb=selected.filter(e=>e.pb);
+  let chosen=0;
+  const keys=xs=>new Set(xs.map(e=>e.g+'|'+e.k)).size;
+  const facts=el('div','facts49');
+  const fact=(label,v)=>{const cell=el('div');cell.append(el('small','',label),el('b','',v));facts.append(cell)};
+  fact('점수 저장일',new Set(selected.map(e=>e.day)).size+'일');
+  fact('저장한 채보',keys(selected)+'개');
+  fact('최고점 갱신',pb.length+'회');
+  fact('최고점 갱신 채보',keys(pb)+'개');
+  out.replaceChildren();if(!bad)out.append(facts);
+  if(month&&selected.length){
+   const [year,m]=month.split('-').map(Number),n=new Date(Date.UTC(year,m,0)).getUTCDate(),days=el('div','days54');
+   const counts=new Map();
+   for(const e of selected){
+    const d=Number(e.day.slice(-2)),a=counts.get(d)||[0,0];a[0]++;if(e.pb)a[1]++;counts.set(d,a)
+   }
+   for(const name of '일월화수목금토')days.append(el('small','',name));
+   const hint=el('small','','날짜 선택 · ● 최고점 갱신');
+   for(let d=1;d<=n;d++){
+    const b=button(String(d)),a=counts.get(d);
+    if(d===1)b.style.gridColumnStart=String(new Date(Date.UTC(year,m-1,1)).getUTCDay()+1);
+    b.disabled=!a;
+    if(a){
+     if(a[1])b.classList.add('won55');
+     b.setAttribute('aria-label',d+'일 저장 '+a[0]+'건 · 최고점 갱신 '+a[1]+'회');
+     b.setAttribute('aria-pressed','false');
+     b.onclick=()=>{
+      chosen=chosen===d?0:d;
+      for(const prev of days.querySelectorAll('[aria-pressed=true]'))prev.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-pressed',String(chosen===d));
+      hint.textContent=chosen?b.getAttribute('aria-label')+' · 다시 눌러 전체 보기':'날짜 선택 · ● 최고점 갱신';
+      if(pb.length)feed()
+     }
+    }
+    days.append(b)
+   }
+   out.append(days,hint)
+  }
+  for(const g of games){
+   const {days,unit,fmt,delta}=meta[g],rows=days.filter(p=>p[0].startsWith(month));
+   const start=days.filter(p=>p[0]<month).at(-1)||rows[0],end=rows.at(-1),cell=el('div','change43');
+   cell.append(el('b','',names50[g]+(bad?'':' · 갱신 '+pb.filter(e=>e.g===g).length+'회')));
+   if(end){
+    cell.append(el('span','',unit+' '+(start===end?fmt(end[1]):fmt(start[1])+' → '+fmt(end[1])+' ('+delta(start[1],end[1])+')')));
+    cell.append(el('small','',start[0]+(start===end?' · 비교할 기록이 더 필요해요.':' ~ '+end[0])+(start[2]!==end[2]?' · 기록 출처가 달라요.':'')))
+   }else cell.append(el('small','',unit+' 저장 기록 없음'));
+   out.append(cell)
+  }
+  if(bad)return;
+  const list=el('div','feed55'),search=el('input');
+  search.type='search';search.placeholder='갱신 곡명 검색';search.setAttribute('aria-label',search.placeholder);
+  out.append(el('h3','','최고 기록 피드'),list);
+  if(!pb.length){
+   list.append(el('p','raHint',selected.length?'이 기간에 이전 최고점을 넘긴 기록이 없어요.':'이 기간에 저장된 점수가 없어요.'));return
+  }
+  list.before(search);
+  function feed(){
+   const query=search.value.trim().toLowerCase(),subset=chosen?pb.filter(e=>Number(e.day.slice(-2))===chosen):pb;
+   const matches=query?subset.filter(e=>meta[e.g].find(e.k).title.toLowerCase().includes(query)):subset;
+   list.replaceChildren(el('small','',(chosen?chosen+'일 · ':'')+matches.length+'건 · 최근 순'));
+   let index=0;
+   function more(){
+    const end=Math.min(matches.length,index+12);
+    for(;index<end;index++){
+     const e=matches[index],m=meta[e.g],item=m.find(e.k),row=el('article','change43'),title=el(item.url?'a':'b','',item.title+(item.url?' ↗':''));
+     if(item.url){title.href=item.url;title.target='_blank';title.rel='noopener noreferrer'}
+     const diff=e.g==='maimai'?(e.v-e.old).toFixed(4)+'%p':(e.v-e.old).toLocaleString('ko-KR')+'점';
+     row.append(el('small','',e.time+' · '+names50[e.g]),title,el('small','',item.detail),el('b','',m.score(e.old)+' → '+m.score(e.v)+' (+'+diff+')'));list.append(row)
+    }
+    if(index<matches.length){const b=button('더 보기');b.onclick=()=>{b.remove();more()};list.append(b)}
+   }
+   more()
+  }
+  search.oninput=feed;feed()
+ }
+ fields.onchange=paint;paint()
+}
 
 const games37=new Map();
 function picker37(change){
@@ -5102,6 +5242,17 @@ function mountConstants(game,nav,first,table){
   model39.ranked=true
  }
  let mode42=0,expanded42='',open42=false;
+ const report54=button('월간 결산 · 최고 기록');
+ report54.onclick=()=>open54(game);
+ reports54.set(game,()=>{
+  const charts=new Map(api.catalog().map(c=>[key40(c),c]));
+  return {days:dayRows37(read29()),unit:taiko?'단위':sd?'VOLFORCE':'레이팅',fmt:format29,delta:delta37,score:format40,
+   find:k=>{
+    const c=charts.get(k),r=records40().get(k);
+    return {title:c?.title||r?.title||'채보 정보 없음',detail:c?display40(c):r?.diff||'이전 채보',url:c?api.url32(c):''}
+   }}
+ });
+ const best55=new Map();
  function conquest42(){
   const live=all.filter(r=>!r.removed),groups=new Map(),records=records40();
   const goals=['플레이',taiko?'클리어':mai?'80% 이상':sd?'AAA 이상':'S 이상',taiko?'풀콤보 이상':sd?'S 이상':'SSS 이상'];
@@ -5116,11 +5267,16 @@ function mountConstants(game,nav,first,table){
   }
   const levels=[...groups].sort(([a],[b])=>parseInt(b)-parseInt(a)||b.localeCompare(a));
   const full=i=>levels.filter(([,g])=>g.n[i]===g.items.length).length;
+  const peaks=live.map(r=>best55.get(r.key)).filter(a=>a?.length);
   const awards=[
    ['첫 발자국','첫 채보 플레이',totals[0],1],['리듬 탐험가','서로 다른 채보 플레이',totals[0],50],
    ['아카이브 수집가','서로 다른 채보 플레이',totals[0],300],['전천후 플레이어','플레이한 레벨',levels.filter(([,g])=>g.n[0]).length,5],
    ['꾸준한 도전자',goals[1],totals[1],30],['정밀 타격',goals[2],totals[2],10],
-   ['완주자','한 레벨 전 채보 플레이',full(0),1],['레벨 정복자','한 레벨 전 채보 '+goals[2],full(2),1]
+   ['완주자','한 레벨 전 채보 플레이',full(0),1],['레벨 정복자','한 레벨 전 채보 '+goals[2],full(2),1],
+   ['첫 갱신','최고점 갱신',peaks.length,1],
+   ['기록 사냥꾼','최고점 갱신 채보',peaks.length,10],
+   ['끈기왕','한 채보 최고점 갱신',peaks.reduce((n,a)=>Math.max(n,a.length),0),5],
+   ['성장 일지','최고점을 갱신한 날',new Set(peaks.flat()).size,7]
   ];
   const earned=awards.filter(([, ,n,t])=>n>=t);
   const box=fold('업적 · 칭호 '+earned.length+'/'+awards.length+' · 레벨 정복 '+full(2)+'/'+levels.length);
@@ -5233,7 +5389,7 @@ function mountConstants(game,nav,first,table){
   profile.firstChild.textContent='프로필 · 기록 '+played.length+' · ★ '+all.filter(r=>r.star).length;
   const stats=el('div','raLevels');
   for(const [lv,[n,m]] of [...levels].sort((a,b)=>parseFloat(b[0])-parseFloat(a[0])))stats.append(el('div','', 'Lv.'+lv+'　'+n+' / '+m+' · '+(100*n/m).toFixed(1)+'%'));
-  summary.replaceChildren(region.value?el('b','',rating):profile29(),launch53,...(region.value?[total]:[conquest42(),radar39(),route45(),readiness47(),coach32()]),
+  summary.replaceChildren(region.value?el('b','',rating):profile29(),launch53,report54,...(region.value?[total]:[conquest42(),radar39(),route45(),readiness47(),coach32()]),
    el('p','raHint','현행 기록 '+live.length+' · 삭제곡 기록 '+(played.length-live.length)+' · 평균 '+(avg==null?'—':mai?avg.toFixed(4)+'%':Math.round(avg).toLocaleString())),
    el('b','','레벨별 플레이 비율 · '+(scope.value==='live'?'현행곡':'삭제 포함')),stats)
  }
@@ -5651,12 +5807,35 @@ function mountConstants(game,nav,first,table){
    if(!database){failed49=true;return}
    const tx=database.transaction('scores','readwrite'),store=tx.objectStore('scores');
    tx.onabort=()=>{failed49=true;previous49=new Map()};
-   for(const key of deleted)store.delete(key);
+   const pending=new Map();
+   tx.oncomplete=()=>{
+    let changed=false;
+    for(const [k,days] of pending){
+     if(days.length||best55.has(k))changed=true;
+     if(days.length)best55.set(k,days);else best55.delete(k)
+    }
+    if(changed&&section.classList.contains('active')&&!region.value){
+     const old=summary.querySelector('.trophy42');
+     if(old){
+      profile.firstChild.textContent=profile.firstChild.textContent.replace(/(★ [0-9]+).*/, '$1');
+      old.replaceWith(conquest42())
+     }
+    }
+   };
+   for(const key of deleted){store.delete(key);if(key[1]==='main')pending.set(key[2],[])}
    for(const [id,v] of updates){
     const get=store.get(id);
     get.onsuccess=()=>{
      const points=get.result||[];
-     if(points.at(-1)?.[1]!==v)store.put([...points.slice(-59),[time,v]],id)
+     if(points.at(-1)?.[1]!==v){
+      points.push([time,v]);
+      if(points.length>60){
+       const [,score,old]=points.shift();
+       points[0][2]=Math.max(score,old??score)
+      }
+      store.put(points,id)
+     }
+     if(id[1]==='main')pending.set(id[2],points.length===1&&points[0].length===2?[]:events55(points).filter(e=>e.pb).map(e=>e.day))
     }
    }
   }).catch(()=>{failed49=true})
