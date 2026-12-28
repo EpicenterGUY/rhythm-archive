@@ -434,8 +434,31 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .p29actions,.p29graph{display:flex;align-items:center;gap:6px;margin-top:8px}
 .p29actions input,.p29actions select{min-width:0;flex:1;width:0}
 .p29actions button,.profile29 .vhead button{font-size:13px;padding:8px;white-space:nowrap}
-.p29graph{height:78px;align-items:flex-end;gap:3px;border-bottom:1px solid var(--muted)}
-.p29graph button{flex:1;min-width:0;max-width:44px;min-height:0;border:none;padding:0;background:linear-gradient(#35c6db,#656ad4);border-radius:4px 4px 0 0}
+.bar37,.period37,.change37,.axis37{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar37{gap:10px;margin-top:5px}
+.bar37>strong{margin-right:auto}
+.period37 .btn,.bar37>.btn{margin:0;min-height:36px;padding:7px 11px;font-size:13px}
+.period37 .btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(56,186,208,.1)}
+.help37{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0 16px}
+.help37 small{font-size:13px;color:var(--accent);display:block}
+.growth37{margin:10px 0;min-width:0}
+.trend37{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);line-height:1.55}
+.trend37 small{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.change37,.axis37{justify-content:space-between}
+.change37 strong{font-size:16px;color:var(--text)}
+.axis37{font-size:11px;color:var(--muted);margin-bottom:4px}
+.p29graph{position:relative;height:110px;margin:6px 5px;cursor:pointer}
+.snapshot32 .p29graph{height:68px}
+.p29graph svg{width:100%;height:100%;position:absolute;inset:0}
+.p29graph line{vector-effect:non-scaling-stroke;stroke-width:2;stroke:var(--accent)}
+.p29graph .grid37{stroke:var(--muted);opacity:.23;stroke-width:1}
+.p29graph .gap37{stroke-dasharray:4 4;opacity:.8}
+.p29graph button{width:10px;height:10px;min-height:0;min-width:0;position:absolute;transform:translate(-50%,-50%);padding:0;border:2px solid var(--accent);border-radius:50%;background:var(--bg);cursor:pointer}
+.p29graph button[aria-pressed=true],.p29graph button:focus-visible{z-index:1;background:var(--accent);box-shadow:0 0 0 4px rgba(55,175,213,.22)}
+@media(max-width:460px){.bar37 .period37{order:3;flex:1 0 100%}.period37 .btn{flex:1;padding:7px 5px}}
+.step37{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;text-align:center;gap:5px}
+.step37 .btn{padding:3px;min-width:38px;min-height:38px;font-size:20px}
+.step37 .btn:disabled{opacity:.4}
 .unified32>.gameSub,.unified32>.hubMeta,.unified32>.hubBig{display:none}
 .unified32{display:flex;flex-direction:column;min-width:0}
 .snapshot32{margin:8px 0 12px;line-height:1.6;color:var(--muted);font-size:13px}
@@ -3400,6 +3423,39 @@ const button=text=>el('button','btn ghost',text);
 function fold(text){
  const d=el('details','raFold');d.append(el('summary','',text));return d;
 }
+const korea37=()=>new Date(Date.now()+32400000).toISOString().slice(0,10);
+const serial37=d=>Date.parse(d+'T00:00:00Z')/86400000;
+const periods37=[[7,'7일'],[30,'30일'],[90,'90일'],[0,'전체']];
+let span37=30;
+try{const n=Number(localStorage.getItem('rhythm-window:v37')??30);if(periods37.some(p=>p[0]===n))span37=n}catch{}
+const games37=new Map();
+function picker37(change){
+ const bar=el('div','period37');bar.setAttribute('role','group');bar.setAttribute('aria-label','성장 기록 기간');
+ for(const [n,label] of periods37){
+  const b=button(label);b.type='button';b.setAttribute('aria-pressed',String(n===span37));
+  b.onclick=()=>{
+   span37=n;
+   try{localStorage.setItem('rhythm-window:v37',String(n))}catch{}
+   for(const menu of document.querySelectorAll('.period37'))Array.from(menu.children).forEach((child,i)=>child.setAttribute('aria-pressed',String(periods37[i][0]===n)));
+   change()
+  };
+  bar.append(b)
+ }
+ return bar
+}
+const homeBar37=el('div','bar37'),save37=button('오늘 기록 모아 저장'),feedback37=el('small','');
+feedback37.setAttribute('role','status');
+homeBar37.append(el('strong','','성장 추이'),picker37(()=>window.dispatchEvent(new Event('archive-home'))),save37);
+const help37=el('div','help37');
+help37.append('세로축은 게임마다 달라요. 점선은 기록이 없는 구간이에요. 오늘 저장한 값은 유지돼요. ',feedback37);
+document.querySelector('.hubGrid').before(homeBar37,help37);
+save37.onclick=()=>{
+ const results=[];
+ for(const [name,save] of games37)results.push([name,save()]);
+ const names=s=>results.filter(x=>x[1]===s).map(x=>x[0]).join(' · ');
+ feedback37.textContent=[names('saved')&&names('saved')+' 저장 완료',names('error')&&names('error')+' 저장 실패',names('skip')&&'이미 저장한 게임은 유지했어요.',names('empty')&&'수치가 준비되지 않은 게임은 제외했어요.'].filter(Boolean).join(' ');
+ window.dispatchEvent(new Event('archive-home'))
+};
 const config=[
  ['maimai','maimai DX','viewTable','search','minDs','maxDs','randomPick','statTotal',15],
  ['chuni','CHUNITHM','chuniViewTable','chuniSearch','chuniMinDs','chuniMaxDs','chuniRandom','chuniStatTotal',16],
@@ -3610,8 +3666,114 @@ function mountConstants(game,nav,first,table){
   if(mai)return api.percent(v);
   return 100*countAt(ra30[game],v).total/config[2];
  }
+ const dayRows37=state=>{
+  const rows=new Map();
+  for(const p of Array.isArray(state.days)?state.days:[]){
+   if(!Array.isArray(p)||!/^\d{4}-\d{2}-\d{2}$/.test(p[0])||!Number.isFinite(serial37(p[0]))||!Number.isFinite(p[1])||p[1]<=0)continue;
+   if(taiko&&!dan[dan.length-p[1]])continue;
+   rows.set(p[0],p)
+  }
+  return [...rows.values()].sort((a,b)=>a[0].localeCompare(b[0]))
+ };
+ function delta37(a,b){
+  const v=Number((b-a).toFixed(taiko||mai?0:sd?3:2));
+  return v===0?'변동 없음':(v>0?'+':'−')+(taiko?Math.abs(v)+'단계':format29(Math.abs(v)))
+ }
+ function graph37(points,compact){
+  const frame=el('div','growth37'),body=el('div','trend37');
+  if(!compact)frame.append(picker37(paint));
+  frame.append(body);paint();return frame;
+  function paint(){
+   body.replaceChildren();
+   const end=serial37(korea37()),begin=span37?end-span37+1:serial37(points[0]?.[0]||korea37());
+   const range=(a,b)=>points.filter(p=>serial37(p[0])>=a&&serial37(p[0])<=b);
+   const series=range(begin,end),previous=span37?range(begin-span37,begin-1):[];
+   const hint=s=>body.append(el('small','',s));
+   if(!series.length){
+    hint(points.length?'이 기간에 저장한 기록이 없어요.':compact?'첫 기록을 저장해 보세요.':'오늘 기록을 남기면 여기에 표시돼요.');
+    return
+   }
+   const start=series[0],last=series.at(-1),peak=series.reduce((a,b)=>b[1]>a[1]?b:a);
+   const short=d=>d.slice(5).replace('-','/');
+   const mixed=items=>new Set(items.map(p=>p[2])).size>1;
+   const total=el('div','change37');
+   total.append(el('strong','',series.length>1?delta37(start[1],last[1]):'기준 기록'),el('small','','저장 '+series.length+'일'));
+   body.append(total);
+   if(series.length===1){
+    hint(last[0]+' · '+format29(last[1])+' · '+(last[2]||'저장 기록'));
+    hint('다른 날짜의 기록이 더 필요해요.')
+   }else{
+    hint('기간 내 저장값 '+format29(start[1])+' → '+format29(last[1])+' · 최고 '+format29(peak[1]));
+   }
+   const low=Math.min(...series.map(p=>p[1])),high=peak[1];
+   const graph=el('div','p29graph'),ns='http://www.w3.org/2000/svg';
+   const svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('viewBox','0 0 300 80');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+   const coords=series.map(([d,v])=>[end===begin?150:6+288*(serial37(d)-begin)/(end-begin),high===low?40:70-60*(v-low)/(high-low)]);
+   function line(x,y,u,v,kind){
+    const l=document.createElementNS(ns,'line');
+    for(const [k,n] of Object.entries({x1:x,y1:y,x2:u,y2:v,class:kind}))l.setAttribute(k,n);
+    svg.append(l)
+   }
+   for(const y of [10,40,70])line(6,y,294,y,'grid37');
+   graph.append(svg);
+   const caption=el('small','point37');caption.setAttribute('aria-live','polite');
+   const dots=[];
+   let selected=series.length-1;
+   const back=button('‹'),next=button('›');
+   back.setAttribute('aria-label','이전 저장일');next.setAttribute('aria-label','다음 저장일');
+   back.onclick=()=>focus(selected-1);next.onclick=()=>focus(selected+1);
+   function focus(i){
+    selected=i;back.disabled=i===0;next.disabled=i===series.length-1;
+    const [d,v,s]=series[i];
+    caption.textContent=d+' · '+format29(v)+' · '+(s||'저장 기록');
+    dots.forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.tabIndex=i===j?0:-1})
+   }
+   coords.forEach(([x,y],i)=>{
+    const [d,v,s]=series[i],prev=coords[i-1];
+    if(prev)line(...prev,x,y,serial37(d)-serial37(series[i-1][0])>1?'gap37':'solid37');
+    const dot=el('button');dot.type='button';
+    dot.style.left=x/3+'%';dot.style.top=y/80*100+'%';
+    dot.title=d+' · '+format29(v)+' · '+(s||'저장 기록');dot.setAttribute('aria-label',dot.title);
+    dot.onclick=()=>focus(i);
+    dot.onkeydown=e=>{
+     if(!['ArrowRight','ArrowLeft'].includes(e.key))return;
+     e.preventDefault();const j=Math.max(0,Math.min(dots.length-1,i+(e.key==='ArrowRight'?1:-1)));
+     focus(j);dots[j].focus()
+    };
+    dots.push(dot);graph.append(dot)
+   });
+   graph.onclick=e=>{
+    if(e.target.closest('button'))return;
+    const rect=graph.getBoundingClientRect(),x=(e.clientX-rect.left)*300/rect.width;
+    focus(coords.reduce((a,p,i)=>Math.abs(p[0]-x)<Math.abs(coords[a][0]-x)?i:a,0))
+   };
+   focus(series.length-1);
+   if(series.length>1||!compact)body.append(graph);
+   if(series.length>1){
+    const axis=el('div','axis37');
+    axis.append(el('span','',short(new Date(begin*86400000).toISOString().slice(0,10))),el('span','','오늘'));
+    body.append(axis);
+    if(compact)body.append(caption);
+    else{
+     const nav=el('div','step37');nav.append(back,caption,next);body.append(nav)
+    }
+   }
+   if(mixed(series))hint('기간 중 기록 출처가 달라졌어요.');
+   if(!compact){
+    if(series.length>1)hint('첫 저장 '+start[0]+' · 최고 '+peak[0]+' · 점선은 기록이 없는 구간이에요.');
+    if(span37){
+     if(previous.length<2||series.length<2)hint('직전 '+span37+'일과 비교하려면 각 기간에 이틀 이상 저장해 주세요.');
+     else{
+      hint('직전 '+span37+'일 변화 '+delta37(previous[0][1],previous.at(-1)[1])+' · 이번 '+span37+'일 변화 '+delta37(start[1],last[1]));
+      if(!mixed(series)&&mixed([...previous,...series]))hint('직전 기간과 기록 출처가 달라요.')
+     }
+    }
+   }
+  }
+ }
  function profile29(compact=false){
-  const card=el('div','profile29'),state=read29(),data=api.measure?.()||{},points=Array.isArray(state.days)?state.days:[];
+  const card=el('div','profile29'),state=read29(),data=api.measure?.()||{},points=dayRows37(state);
   const manual=Number(state.manual),max=taiko?19:sd?30:mai?20000:20;
   const user=manual>0&&manual<=max?manual:0;
   const value=user||data.value||0,ready=!!user||data.ready;
@@ -3631,7 +3793,7 @@ function mountConstants(game,nav,first,table){
   }
   const step=100/config[2];
   const pctText=pct==null?'산출 대기':pct<step?'상위 '+step.toFixed(sd?0:2)+'% 미만':'상위 약 '+Number(pct.toFixed(sd?0:1))+'%';
-  if(compact)return {value,unit,pctText,points,origin:user?'직접 입력':data.origin||'단위 선택 필요'};
+  if(compact)return {value,unit,pctText,points,ready,origin:user?'직접 입력':data.origin||'단위 선택 필요'};
   right.append(el('small','','표본 내 예상 위치'),el('strong','',pctText),el('small','',pct==null?'비교 자료 필요':pct<=1?'최상위 1% 구간':pct<=10?'상위 10% 구간':pct<=25?'상위 25% 구간':pct<=50?'상위 절반':'하위 절반'));
   row.append(left,right);card.append(row);
   if(pct!=null){
@@ -3660,21 +3822,16 @@ function mountConstants(game,nav,first,table){
   reset.onclick=()=>save({manual:0});actions.append(input,set,reset);
   edit.append(actions,el('small','','이 기기의 프로필 비교에만 사용해요. 원본 기록은 유지돼요.'));card.append(edit,note);
   card.append(comparison30(value,pct));
-  const day=new Date(Date.now()+32400000).toISOString().slice(0,10);
+  const day=korea37();
   const saveDay=button(points.at(-1)?.[0]===day?'오늘 기록 갱신':'오늘 기록 남기기');
   saveDay.disabled=!ready||!value;
-  saveDay.onclick=()=>save({days:[...points.filter(p=>p[0]!==day),[day,value,user?'직접 입력':data.origin]].slice(-90)});
+  saveDay.onclick=()=>{
+   const today=korea37();
+   save({days:[...dayRows37(read29()).filter(p=>p[0]!==today),[today,value,user?'직접 입력':data.origin]].slice(-90)})
+  };
   const bar=el('div','vhead');bar.append(el('b','','성장 기록'),saveDay);card.append(bar);
+  card.append(graph37(points,false));
   if(points.length){
-   const recent=points.slice(-30),values=recent.map(p=>p[1]),lo=Math.min(...values),hi=Math.max(...values);
-   const graph=el('div','p29graph'),caption=el('small');
-   const selectPoint=(d,v,s)=>caption.textContent=d+' · '+format29(v)+' · '+s;
-   for(const p of recent){
-    const b=el('button');b.type='button';b.title=p[0]+' '+format29(p[1]);b.setAttribute('aria-label',b.title);
-    b.style.height=(hi===lo?55:15+80*(p[1]-lo)/(hi-lo))+'%';b.onclick=()=>selectPoint(...p);graph.append(b)
-   }
-   selectPoint(...recent.at(-1));card.append(graph,caption);
-   if(recent.length>1)card.append(el('small','','표시 범위 '+format29(lo)+' ~ '+format29(hi)+' · 막대를 누르면 날짜별 수치를 볼 수 있어요.'));
    const history=fold('저장 내역 · '+points.length+'일');
    for(const [d,v,s] of [...points].reverse()){
     const line=el('div','vhead'),remove=button('삭제');remove.onclick=()=>{if(confirm(d+' 성장 기록만 삭제할까요?'))save({days:points.filter(x=>x[0]!==d)})};
@@ -3682,7 +3839,7 @@ function mountConstants(game,nav,first,table){
    }
    card.append(history)
   }
-  card.append(el('small','','한국 시간 하루 한 번씩 직접 저장 · 최근 90일분 중 최대 30개 표시 · 이 기기 전용'));
+  card.append(el('small','','한국 날짜 기준 · 최근 저장일 90개까지 이 브라우저에 보관'));
   return card
  }
 
@@ -3706,13 +3863,23 @@ function mountConstants(game,nav,first,table){
   const {value,unit,pctText,points,origin}=profile29(true);
   const main=el('div','number32',value?format29(value):'—');
   const count=api.external().records.size,stars=Array.from(db.values()).filter(x=>x.star).length;
-  const prev=points.at(-2),last=points.at(-1);
-  const growth=prev?'저장 기록 '+format29(prev[1])+' → '+format29(last[1]):last?'최근 저장 '+format29(last[1]):'성장 기록 없음';
-  snapshot.replaceChildren(el('small','',unit+' · '+origin),main,el('b','',pctText),
-   el('div','','통합 기록 '+count.toLocaleString()+' · ★ '+stars.toLocaleString()),el('div','',growth));
+  snapshot.replaceChildren(el('small','','현재 '+unit+' · '+origin),main,el('b','',pctText),
+   el('div','','통합 기록 '+count.toLocaleString()+' · ★ '+stars.toLocaleString()),graph37(points,true));
   const plan=readPlan();
   if(plan)snapshot.append(el('div','',progress33(plan).label));
  }
+ games37.set(homeCard.querySelector('h2').textContent,()=>{
+  try{
+   const raw=JSON.parse(localStorage.getItem(pkey)||'{}');
+   if(!raw||typeof raw!=='object'||Array.isArray(raw))return 'error';
+   const {value,points,ready,origin}=profile29(true),day=korea37();
+   if(raw.days!=null&&(!Array.isArray(raw.days)||raw.days.length!==points.length))return 'error';
+   if(points.some(p=>p[0]===day))return 'skip';
+   if(!ready||!value)return 'empty';
+   localStorage.setItem(pkey,JSON.stringify({...raw,days:[...points,[day,value,origin]].slice(-90)}));
+   return 'saved'
+  }catch{return 'error'}
+ });
  window.addEventListener('archive-home',hub32);
  queueMicrotask(hub32);
  const median32=xs=>{
