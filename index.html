@@ -965,6 +965,13 @@ body .song98 .brief98 .title98.btn{display:block;width:100%;background:transpare
 .near99 .peer99 small,.audit99 small{display:block;color:var(--muted);line-height:1.5}
 .audit99{padding:10px;background:rgba(129,149,187,.11);border-radius:12px;font-size:13px}
 .lab90 .switch99{margin:0 0 8px;width:100%;font-size:12px}
+</style><style>
+#lang100{border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--text);font-weight:700;padding:0 7px;height:36px;white-space:nowrap;font-size:12px;cursor:pointer}
+.gameNav .games48{min-width:0}
+html:lang(ja) body .gameShell>.quick92 button.btn{font-size:11px;white-space:normal;line-height:1.25}
+html:lang(ja) .btn{white-space:normal;overflow-wrap:anywhere}
+html:lang(ja) .song98 .inline98 button{font-size:12px}
+html:lang(ja) .simple98>.btn{font-size:11px}
 </style></head>
 <body>
 
@@ -979,6 +986,7 @@ body .song98 .brief98 .title98.btn{display:block;width:100%;background:transpare
     <a class="gameBtn" style="text-decoration:none" href="./osu-taiko.html"><span class="gameIcon" aria-hidden="true">◉</span><span>osu!taiko 분석기</span></a>
   </div>
   <div class="navTools">
+    <button type="button" id="lang100" lang="ja" translate="no" aria-label="日本語に切り替え">日本語</button>
     <button id="themeToggle" class="themeBtn navToolBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="navToolIcon" aria-hidden="true">☾</span></button>
     <button id="pwaActionBtn" class="pwaBtn navToolBtn" type="button" aria-label="Rhythm Archive 설치" title="설치"><span class="navToolIcon" aria-hidden="true">⇩</span></button>
   </div>
@@ -3617,7 +3625,7 @@ function drawBridge(){
   }
   tierProgress([...grades.values()].sort((a,b)=>b.value-a.value));
  }
- const goalName=$('bGoal').selectedOptions[0].text;
+ const goalName=($('bGoal').selectedOptions[0].dataset.source100??$('bGoal').selectedOptions[0].text);
  const caption=(bridgeStep?'경계 비교 · ':'')+goalName+' 달성 '+done(rows)+' / '+rows.length+'개'+(m==='clear'?'　·　추정 '+rows.filter(c=>estimate16(c)).length+'개':'');
  $('bInfo').textContent=final?'최종 상수표 · '+rows.length.toLocaleString()+'채보':caption;
  const breakdown=$('tierSources');breakdown.replaceChildren();
@@ -4275,7 +4283,7 @@ function open94(start){
   const controls=el('div','pair94');
   const start=btn(cup?'새 대회 시작':'월드컵 시작',()=>{
    if(cup&&!confirm('이 게임의 이전 대회를 새 대회로 교체할까요?'))return;
-   cup={ids:shuffle(pool).slice(0,+size.value).map(r=>r.key),votes:'',group:level.selectedOptions[0].text+' · '+scope.selectedOptions[0].text};save();render()
+   cup={ids:shuffle(pool).slice(0,+size.value).map(r=>r.key),votes:'',group:(level.selectedOptions[0].dataset.source100??level.selectedOptions[0].text)+' · '+(scope.selectedOptions[0].dataset.source100??scope.selectedOptions[0].text)};save();render()
   },'main94');
   start.disabled=size.disabled=pool.length<4;controls.append(size,start);
   if(!cup){
@@ -6367,7 +6375,7 @@ function mountConstants(game,nav,first,table){
    const current=new Set(list.map(r=>r.key));
    const jp=new Set(ed?.jp.map(api.key)),intl=new Set(ed?.intl.map(api.key));
    if(area&&!ed)return [];if(area)list=ed?api.rows(ed[area].filter(c=>area!=='intl'||!c.dateIntl||String(c.dateIntl).replace(/\D/g,'').slice(0,8)<=new Date().toISOString().slice(0,10).replaceAll('-',''))):[];
-   for(const r of list)r.place=area?region.selectedOptions[0].text:ed?[jp.has(r.key)?'일본':'',intl.has(r.key)?(r.region==='upcoming'?'국제 예정':'국제'):''].filter(Boolean).join('·'):'통합 저장본';
+   for(const r of list)r.place=area?(region.selectedOptions[0].dataset.source100??region.selectedOptions[0].text):ed?[jp.has(r.key)?'일본':'',intl.has(r.key)?(r.region==='upcoming'?'국제 예정':'국제'):''].filter(Boolean).join('·'):'통합 저장본';
    if(!detail&&(importing||scope.value!=='live'))for(const [title,artist,i,type,lv,base,date,version,genre,wasIntl] of archive23[game]){
     const diff=api.diffs[i],key=api.key({title,type,idx:i,diff});
     if(area==='intl'&&(!wasIntl||intl.has(key))||area==='jp'&&jp.has(key)||!area&&current.has(key))continue;
@@ -6387,7 +6395,7 @@ function mountConstants(game,nav,first,table){
     if(game==='chuni')r.origin='archive';
     r.ds=parseInt(r.level)+(String(r.level).includes('+')?.8:sd?.45:.3);r.approx=true;r.reason+=' · 레벨 중앙 추정 (신뢰도 낮음)'
    }
-   r.place=r.place||(detail?'통합 현행':region.selectedOptions[0].text);
+   r.place=r.place||(detail?'통합 현행':(region.selectedOptions[0].dataset.source100??region.selectedOptions[0].text));
    if(taiko&&!area&&r.nac)r.place=['일본',r.asia?'국제':'',r.asia&&r.kr?'한국':''].filter(Boolean).join('·');
    if(taiko&&r.checked&&!r.removed){
     const places=area?r.checked.filter(x=>x===({jp:'일본',intl:'국제',kr:'한국'})[area]):r.checked;
@@ -7676,7 +7684,7 @@ function mountConstants(game,nav,first,table){
   more48.setAttribute('aria-expanded',String(open));
   const active=nav.querySelector('.extra48.active');
   menu98.hidden=!open;
-  more48.textContent=open?'닫기 ×':active?active.textContent+' ▾':'메뉴 ☰';
+  more48.textContent=open?'닫기 ×':active?(active.dataset.source100||active.textContent)+' ▾':'메뉴 ☰';
   more48.classList.toggle('current48',!!active)
  }
  more48.onclick=()=>expand48(!nav.classList.contains('expanded48'));
@@ -8025,8 +8033,8 @@ function mountConstants(game,nav,first,table){
   const chips=box.querySelector('.chips98')||el('div','chips98');
   chips.replaceChildren();
   for(const s of filters98){
-   const chip=button(s.selectedOptions[0].text+' ×');
-   chip.setAttribute('aria-label',s.selectedOptions[0].text+' 해제');chip.onclick=()=>{s.selectedIndex=0;s.onchange()};chips.append(chip)
+   const chip=button((s.selectedOptions[0].dataset.source100??s.selectedOptions[0].text)+' ×');
+   chip.setAttribute('aria-label',(s.selectedOptions[0].dataset.source100??s.selectedOptions[0].text)+' 해제');chip.onclick=()=>{s.selectedIndex=0;s.onchange()};chips.append(chip)
   }
   chips.hidden=!filters98.length;status98.before(chips);
   csv.disabled=!shown.length;out.replaceChildren();
@@ -8493,6 +8501,484 @@ externalScores();schedule49();
 }
 })();
 
+</script>
+<script>
+(()=>{
+ const key='rhythm-archive:language',toggle=document.getElementById('lang100');
+ const labels={
+ "게임 선택": "ゲーム選択",
+ "전체": "すべて",
+ "태고의 달인": "太鼓の達人",
+ "osu!taiko 분석기": "osu!taiko 解析",
+ "테마 전환": "テーマ切替",
+ "설치": "インストール",
+ "Rhythm Archive 설치": "Rhythm Archive をインストール",
+ "통합 프로필 · 상위 비율은 게임별 공개 표본을 기준으로 계산해요.": "総合プロフィール・上位率は各ゲームの公開データをもとに算出しています。",
+ "종합 실력 카드": "総合スキルカード",
+ "통합 백업 · 복원": "一括バックアップ・復元",
+ "통합 검색 · 연습 폴더": "横断検索・練習フォルダ",
+ "통합 난이도 · 정복 지도": "全機種の難易度マップ",
+ "월드컵 · 탐험 · 순위": "トーナメント・探索・順位",
+ "월간 결산 · 최고 기록": "月間まとめ・自己ベスト",
+ "수록곡": "収録曲",
+ "상수표": "定数表",
+ "서열표": "難易度表",
+ "메뉴": "メニュー",
+ "메뉴 ☰": "メニュー ☰",
+ "닫기": "閉じる",
+ "닫기 ×": "閉じる ×",
+ "연습": "練習",
+ "내 기록": "マイ記録",
+ "공략": "攻略",
+ "공략 코스": "攻略コース",
+ "오늘의 숙제": "今日の課題",
+ "프로필": "プロフィール",
+ "기록 관리": "記録管理",
+ "내 프로필": "プロフィール",
+ "연습 추천": "練習のおすすめ",
+ "불·물 TOP": "詐称・逆詐称",
+ "6종 상수": "定数6種",
+ "DNA 비교": "DNA比較",
+ "내 실력": "実力",
+ "곡명 · 아티스트 검색": "曲名・アーティスト検索",
+ "전체 레벨": "全レベル",
+ "레벨": "レベル",
+ "필터 · 정렬": "絞込・並替",
+ "☆ 북마크": "☆ お気に入り",
+ "★ 북마크": "★ お気に入り",
+ "분석 · CSV": "分析・CSV",
+ "순위 근거": "順位の根拠",
+ "조건 초기화": "リセット",
+ "근거 · 도구": "根拠・ツール",
+ "동점 근거 · 도구": "同点の根拠・ツール",
+ "동점 · 표시 순서만 구분": "同点・表示順のみ",
+ "기록": "記録",
+ "북마크": "お気に入り",
+ "상세": "詳細",
+ "체감": "体感",
+ "상수표 검색": "定数表の検索",
+ "상수표 레벨": "定数表のレベル",
+ "난이도": "難易度",
+ "판본": "バージョン",
+ "수록 상태": "収録状況",
+ "전체 판본": "全バージョン",
+ "국제판": "海外版",
+ "일본판": "日本版",
+ "한국판": "韓国版",
+ "현행곡": "現行曲",
+ "삭제 포함": "削除曲を含む",
+ "삭제곡만": "削除曲のみ",
+ "삭제곡": "削除曲",
+ "상태": "状態",
+ "미플레이": "未プレイ",
+ "플레이": "プレイ済み",
+ "목표곡": "目標曲",
+ "보기": "表示",
+ "전체 순위": "総合順位",
+ "레벨 순위": "レベル別順位",
+ "세 자리 묶음": "小数3桁で分類",
+ "두 자리 접기": "小数2桁で分類",
+ "개인 상수 순위": "個人定数順",
+ "낮은 순": "低い順",
+ "기준 상수별": "基準定数別",
+ "원상수별": "元の定数別",
+ "장르": "ジャンル",
+ "상수 근거": "定数の根拠",
+ "채보 종류": "譜面タイプ",
+ "신뢰도": "信頼度",
+ "보통": "普通",
+ "낮음": "低",
+ "매우 낮음": "非常に低い",
+ "미평가": "未評価",
+ "목표": "目標",
+ "클리어": "クリア",
+ "풀콤보": "フルコンボ",
+ "전량": "全良",
+ "직접 체감 평가": "体感評価済み",
+ "저장 점수": "スコア",
+ "미기록": "記録なし",
+ "공통 상수": "共通定数",
+ "개인 상수": "個人定数",
+ "원상수": "元の定数",
+ "전체 앞뒤": "総合順位の前後",
+ "레벨 앞뒤": "同レベルの前後",
+ "주관적 순위 · 동일 상수도 개별 순번을 부여해요. 세 자리 표시는 원자료의 정밀도를 뜻하지 않아요.": "主観を含む順位です。同じ定数でも個別に順位を付けています。小数3桁の表示は元データの精度を示すものではありません。",
+ "기록 입력": "記録入力",
+ "내 실력 · 실전 기록": "実力・プレイ記録",
+ "폴더 담기": "フォルダに追加",
+ "내 체감 · 유사곡": "体感・類似曲",
+ "기록 변화": "記録の推移",
+ "지수 상세": "指数の詳細",
+ "저장": "保存",
+ "취소": "キャンセル",
+ "삭제": "削除",
+ "적용": "適用",
+ "해제": "解除",
+ "점수 삭제": "スコア削除",
+ "메모": "メモ",
+ "점수": "スコア",
+ "달성률": "達成率",
+ "검색": "検索",
+ "곡 검색": "楽曲検索",
+ "CSV 저장": "CSV保存",
+ "더 보기": "もっと見る",
+ "복원": "復元",
+ "다음": "次へ",
+ "이전": "前へ",
+ "어두운 테마로 전환": "ダークモードに切替",
+ "밝은 테마로 전환": "ライトモードに切替",
+ "성장 추이": "成長の推移",
+ "오늘 기록 모아 저장": "今日の記録を一括保存",
+ "세로축은 게임마다 달라요. 점선은 기록이 없는 구간이에요. 오늘 저장한 값은 유지돼요.": "縦軸は機種ごとに異なります。点線は記録のない期間です。本日の保存値は維持されます。",
+ "열기": "開く",
+ "기록 가져오기": "記録を取り込む",
+ "분석기 열기": "解析ツールを開く",
+ "채보 분석 · 속도별 부하 · 교차타법 · 난구간 반복": "譜面解析・速度別の負荷・交互打ち・難所の反復",
+ "확장 원칙": "データの管理方針",
+ "요약": "概要",
+ "레이팅": "レーティング",
+ "분석": "分析",
+ "추천": "おすすめ",
+ "필터 · 정렬 • 적용 중": "絞込・並替 • 適用中",
+ "🎲 조건 내 랜덤": "🎲 条件内でランダム",
+ "곡 상세": "楽曲詳細",
+ "곡명/아티스트 검색…": "曲名・アーティスト検索…",
+ "곡명/한국명 검색…": "曲名・韓国語名検索…",
+ "일본판/국제판 수록 정보를 갱신했습니다.": "日本版・海外版の収録情報を更新しました。",
+ "수록 DB": "収録DB",
+ "고정 규칙": "固定ルール",
+ "타 자료 참고": "他資料を参照",
+ "동일 레벨 중앙값 추정": "同レベルの中央値で推定",
+ "표기 불일치": "表記不一致",
+ "삭제곡 레벨 추정": "削除曲のレベルから推定",
+ "자료 차이 · 판본 주의": "資料に差異あり・バージョン注意",
+ "동점 구간": "同点範囲",
+ "추가 근거 있음": "追加根拠あり",
+ "상세 채보 선택": "詳細譜面の選択",
+ "램프": "ランプ",
+ "없음": "なし",
+ "아님": "いいえ",
+ "⭐ 목표곡": "⭐ 目標曲",
+ "채보 특징": "譜面の特徴",
+ "보면 총평": "譜面の総評",
+ "기록 삭제": "記録を削除",
+ "이 기록 삭제": "この記録を削除",
+ "개인 메모": "個人メモ",
+ "동점 근거 비교": "同点の根拠を比較",
+ "표시 순서만 구분 · 비교": "表示順のみ・比較",
+ "직접 설정": "手動設定",
+ "기록 ›": "記録 ›",
+ "클리어 쉬움": "クリア易",
+ "클리어난": "クリア難",
+ "점수 쉬움": "スコア易",
+ "점수난": "スコア難",
+ "초견주의": "初見注意",
+ "VF별 메달 통계": "VF別メダル統計",
+ "곡별·시리즈별 검증 추정": "曲別・シリーズ別の検証推定",
+ "III 구작 대조": "III 旧作比較",
+ "표본 대조 · 보정값과 순위는 별도 추정이에요.": "サンプル照合・補正値と順位は別途推定しています。",
+ "채보 분석": "譜面分析",
+ "유사곡": "類似曲",
+ "스코어": "スコア",
+ "내 체감 상수 · 선택": "自分の体感定数・任意",
+ "내 체감": "自分の体感",
+ "매우 쉬움": "とても簡単",
+ "쉬움": "簡単",
+ "적정": "適正",
+ "어려움": "難しい",
+ "매우 어려움": "とても難しい",
+ "별칭 · 장르 · 패턴 · 레이더": "別名・ジャンル・配置・レーダー",
+ "이 채보에 쓸 한글 별칭": "この譜面の韓国語の別名",
+ "원핸드,FX 복합,후살": "片手、FX複合、ラス殺し",
+ "일본 난이도 대조 · 클리어": "日本の難易度と比較・クリア",
+ "별점·콤보 일치": "★・コンボ数一致",
+ "베스트 스코어": "ベストスコア",
+ "왕관": "王冠",
+ "최대 콤보": "最大コンボ数",
+ "최대 밀도": "最大密度",
+ "보면 분기": "譜面分岐",
+ "풍선 구간": "風船区間",
+ "불렙": "詐称",
+ "물렙": "逆詐称",
+ "개인차": "個人差",
+ "논란": "評価割れ",
+ "난이도 지수": "難易度指数",
+ "계산 기준과 표본 입력": "計算方法・サンプル入力",
+ "임시 표본 입력": "サンプルを仮入力",
+ "계산": "計算",
+ "입력 초기화": "入力をリセット",
+ "TOP 100만 보기": "TOP 100のみ表示",
+ "같은 레벨에서 상수가 높은 정도예요.": "同レベル内での定数の高さを示します。",
+ "같은 레벨에서 상수가 낮은 정도예요.": "同レベル内での定数の低さを示します。",
+ "현재 조건에서 0점보다 높은 채보가 없어요.": "条件に合う指数が正の譜面はありません。",
+ "저장된 점수가 없어요.": "スコアの記録がありません。",
+ "이 범위에 다른 평가 채보가 없어요.": "この範囲に他の評価済み譜面はありません。",
+ "구성 차이 확인 불가": "構成の差は不明です",
+ "같은 원상수 · 세부 보정 차이": "元の定数は同じ・補正値に差あり",
+ "채보 DNA 비교": "譜面DNA比較",
+ "채보 DNA · VS": "譜面DNA・VS",
+ "선택 취소": "選択を解除",
+ "비슷한 채보": "類似譜面",
+ "대조 채보": "対照譜面",
+ "종합": "総合",
+ "고득점": "高スコア",
+ "퍼펙트": "パーフェクト",
+ "개인 체감": "個人の体感",
+ "외부 등급만": "外部評価のみ",
+ "미확인 목표 직접 평가": "未評価の目標を自分で評価",
+ "내 평가 저장": "自分の評価を保存",
+ "코스 담기": "コースに追加",
+ "실전 기록": "プレイ記録",
+ "목표와 VS": "目標と比較",
+ "곡 교체": "曲を変更",
+ "난이도 탐색": "難易度検索",
+ "개인 로드맵": "個人ロードマップ",
+ "이 로드맵 저장": "このロードマップを保存",
+ "미달성곡으로 다시 추천": "未達成曲から再提案",
+ "통합 순위 CSV": "総合順位CSV",
+ "새 폴더": "新規フォルダ",
+ "담기": "追加",
+ "빼기": "外す",
+ "이름 변경": "名前を変更",
+ "폴더 삭제": "フォルダを削除",
+ "완료 초기화": "完了状態をリセット",
+ "다시 불러오기": "再読み込み",
+ "보관함 백업": "ライブラリのバックアップ",
+ "백업 파일 열기": "バックアップを開く",
+ "선택한 게임 복원": "選択したゲームを復元",
+ "실제 기록 입력": "実際の記録を入力",
+ "목표 점수 계산": "目標スコア計算",
+ "연습 목록 비우기": "練習リストをクリア",
+ "예상 · 시뮬": "予測・シミュレーション",
+ "공략 계산": "攻略計算",
+ "체감 저장": "体感を保存",
+ "외부 기록 가져오기": "外部記録の取り込み",
+ "양식 CSV": "CSVテンプレート",
+ "미리보기": "プレビュー",
+ "선택 기록 저장": "選択した記録を保存",
+ "전체 다시 읽기": "すべて再読み込み",
+ "사진 닫기": "画像を閉じる",
+ "파일 선택 해제": "ファイル選択を解除",
+ "공통 상수 분포 · 순위 변화": "共通定数の分布・順位変動",
+ "세부 상수 변동 이력": "詳細定数の変更履歴",
+ "예: 노브 후반 / 990 목표": "例：後半のつまみ / 990目標",
+ "예: 후반 장복합 / 역손 주의": "例：後半の長複合 / 逆手注意",
+ "예: 후반 슬라이드 주의 / 다음 목표 SSS": "例：後半のスライド注意 / 次の目標 SSS",
+ "예: AIR 구간 주의 / 다음 목표 SSS+": "例：AIR地帯に注意 / 次の目標 SSS+",
+ "아트코어 등": "アートコアなど",
+ "건반,-노브": "鍵盤,-つまみ",
+ "제한 없음": "制限なし",
+ "※ BPM·노트 구성·상수·난이도를 이용한 자동 총평입니다. 실제 패턴 배치를 직접 분석한 평가는 아닙니다.": "※ BPM・ノーツ構成・定数・難易度から自動生成した評価です。実際の配置は解析していません。",
+ "※ BPM·노트 구성·상수·난이도를 이용한 자동 총평입니다. 실제 배치 형태나 특정 구간의 패턴까지 직접 읽은 평가는 아닙니다.": "※ BPM・ノーツ構成・定数・難易度から自動生成した評価です。実際の配置や特定区間のパターンは解析していません。",
+ "태그는 BPM과 노트 구성 비율을 이용한 자동 분류라 실제 손배치·리듬난·회전 형태까지 판정하는 것은 아닙니다.": "タグはBPMとノーツ比率による自動分類です。運指やリズム難、回転の形までは判定していません。",
+ "게임별 원본 기록은 분리 저장 · 목표곡/메모/성장 스냅샷 공통 구조 · 곡 클릭 시 YouTube 검색": "プレイ記録は機種別に保存。目標曲・メモ・成長記録は共通形式です。曲名からYouTubeを検索できます。",
+ "이번 버전부터 실제 사용 가능: CHUNITHM-NET 최고기록 수집, 내부상수표, 레이팅 추정, 강약 분석": "CHUNITHM-NETのベスト記録の取得、譜面定数表、レーティング推定、得意・苦手の分析に対応。",
+ "VOLFORCE B50, 램프/스코어 색상, 패턴 레이더, 연습·갱신 추천을 독립 저장": "VOLFORCE B50、ランプ・スコアの色、譜面レーダー、練習・更新のおすすめを個別に保存。",
+ "태고위키 곡 DB + 동더히로바 최근 기록 수집, ★난도·왕관·정확도·연습 추천을 독립 저장": "太鼓Wikiの楽曲DBとドンだーひろばの最近の記録を利用。難易度・王冠・精度・練習のおすすめを個別に保存。",
+ "비교할 곡 선택": "比較する曲を選択",
+ "검색해서 B 추가": "検索してBを追加",
+ "최고 BPM": "最高BPM",
+ "구성": "構成",
+ "실제 수치 · 백분위 (0~100)": "実測値・パーセンタイル（0～100）",
+ "미확인": "未確認",
+ "지수": "指数",
+ "축과 비교 기준": "各軸と比較基準",
+ "목표별 상수는 추정·내 평가를 포함할 수 있어요. 채보 상세에서 근거를 확인하세요.": "目標別の定数には推定値や自己評価が含まれる場合があります。根拠は譜面詳細で確認できます。",
+ "내 실력 · 예상 클리어": "実力・予想クリア率",
+ "천적·효자곡": "苦手曲・得意曲",
+ "실력 한계선": "実力の境界",
+ "예상 클리어": "予想クリア率",
+ "표본 부족": "データ不足",
+ "같은 레벨의 다른 채보": "同レベルの他の譜面",
+ "실패": "失敗",
+ "직전 취소": "直前の記録を取り消す",
+ "이 채보": "この譜面",
+ "회 성공": "回成功",
+ "회 중": "回中",
+ "회": "回",
+ "예상치 계산 방법": "予測値の計算方法",
+ "레벨별 실력": "レベル別の実力",
+ "실전": "実戦",
+ "패턴별 성과": "配置別の成績",
+ "저장 기록": "保存記録",
+ "저장 기록은 클리어 램프 기준이에요. 실전은 직접 입력한 클리어 횟수예요. 기존 기록에 기본값 COMP가 포함될 수 있어요.": "保存記録はクリアランプ基準で、実戦は自分で入力したクリア回数です。過去の記録には初期値のCOMPが含まれる場合があります。",
+ "같은 레벨에서 해당 유형과 나머지 채보의 저장 기록 달성률을 비교해요. 양쪽 모두 5채보 이상일 때 표시해요.": "同レベルの中で、このタイプと他の譜面の達成率を比較します。それぞれ5譜面以上で表示されます。",
+ "평균": "平均",
+ "공식": "公式",
+ "플레이 등록자": "プレイ登録者",
+ "명": "人",
+ "서열": "難易度順",
+ "수록 등급 일치": "収録ランク一致",
+ "등록자 구성에 따라 달라져 공통 상수와 VF에 반영하지 않아요.": "登録者の構成に左右されるため、共通定数とVFには反映しません。",
+ "각 등급 1~4 합산 · CRASH 외 메달 보유자 / 기록 등록자 · 첫 시도 성공률과는 달라요.": "各ランクの1～4を合算。CRASH以外のメダル所持者数を登録者数で割った値で、初見成功率とは異なります。",
+ "개 중": "件中",
+ "개 표시": "件表示",
+ "내 평가": "自己評価",
+ "숨김": "非表示",
+ "순위 유지": "順位を維持",
+ "동점 정렬": "同点の並び順",
+ "추정치": "推定値",
+ "체감 평가": "体感評価",
+ "신뢰도 낮음": "信頼度 低",
+ "신뢰도 보통": "信頼度 普通",
+ "동점 근거": "同点の根拠",
+ "정렬 방식": "並び順",
+ "상수 신뢰도": "定数の信頼度",
+ "상수 분포": "定数分布",
+ "상수 비교": "定数比較",
+ "검색 결과가 없습니다.": "検索結果がありません。",
+ "전체 장르": "全ジャンル",
+ "전 난이도": "全難易度",
+ "달성 상태": "達成状況",
+ "플레이함": "プレイ済み",
+ "목표곡만": "目標曲のみ",
+ "국제판 수록": "海外版収録",
+ "일본판 전용": "日本版限定",
+ "국제판 출시 예정": "海外版収録予定",
+ "최소 상수": "最低定数",
+ "최대 상수": "最高定数",
+ "상수 높은 순": "定数の高い順",
+ "상수 낮은 순": "定数の低い順",
+ "달성률 높은 순": "達成率の高い順",
+ "곡명 순": "曲名順",
+ "상수 내 체감난도순": "同定数内の体感難易度順",
+ "표시": "表示",
+ "압축": "コンパクト",
+ "최신 상수표 갱신": "定数表を更新",
+ "기록 파일 가져오기": "記録ファイルを取り込む",
+ "내 기록 백업": "記録をバックアップ",
+ "기록 초기화": "記録をリセット",
+ "표시 채보": "表示譜面",
+ "현재 필터 기준": "絞り込み後",
+ "평균 달성률": "平均達成率",
+ "플레이한 채보만": "プレイ済みのみ",
+ "상수표를 불러오는 중…": "定数表を読み込み中…",
+ "내부상수": "譜面定数",
+ "순위 기준": "順位の基準",
+ "종합 체감 난이도": "総合体感難易度",
+ "최소 표본": "最小サンプル数",
+ "점수 높은 순": "スコアの高い順",
+ "단곡 레이팅 순": "単曲レーティング順",
+ "상수표 갱신": "定数表を更新",
+ "기록 백업": "記録のバックアップ",
+ "백업 가져오기": "バックアップを読み込む",
+ "현재 필터": "適用中の条件",
+ "최고기록 있음": "ベスト記録あり",
+ "램프 기준": "ランプ基準",
+ "플레이 채보만": "プレイ済みのみ",
+ "수록 분류": "収録カテゴリ",
+ "패턴": "配置",
+ "버전": "バージョン",
+ "최소 레벨": "最低レベル",
+ "최대 레벨": "最高レベル",
+ "초기 설정": "初期設定",
+ "데이터 준비 중": "データ準備中",
+ "불러오는 중…": "読み込み中…",
+ "태고의 달인 기록": "太鼓の達人の記録",
+ "정렬 기준": "並べ替え",
+ "기본": "標準",
+ "공통 대비": "共通定数との差",
+ "분석 목표": "分析目標",
+ "클리어율": "クリア率",
+ "현재 기록": "現在の記録",
+ "참고": "参考",
+ "제외": "除外",
+ "이름": "名前",
+ "총합": "合計",
+ "데이터": "データ",
+ "상세 보기": "詳細を見る",
+ "닫기 ✕": "閉じる ✕",
+ "선택 해제": "選択解除",
+ "강점": "得意",
+ "약점": "苦手",
+ "상위 비율": "上位率",
+ "추가 근거": "補足情報",
+ "기록 없음": "記録なし",
+ "활성": "有効",
+ "미설정": "未設定",
+ "추천곡": "おすすめ曲",
+ "달성": "達成",
+ "미달성": "未達成",
+ "순위 변화": "順位の変動",
+ "현재 점수": "現在のスコア",
+ "해당 조건의 채보가 없습니다.": "条件に合う譜面がありません。"
+};
+ const terms=Object.assign({},labels,{
+  '현재':'現在','통합 기록':'合計記録','추정':'推定','신곡':'新曲','구곡':'旧曲','상위':'上位','최고 합격 단위':'最高合格段位','단위 선택 필요':'段位未選択','로컬 분석':'ローカル解析',
+  '채보':'譜面','채보 제작':'譜面制作','표기':'表記','총':'全','곡명':'曲名','아티스트':'アーティスト','상수':'定数','주관적 순위':'主観を含む順位','검색 결과 내 순번':'検索結果内の順位','위':'位','일':'日','개':'件','개 보기':'件を表示','개 더 보기':'件を追加表示','위와 비교':'位と比較','만':'のみ','이상':'以上','현황':'状況','적용 중':'適用中','예':'例','예시':'例','초':'秒','점':'点','초고물량':'超物量','초고속':'超高速','고속':'高速','저속':'低速','고물량':'物量','물량':'物量','고밀도':'高密度','장체력':'体力','복합형':'複合','보면분기':'譜面分岐','오니':'おに','우라':'裏','많음':'多め','주의':'注意','중심':'主体','탭':'タップ','노트 수':'ノーツ数','원상수 차이':'元の定数差','홀드':'ホールド','슬라이드':'スライド','터치':'タッチ','에어':'エアー','플릭':'フリック','브레이크':'ブレイク','활용':'使用','기준':'基準','교차 평가':'複数評価','공략 평가':'攻略評価','건반':'鍵盤','칩':'チップ','롱':'ロング','레이저':'つまみ','노브':'つまみ','이펙터':'エフェクター','체인 수':'チェイン数','자료 일치':'資料と一致','연주 시간':'演奏時間','등록자 평균':'登録者平均','평균 점수':'平均スコア','메달 보유율':'メダル所持率','구성 회귀 추정':'構成による回帰推定','동점':'同点','근거':'根拠','종 상수':'種の定数','설정':'設定','일본':'日本','국제':'海外','한국':'韓国','통합 현행':'現行全体','표시 순서만 구분':'表示順のみ','상수 신뢰도':'定数の信頼度','중앙':'中央値','차이':'差','산출':'算出','점 제외':'点を除外','레벨별':'レベル別','게임':'ゲーム','버라이어티':'バラエティ','온게키':'オンゲキ','동방':'東方','애니메':'アニメ','보컬로이드':'ボーカロイド','태고':'太鼓','공통':'共通','저장됨':'保存済み','합계':'合計','곡':'曲','순위':'順位','정렬':'並替','필터':'絞込','난이도 지수 레벨':'難易度指数のレベル','선택':'選択','총점':'合計点','입력':'入力','정확도':'精度','검색 결과':'検索結果','불러오기':'読み込み','선택한 채보':'選択した譜面','비교':'比較','기록 수정':'記録編集','추가':'追加','자동':'自動','직접 입력':'手入力','시작':'開始','초기화':'リセット','최근':'最近','연습 폴더':'練習フォルダ','완료':'完了','아직 기록이 없습니다':'まだ記録がありません'
+ });
+ const keys=Object.keys(terms).filter(k=>/^[가-힣 ]+$/.test(k)).sort((a,b)=>b.length-a.length);
+ const token=new RegExp('(?<![가-힣])('+keys.join('|')+')(?![가-힣])','g');
+ function translate(s){
+  if(!/[가-힣]/.test(s)||s.includes('📝'))return s;
+  const t=s.trim();
+  if(Object.hasOwn(labels,t))return s.replace(t,()=>labels[t]);
+  if(/^[↑↓] [0-9,]+위 · |^북마크 /.test(t))return s.replace(/^북마크 /,'お気に入り ').replace(/^(↑|↓) ([0-9,]+)위/,'$1 $2位');
+  if(t.length>220)return s;
+  const out=s.replace(/^전체 (?=[0-9,]+위)/,'総合 ').replace(/^이 채보 (\d+)회 더 기록하면 계산해요\.$/,'この譜面をあと$1回記録すると計算できます。')
+    .replace(/^비교 가능한 유형이 아직 없어요. 이번 레벨의 판정 가능한 기록은 (\d+)개예요.$/,'比較できるタイプはまだありません。このレベルの有効な記録は$1件です。')
+    .replace(/\d{4}\.\d\d\.\d\d (표본 대조 .+)/,(_,v)=>_.replace(v,labels[v]||v))
+    .replace(/같은 레벨에서 상수가 [높낮]은 정도예요\./g,m=>labels[m]||m)
+    .replace(token,m=>terms[m]);
+  return /[가-힣]/.test(out)?s:out
+ }
+ const originals=new WeakMap(),attrs=['placeholder','title','aria-label'];
+ let ja=false;
+ const ignore='script,style,a[href*="youtube.com"],[contenteditable],[translate=no],.title98,.miniTitle,.song,.songTitle,.raText>a:first-child,.sheet49>.vhead strong,.goalRow88 button:first-child,[id$="EditTitle"],#editTitle,.memo,.noteMemo';
+ function render(node){
+  const text=node.nodeType===3,el=text?node.parentElement:node;
+  if(!el||el.nodeType!==1||!el.isConnected)return;
+  if(text&&(!/[가-힣]/.test(node.data)&&!originals.has(node)||el.tagName==='TEXTAREA'))return;
+  if(!text&&!attrs.some(a=>el.hasAttribute(a)))return;
+  if(el.closest(ignore))return;
+  function update(attr,raw){
+   if(!raw)return;
+   let state=originals.get(node),last=state?.[attr];
+   if(last&&last.out===raw)raw=last.src;
+   else if(last)delete state[attr];
+   if(!/[가-힣]/.test(raw))return;
+   const out=ja?translate(raw):raw;
+   if(out===(text?node.data:el.getAttribute(attr)))return;
+   if(!state)originals.set(node,state={});
+   state[attr]={src:raw,out};
+   if(text){
+    if(el.tagName==='OPTION'){if(!el.hasAttribute('value'))el.value=el.value;el.dataset.source100=raw}
+    if(el.classList.contains('extra48'))el.dataset.source100=raw;node.data=out
+   }else el.setAttribute(attr,out)
+  }
+  if(text)update('text',node.data);
+  else for(const a of attrs)update(a,el.getAttribute(a))
+ }
+ function walk(root){
+  render(root);
+  if(root.nodeType!==1)return;
+  const iter=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);
+  while(iter.nextNode())render(iter.currentNode)
+ }
+ const observer=new MutationObserver(records=>{
+  const roots=new Set();
+  for(const r of records)if(r.type==='childList'){for(const n of r.addedNodes)roots.add(n)}else render(r.target);
+  for(const n of roots)if(n.isConnected&&!roots.has(n.parentNode))walk(n)
+ });
+ function apply(lang){
+  observer.disconnect();ja=lang==='ja';
+  document.documentElement.lang=ja?'ja':'ko';
+  document.title=ja?'Rhythm Archive · 音楽ゲーム総合記録':'Rhythm Archive · 종합 리듬게임 전적';
+  toggle.textContent=ja?'한국어':'日本語';
+  toggle.lang=ja?'ko':'ja';
+  toggle.setAttribute('aria-label',ja?'한국어로 전환':'日本語に切り替え');
+  walk(document.body);
+  if(ja)observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs})
+ }
+ toggle.onclick=()=>{apply(ja?'ko':'ja');try{localStorage.setItem(key,document.documentElement.lang)}catch{}};
+ let saved;try{saved=localStorage.getItem(key)}catch{}
+ const lang=new URLSearchParams(location.search).get('lang');
+ if(lang==='ja'||lang==='ko')saved=lang;
+ if(saved==='ja')apply('ja');
+ if(lang==='ja'||lang==='ko'){
+  try{localStorage.setItem(key,lang);const url=new URL(location.href);url.searchParams.delete('lang');history.replaceState(history.state,'',url)}catch{}
+ }
+})();
 </script>
 </body>
 </html>
