@@ -654,6 +654,23 @@ body .map93 .matrix93 .heat93{color:#fff!important;background:var(--heat,#293b56
 .skill92 .report95 .counts95 button.btn[aria-pressed=true]:first-child{background:#863355!important;border-color:#b7577d!important}
 .skill92 .report95 .pick95 small{font-size:12px;line-height:1.55}
 .skill92 .report95 .pick95 button:first-child{justify-content:flex-start}
+.raText .btn.tie97,.sheet49 .btn.tie97{height:auto;min-height:36px;white-space:normal;font-size:12px;line-height:1.4;padding:6px;margin:4px 0}
+body button.btn.weak97{border:1px solid #c48435!important}
+.peers97.panel50{width:min(96vw,540px);padding:14px}
+.peers97 *{min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.lead97,.pair97{border-radius:14px;padding:12px;margin:9px 0}
+.lead97{background:linear-gradient(135deg,#163663,#102438);color:white}
+.peers97 .lead97 small{color:#cee6ff!important}
+.lead97 b,.pair97 b{display:block;font-size:13px;margin-top:6px}
+.lead97 b{color:#75e6da}
+.pair97{border:1px solid var(--line)}
+.pair97 .warn97{color:var(--text);border-left:3px solid #d69644;padding-left:6px}
+.metrics97{display:grid;grid-template-columns:1.12fr 1fr 1fr;font-size:12px;margin:8px 0;font-variant-numeric:tabular-nums}
+.metrics97 span{padding:7px 2px;text-align:right;border-bottom:1px solid var(--line)}
+.metrics97 span:nth-child(3n+1){text-align:left}
+.metrics97 .active97{background:#174c71;color:white;font-weight:bold}
+.pair97 .btn{width:100%;font-size:12px}
+.raPanel .btn.filter97{width:100%;height:auto;min-height:38px;white-space:normal;margin-top:6px;font-size:12px}
 .rankNote96{color:var(--muted);font-size:12px;line-height:1.5;margin:7px 0}
 .rows93 article{grid-template-columns:66px 1fr 42px}
 .rows93 article>b small{white-space:normal}
@@ -1065,7 +1082,7 @@ body .panel50.library56 .tools50 button.btn[aria-pressed=false],body .library56 
 <p>자료 기반은 원표·공략·∇ 표기, 모델 추정은 통계 모델을 쓴 값이에요. 잠정은 비교 자료가 부족해 레벨 중앙에 임시로 놓은 값이에요. Lv.15~16 잠정은 칩 수에 따라 최대 ±0.05만 조정하며 실제 난이도 차이는 검증되지 않았어요.</p>
 <p>한·일 추가 공략은 기록 → 채보 분석에서 확인하세요. 기존 원표와 BEMANIWiki 난이도 방향을 우선하고, 둘 다 없으면 추가 공략을 적용해요. S와 PUC는 별도 자료가 있어야 순위를 매겨요.</p>
 <p>개인 예상은 같은 레벨의 유사곡에 내 상수를 3곡 이상 입력하면 표시돼요. 잠정 채보는 제외해요. 내 상수 순위는 이 기기에 저장한 체감 상수만 비교해요. 잠정 채보도 포함하며 검색해도 순위는 유지돼요. 실질 대비 +는 더 어렵게, −는 더 쉽게 느꼈다는 뜻이에요.</p>
-<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 종합 순위에 잠정 채보를 포함하며 필터를 바꿔도 순위는 유지돼요. 종합 상수 동점은 Lv.1~6과 15는 채보 구성 모델, Lv.7~14는 세 모델의 종합값, Lv.16~20 S·PUC 등급과 Lv.16~19의 채보 구성으로 구분해요. 보조 자료가 없으면 중앙에 놓고 남은 동점은 곡 ID와 채보 종류로 구분해요. 다른 순위의 동점은 기존 ID순이에요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
+<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 종합 순위에 잠정 채보를 포함하며 필터를 바꿔도 순위는 유지돼요. 종합 상수 동점은 Lv.1~6과 15는 채보 구성 모델, Lv.7~14는 세 모델의 종합값, Lv.16~20 S·PUC 등급과 Lv.16~19의 채보 구성으로 구분해요. 보조 자료가 없으면 중앙에 놓아요. 남은 동점은 그룹 전부에 충돌 없는 체인 자료가 있으면 체인 수 내림차순으로, 그래도 같으면 곡 ID와 채보 종류로 구분해요. 다른 순위의 동점은 기존 ID순이에요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
 <p>Lv.17 이상은 ∇ 수치를 기준으로 첫 클리어 등급이 있으면 60 대 40으로 합산합니다. Lv.15~16은 첫 클리어 등급 구간의 중앙값과 공략 평가를 참고합니다. 서로 일치하는 두 자료가 있을 때만 보통 신뢰도로 표시합니다. 별도의 레벨 비교가 있으면 위 보정 규칙을 우선합니다.</p>
 <p>Lv.1~14는 <a href="https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87" target="_blank" rel="noopener">BEMANIWiki</a> 평가와 칩·롱·레이저 구성 및 BPM을 활용합니다. 불렙과 물렙 344건의 곡별 5분할 검증에서 방향 판별 균형 정확도는 80.4%였어요. 모델 출력 0.30 이하 / 0.70 이상만 하위(.25) / 상위(.75) 대표값으로 표시합니다. 소수점 단위의 정확도는 검증되지 않았어요. 모델이 애매한 경우 레벨 중앙 부근으로 좁혀 잠정 표시합니다.</p>
 <p>패턴 순위는 곡 상세 → 채보 분석 → 내 KSH 패턴 분석에서 직접 읽은 파일만 비교합니다. 건반은 1초 최대 입력 수, 지속 밀도는 가장 바쁜 10초의 초당 평균입니다. 노브는 직각과 반전, 복합은 노브 중 버튼 입력 행, 시각 변화는 일부 속도·화면 명령의 분당 횟수입니다. 실제 체력이나 손 교차, 인식 난도를 확정할 수는 없어요. 분석값은 이 브라우저에 저장하며 전적 백업에는 포함되지 않아요.</p>
@@ -2954,7 +2971,7 @@ function detailText(c){
  if(!d)return '';
  const span=d.first===d.last?d.first:d.first+'~'+d.last;
  const reason=tie14.get(c.key)?.label||'보조 자료 없음';
- return '기준 '+formatDS(b.base)+' · 그룹 '+span+'위 / '+d.group.length+' · '+reason+(d.first!==d.last?' · 동일 근거는 ID순':'');
+ return '기준 '+formatDS(b.base)+' · 그룹 '+span+'위 / '+d.group.length+' · '+reason+(d.first!==d.last?' · 동일 근거는 체인 수 비교 가능 시 많은 순, 그 밖에는 ID순':'');
 }
 function detailPanel(c){
  const b=overview.get(c.key),d=b?.detail;
@@ -2966,9 +2983,29 @@ function detailPanel(c){
  return '<details class="fine20"><summary>'+esc(detailText(c))+'</summary>'+rows.join('')+'<small>같은 기준 상수 안에서 비교한 순서예요. ID는 나열 순서에만 사용해요. 0.001 차이는 체감 측정값이 아니에요.</small></details>';
 }
 const ranking=new Map();
+// Final chart-based comparison inside an exact SDVX model tie only.
+function chain97(c){
+ if(source(c)?.conflict)return null;
+ const value=quantity(c,3);
+ return Number.isFinite(value)&&value>0?value:null
+}
 function rankBy(id,items,metric){
  const sorted=items.map(c=>({c,x:metric(c),aux:id==='overall'?tie14.get(c.key):null}))
   .filter(t=>Number.isFinite(t.x)).sort((a,b)=>b.x-a.x||compareAux(a.aux,b.aux)||stable(a.c,b.c));
+ if(id==='overall'){
+  for(let i=0;i<sorted.length;){
+   let j=i+1;
+   while(j<sorted.length&&sorted[i].x===sorted[j].x&&!compareAux(sorted[i].aux,sorted[j].aux))j++;
+   if(j-i>1){
+    const run=sorted.slice(i,j);
+    if(run.every(t=>chain97(t.c)!=null)){
+     run.sort((a,b)=>chain97(b.c)-chain97(a.c)||stable(a.c,b.c));
+     run.forEach((t,k)=>{t.byChain=true;sorted[i+k]=t})
+    }
+   }
+   i=j
+  }
+ }
  const counts={},levels={},map=new Map(),spans=new Map();
  for(const {c} of sorted){const l=Math.floor(c.level);counts[l]=(counts[l]||0)+1}
  sorted.forEach(({c,x},i)=>{
@@ -2977,9 +3014,9 @@ function rankBy(id,items,metric){
   const aux=sorted[i].aux;
   if(!spans.has(x))spans.set(x,{first:i+1});
   const span=spans.get(x);span.last=i+1;
-  const residual=[sorted[i-1],sorted[i+1]].some(t=>t?.x===x&&!compareAux(t.aux,aux));
-  const reason=(aux?.label||'자료 없음 · 중앙')+(residual?' → ID순':'');
-  map.set(c.key,{x,span,reason,all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
+  const residual=[sorted[i-1],sorted[i+1]].some(t=>t?.x===x&&!compareAux(t.aux,aux)&&(!sorted[i].byChain||chain97(c)===chain97(t.c)));
+  const reason=(aux?.label||'자료 없음 · 중앙')+(sorted[i].byChain?' → 체인 수':'')+(residual?' → ID순':'');
+  map.set(c.key,{x,span,reason,aux97:[aux?.weight??0,aux?.secondary??0],chain97:!!sorted[i].byChain,all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
  });
  ranking.set(id,map);
 }
@@ -3167,7 +3204,7 @@ function referenceHTML(c){
  ${reviews(c).map(([id,op])=>`<a target="_blank" rel="noopener noreferrer" href="${reviewSites[id][1]}">${reviewSites[id][0]} · ${op} ↗</a>`).join(' · ')}
  ${source(c)?.cell?`<a target="_blank" rel="noopener noreferrer" href="https://docs.google.com/spreadsheets/d/1cFltguBvPplBem-x1STHnG3k4TZzFfyNEZ-RwsQszoo/edit">첫 클리어표 · Lv.15 ${source(c).cell} ↗</a> `:''}
  ${guideBadge(c)?`<small class="higherGuide">${higherGuide(c)?"상위":"하위"} 레벨급 · ${guideBadge(c)} · 일반 클리어 참고</small>`:''}
- ${!tip&&(guide9(c)||higherGuide(c)||guideEntry(c,guideBand12))?`<a target="_blank" rel="noopener noreferrer" href="${dataLink}">공략 근거 · ${esc(guideEntry(c,guideBand12)||guide9(c)||'레벨 비교')} ↗</a>`:''}<small>${esc(other.join('　'))}</small><small>종합 동점은 레벨별 모델 또는 S·PUC 등급을 참고하고, 그래도 같으면 ID순이에요. 패턴은 이 기기에서 분석한 자료만 비교해요.</small></div>`;
+ ${!tip&&(guide9(c)||higherGuide(c)||guideEntry(c,guideBand12))?`<a target="_blank" rel="noopener noreferrer" href="${dataLink}">공략 근거 · ${esc(guideEntry(c,guideBand12)||guide9(c)||'레벨 비교')} ↗</a>`:''}<small>${esc(other.join('　'))}</small><small>종합 동점은 레벨별 모델 또는 S·PUC 등급을 참고해요. 동점 그룹 전체의 체인 수를 비교할 수 있으면 많은 순으로, 남은 동점은 ID순으로 표시해요. 패턴은 이 기기에서 분석한 자료만 비교해요.</small></div>`;
 }
 const patternKey='rhythm-hub:sdvx:structure:v9';
 let structure=new Map();
@@ -3664,7 +3701,7 @@ window.archiveProviders.sdvx={
      return [lv===16&&mode==='p'?Number(x.rank):v,(mode==='p'?'PUC ':'S ')+x.rank+' · 서열 환산']
     }):null,
     gap90:b?.gap90,flag90:!c.removed&&[source(c)?.clear==='?'?'첫 클리어':null,source(c)?.pt==='개인차'?'PUC':null,source(c)?.st==='개인차'?'S':null,source(c)?.tags?.includes('개인차')?'채보 분류':null].filter(Boolean).map(x=>x+' 개인차').join(' · '),
-    fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
+    fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,sdOrder97:ranked(c),conflict97:!!source(c)?.conflict,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
     url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=9900000,goal:note(c).goal}
  })
 };
@@ -3763,7 +3800,7 @@ window.archiveProviders.taiko={
    korean:c.titleKo,artist:c.artists,checked:archive23.checked[c.songNo],removed:!!c.removed,nac:c.nac,asia:c.asia,kr:c.kr,version:c.nac?'NAC':'기타·미확인',
    gap90:match&&valid?{d:Math.abs(t[2]-center),from:history35.split(' · ')[0]+' / 태고위키 '+t[1]}:null,
    flag90:!c.removed&&((mode==='clear'&&({'235ura':9,'405ura':9,'1271ura':9,'869oni':10,'84ura':10,'811ura':10,'831ura':10,'1450ura':10})[c.songNo+c.diff]===c.star)||(mode!=='clear'&&valid&&t[1].startsWith('p')))?'태고위키 '+label+' 개인차':'',
-   dna91:[c.maxCombo||null,c.playTime||null,c.playTime&&c.maxCombo?c.maxCombo/c.playTime:null,c.bpmMax&&c.bpmMin?c.bpmMax-c.bpmMin:null,c.bpmMax||null],
+   peak97:c.maxDensity||null,dna91:[c.maxCombo||null,c.playTime||null,c.playTime&&c.maxCombo?c.maxCombo/c.playTime:null,c.bpmMax&&c.bpmMin?c.bpmMax-c.bpmMin:null,c.bpmMax||null],
    grade88:valid?t[1]:null,gap:!!conflict,history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
    confidence:conflict?'낮음':valid?'보통':match||p!=null?'낮음':'매우 낮음',signal:weights.get(c),
    support:!!(match||check||verified||wikiOnly),verified,reason:label+(valid?' · 태고위키 '+t[1]:match?'':' · 외부 등급 없음')+(match?' · '+history35:'')+' · '+(p!=null?'밀도·콤보 추정':valid||match?'등급 추정':'별점 중앙 추정')+(check?' · '+check:'')+(specs?' · '+specs:''),
@@ -6327,6 +6364,7 @@ function mountConstants(game,nav,first,table){
  if(sd)trust.add(new Option('곡별·시리즈별 검증 추정','model36'));
  if(sd||taiko)trust.add(new Option(sd?'III 구작 대조':'일본 난이도 대조 · 클리어','history35'));
  trust.add(new Option('동점 구간','ties'));
+ trust.add(new Option('동점 · 표시 순서만 구분','fallback97'));
  trust.add(new Option('추가 근거 있음','support'));
  if(taiko)trust.add(new Option('별점·콤보 일치','verified'));
  trust.setAttribute('aria-label','신뢰도');
@@ -7185,17 +7223,75 @@ function mountConstants(game,nav,first,table){
  const notice96='주관적 순위 · 동일 상수도 개별 순번을 부여해요. 세 자리 표시는 원자료의 정밀도를 뜻하지 않아요.';
  function tie96(r){
   if(sd&&r.original)return [-r.original];
-  return [r.signal,r.dna91?.[taiko?2:0],r.dna91?.at(-1)]
+  const d=r.dna91||[];
+  return [r.signal,d[taiko?2:0],d.at(-1),...(taiko?[r.peak97,d[0],d[3]]:sd?[]:[d[3],d[mai?5:4]])]
  }
+ const axes97=[mai?'보정 체감':'구성 지표',taiko?'평균 밀도':sd?'체인 수':'노트 수','BPM',...(taiko?['최대 밀도','최대 콤보','BPM 폭']:['슬라이드 비율',mai?'브레이크 비율':'에어 비율'])];
  function compare96(a,b,reason=false){
   const x=tie96(a),y=tie96(b);
   for(let i=0;i<Math.max(x.length,y.length);i++){
    const l=Number.isFinite(x[i]),r=Number.isFinite(y[i]);
    if(l!==r)return reason?'자료 있는 채보 우선 · 표시 순서만 구분':l?-1:1;
-   if(l&&x[i]!==y[i])return reason?(i===0?(sd?'사볼 세부 순위':mai?'보정 체감':'구성 지표'):i===1?(taiko?'평균 밀도':sd?'체인 수':'노트 수'):'BPM')+' 기준':y[i]-x[i]
+   if(l&&x[i]!==y[i]){
+    if(!reason)return y[i]-x[i];
+    if(sd&&a.original&&b.original){
+     const u=a.sdOrder97,v=b.sdOrder97;
+     if(u.aux97.every((n,k)=>n===v.aux97[k])){
+      if(u.chain97&&v.chain97&&a.dna91[0]!==b.dna91[0])return '체인 수 기준';
+      return 'ID순 · 표시 순서만 구분'
+     }
+     return (u.aux97[0]!==v.aux97[0]?'사볼 모델 보정':'사볼 추가 보정')+' 기준'
+    }
+    return axes97[i]+' 기준'
+   }
   }
   if(reason)return '곡명·난이도·ID순 · 표시 순서만 구분';
   return a.title.localeCompare(b.title,'ja')||String(a.diff).localeCompare(String(b.diff))||String(a.key).localeCompare(String(b.key))
+ }
+ function compareButton97(r,list){
+  const b=button(r.fallback97?'표시 순서만 구분 · 비교':'동점 근거 비교');
+  b.classList.add('tie97');if(r.fallback97)b.classList.add('weak97');
+  b.onclick=()=>{
+   const d=panel50('같은 상수 · 순위 비교');
+   d.classList.add('peers97');
+   const desc=x=>[x.type,x.diff,'Lv.'+x.level].filter(Boolean).join(' · ');
+   const lead=el('div','lead97');
+   lead.append(el('small','','전체 '+r.rank+'위 · '+desc(r)),el('strong','',r.title),el('b','','≈'+(r.fine/1000).toFixed(3)+' · 같은 상수 '+r.tieRange));
+   d.append(lead,el('p','raHint','주관적 순위예요. 같은 상수 안에서 바로 위아래 채보와 비교해 순서를 가른 첫 기준을 보여줘요.'));
+   for(const p of r.adjacent97){
+    const peer=list[p.k];if(!peer||peer.fine!==r.fine)continue;
+    const box=el('section','pair97'),values=el('div','metrics97');
+    const row=(name,a,b,active=false)=>{
+     for(const v of [name,a,b])values.append(el('span',active?'active97':'',v))
+    };
+    box.append(el('strong','',peer.title),el('small','',desc(peer)),el('b',p.fallback?'warn97':'',p.why));
+    row('비교 항목',r.rank+'위 · 선택',peer.rank+'위');
+    const metric=(label,x,y,active)=>{
+     const show=v=>Number.isFinite(v)?v.toLocaleString('ko-KR',{maximumFractionDigits:6}):'—';
+     if(x!=null||y!=null)row(label,show(x),show(y),active)
+    };
+    if(sd&&r.sdOrder97&&peer.sdOrder97){
+     box.append(el('small','','모델 보정값이 없을 때는 정렬용 중립값 0을 써요.'));
+     for(const [i,n] of ['모델 보정','추가 보정'].entries()){
+      const x=r.sdOrder97.aux97[i],y=peer.sdOrder97.aux97[i];
+      metric(n,x,y,!p.fallback&&x!==y&&(i===0||r.sdOrder97.aux97[0]===peer.sdOrder97.aux97[0]))
+     }
+     metric('체인 수',r.dna91[0],peer.dna91[0],p.why==='체인 수 기준');
+     box.append(el('small','','선택 근거 · '+(r.orderInfo||'자료 없음').split(' → 체인 수')[0].split(' → ID순')[0]+' / 이웃 근거 · '+(peer.orderInfo||'자료 없음').split(' → 체인 수')[0].split(' → ID순')[0]))
+    }else{
+     const a=tie96(r),b=tie96(peer);
+     axes97.forEach((n,i)=>metric(n,a[i],b[i],p.why===n+' 기준'))
+    }
+    box.append(values);
+    if(p.fallback)box.append(el('small','',sd&&(r.conflict97||peer.conflict97)?'레벨 자료가 충돌해 이 그룹은 체인 수를 순위에 사용하지 않았어요.':'난이도 차이를 판단할 근거가 부족해요.'));
+    const vs=button('채보 DNA 비교');vs.onclick=()=>open91(r,list,false,peer);box.append(vs);d.append(box)
+   }
+   const why=fold('정렬 방식');
+   why.append(el('p','raHint',sd?'같은 상수와 모델 보정값 안에서 모든 채보의 체인 수가 확인된 경우에만 체인 수가 많은 쪽을 앞에 둬요. 모델 보정에서 미제공 값은 정렬용 중립값 0을 써요.':axes97.join(' → ')+' 순으로 값이 큰 쪽을 앞에 둬요. 비율은 % 단위예요.'),
+    el('p','raHint','비교값이 없거나 같으면 자료 유무·곡명·난이도·ID로 순서만 나눠요. 표는 최대 소수 여섯 자리까지 표시하고 순번은 반올림 전 값으로 계산해요.'));
+   d.append(why);d.showModal()
+  };
+  return b
  }
  function describeTies(rows){
   for(let i=0;i<rows.length&&rows[i].fine;){
@@ -7206,8 +7302,14 @@ function mountConstants(game,nav,first,table){
     for(let j=i;j<end;j++){
      const r=rows[j];
      r.tieRange=range;
-     const neighbor=rows[j===i?j+1:j-1];
-     r.tieReason=(j===i?'다음':'직전')+' 순위와 비교 · '+compare96(r,neighbor,true)+(r.orderInfo?' · '+r.orderInfo:'')
+     const pairs=[];
+     for(const k of [j-1,j+1])if(k>=i&&k<end){
+      const peer=rows[k],why=compare96(r,peer,true);
+      pairs.push({k,why,fallback:why.includes('표시 순서만')})
+     }
+     r.adjacent97=pairs;
+     r.fallback97=pairs.some(p=>p.fallback);
+     r.tieReason=pairs.map(p=>(p.k+1)+'위와 비교 · '+p.why).join(' / ');
     }
    }
    i=end
@@ -7611,7 +7713,7 @@ function mountConstants(game,nav,first,table){
    const mark=()=>{const on=!!db.get(item.uid)?.star;star.textContent=on?'★ 저장됨':'☆ 북마크';star.setAttribute('aria-pressed',String(on))};
    mark();star.onclick=()=>{if(write(item,{star:!db.get(item.uid)?.star})){mark();draw(true)}};
    const dna=button('DNA · VS');dna.onclick=()=>open91(r,list);
-   actions.append(edit,star,video,dna);
+   actions.append(edit,star,video,dna);if(r.tie)actions.append(compareButton97(r,list));
    if(!r.removed){
     const skill=button('내 실력 · 실전 기록');skill.onclick=()=>open92(r,list);actions.append(skill);if(!r.extra)actions.append(routeButton96(r,list))
    }
@@ -7686,7 +7788,7 @@ function mountConstants(game,nav,first,table){
     el('small','','+0.050 → '+b.up+'위 · 현재 '+b.first+'위 · −0.050 → '+b.down+'위'));
    middle.append(d)
   }
-  if(r.tie)middle.append(el('small','','주관적 동점 정렬 · '+r.tieReason));
+  if(r.tie)middle.append(compareButton97(r,all));
   const edit=button('기록');edit.onclick=()=>r.extra?editExtra(r):api.edit(r.key);
   const star=button(r.star?'★':'☆');star.classList.add('raStar');star.setAttribute('aria-label','북마크 '+r.title);star.setAttribute('aria-pressed',String(r.star));
   star.onclick=()=>{if(write(r,{star:!r.star})){r.star=!r.star;star.textContent=r.star?'★':'☆';star.setAttribute('aria-pressed',String(r.star));if(savedOnly)draw();updateProfile()}};
@@ -7717,7 +7819,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
+  shown=all.filter(r=>(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
@@ -7731,8 +7833,14 @@ function mountConstants(game,nav,first,table){
   hint.textContent=shown.length.toLocaleString()+'채보 · 플레이 '+played.toLocaleString()+' · 미평가 '+missing.toLocaleString();
   for(const t of [lab90,box88])t.querySelector('.level92').value=level.value;
   const same96=shown.filter(r=>r.tie);
-  const fallback96=same96.filter(r=>/표시 순서만|ID순/.test(r.tieReason)).length;
-  hint.append(el('div','rankNote96',notice96+' 현재 목록 중 동일 상수 '+same96.length.toLocaleString()+'개 · 자료 유무나 이름·ID로 구분한 비교 '+fallback96.toLocaleString()+'건'));
+  const fallback96=same96.filter(r=>r.fallback97).length;
+  hint.append(el('div','rankNote96',notice96+' 현재 목록 중 동일 상수 '+same96.length.toLocaleString()+'개 · 표시 순서만 구분한 이웃이 있는 채보 '+fallback96.toLocaleString()+'개'));
+  if(fallback96||trust.value==='fallback97'){
+   const on=trust.value==='fallback97',weak=button(on?'표시 순서 필터 해제':'표시 순서만 구분한 채보 보기');
+   weak.classList.add('filter97');weak.setAttribute('aria-pressed',String(on));
+   weak.onclick=()=>{trust.value=on?'':'fallback97';trust.onchange()};
+   hint.append(weak)
+  }
   dnaButton91.disabled=!shown.length;showStats();draw88();draw90();
   if(enabled46()&&sort.value!=='personal39')hint.append(el('div','','체감에서 직접 평가·유사곡 확인 · 보기에서 개인 상수 순위 선택'));
   if(basis){
@@ -7788,7 +7896,7 @@ function mountConstants(game,nav,first,table){
    data[0].push('평균 점수','통계 기준일','플레이 등록자',...classes87.flatMap(t=>[t+' 보유자 20261225',t+' 등록자',t+' 보유율']),'메달 출처');
    shown.forEach((r,i)=>data[i+1].push(r.avg87?.[0],r.date88,r.avg87?.[1],...(r.medals87?.flatMap(m=>[m.count,m.n,(100*m.rate).toFixed(2)+'%'])||Array(12).fill('')),r.link87||''))
   }
-  data[0].push('순위 안내');shown.forEach((r,i)=>data[i+1].push(notice96));
+  data[0].push('순위 안내','표시 순서만 구분한 이웃');shown.forEach((r,i)=>data[i+1].push(notice96,r.adjacent97?.filter(p=>p.fallback).map(p=>(p.k+1)+'위').join(' / ')||''));
   data[0].push('실전 시도','실전 클리어','예상 클리어 (%)','예상 기준','예상 표본');
   const bands92=new Map();
   for(const r of all)if(!r.removed&&log92(r)){
