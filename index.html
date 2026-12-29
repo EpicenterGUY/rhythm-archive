@@ -972,7 +972,19 @@ html:lang(ja) body .gameShell>.quick92 button.btn{font-size:11px;white-space:nor
 html:lang(ja) .btn{white-space:normal;overflow-wrap:anywhere}
 html:lang(ja) .song98 .inline98 button{font-size:12px}
 html:lang(ja) .simple98>.btn{font-size:11px}
-</style><style>html:lang(ja) .play94 .tabs94 button.btn{font-size:11px;letter-spacing:-.4px;padding-inline:1px}html:lang(ja) .play94 .tools50 strong{font-size:15px}html:lang(ja) .play94 .fields94{grid-template-columns:1fr 1fr 1.22fr}</style></head>
+</style><style>html:lang(ja) .play94 .tabs94 button.btn{font-size:11px;letter-spacing:-.4px;padding-inline:1px}html:lang(ja) .play94 .tools50 strong{font-size:15px}html:lang(ja) .play94 .fields94{grid-template-columns:1fr 1fr 1.22fr}</style><style>
+.play94 .collect102{width:100%;margin:6px 0;color:var(--accent);font-weight:700}
+.batch102 .bar102{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:5px;margin:8px 0}
+.batch102 .list102{max-height:42dvh;overflow:auto;overscroll-behavior:contain;margin:8px 0}
+.batch102 article,.batch102 article label{display:flex;align-items:center;gap:8px}
+.batch102 article{border-top:1px solid var(--line);padding:6px 0}
+.batch102 article label{flex:1;cursor:pointer;padding:5px 0}
+.batch102 article strong{font-size:14px}
+.batch102 article small{display:block;font-size:11px;color:var(--muted)}
+.batch102 .saved102 label{opacity:.6}
+.batch102 article input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:#2158ad}
+.batch102 .save102{width:100%}
+</style></head>
 <body>
 
 <div class="gameNavWrap"><div class="gameNav">
@@ -4290,6 +4302,70 @@ function open94(start){
   if(!pool.length){out.append(text(tr('해당하는 채보가 없어요. 레벨이나 기록 조건을 바꿔 보세요.','該当する譜面がありません。レベルや記録条件を変更してください。')));return}
   if(mode===1)explore();else ranking()
  }
+ // Derive candidates from the current bracket, exploration history or displayed ranking.
+ function collect102(title,entries){
+  const launch=btn(title+' · '+entries.length,()=>{
+   let store;
+   try{store=folders57()}catch{alert(tr('연습 폴더를 읽을 수 없어요.','練習フォルダを読み込めません。'));return}
+   const box=panel50(title),list=el('div','list102'),count=text(''),bar=el('div','bar102');
+   box.classList.add('play94','batch102');box.setAttribute('translate','no');
+   box.querySelector('.tools50 button').textContent=tr('닫기','閉じる');
+   const picker=picker57(store,refresh),controls=picker.controls;
+   const select=controls.querySelector('select'),input=controls.querySelector('input');
+   if(ja){
+    select.setAttribute('aria-label','練習フォルダ');
+    input.placeholder='フォルダ名';input.setAttribute('aria-label','フォルダ名');
+    controls.querySelectorAll('button').forEach((b,i)=>b.textContent=['新規フォルダ','保存','キャンセル'][i]);
+    if(!store.current())select.options[0].text='練習曲に保存'
+   }
+   const items=entries.map(([r,tag])=>{
+    const item=item56(game.value,r),row=el('article'),check=el('input'),info=el('label');
+    check.type='checkbox';check.setAttribute('aria-label',r.title+' '+item.label);
+    check.onchange=update;
+    const caption=el('span');
+    caption.append(el('strong','',r.title),text(tag+' · '+item.label+' · '+fine(r)));
+    info.append(check,caption);
+    row.append(info,btn(tr('상세','詳細'),()=>src.open(r,()=>{})));
+    list.append(row);return {item,check,row}
+   });
+   const saveBtn=btn('',()=>{
+    const pending=items.filter(x=>x.check.checked&&!x.check.disabled);
+    if(!pending.length)return;
+    if(store.change((s,f)=>{
+     if(!f){f={name:tr('내 연습곡','練習曲'),items:[]};s.folders.push(f);s.current=f.name}
+     const known=new Set(f.items.map(id57));
+     for(const {item} of pending)if(!known.has(id57(item))){
+      f.items.push({...item,done:false});known.add(id57(item))
+     }
+    })){
+     const name=store.current().name;
+     launch.textContent=ja?name+' に'+pending.length+'譜面追加 ✓':name+' · '+pending.length+'채보 추가 ✓';
+     box.close()
+    }
+   },'save102');saveBtn.classList.add('main94');
+   function update(){
+    const n=items.filter(x=>x.check.checked&&!x.check.disabled).length;
+    const old=items.filter(x=>x.check.disabled).length;
+    count.textContent=ja?'選択 '+n+' / '+items.length+' · 登録済み '+old:'선택 '+n+' / '+items.length+' · 이미 담음 '+old;
+    saveBtn.textContent=ja?n+'譜面を追加':n+'채보 담기';saveBtn.disabled=!n
+   }
+   function choose(n){
+    for(const {check} of items)check.checked=!check.disabled&&n-- > 0;
+    update()
+   }
+   function refresh(){
+    const known=new Set((store.current()?.items||[]).map(id57));
+    for(const {item,check,row} of items){
+     check.disabled=known.has(id57(item));row.classList.toggle('saved102',check.disabled)
+    }
+    choose(0)
+   }
+   bar.append(btn(tr('위에서 3개','上から3件'),()=>choose(3)),btn(tr('전체 선택','全選択'),()=>choose(items.length)),btn(tr('해제','解除'),()=>choose(0)));
+   count.setAttribute('aria-live','polite');
+   box.append(controls,bar,count,list,saveBtn);refresh();box.showModal()
+  },'collect102');
+  return launch
+ }
  function tournament(){
   const controls=el('div','pair94');
   const start=btn(cup?tr('새 대회 시작','新しい大会を開始'):tr('월드컵 시작','大会を始める'),()=>{
@@ -4326,6 +4402,11 @@ function open94(start){
    out.append(pair)
   }
   if(path.length){
+   const wins=new Map();
+   for(const [,winner] of path)wins.set(winner,(wins.get(winner)||0)+1);
+   const picks=[...wins].sort(([a,x],[b,y])=>y-x||Number(b===runner)-Number(a===runner)).map(([r,n])=>
+    [r,(done&&r===round[0]?tr('우승 · ','優勝・'):done&&r===runner?tr('준우승 · ','準優勝・'):'')+n+tr('승','勝')]);
+   out.append(collect102(tr('내가 고른 채보','選んだ譜面'),picks));
    const history=fold(tr('대진 기록 · ','対戦履歴・')+path.length+tr('경기','試合'));
    for(const [n,w,l] of path)history.append(text((n===2?tr('결승','決勝'):stage(n))+' · '+w.title+' ('+label(w)+tr(') 승 / ',') 勝利 / ')+l.title+' ('+label(l)+')'));
    out.append(btn(tr('직전 선택 취소','直前の選択を取り消す'),()=>{cup.votes=cup.votes.slice(0,-1);save();render()}),history)
@@ -4348,6 +4429,7 @@ function open94(start){
    render()
   },'main94');
   pair.append(back,forward);out.append(pair,text(tr('한 바퀴 돌 때까지 같은 채보를 다시 뽑지 않아요.','一巡するまで同じ譜面は出ません。')));
+  out.append(collect102(tr('탐험 기록','探索履歴'),seen.slice().reverse().map((x,i)=>[x,'#'+(seen.length-i)])));
   const band=pool.filter(x=>x!==r&&x.level===r.level);
   const adjacent=el('div','neighbors94');
   for(const [direction,title] of [[-1,tr('한 단계 아래','一つ下の定数')],[0,tr('같은 상수','同じ定数')],[1,tr('한 단계 위','一つ上の定数')]]){
@@ -4377,6 +4459,7 @@ function open94(start){
   }
   const ranked=pool.map(r=>({r,v:i==='gap'?r.fine-med.get(r.level):r.dna91?.[i]})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>(b.v-a.v)*Number(direction.value)||a.r.rank-b.r.rank);
   out.append(text(tr('집계 ','集計 ')+ranked.length.toLocaleString()+tr('채보 · 자료 없음 ','譜面・データなし ')+(pool.length-ranked.length)+tr('개 · 동점은 주관적 상수 순위로 구분','譜面・同点時は主観を含む定数順位で並べます')));
+  if(ranked.length)out.append(collect102(tr('표시된 순위에서 담기','表示中の順位から選択'),ranked.slice(0,limit).map(({r,v},j)=>[r,(j+1)+tr('위 · ','位・')+unit(i,v)])));
   const list=el('div','rank94');out.append(list);
   let rank=0;
   for(let j=0;j<Math.min(limit,ranked.length);j++){
