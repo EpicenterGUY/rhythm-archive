@@ -1198,6 +1198,12 @@ body .traits106 em.guide107{background:color-mix(in srgb,#a377ff 15%,var(--panel
 .study109 .goal109{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
 .study109 .goal109 div{background:#8095c71a;border-radius:8px;padding:6px}
 .study109 a{display:inline-block;margin-right:10px;font-size:12px}
+</style><style>
+.analysis110{margin:10px 0}
+.matrix110{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;margin:8px 0;gap:6px 3px;line-height:1.4;font-variant-numeric:tabular-nums}
+.matrix110>*{text-align:right}
+.matrix110>:nth-child(4n+1){text-align:left}
+.study109 input{min-width:0;box-sizing:border-box}
 </style></head>
 <body>
 
@@ -1515,6 +1521,36 @@ function data106(g,c){
  return noteDNA91(m?n.total:n.notes,c.bpm,[n.tap,n.hold,n.slide,m?n.touch:n.air,m?n.break:n.flick])
 }
 const names106={maimai:['NOTES','TAP','HOLD','SLIDE','TOUCH','BREAK','BPM'],chuni:['NOTES','TAP','HOLD','SLIDE','AIR','FLICK','BPM'],sdvx:['CHAIN','CHIP','LONG','LASER','BPM'],taiko:['COMBO','TIME','AVG','ΔBPM','BPM']};
+// Compute ranks once per catalog slice. Never infer note placements from composition.
+function profiles110(game,rows){
+ const taiko=game==='taiko',last=names106[game].length-1,groups=new Map();
+ for(const r of rows){
+  if(r.missing||r.removed||!r.dna91)continue;
+  const key=String(r.level)+(taiko?'|'+r.diff:'');
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(r);
+  r.metrics110=[];
+ }
+ for(const pool of groups.values()){
+  for(let i=0;i<=last;i++){
+   const data=pool.filter(r=>Number.isFinite(r.dna91[i])&&(r.dna91[i]>0||r.dna91[i]===0&&i>0&&i<last&&(!taiko||i===3))).sort((a,b)=>a.dna91[i]-b.dna91[i]);
+   const n=data.length;
+   if(!n)continue;
+   const mid=(data[(n-1)>>1].dna91[i]+data[n>>1].dna91[i])/2;
+   for(let j=0;j<n;){
+    let end=j+1;
+    while(end<n&&data[end].dna91[i]===data[j].dna91[i])end++;
+    const metric={i,n,mid,rank:n-end+1,p:n>=5?100*(j+end-1)/(2*(n-1)):null};
+    for(;j<end;j++)data[j].metrics110.push(metric)
+   }
+  }
+ }
+ for(const r of rows)if(r.metrics110){
+  r.metrics110.sort((a,b)=>(b.p??-1)-(a.p??-1)||a.i-b.i);
+  r.main110=r.metrics110.find(m=>m.p>=75&&r.dna91[m.i]>0)?.i;
+  r.cover110=r.dna91[taiko?2:1]!=null?'full110':r.metrics110.length?'part110':'none110';
+ }
+}
 function profile106(g,d=[],pick=-1){
  const names=names106[g],last=names.length-1,t=g==='taiko';
  const good=i=>Number.isFinite(d[i])&&d[i]>0;
@@ -7650,6 +7686,7 @@ function mountConstants(game,nav,first,table){
    if(sd)attachStats87(r);
    result.push(r)
   }
+  if(!importing)profiles110(game,result);
   return result
  }
  const starEdit=button('☆ 북마크');starEdit.type='button';starEdit.classList.add('raStar');
@@ -7750,6 +7787,10 @@ function mountConstants(game,nav,first,table){
  function list107(){
   const selected=pattern107.value,jp=document.documentElement.lang==='ja';
   pattern107.length=2;
+  const min110=taiko?6:10;
+  for(const [key,title] of [['mid110',jp?'中級以上':'중난도 이상'],['full110',jp?'構成データあり':'구성 자료 있음'],['sparse110',jp?'構成資料不足':'구성 자료 부족']]){
+   const opt=new Option(title+(key==='mid110'?' · '+(taiko?'★':'Lv.')+min110+'+':''),key);opt.translate=false;pattern107.add(opt)
+  }
   if(mai||sd){const opt=new Option(jp?'詳細攻略あり':'심층 공략 있음','deep109');opt.translate=false;pattern107.add(opt)}
   if(sd){
    for(const [value,label] of [['guides',jp?'攻略記事あり':'공략 자료 있음'],['old',jp?'旧クリア表のみ':'구 클리어표만']]){
@@ -7760,7 +7801,7 @@ function mountConstants(game,nav,first,table){
   for(const t of tags107)if(available.has(t)){
    const opt=new Option(jp?jp107[t]:t,t);opt.translate=false;pattern107.add(opt)
   }
-  pattern107.value=available.has(selected)||['*','guides','old','deep109'].includes(selected)?selected:''
+  pattern107.value=available.has(selected)||['*','guides','old','deep109','mid110','full110','sparse110'].includes(selected)?selected:''
  }
  document.addEventListener('archive-language',list107);
  const controls=[diff,region,scope,status,sort,pattern107,genre,trust,...(taiko?[goalMode]:[]),...(basis?[basis]:[]),...(type?[type]:[])];
@@ -7995,7 +8036,18 @@ function mountConstants(game,nav,first,table){
   names.forEach((name,i)=>key.append(el('span','',name),el('b','',String(book.axes[i]*20))));
   chart.append(key);panel.append(chart,el('small','',tr('위부터 시계 방향 · 동레벨 대비 주관적 5단계 (20~100). 실측값이 아니며 서열에 반영하지 않아요.','上から時計回り・同レベル内の主観5段階（20〜100）。実測値ではなく順位に影響しません。')));
   const row=peers.find(r=>r.dna91===d);
-  if(!row)return node;
+  if(row)goals110(node,row,peers,book.tags);
+  return node
+ }
+ function goals110(node,row,peers,tags){
+  const tr=tr106,jp=document.documentElement.lang==='ja';
+  function fold(title){
+   const wrap=el('details'),body=el('div');
+   wrap.append(el('summary','',title),body);node.append(wrap);return [wrap,body]
+  }
+  const link=(name,url)=>{
+   const a=el('a','',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
+  };
   const [more,body]=fold(tr('목표별 상수 · 내 체감 · 연습곡','目標別定数・体感・練習曲'));
   more.addEventListener('toggle',()=>{
    if(!more.open||body.childElementCount)return;
@@ -8003,7 +8055,7 @@ function mountConstants(game,nav,first,table){
    else{if(!row.fine)common49(peers);calculate109(peers,false)}
    const grid=el('div','goal109');
    for(let i=1;i<=4;i++){
-    const x=row.six88?.[i],name=jp&&i===1?(mai?'A以上':'初クリア'):targets88[i];
+    const x=row.six88?.[i],name=jp?(taiko?['','クリア','高スコア','フルコンボ','全良'][i]:i===1?(mai?'A以上':sd?'初クリア':'クリア'):targets88[i]):targets88[i];
     const item=el('div');
     item.append(el('b','',name+' · '+(x?(x.v/1000).toFixed(3):tr('미평가','未評価'))));
     if(x)item.append(el('small','', ' #'+x.local+' · '+(x.mine?tr('내 평가','自己評価'):mai?tr('통계 추정','統計推定'):tr('참고 평가','参考評価'))));
@@ -8026,21 +8078,96 @@ function mountConstants(game,nav,first,table){
    }
    fields.forEach(f=>f.addEventListener('input',()=>update(true)));update(false);
    body.append(inputs,out);
-   const pool=peers.filter(r=>r.title!==row.title&&!r.removed&&!r.missing&&r.fine&&r.guide107&&!r.guide107.old108);
+   const pool=peers.filter(r=>row.fine&&r.title!==row.title&&!r.removed&&!r.missing&&r.fine&&(!taiko||r.diff===row.diff));
+   function distance(r){
+    const a=row.dna91,b=r.dna91;
+    if(r.cover110!=='full110'||row.cover110!=='full110')return Infinity;
+    const idx=taiko?[0,1,2,3,4]:fields106.map((_,i)=>i);
+    const gaps=idx.filter(i=>Number.isFinite(a[i])&&Number.isFinite(b[i])).map(i=>{
+     if(!taiko&&i>0&&i<fields106.length-1)return Math.abs(a[i]-b[i])/100;
+     return Math.abs(a[i]-b[i])/Math.max(a[i],b[i],1)
+    });
+    return gaps.length>=3?gaps.reduce((s,x)=>s+x,0)/gaps.length:Infinity
+   }
    for(const dir of [-1,1]){
     const candidates=pool.filter(r=>dir*(r.fine-row.fine)>0&&Math.abs(r.fine-row.fine)<=1500).sort((a,b)=>dir*(a.fine-b.fine));
     const title=dir<0?tr('연습','練習'):tr('도전','挑戦');
     const p=el('p','',title+' · ');
-    for(const t of book.tags){
-     const r=candidates.find(x=>x.guide107.labels.includes(t));
+    for(const t of tags){
+     const r=candidates.find(x=>x.guide107&&!x.guide107.old108&&x.guide107.labels.includes(t));
      if(r){p.append(link(r.title+' '+[r.type,r.diff].filter(Boolean).join(' '),r.url),el('small','',tr(t,jp107[t])+' · ≈'+(r.fine/1000).toFixed(3)));break}
+    }
+    if(!p.childElementCount){
+     let best=null,score=Infinity;
+     for(const r of candidates){
+      const gap=distance(r),cost=gap+Math.abs(r.fine-row.fine)/15000;
+      if(gap<=.16&&cost<score){best=r;score=cost}
+     }
+     if(best)p.append(link(best.title+' '+[best.type,best.diff].filter(Boolean).join(' '),best.url),el('small','',tr('구성 유사','構成類似')+' · ≈'+(best.fine/1000).toFixed(3)))
     }
     if(!p.childElementCount)p.append(tr('유사 채보 부족','類似譜面なし'));
     body.append(p)
    }
-   body.append(el('small','',tr('같은 패턴 태그와 종합 상수 차이 1.500 이내로 선정','共通タグと総合定数差1.500以内で選出')))
+   body.append(el('small','',tr('상수 차이 1.500 이내 · 같은 태그 우선, 없으면 구성 비교','定数差1.500以内・共通タグ優先、なければ構成で比較')))
   });
   return node
+ }
+ function analysis110(row,peers,info,box,tips){
+  const tr=tr106,ms=row.metrics110,d=row.dna91,last=fields106.length-1;
+  const name=i=>taiko?[tr('콤보','コンボ'),tr('연주 시간','演奏時間'),tr('평균 타수','平均密度'),'ΔBPM','BPM'][i]:fields106[i];
+  const value=(v,i)=>i===0||i===last||taiko&&i===3?String(+v.toFixed(2)):taiko?i===1?v.toFixed(1)+'s':v.toFixed(2)+'/s':v.toFixed(1)+'%';
+  const area=el('div',info?.deep?'analysis110':'study109 analysis110');
+  const rowLabel=tr('동레벨','同レベル')+(taiko?tr(' · 같은 코스','・同コース'):'');
+  area.append(el('b','',tr('구성 분석','構成分析')+' · '+rowLabel));
+  const top=ms.filter(m=>m.p!=null&&d[m.i]>0);
+  const major=top.filter(m=>m.p>=75).slice(0,2);
+  const show=major.length?major:top.slice(0,1);
+  for(const m of show){
+   const i=m.i,v=d[i];
+   area.append(el('div','',name(i)+' '+value(v,i)+tr(' · 중앙값 ',' · 中央値 ')+value(m.mid,i)+' · '+tr('높은 순 ','降順 ')+m.rank+'/'+m.n))
+  }
+  const extra={
+   NOTES:['노트 수가 많아. 초반과 후반의 판정 차이를 보고 힘 배분을 조절해 봐.','ノーツが多め。前半と後半の判定差を見て力配分を調整しよう。'],
+   CHAIN:['체인이 많아. 칩에서 난 오류와 롱·노브가 끊긴 손실을 구분해 봐.','チェインが多め。チップのミスとロング・つまみの途切れを分けて確認しよう。'],
+   COMBO:['콤보가 길어. 실수가 같은 자리에서 반복되는지 후반에 몰리는지 기록해 봐.','コンボが長め。同じ箇所で切れるか後半に集中するか記録しよう。'],
+   TIME:['연주 시간이 길어. 초반과 마지막의 교대 간격을 비교해 봐.','演奏時間が長め。序盤と終盤の交互打ちの間隔を比べよう。'],
+   BPM:['BPM이 높은 편이야. 실제 입력 간격은 박자에 따라 달라지니 첫 입력이 앞서는지 확인해 봐.','BPMは高め。実際の間隔はリズムで変わるため入りの走りを確認しよう。'],
+   'ΔBPM':['BPM 범위가 넓어. 템포가 바뀔 때 기준으로 삼을 소리를 먼저 찾아 봐.','BPMの幅が広め。テンポの変化で目印にする音を探そう。']
+  };
+  if(!info?.deep){
+   const drill=major[0]||ms.find(m=>d[m.i]>0&&tips[fields106[m.i]]);
+   const paired=[
+    ['LASER','CHIP','노브 이탈과 칩 니어를 따로 세어 봐. 한쪽을 의식할 때 다른 쪽 실수가 늘어나는지 비교해.','つまみの脱線とチップのNEARを別々に数え、片方を意識したときの変化を比べよう。'],
+    ['LASER','LONG','노브가 벗어났을 때 롱까지 일찍 떼는지 확인해. 두 입력의 종료를 따로 의식해 봐.','つまみを外したときにロングも早く離していないか、終点を分けて確認しよう。'],
+    ['CHIP','LONG','롱 종료와 칩의 빠른 판정을 나눠 봐. 롱을 뗄 때 다른 손의 박이 흔들리는지 확인해.','ロング終点とチップの早押しを分け、離す動作で逆手の拍がずれないか確認しよう。'],
+    ['SLIDE','BREAK','슬라이드 종점을 놓친 횟수와 BREAK 판정 손실을 따로 기록해. 달성률이 더 떨어지는 쪽부터 줄여 봐.','スライド終点の抜けとBREAKの判定落ちを分け、達成率への影響が大きい方から減らそう。'],
+    ['SLIDE','TOUCH','슬라이드가 끊기는지, 터치에서 오입력이 나는지 나눠 확인하고 손이 지나가는 폭을 조절해 봐.','スライド抜けとタッチの巻き込みを分け、手を動かす幅を調整しよう。'],
+    ['AIR','SLIDE','에어를 올릴 때와 내릴 때 중 어느 쪽에서 슬라이드 유지가 흔들리는지 봐.','AIRの上げ下げのどちらでスライドの維持が崩れるか確認しよう。'],
+    ['AIR','FLICK','에어 후 지상 복귀와 플릭 후 횡이동을 따로 점검해. 다음 탭이 늦는 동작을 찾아 봐.','AIR後の着地とフリック後の横移動を分け、次のタップが遅れる動作を探そう。'],
+    ['AVG','TIME','평균 타수와 연주 시간이 모두 높은 편이야. 전반과 후반의 가 판정 수를 비교하고 교대 간격이 벌어지는 지점을 찾아 봐.','平均密度と演奏時間がともに高め。前後半の可の数を比べ、交互の間隔が開く所を探そう。'],
+    ['AVG','ΔBPM','타수가 몰릴 때와 템포가 바뀔 때 중 어디에서 교대가 흐트러지는지 구분해 봐.','密度が上がるときとテンポが変わるときのどちらで交互打ちが崩れるか確認しよう。'],
+    ['BPM','TAP','탭에서 빠른 판정과 늦은 판정을 따로 세어 봐. 빠른 곡이라는 생각에 앞서 치는지 확인해.','タップの早押しと遅押しを分け、速さを意識して走っていないか確認しよう。']
+   ].find(pair=>pair.slice(0,2).every(k=>top.some(m=>m.p>=75&&fields106[m.i]===k)));
+   if(paired)area.append(el('p','',paired.slice(0,2).join(' + ')+' · '+tr(...paired.slice(2))));
+   else if(drill){
+    const key=fields106[drill.i],tip=extra[key]||tips[key];
+    if(tip)area.append(el('p','',key+' · '+tr(...tip)))
+   }
+  }
+  if(row.cover110!=='full110')area.append(el('small','',tr('구성 자료 부족 · 세부 패턴 추정 보류','構成資料不足・配置の推定は保留')));
+  if(ms.length&&!top.length)area.append(el('small','',tr('표본 5개 미만 · 중앙값과 순위 생략','標本5件未満・中央値と順位は省略')));
+  if(ms.length){
+   const fold=el('details'),grid=el('div','matrix110');
+   fold.append(el('summary','',tr('지표별 비교','指標別比較')+' · '+ms.length));
+   for(const h of [tr('지표','指標'),tr('채보','譜面'),tr('중앙값','中央値'),tr('높은 순','降順')])grid.append(el('b','',h));
+   for(const {i,n,mid,rank,p} of ms){
+    grid.append(el('span','',name(i)),el('b','',value(d[i],i)),el('span','',p==null?'—':value(mid,i)),el('span','',p==null?'—':rank+'/'+n))
+   }
+   fold.append(grid,el('small','',tr('유효 표본 5개 이상만 비교 · 동점은 공동 순위 · 난이도 순위와 별개','有効標本5件以上で比較・同値は同順位・難易度順位とは別集計')));
+   area.append(fold)
+  }
+  box.append(area);
+  if(!info?.deep)goals110(area,row,peers,info?.old108?[]:info?.labels||[])
  }
  function review106(d=[],c,level106,peers){
   const box=el('section','review106'),tr=tr106;
@@ -8075,19 +8202,8 @@ function mountConstants(game,nav,first,table){
   const highlight=focus106(game,d,main);
   if(highlight)chips.append(el('em','',tr(...highlight)));
   for(const i of ids)chips.append(el('em','',label(i)));
-  box.append(el('b','',tr('채보 포인트','譜面のポイント')),chips);
+  if(chips.childElementCount)box.append(chips);
   const add=t=>box.append(el('p','',t));
-  if(main==null||taiko&&main!==2){
-   add(tr('세부 데이터가 부족해 패턴 평가는 보류했어요.','詳細データが不足しているため、評価は保留です。'));return box
-  }
-  const focus=fields106[main];
-  const pool=peers.filter(r=>String(r.level)===String(level106)&&(!taiko||r.diff===c?.diff)&&!r.removed&&!r.missing&&Number.isFinite(r.dna91?.[main])).map(r=>r.dna91[main]).sort((a,b)=>a-b);
-  if(pool.length>=5&&peers.some(r=>r.dna91===d&&!r.removed&&!r.missing)){
-   const mid=(pool[(pool.length-1)>>1]+pool[pool.length>>1])/2,delta=d[main]-mid;
-   const unit=taiko?tr('타/초','打/秒'):'%',diff=(delta>=0?'+':'')+delta.toFixed(2)+(taiko?unit:'%p');
-   const higher=pool.filter(x=>x>d[main]).length;
-   add(tr('같은 레벨 '+pool.length+'채보의 ','同レベルの'+pool.length+'譜面の')+focus+tr(' 중앙값 ',' 中央値 ')+mid.toFixed(2)+unit+' ('+diff+') · '+tr('높은 순 '+(higher+1)+'위', '降順'+(higher+1)+'位'))
-  }
   const tips={
    TAP:['탭 사이의 간격을 소리로 확인하고, 연타에서 손이 먼저 나가는지 점검해 봐.','タップの間隔を音で確認し、連打で走らないように意識しよう。'],
    HOLD:['누른 손을 떼는 시점과 반대 손의 다음 입력을 나눠 연습해 봐.','終点で手を離すタイミングと反対の手の入力を分けて練習しよう。'],
@@ -8101,7 +8217,9 @@ function mountConstants(game,nav,first,table){
    LASER:['노브가 끊긴 지점에서 방향 전환과 다음 버튼 입력을 따로 확인해 봐.','つまみが外れた所で切り返しと次の鍵盤を別々に確認しよう。'],
    AVG:d[2]>=6?['평균 타수가 높아. 후반까지 같은 간격으로 칠 수 있게 교대 타법을 연습해 봐.','平均打数が高め。最後まで間隔を保てるよう交互打ちを練習しよう。']:['곡 전체의 평균 타수야. 어려운 구간은 따로 구분해서 박자를 확인해 봐.','曲全体の平均打数です。難所を区切ってリズムを確認しよう。']
   };
-  if(!info?.deep)add(focus+' · '+tr(...tips[focus]));
+  const row=peers.find(r=>r.dna91===d&&r.metrics110);
+  if(row)analysis110(row,peers,info,box,tips);
+  else add(tr('비교 자료 부족','比較資料不足'));
   if(taiko&&c?.branched)add(tr('보면 분기가 있어 경로마다 체감이 달라질 수 있어.','譜面分岐で体感難易度が変わる場合があります。'));
   box.append(el('small','',tr('구성 통계에 따른 연습 제안 · 실제 배치는 미확인','構成データに基づく練習の提案・実配置は未確認')));
   return box
@@ -9693,7 +9811,7 @@ function mountConstants(game,nav,first,table){
   title98.classList.add('title98');title98.onclick=details.onclick;
   const meta98=[r.type,r.diff,'Lv.'+r.level,r.local?r.local+'위':'',r.removed?'삭제':'',r.label].filter(Boolean).join(' · ');
   brief.append(title98,el('small','',meta98));
-  brief.insertAdjacentHTML('beforeend',tags106(game,r.dna91,dim106(sort.value),r.guide107,pattern107.value||q.value.trim()));
+  brief.insertAdjacentHTML('beforeend',tags106(game,r.dna91,(dim106(sort.value)>=0?dim106(sort.value):r.main110??-1),r.guide107,pattern107.value||q.value.trim()));
   if(r.fallback97)brief.append(el('small','warning98','동점 · 표시 순서만 구분'));
   const rowHead=el('summary','',r.tie?'동점 근거 · 도구':'근거 · 도구'),extra=el('div','controls98');
   const inline=el('div','inline98');inline.append(star,edit);
@@ -9716,7 +9834,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||r.guide107&&(pattern107.value==='*'||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||r.guide107.labels.includes(pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='mid110'&&parseInt(r.level)>=(taiko?6:10)||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||r.guide107.labels.includes(pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
