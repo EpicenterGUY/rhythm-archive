@@ -94,8 +94,14 @@ with sync_playwright() as p:
   for name in names:
    rows=[r for r in data if r[name+' · 상수']]
    v=sorted(float(r[name+' · 상수']) for r in rows)
-   for r in rows:
-    assert int(r[name+' · 전체 순위'])==len(v)-bisect.bisect_right(v,float(r[name+' · 상수']))+1
+   assert sorted(int(r[name+' · 전체 순위']) for r in rows)==list(range(1,len(rows)+1))
+   counts=collections.Counter()
+   for r in sorted(rows,key=lambda r:int(r[name+' · 전체 순위'])):
+    counts[r['레벨']]+=1
+    assert int(r[name+' · 레벨 순위'])==counts[r['레벨']]
+    x=float(r[name+' · 상수'])
+    assert v[-int(r[name+' · 전체 순위'])]==x
+    assert len(r[name+' · 상수'].split('.')[-1])==3
   box=panel.locator('.goal88')
   box.locator('summary').first.click()
   box.locator('.six88 button').nth(5).wait_for()
