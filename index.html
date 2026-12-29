@@ -1075,6 +1075,33 @@ body .gameShell :is(article[data-skey],article[data-tkey],article[data-ckey],art
 body .gameShell :is(article[data-skey],article[data-tkey],article[data-ckey],article[data-key]):first-child{border-radius:13px 13px 0 0}
 html:lang(ja) body .legend103 button.btn{font-size:12px}
 @media(max-width:420px){body .hubGrid{grid-template-columns:minmax(0,1fr);gap:10px}body .hubCard.unified32 .snapshot32{max-width:118px;overflow-wrap:anywhere}body .hubCard.unified32 h2{font-size:16px}}
+</style><style>.axis104{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px;margin:6px 0 12px}
+.axis104 button.btn{flex:1;min-width:0;font-size:13px;height:auto;min-height:36px;padding:4px 0;border:none;background:none!important}
+.axis104 button.btn[aria-pressed=true],.board103 .legend103 button.btn[aria-pressed=true]{background:#2457af!important;color:white!important}
+.axis104 .layout104.btn{border-left:1px solid var(--line);border-radius:0;color:var(--muted)!important}
+.board103 .legend103{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px}
+.board103 [data-band="0"]{--tone:#b23fb0}
+.board103 [data-band="1"]{--tone:#ed4669}
+.board103 [data-band="2"]{--tone:#ec8031}
+.board103 [data-band="3"]{--tone:#ddb02c}
+.board103 [data-band="4"]{--tone:#18aa8f}
+.board103 [data-band="5"]{--tone:#269dbd}
+.board103 [data-band="6"]{--tone:#478bea}
+.board103 [data-band="7"]{--tone:#9871e8}
+.board103 [data-band="8"]{--tone:#777bcb}
+.board103 [data-band="9"]{--tone:#8892a9}
+.tag104{display:inline-block;font-size:10px;font-style:normal;color:var(--ink103);background:color-mix(in srgb,var(--game) 10%,var(--panel));border-radius:5px;margin:2px 3px 0 0;padding:1px 4px}
+.grid104 .list103{display:grid;grid-template-columns:repeat(auto-fill,minmax(87px,1fr));gap:7px;padding:8px}
+.grid104 .entry103.btn{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;padding:0 0 6px!important;gap:4px 1px!important;align-content:start}
+.grid104 .entry103>div{grid-column:1/-1}
+.grid104 .entry103>span{grid-row:3;font-size:10px}
+.grid104 .entry103>b{grid-row:3;font-size:12px}
+.grid104 .entry103 strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px}
+.art104{position:relative;overflow:hidden;aspect-ratio:1;display:grid;align-content:center;justify-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--tone) 38%,var(--panel)),var(--panel));border-radius:9px}
+.art104 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art104 b{font-size:21px}
+.grid104 .more103{grid-column:1/-1}
+.grid104 .entry103 small{font-size:10px}
 </style></head>
 <body>
 
@@ -1476,7 +1503,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
           const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
           const total=num(r[`${pre}lev_${code}_notes`]);
           const note={total,tap:num(r[`${pre}lev_${code}_notes_tap`]),hold:num(r[`${pre}lev_${code}_notes_hold`]),slide:num(r[`${pre}lev_${code}_notes_slide`]),touch:num(r[`${pre}lev_${code}_notes_touch`]),break:num(r[`${pre}lev_${code}_notes_break`])};
-          out.push({title:String(r.title),type,idx,ds,level,genre:String(r.catcode||''),version:String(r.version||''),dateIntl:String(r.date_intl_added||''),dateIntlUpdated:String(r.date_intl_updated||''),artist:String(r.artist||''),bpm:num(r.bpm),designer:String(r[`${pre}lev_${code}_designer`]||r[`${pre}lev_${code}_charter`]||''),note});
+          out.push({cover104:r.image_url,title:String(r.title),type,idx,ds,level,genre:String(r.catcode||''),version:String(r.version||''),dateIntl:String(r.date_intl_added||''),dateIntlUpdated:String(r.date_intl_updated||''),artist:String(r.artist||''),bpm:num(r.bpm),designer:String(r[`${pre}lev_${code}_designer`]||r[`${pre}lev_${code}_charter`]||''),note});
         }
       }
     }
@@ -1918,7 +1945,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
      const ref=ra28.mai[[c.title,c.type,c.idx,c.note?.total].join('|')];
      const cross=ref&&c.ds===ref[3]&&(!st?.cn||st.cn===ref[0]);
      const compareJP=ref&&c.ds===ref[0]&&window.archiveProviders.maimai.editions?.jp&&jpRefs.get([c.title,c.type,c.idx,c.note?.total].join('|'))===ref[3];
-     return {key:keyOf(c.title,c.type,c.idx),title:c.title,type:c.type,diff:DIFF[c.idx],genre:c.genre,version:c.version,region:c.regionStatus,level:c.level||String(Math.floor(c.ds)),ds:c.ds,signal,
+     return {cover104:c.cover104,key:keyOf(c.title,c.type,c.idx),title:c.title,type:c.type,diff:DIFF[c.idx],genre:c.genre,version:c.version,region:c.regionStatus,level:c.level||String(Math.floor(c.ds)),ds:c.ds,signal,
       dna91:noteDNA91(c.note?.total,c.bpm,[c.note?.tap,c.note?.hold,c.note?.slide,c.note?.touch,c.note?.break]),
       sample88:signal!=null?st:null,confidence:signal==null||st.cnt<300?'낮음':'보통',
       gap:!!((cross||compareJP)&&ref[0]!==ref[3]),support:!!(cross||compareJP),reason:(compareJP?'일본판 '+ref[3].toFixed(1)+' · 중국판 '+ref[0].toFixed(1)+' · ':'')+(cross?'중국판 '+ref[0].toFixed(1)+' · 체감 '+ref[1].toFixed(3)+' ('+ref[2]+'건) · 판본 차이로 순위 미반영':signal==null?'원상수 · '+(st?.cnt>=30?'판본 상수·노트 일치 미확인':'체감 표본 부족'):'체감 '+st.fitDiff.toFixed(3)+' → 보정 '+signal.toFixed(3)+' · '+st.cnt.toLocaleString()+'건'),
@@ -1963,7 +1990,7 @@ let chMissing=[];
 function normalizeChuni(rows,missing=[]){const out=[];for(const s of rows||[]){for(const [diff,p,label] of DIFFS){const lv=String(s['lev_'+p]||'').trim(),ds=num(s['lev_'+p+'_i']);if(!lv)continue;
  const absent=ds==null||ds<=0;
  if(absent&&!/^\d+\+?$/.test(lv))continue;
- const notes=num(s['lev_'+p+'_notes'])||0;(absent?missing:out).push({missing:absent,key:chKey(s.title,diff),id:String(s.id||''),title:String(s.title||''),artist:String(s.artist||''),genre:String(s.catname||''),bpm:num(s.bpm),version:String(s.version||''),dateIntl:String(s.date_intl_added||''),diff,label,level:lv,ds,notes,tap:num(s['lev_'+p+'_notes_tap'])||0,hold:num(s['lev_'+p+'_notes_hold'])||0,slide:num(s['lev_'+p+'_notes_slide'])||0,air:num(s['lev_'+p+'_notes_air'])||0,flick:num(s['lev_'+p+'_notes_flick'])||0,designer:String(s['lev_'+p+'_designer']||'')})}}return out}
+ const notes=num(s['lev_'+p+'_notes'])||0;(absent?missing:out).push({cover104:s.image,missing:absent,key:chKey(s.title,diff),id:String(s.id||''),title:String(s.title||''),artist:String(s.artist||''),genre:String(s.catname||''),bpm:num(s.bpm),version:String(s.version||''),dateIntl:String(s.date_intl_added||''),diff,label,level:lv,ds,notes,tap:num(s['lev_'+p+'_notes_tap'])||0,hold:num(s['lev_'+p+'_notes_hold'])||0,slide:num(s['lev_'+p+'_notes_slide'])||0,air:num(s['lev_'+p+'_notes_air'])||0,flick:num(s['lev_'+p+'_notes_flick'])||0,designer:String(s['lev_'+p+'_designer']||'')})}}return out}
 async function loadChMusic(force=false){$('chuniApiStatus').textContent='일본판·국제판 상수표 불러오는 중';$('chuniApiDot').className='dot';try{if(!force&&chCharts.length){refreshChFilters();chRender();$('chuniApiStatus').textContent=chCharts.length.toLocaleString()+' 저장본 표시 · 최신 판본 확인 중'}const pair=await Promise.all([fetch(CHUNI_MUSIC_JP_URL,{cache:force?'reload':'default'}),fetch(CHUNI_MUSIC_URL,{cache:force?'reload':'default'})]),jr=pair[0],ir=pair[1];if(!jr.ok||!ir.ok)throw Error('HTTP JP '+jr.status+' / INTL '+ir.status);const mj=[],mi=[],jp=normalizeChuni(await jr.json(),mj),intl=normalizeChuni(await ir.json(),mi),im=new Map(intl.map(c=>[c.key,c])),seen=new Set(),d=[];for(const j of jp){const i=im.get(j.key),date=(i&&i.dateIntl)||j.dateIntl||'';d.push(Object.assign({},j,i||{},{dateIntl:date,regionStatus:chIntlState(date,!!i)}));seen.add(j.key)}for(const i of intl)if(!seen.has(i.key))d.push(Object.assign({},i,{regionStatus:chIntlState(i.dateIntl,true)}));if(!d.length)throw Error('데이터 비어 있음');chCharts=d;
  window.archiveProviders.chuni.editions={jp:jp.concat(mj),intl:intl.concat(mi)};
  const allKeys=new Set(d.map(c=>c.key)),missingMap=new Map();
@@ -2074,7 +2101,7 @@ window.archiveProviders.chuni={
  explain:'Lv.1~9는 정수, 7+·8+·9+는 각각 7.5·8.5·9.5로 복원해요. Lv.10 이상은 곡·난이도·표기 레벨을 대조한 타 판본과 과거 자료를 참고해요. 참고값은 현재 판본과 다를 수 있어요. 같은 상수 안에서만 노트 구성과 BPM으로 최대 ±0.049를 조정해요. 세 자리 값과 순위는 비공식 추정이며 특히 저레벨은 검증 표본이 부족해요. 복원된 채보는 보관함 점수만 저장하며 레이팅은 그대로예요.',
  rows:(list=chCharts.concat(chMissing))=>list.map(c=>{
   const r=chRec(c);
-  return {key:c.key,title:c.title,type:'',diff:c.diff,genre:c.genre,version:c.version,region:c.regionStatus,level:c.level,missing:c.missing,...chArchiveValue(c),dna91:noteDNA91(c.notes,c.bpm,[c.tap,c.hold,c.slide,c.air,c.flick]),
+  return {cover104:c.cover104,key:c.key,title:c.title,type:'',diff:c.diff,genre:c.genre,version:c.version,region:c.regionStatus,level:c.level,missing:c.missing,...chArchiveValue(c),dna91:noteDNA91(c.notes,c.bpm,[c.tap,c.hold,c.slide,c.air,c.flick]),
    url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=1007500,goal:chNote(c).goal};
  })
 };
@@ -3877,7 +3904,7 @@ window.archiveProviders.sdvx={
      return [lv===16&&mode==='p'?Number(x.rank):v,(mode==='p'?'PUC ':'S ')+x.rank+' · 서열 환산']
     }):null,
     gap90:b?.gap90,flag90:!c.removed&&[source(c)?.clear==='?'?'첫 클리어':null,source(c)?.pt==='개인차'?'PUC':null,source(c)?.st==='개인차'?'S':null,source(c)?.tags?.includes('개인차')?'채보 분류':null].filter(Boolean).map(x=>x+' 개인차').join(' · '),
-    fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,sdOrder97:ranked(c),conflict97:!!source(c)?.conflict,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
+    cover104:catalog.get(c.key)?.link,fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,sdOrder97:ranked(c),conflict97:!!source(c)?.conflict,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
     url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=9900000,goal:note(c).goal}
  })
 };
@@ -7860,48 +7887,115 @@ function mountConstants(game,nav,first,table){
  tier103.className=tab.className+' tier103';
  tier103.dataset[mai?'view':sd?'sview':taiko?'tview':'cview']='tiers';
  tab.after(tier103);section.append(board103);
- const names103=['최상','상','중','하','최하','미평가'];
- const jp103=['最上位','上位','中位','下位','最下位','未評価'];
- let activeBand=-1,mode103=false,previousLevel='',previousSort='',lastLevel='';
+ const names103=['규격 외','최상','상','중상','중','중하','하','최하','역규격 외','미평가'];
+ const jp103=['規格外','最上位','上位','中上位','中位','中下位','下位','最下位','逆規格外','未評価'];
+ let activeBand=-1,mode103=false,previousLevel='',previousSort='',lastLevel='',axis104=0,grid104=false;
+ try{grid104=localStorage.getItem('archive:layout104')==='grid'}catch{}
  const format103=n=>(n/1000).toFixed(3);
- function grade103(r){
-  if(!r.fine||!r.levelBand)return 5;
-  const {first,last,n}=r.levelBand;
-  const pct=50*(first+last-1)/n;
-  return pct<10?0:pct<30?1:pct<70?2:pct<90?3:4
+ const value104=r=>axis104?r.six88?.[axis104]?.v:r.fine;
+ const rank104=r=>axis104?r.six88?.[axis104]?.local:r.local;
+ function scale104(){
+  if(axis104)prepare88();
+  const seq=[];
+  for(let n=1;n<=(sd?20:taiko?10:mai?15:16);n++){
+   seq.push(String(n));
+   if((mai||game==='chuni')&&n>=7&&n<(mai?15:16))seq.push(n+'+')
+  }
+  const lv=level.value.replace(/^=/,''),k=seq.indexOf(lv);
+  const values=l=>all.filter(r=>String(r.level)===l).map(value104).filter(v=>v>0).sort((a,b)=>a-b);
+  const own=values(lv),above=values(seq[k+1]),below=values(seq[k-1]);
+  const median=a=>a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null;
+  const center=median(own),mad=median(own.map(x=>Math.abs(x-center)).sort((a,b)=>a-b));
+  const width=Math.max(50,1.4826*mad);
+  const high=above.length>=5?median(above):null,low=below.length>=5?median(below):null;
+  function grade(r){
+   const v=value104(r);
+   if(!v)return 9;
+   if(own.length<5)return 4;
+   if(high!=null&&high>center&&v>=high)return 0;
+   if(low!=null&&low<center&&v<=low)return 8;
+   const z=(v-center)/width;
+   return z>=1.8?1:z>=1?2:z>=.35?3:z>-.35?4:z>-1?5:z>-1.8?6:7
+  }
+  return {grade,center,width,low,high,n:own.length}
+ }
+ function cover104(r){
+  const key=r.cover104||'';
+  if(mai&&/^[\da-f]+\.png$/i.test(key))return 'https://maimaidx.jp/maimai-mobile/img/Music/'+key;
+  if(game==='chuni'&&/^[\da-f]+\.jpg$/i.test(key))return 'https://new.chunithm-net.com/chuni-mobile/html/mobile/img/'+key;
+  if(sd&&/^\d{5}[a-z]$/i.test(key))return 'https://sdvx.in/'+key.slice(0,2)+'/jacket/'+key+'.png';
+  return ''
  }
  function draw103(){
   const jp=document.documentElement.lang==='ja',tr=(ko,ja)=>jp?ja:ko;
   const labels=jp?jp103:names103;
   board103.replaceChildren();board103.setAttribute('translate','no');
-  const buckets=labels.map(()=>[]);
-  for(const r of shown)buckets[grade103(r)].push(r);
-  const visible=buckets[5].length?6:5;
+  const scale=scale104(),buckets=labels.map(()=>[]);
+  for(const r of shown)buckets[scale.grade(r)].push(r);
+  for(const rows of buckets)rows.sort((a,b)=>(rank104(a)||Infinity)-(rank104(b)||Infinity));
+  const visible=10;
   if(!buckets[activeBand]?.length)activeBand=-1;
   const legend=el('div','legend103'),groups=el('div','groups103');
   const note=el('div','note103'),about=fold(tr('분류 기준','分類基準'));
-  note.append(el('strong','',tr('체감 서열','体感難易度')+' · '+shown.length.toLocaleString()+tr('채보','譜面')),about);
-  about.append(el('p','',tr('주관적 분류예요. 같은 표기 레벨의 평가 채보를 공통 상수순으로 나눠요. 위에서 10% · 20% · 40% · 20% · 10%이며 동점은 순위 구간의 중간 위치로 함께 분류해요. 검색 전 기준이고 판본·삭제 포함 여부에 따라 달라져요.','主観を含む分類です。同じ表記レベル内で共通定数の高い順に10・20・40・20・10%に分けます。同点は順位帯の中央でまとめます。検索前の全譜面が基準で、バージョンと削除曲の設定により変わります。')));
+  const bar=el('div','axis104');
+  const axes=jp?['総合','クリア','高スコア']:['종합','클리어','고득점'];
+  axes.forEach((title,i)=>{
+   const b=button(title);
+   b.setAttribute('aria-pressed',String(i===axis104));
+   b.onclick=()=>{axis104=i;activeBand=-1;draw103()};bar.append(b)
+  });
+  const layout=button(grid104?tr('☰ 목록','☰ 一覧'):tr('▦ 격자','▦ タイル'));
+  layout.classList.add('layout104');bar.append(layout);
+  layout.onclick=()=>{
+   grid104=!grid104;
+   try{localStorage.setItem('archive:layout104',grid104?'grid':'list')}catch{}
+   draw103()
+  };
+  board103.classList.toggle('grid104',grid104);board103.append(bar);
+  const count=shown.length-buckets[9].length;
+  note.append(el('strong','',tr('주관적 서열','主観評価')+' · '+count.toLocaleString()+' / '+shown.length.toLocaleString()),about);
+  const stats=[tr('중앙','中央値'),tr('위 레벨','上のLv'),tr('아래 레벨','下のLv')].map((t,i)=>{
+   const v=[scale.center,scale.high,scale.low][i];return t+' '+(v==null?'—':format103(v))
+  });
+  about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 인접 레벨 중앙값에 닿거나 넘으면 규격 외로 분류해요. 레벨별 5개 이상이고 중앙값 순서가 맞을 때만 비교해요. 동점은 같은 단계, 순번은 기존 상수표 순서예요. 검색은 등급에 영향을 주지 않아요.','同レベルの中央値からの距離を、中央絶対偏差×1.4826（最低0.050）の0.35倍・1倍・1.8倍で7区分します。隣のレベルの中央値に達すると規格外扱いです。各5譜面以上で中央値が順当な場合のみ比較します。同点は同じ区分で定数表順です。検索しても区分は変わりません。')),
+   el('p','',tr('개인차는 공략 표기나 30건 이상 점수 표본의 표준편차 5%p 이상을 뜻해요. 실력 차이도 영향을 줄 수 있어요.','個人差は攻略資料の表記、または30件以上のスコアで標準偏差5ポイント以上が目安です。実力差の影響も含みます。')));
+  const goal=axis104===0?'':axis104===1?(mai?tr('A 이상','A以上'):tr('클리어','クリア')):(sd?'S':mai||game==='chuni'?'SSS':tr('고득점','高スコア'));
   function display(){
    groups.replaceChildren();
-   [...legend.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(activeBand===i)));
+   [...legend.children].forEach(b=>b.setAttribute('aria-pressed',String(activeBand===+b.dataset.band)));
    for(let i=0;i<visible;i++){
     const items=buckets[i];
     if(!items.length||activeBand>=0&&i!==activeBand)continue;
     const block=el('section','band103'),header=el('div','head103'),list=el('div','list103');
     block.dataset.band=i;
-    const hi=items[0].fine,lo=items.at(-1).fine;
+    const hi=value104(items[0]),lo=value104(items.at(-1));
     header.append(el('strong','',labels[i]),el('span','',hi?'≈'+format103(hi)+(hi===lo?'':' – '+format103(lo)):''),el('small','',items.length+tr('채보','譜面')));
     block.append(header,list);groups.append(block);
     let j=0;
     function more(){
-     const end=Math.min(items.length,j+(activeBand<0?4:32));
+     const end=Math.min(items.length,j+(activeBand<0?(grid104?6:4):36));
      for(;j<end;j++){
       const r=items[j],row=button(''),caption=el('div');
       row.classList.add('entry103');
       row.dataset.chart=r.key;
       caption.append(el('strong','',r.title),el('small','',[r.type,r.diff,'Lv.'+r.level,r.removed?tr('삭제','削除'):'',r.star?'★':'',r.label].filter(Boolean).join(' · ')));
-      row.append(el('span','',r.local?'#'+r.local:'—'),caption,el('b','',r.fine?format103(r.fine):'—'));
+      if(grid104){
+       const art=el('div','art104'),url=cover104(r);
+       art.append(el('span','',r.diff),el('b','',Array.from(r.title).slice(0,2).join('')));
+       if(url){
+        const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+        img.onerror=()=>img.remove();img.src=url;art.append(img)
+       }
+       row.append(art)
+      }
+      const v=value104(r),rank=rank104(r);
+      const tag=t=>caption.append(el('em','tag104',t));
+      if(r.flag90||r.i90?.[2]>=50)tag(tr('개인차','個人差'));
+      if(r.gap)tag(tr('자료 차이','資料差'));
+      if(axis104&&r.six88[axis104]?.mine)tag(tr('내 평가','自己評価'));
+      if(axis104&&r.six88[axis104]?.why?.includes('추정'))tag(tr('추정','推定'));
+      if(!axis104&&r.tie||axis104&&r.six88[axis104]?.why?.includes('동점'))tag(tr('동점','同点'));
+      row.append(el('span','',rank?'#'+rank:'—'),caption,el('b','',v?format103(v):'—'));
       row.onclick=()=>detail49(r,all,enabled46());list.append(row)
      }
      if(j<items.length){
@@ -7915,14 +8009,16 @@ function mountConstants(game,nav,first,table){
    }
   }
   for(let i=0;i<visible;i++){
-   const b=button('');b.dataset.band=i;b.disabled=!buckets[i].length;
+   if(!buckets[i].length)continue;
+   const b=button('');b.dataset.band=i;b.disabled=false;
    b.append(el('strong','',labels[i]),el('span','',String(buckets[i].length)));
    b.onclick=()=>{activeBand=activeBand===i?-1:i;display()};
    legend.append(b)
   }
   board103.append(note,legend);
-  if(buckets.slice(0,5).some(b=>!b.length)){
-   board103.append(el('div','emptyBand103',tr('동점은 같은 단계에 묶어요. 표본이 적거나 필터가 적용된 경우에도 빈 단계가 생겨요.','同点は同じ区分にまとめます。少数の譜面や絞り込みで空欄になる場合もあります。')))
+  if(axis104||scale.n<5){
+   const msg=scale.n===0?tr('평가 자료가 없어요. 미평가 채보는 순위에서 제외해요.','評価資料がないため、順位は付きません。'):scale.n<5?tr('표본 5개 미만 · 평가 채보는 중으로 임시 표시해요.','5譜面未満のため暫定で中位に表示します。'):tr('목표별 상수 순위 · 미평가 제외','目標別の定数順位・未評価を除外');
+   board103.append(el('div','emptyBand103',(goal?goal+' · ':'')+msg))
   }
   board103.append(groups);display()
  }
@@ -8091,17 +8187,23 @@ function mountConstants(game,nav,first,table){
  });
  // External references cover the named chart and field only.
  function audit99(r){
-  const [title,diff,metric,expected,a,b]={
+  const newer={
+   maimai:['系ぎて','Re:MASTER','원상수',15,'https://gamerch.com/maimai/828534','https://critlog.me/en/maimai/songs/1092?chart=1092%3Adx%3Amaster'],
+   chuni:['PANDORA PARADOXXX','MAS','원상수',15.6,'https://chuni.info/songs/2968/MAS','https://wikiwiki.jp/chunithmwiki/難易度議論掲示板%20難易度表1%28Mate%29'],
+   sdvx:['SuddeИDeath','MXM','체인 수',4409,'https://sdvx.in/06/mrr06329m.htm','https://w.atwiki.jp/sdvx/pages/10474.html'],
+   taiko:['Infinite Rebellion','oni','최대 콤보',1304,'https://wikiwiki.jp/taikobyosu/Infinite%20Rebellion','https://d.namu.moe/w/Infinite%20Rebellion']
+  }[game],recent=r.title===newer[0];
+  const [title,diff,metric,expected,a,b]=recent?newer:{
    maimai:['PANDORA PARADOXXX','Re:MASTER','원상수',15,'https://dxrating.net/ko/constants/15','https://gamerch.com/maimai/533605'],
    chuni:['World Vanquisher','MAS','원상수',15.5,'https://critlog.me/ko/chunithm/songs','https://wikiwiki.jp/chunithmwiki/World%20Vanquisher'],
    sdvx:['Everlasting Message','ULT','체인 수',4000,'https://sdvx.info/songs/1731','https://w.atwiki.jp/sdvx/pages/3366.html'],
    taiko:['幽玄ノ乱','oni','최대 콤보',1262,'https://taiko.wiki/song/463?diff=oni','https://wikiwiki.jp/taiko-fumen/収録曲/おに/幽玄ノ乱']
   }[game];
-  if(r.title!==title||r.diff!==diff||r.removed||(mai&&r.type!=='STD'))return;
+  if(r.title!==title||r.diff!==diff||r.removed||(mai&&r.type!==(recent?'DX':'STD')))return;
   const value=sd||taiko?r.dna91?.[0]:r.ds;
   const note=el('div','audit99'),fmt=n=>sd||taiko?String(n):Number(n).toFixed(3);
   note.append(el('b','',metric+' '+fmt(expected)+' · '+(value==null?'비교 불가':+value===expected?'자료 일치':'판본 확인 필요')),
-   el('small','','2026.12.29 표본 대조 · 보정값과 순위는 별도 추정이에요.'));
+   el('small','',(recent?'2026.12.30':'2026.12.29')+' 표본 대조 · 보정값과 순위는 별도 추정이에요.'));
   for(const url of [a,b]){
    const link=el('a','raWiki',new URL(url).hostname+' ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';note.append(link,' ')
   }
@@ -8188,6 +8290,15 @@ function mountConstants(game,nav,first,table){
    why.append(el('p','raHint',[r.reason,r.range43,r.tieRange?'동점 '+r.tieRange+' · '+r.tieReason:''].filter(Boolean).join(' · ')));
    body.replaceChildren(el('small','',meta),facts,el('small','rankNote96',notice96),actions);
    const check=audit99(r);if(check)body.append(check);
+   if(mode103&&list===all&&axis104){
+    const obj=r.six88?.[axis104],jp=document.documentElement.lang==='ja';
+    const t=axis104===1?(jp?'クリア':'클리어'):(jp?'高スコア':'고득점');
+    const msg=obj?format103(obj.v)+' · #'+obj.local+' · '+(jp?(obj.mine?'自己評価':obj.why.includes('추정')?'推定':'目標別評価'):obj.why):(jp?'未評価':'미평가');
+    const tied=obj?.why.includes('동점');
+    const rule=tied?(jp?' · 同点のため総合順位を参照':' · 종합 순위 참조')+(r.rank?' #'+r.rank:'')+(jp?'（同点内の表示順）':' (동점 내 표시 순서)'):'';
+    const info=el('div','audit99',t+' · '+msg+rule);
+    info.translate=false;facts.after(info)
+   }
    if(r.rank)facts.after(near99(r,list,unified,initial99));
    if(list===all)body.append(strip88(r),indexDetail90(r));
    if(r.medals87||r.avg87)body.append(stats87(r,true));
@@ -8364,7 +8475,7 @@ function mountConstants(game,nav,first,table){
   for(const v of table.parentElement.querySelectorAll(mai?'.view':sd||taiko?'.moduleView':'.chuniView'))v.classList.toggle('active',v===section);
   draw(true);
  };
- for(const s of [level,...controls])s.onchange=()=>{if(s===level)activeBand=-1;expanded.clear();draw(s===region||s===scope||s===goalMode)};
+ for(const s of [level,...controls])s.onchange=()=>{if(s===level||s===region||s===scope)activeBand=-1;expanded.clear();draw(s===region||s===scope||s===goalMode)};
  q.oninput=()=>{expanded.clear();draw()};
  reset.onclick=()=>{q.value='';for(const s of mode103?controls:[level,...controls])s.selectedIndex=0;activeBand=-1;savedOnly=false;mark();expanded.clear();draw(true)};
  csv.onclick=()=>{
@@ -9197,11 +9308,14 @@ externalScores();schedule49();
  });
  const keys=Object.keys(terms).filter(k=>/^[가-힣 ]+$/.test(k)).sort((a,b)=>b.length-a.length);
  const token=new RegExp('(?<![가-힣])('+keys.join('|')+')(?![가-힣])','g');
+ const reviews104={"빠른 BPM과 높은 물량이 겹쳐 후반까지 처리력을 유지하는 체력과 안정성이 중요한 편입니다.": "高速かつ物量が多く、終盤まで体力を残すことが大切です。", "템포가 빠른 편이라 순간적인 손 이동과 입력 안정성이 중요합니다.": "テンポが速く、素早い手の移動と正確な入力が求められます。", "속도 자체보다는 느린 템포에서 박을 정확히 잡는 능력이 더 크게 작용하는 구성입니다.": "ゆっくりしたテンポで拍を正確に取るのがポイントです。", "속도보다는 노트 구성과 복합 처리에서 난도가 형성되는 타입에 가깝습니다.": "ノーツの構成と複合処理が難しさの中心です。", "슬라이드와 터치 비중이 함께 높아 화면 전체를 넓게 보면서 손의 이동 순서를 정리하는 것이 핵심입니다.": "SLIDEとTOUCHが多く、画面全体を使う運手が大切です。", "슬라이드 비중이 높아 시작점·종점 관리와 다음 탭으로 이어지는 손 배치가 점수에 큰 영향을 줍니다.": "SLIDEが多く、始点と終点を意識して手を動かしましょう。", "터치 사용량이 높아 버튼 처리만으로는 안정화하기 어렵고 센서 위치를 빠르게 인식하는 능력이 요구됩니다.": "TOUCHが多いため、ボタンと画面の使い分けが重要です。", "탭 비중이 높은 정공형에 가까워 기본 처리력과 판정 정확도가 그대로 성적에 반영되기 쉽습니다.": "TAP主体の地力譜面で、基礎力と精度がスコアに表れます。", "BREAK 비중도 높은 편이라 처리 성공뿐 아니라 판정까지 챙겨야 Achievement 손실을 줄일 수 있습니다.": "BREAKが多く、達成率を伸ばすには判定の精度も重要です。", "BREAK가 적지 않아 후반 점수 관리에서 판정 흔들림을 조심할 필요가 있습니다.": "BREAKがやや多いので、終盤の判定の乱れに注意しましょう。", "HOLD가 자주 섞이므로 손이 묶인 상태에서 다음 입력을 처리하는 동선 관리도 중요합니다.": "HOLDで片手が塞がっている間の運手も考えておきましょう。", "Re:MASTER 특성상 일반 MASTER보다 변칙적인 구성일 가능성이 있어 초견보다는 패턴 숙지 효율이 높은 편입니다.": "Re:MASTER特有の変則配置に備えて、譜面を覚えておくと効果的です。", "총 노트 수도 많은 편이라 후반 집중력 저하가 점수 하락으로 이어지기 쉽습니다.": "総ノーツ数も多く、終盤の集中力低下が失点につながりやすいです。", "빠른 BPM과 높은 물량이 동시에 걸려 있어 체력과 연속 처리 안정성이 핵심인 채보입니다.": "高速かつ物量が多く、体力と連続処理の安定性が鍵です。", "고속 구간에서 손 이동과 판정 안정성을 유지하는 능력이 중요합니다.": "高速地帯での手の移動と判定の安定が重要です。", "저속 계열이라 순수 속도보다 박자 인식과 리듬 정확도가 점수에 더 크게 작용하는 편입니다.": "低速譜面で、拍の把握とリズムの正確さがスコアを左右します。", "속도보다는 노트 종류의 조합과 손 배치 전환에서 난도가 형성되는 타입에 가깝습니다.": "ノーツの組み合わせと手の配置の切り替えが難所です。", "AIR와 SLIDE가 함께 많이 나와 지상 입력과 공중 동작을 끊김 없이 연결하는 능력이 중요합니다.": "AIRとSLIDEが多く、地上と空中の動作を滑らかにつなぐのがポイントです。", "AIR 비중이 높아 손을 들어 올리고 다시 키보드 면으로 복귀하는 타이밍 관리가 핵심입니다.": "AIRが多く、手を上げてからスライダーに戻すタイミングが重要です。", "SLIDE 비중이 높아 손가락을 고정하기보다 넓게 이동시키는 동선 설계가 중요합니다.": "SLIDEが多いので、指を広く動かす運手を考えましょう。", "TAP 중심의 정공형에 가까워 기본 처리력과 세밀한 판정력이 그대로 성적에 반영되기 쉽습니다.": "TAP主体の地力譜面で、基礎力と細かな判定精度が結果に表れます。", "FLICK 비중도 높아 순간적인 방향 전환에서 MISS나 판정 손실이 나기 쉽습니다.": "FLICKが多く、方向転換時にミスや判定のずれが出やすいです。", "FLICK가 적지 않아 복합 구간에서 손가락 전환이 꼬이지 않게 주의할 필요가 있습니다.": "FLICKもあるので、複合配置での指の切り替えに注意しましょう。", "HOLD 비중이 높아 한쪽 손이 묶인 상태에서 다른 입력을 처리하는 독립성이 요구됩니다.": "HOLDが多く、片手を固定したまま反対の手で処理する力が必要です。", "ULTIMA답게 일반 MASTER보다 변칙적인 해석이나 특수 패턴 적응이 중요할 가능성이 큽니다.": "ULTIMA特有の変則的な配置や特殊なパターンへの対応が鍵になりそうです。", "총 노트 수가 매우 많아 후반 집중력과 체력 유지가 성적 안정에 직접 연결됩니다.": "総ノーツ数が非常に多く、終盤の集中力と体力がスコアの安定につながります。", "아날로그 디바이스 비중이 높아 노브 추적과 버튼 동시처리가 핵심입니다.": "つまみが多く、レーザーを追いながらの鍵盤処理が鍵です。", "원핸드 처리 비중이 높아 한 손으로 버튼·FX를 안정적으로 묶는 능력이 중요합니다.": "片手処理が多く、片手でボタンとFXを安定して押す力が必要です。", "반대편 입력을 잡는 출장/교차 동작이 자주 요구되는 타입입니다.": "反対側の入力を取る出張や交差が多い譜面です。", "변속·시점·낚시성 패턴 등 트릭 대응력이 점수 차이를 만들기 쉽습니다.": "速度変化や視点移動、引っかけ配置への対応で差がつきやすいです。", "밀도와 순간 피크가 높아 후반까지 손을 유지하는 체력과 정확도가 중요합니다.": "密度が高く瞬間的な難所もあるため、終盤まで体力と精度が必要です。", "빠른 BPM에서 복합을 끊지 않고 처리하는 속도 적응이 중요합니다.": "高速の複合を途切れずに叩く力が重要です。", "최대 밀도가 높아 순간 복합 처리와 체력 유지가 점수에 크게 영향을 줍니다.": "最大密度が高く、瞬間的な複合処理と体力がスコアを左右します。", "노트 수가 많아 후반까지 팔 힘과 판정 안정성을 유지하는 것이 핵심입니다.": "音符数が多く、終盤まで腕の持久力と精度が求められます。", "보면 분기가 있어 조건에 따라 체감 패턴이 달라질 수 있습니다.": "譜面分岐があり、条件によって体感難易度が変わります。"};
  function translate(s){
   if(!/[가-힣]/.test(s)||s.includes('📝'))return s;
   const t=s.trim();
   if(Object.hasOwn(labels,t))return s.replace(t,()=>labels[t]);
   if(/^[↑↓] [0-9,]+위 · |^북마크 /.test(t))return s.replace(/^북마크 /,'お気に入り ').replace(/^(↑|↓) ([0-9,]+)위/,'$1 $2位');
+  const phrases=t.split(/(?<=\.)\s+/);
+  if(phrases.every(x=>Object.hasOwn(reviews104,x)))return s.replace(t,()=>phrases.map(x=>reviews104[x]).join(''));
   if(t.length>220)return s;
   const out=s.replace(/^전체 (?=[0-9,]+위)/,'総合 ').replace(/^이 채보 (\d+)회 더 기록하면 계산해요\.$/,'この譜面をあと$1回記録すると計算できます。')
     .replace(/^비교 가능한 유형이 아직 없어요. 이번 레벨의 판정 가능한 기록은 (\d+)개예요.$/,'比較できるタイプはまだありません。このレベルの有効な記録は$1件です。')
