@@ -972,7 +972,7 @@ html:lang(ja) body .gameShell>.quick92 button.btn{font-size:11px;white-space:nor
 html:lang(ja) .btn{white-space:normal;overflow-wrap:anywhere}
 html:lang(ja) .song98 .inline98 button{font-size:12px}
 html:lang(ja) .simple98>.btn{font-size:11px}
-</style></head>
+</style><style>html:lang(ja) .play94 .tabs94 button.btn{font-size:11px;letter-spacing:-.4px;padding-inline:1px}html:lang(ja) .play94 .tools50 strong{font-size:15px}html:lang(ja) .play94 .fields94{grid-template-columns:1fr 1fr 1.22fr}</style></head>
 <body>
 
 <div class="gameNavWrap"><div class="gameNav">
@@ -4209,22 +4209,29 @@ function launch94(game){
 }
 tools50.insertBefore(launch94(''),lookup56);
 function open94(start){
- const d=panel50('채보 월드컵 · 탐험 · 순위'),tabs=el('div','tabs94'),fields=el('div','fields94'),out=el('div','out94'),summary=el('small'),note=el('small');
- d.classList.add('play94');
+ const ja=document.documentElement.lang==='ja',tr=(ko,jp)=>ja?jp:ko;
+ const stage=n=>ja?(n===4?'準決勝':n===8?'準々決勝':'ベスト'+n):n+'강';
+ const scopeNames={'':'전체 채보',new:'미플레이',played:'플레이 기록',star:'북마크'};
+ const names={'전체 레벨':'全レベル','전체 채보':'全譜面','미플레이':'未プレイ','플레이 기록':'プレイ済み','북마크':'お気に入り'};
+ const groupText=g=>String(g).split(' · ').map(t=>ja?names[t]||t:t).join(' · ');
+ const axes={'노트 수':'ノーツ数','탭':'タップ','홀드':'ホールド','슬라이드':'スライド','터치':'タッチ','브레이크':'ブレイク','체인 수':'チェイン数','칩':'チップ','롱':'ロング','레이저':'つまみ','최고 BPM':'最高BPM','최대 콤보':'最大コンボ数','연주 시간':'演奏時間','평균 밀도':'平均密度','BPM 폭':'BPM変動幅','에어':'エアー','플릭':'フリック'};
+ const axis=t=>ja?axes[t]||t:t;
+ const d=panel50(tr('채보 월드컵 · 탐험 · 순위','譜面トーナメント・探索・順位')),tabs=el('div','tabs94'),fields=el('div','fields94'),out=el('div','out94'),summary=el('small'),note=el('small');
+ d.classList.add('play94');d.setAttribute('translate','no');d.querySelector('.tools50 button').textContent=tr('닫기','閉じる');
  function pick(label,pairs){
   const e=el('select');e.setAttribute('aria-label',label);
   for(const [v,t] of pairs)e.add(new Option(t,v));
   return e
  }
- const game=pick('게임',Object.entries({...names50,sdvx:'SDVX',taiko:'태고'})),level=pick('레벨',[]),scope=pick('기록 조건',[['','전체 채보'],['new','미플레이'],['played','플레이 기록'],['star','북마크']]);
+ const game=pick(tr('게임','ゲーム'),Object.entries({...names50,sdvx:'SDVX',taiko:tr('태고','太鼓')})),level=pick(tr('레벨','レベル'),[]),scope=pick(tr('기록 조건','記録条件'),[['',tr('전체 채보','全譜面')],['new',tr('미플레이','未プレイ')],['played',tr('플레이 기록','プレイ済み')],['star',tr('북마크','お気に入り')]]);
  game.value=start;
- const size=pick('월드컵 규모',[4,8,16,32].map(n=>[n,n+'강']));size.value='8';
- const metric=pick('순위 기준',[]),direction=pick('정렬 방향',[[1,'높은 순'],[-1,'낮은 순']]);
+ const size=pick(tr('월드컵 규모','参加譜面数'),[4,8,16,32].map(n=>[n,(ja?n+'譜面':stage(n))]));size.value='8';
+ const metric=pick(tr('순위 기준','集計項目'),[]),direction=pick(tr('정렬 방향','並び順'),[[1,tr('높은 순','高い順')],[-1,tr('낮은 순','低い順')]]);
  const text=t=>el('small','',t);
  function btn(t,fn,cls){const b=button(t);b.onclick=fn;if(cls)b.classList.add(cls);return b}
  const label=r=>item56(game.value,r).label;
  const fine=r=>'≈'+(r.fine/1000).toFixed(3);
- const modes=['월드컵','상수표 탐험','이색 순위'];
+ const modes=[tr('월드컵','トーナメント'),tr('상수표 탐험','定数表を探索'),tr('이색 순위','特別ランキング')];
  let mode=0,src,byKey,pool=[],cup=null,deck=[],seen=[],pos=-1,limit=20,storeKey;
  const matches=r=>!level.value||String(r.level)===level.value;
  function shuffle(list){
@@ -4240,16 +4247,16 @@ function open94(start){
   return null
  }
  function save(){
-  try{localStorage.setItem(storeKey,JSON.stringify(cup));note.textContent='이 기기에 게임별 최근 대회 1개가 저장돼요.'}
-  catch{note.textContent='저장 공간이 부족해 이번 창에서만 진행돼요.'}
+  try{localStorage.setItem(storeKey,JSON.stringify(cup));note.textContent=tr('이 기기에 게임별 최근 대회 1개가 저장돼요.','この端末にゲームごとに直近の大会を1件保存します。')}
+  catch{note.textContent=tr('저장 공간이 부족해 이번 창에서만 진행돼요.','空き容量が足りないため、この画面を閉じると記録が消えます。')}
  }
  function load(){
   src=library56.get(game.value)();
   byKey=new Map(src.rows.filter(r=>!r.removed&&r.fine>0).map(r=>[r.key,r]));
   const levels=[...new Set([...byKey.values()].map(r=>String(r.level)))].sort((a,b)=>parseInt(b)-parseInt(a)||b.localeCompare(a));
-  level.replaceChildren(new Option('전체 레벨',''),...levels.map(v=>new Option('Lv.'+v,v)));
+  level.replaceChildren(new Option(tr('전체 레벨','全レベル'),''),...levels.map(v=>new Option('Lv.'+v,v)));
   scope.value='';storeKey='rhythm-cup:v94:'+game.value;cup=readCup();note.textContent='';
-  metric.replaceChildren(...src.axes91.map((t,i)=>new Option(t,i)),new Option('상수 차이','gap'));
+  metric.replaceChildren(...src.axes91.map((t,i)=>new Option(axis(t),i)),new Option(tr('상수 차이','定数差'),'gap'));
   reset()
  }
  function reset(){
@@ -4261,34 +4268,38 @@ function open94(start){
  }
  function links(r){
   const line=el('div','links94');
-  line.append(btn('곡 상세',()=>src.open(r,()=>{})),btn('폴더 담기',()=>quick57(item56(game.value,r))));
+  line.append(btn(tr('곡 상세','楽曲詳細'),()=>src.open(r,()=>{})),btn(tr('폴더 담기','フォルダに追加'),()=>quick57(item56(game.value,r))));
   return line
  }
  function card(r,kind,caption){
   const c=el('article','card94 '+kind);
-  c.append(el('span','',caption),el('strong','',r.title),el('div','',label(r)),el('b','',fine(r)),text('주관적 순위\n전체 '+r.rank.toLocaleString()+'위\n레벨 내 '+r.local+'위'));
+  c.append(el('span','',caption),el('strong','',r.title),el('div','',label(r)),el('b','',fine(r)),text(tr('주관적 순위\n전체 ','主観を含む順位\n総合')+r.rank.toLocaleString()+tr('위\n레벨 내 ','位\nレベル内')+r.local+tr('위','位')));
   return c
  }
  function render(){
   out.replaceChildren();
+  if(ja){
+   const title=['譜面トーナメント','定数表を探索','特別ランキング'][mode];
+   d.querySelector('.tools50 strong').textContent=title;d.setAttribute('aria-label',title)
+  }
   [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
-  summary.textContent='통합 현행 · 상수 평가 '+pool.length.toLocaleString()+'채보';
+  summary.textContent=tr('통합 현행 · 상수 평가 ','現行曲・定数評価済み ')+pool.length.toLocaleString()+tr('채보','譜面');
   note.hidden=mode!==0;
-  if(!byKey.size){out.append(text('목록을 불러온 후 다시 시도해 주세요.'),btn('다시 불러오기',load));return}
+  if(!byKey.size){out.append(text(tr('목록을 불러온 후 다시 시도해 주세요.','一覧の読み込み後にもう一度お試しください。')),btn(tr('다시 불러오기','再読み込み'),load));return}
   if(mode===0){tournament();return}
-  if(!pool.length){out.append(text('해당하는 채보가 없어요. 레벨이나 기록 조건을 바꿔 보세요.'));return}
+  if(!pool.length){out.append(text(tr('해당하는 채보가 없어요. 레벨이나 기록 조건을 바꿔 보세요.','該当する譜面がありません。レベルや記録条件を変更してください。')));return}
   if(mode===1)explore();else ranking()
  }
  function tournament(){
   const controls=el('div','pair94');
-  const start=btn(cup?'새 대회 시작':'월드컵 시작',()=>{
-   if(cup&&!confirm('이 게임의 이전 대회를 새 대회로 교체할까요?'))return;
-   cup={ids:shuffle(pool).slice(0,+size.value).map(r=>r.key),votes:'',group:(level.selectedOptions[0].dataset.source100??level.selectedOptions[0].text)+' · '+(scope.selectedOptions[0].dataset.source100??scope.selectedOptions[0].text)};save();render()
+  const start=btn(cup?tr('새 대회 시작','新しい大会を開始'):tr('월드컵 시작','大会を始める'),()=>{
+   if(cup&&!confirm(tr('이 게임의 이전 대회를 새 대회로 교체할까요?','このゲームの前回の大会を上書きして、新しい大会を始めますか？')))return;
+   cup={ids:shuffle(pool).slice(0,+size.value).map(r=>r.key),votes:'',group:(level.value?'Lv.'+level.value:'전체 레벨')+' · '+(scopeNames[scope.value])};save();render()
   },'main94');
   start.disabled=size.disabled=pool.length<4;controls.append(size,start);
   if(!cup){
-   out.append(el('h3','','두 채보 중 더 좋아하는 쪽은?'),text('선택한 조건에서 무작위로 대진을 짜요. 같은 곡의 다른 난이도가 만날 수도 있어요.'),controls);
-   if(pool.length<4)out.append(text('월드컵은 최소 4채보가 필요해요.'));
+   out.append(el('h3','',tr('두 채보 중 더 좋아하는 쪽은?','どちらの譜面が好き？')),text(tr('선택한 조건에서 무작위로 대진을 짜요. 같은 곡의 다른 난이도가 만날 수도 있어요.','条件に合う譜面をランダムに組み合わせます。同じ曲の異なる難易度が対戦することもあります。')),controls);
+   if(pool.length<4)out.append(text(tr('월드컵은 최소 4채보가 필요해요.','大会には4譜面以上が必要です。')));
    return
   }
   let round=cup.ids.map(k=>byKey.get(k)),next=[],runner=null;
@@ -4300,55 +4311,55 @@ function open94(start){
    if(next.length===round.length/2){round=next;next=[]}
   }
   const done=round.length===1,progress=el('progress');
-  progress.max=cup.ids.length-1;progress.value=cup.votes.length;progress.setAttribute('aria-label','대회 진행률');
-  out.append(text('현재 대회 · '+cup.group+' · '+cup.ids.length+'강'),progress);
+  progress.max=cup.ids.length-1;progress.value=cup.votes.length;progress.setAttribute('aria-label',tr('대회 진행률','大会の進行状況'));
+  out.append(text(tr('현재 대회 · ','現在の大会・')+groupText(cup.group)+' · '+(ja?cup.ids.length+'譜面':stage(cup.ids.length))),progress);
   if(done){
-   const c=card(round[0],'winner94','우승');c.append(links(round[0]));out.append(c,text('준우승 · '+runner.title+' · '+label(runner)))
+   const c=card(round[0],'winner94',tr('우승','優勝'));c.append(links(round[0]));out.append(c,text(tr('준우승 · ','準優勝・')+runner.title+' · '+label(runner)))
   }else{
    const i=next.length*2,pair=el('div','pair94');
-   out.append(el('h3','',round.length===2?'결승':round.length+'강 · '+(next.length+1)+' / '+round.length/2));
+   out.append(el('h3','',round.length===2?tr('결승','決勝'):stage(round.length)+' · '+(next.length+1)+' / '+round.length/2));
    for(const side of [0,1]){
     const r=round[i+side],c=card(r,side?'right94':'left94',side?'B':'A');
-    const choose=btn('선택',()=>{cup.votes+=side;save();render()},'vote94');
-    c.append(choose,btn('곡 상세',()=>src.open(r,()=>{})));pair.append(c)
+    const choose=btn(tr('선택','こちらを選ぶ'),()=>{cup.votes+=side;save();render()},'vote94');
+    c.append(choose,btn(tr('곡 상세','楽曲詳細'),()=>src.open(r,()=>{})));pair.append(c)
    }
    out.append(pair)
   }
   if(path.length){
-   const history=fold('대진 기록 · '+path.length+'경기');
-   for(const [n,w,l] of path)history.append(text((n===2?'결승':n+'강')+' · '+w.title+' ('+label(w)+') 승 / '+l.title+' ('+label(l)+')'));
-   out.append(btn('직전 선택 취소',()=>{cup.votes=cup.votes.slice(0,-1);save();render()}),history)
+   const history=fold(tr('대진 기록 · ','対戦履歴・')+path.length+tr('경기','試合'));
+   for(const [n,w,l] of path)history.append(text((n===2?tr('결승','決勝'):stage(n))+' · '+w.title+' ('+label(w)+tr(') 승 / ',') 勝利 / ')+l.title+' ('+label(l)+')'));
+   out.append(btn(tr('직전 선택 취소','直前の選択を取り消す'),()=>{cup.votes=cup.votes.slice(0,-1);save();render()}),history)
   }
-  out.append(text('위 조건은 새 대회에 적용돼요.'),controls)
+  out.append(text(tr('위 조건은 새 대회에 적용돼요.','上の条件は新しい大会に適用されます。')),controls)
  }
  function explore(){
   if(pos<0){deck=shuffle(pool);seen.push(deck.pop());pos=0}
-  const r=seen[pos],c=card(r,'explore94','탐험 '+(pos+1)+' / '+pool.length);
+  const r=seen[pos],c=card(r,'explore94',tr('탐험 ','探索 ')+(pos+1)+' / '+pool.length);
   const stats=el('div','stats94');
   src.axes91.forEach((name,i)=>{
-   const v=r.dna91?.[i];if(Number.isFinite(v))stats.append(el('span','',name+' '+unit(i,v)))
+   const v=r.dna91?.[i];if(Number.isFinite(v))stats.append(el('span','',axis(name)+' '+unit(i,v)))
   });
   c.append(stats,links(r));out.append(c);
   const pair=el('div','pair94');
-  const back=btn('이전 채보',()=>{pos--;render()});back.disabled=!pos;
-  const forward=btn(pos+1===pool.length?'다시 섞기':'다음 채보',()=>{
+  const back=btn(tr('이전 채보','前の譜面'),()=>{pos--;render()});back.disabled=!pos;
+  const forward=btn(pos+1===pool.length?tr('다시 섞기','再シャッフル'):tr('다음 채보','次の譜面'),()=>{
    if(pos+1===pool.length){seen=[];pos=-1}
    else{if(pos+1===seen.length)seen.push(deck.pop());pos++}
    render()
   },'main94');
-  pair.append(back,forward);out.append(pair,text('한 바퀴 돌 때까지 같은 채보를 다시 뽑지 않아요.'));
+  pair.append(back,forward);out.append(pair,text(tr('한 바퀴 돌 때까지 같은 채보를 다시 뽑지 않아요.','一巡するまで同じ譜面は出ません。')));
   const band=pool.filter(x=>x!==r&&x.level===r.level);
   const adjacent=el('div','neighbors94');
-  for(const [direction,title] of [[-1,'한 단계 아래'],[0,'같은 상수'],[1,'한 단계 위']]){
+  for(const [direction,title] of [[-1,tr('한 단계 아래','一つ下の定数')],[0,tr('같은 상수','同じ定数')],[1,tr('한 단계 위','一つ上の定数')]]){
    const x=band.filter(x=>Math.sign(x.fine-r.fine)===direction).sort((a,b)=>Math.abs(a.fine-r.fine)-Math.abs(b.fine-r.fine))[0];
    if(x)adjacent.append(btn(title+' · '+fine(x)+'　'+x.title+' '+label(x),()=>src.open(x,()=>{})))
   }
-  if(adjacent.children.length)out.append(text('선택 조건 안에서 같은 레벨의 이웃 채보'),adjacent)
+  if(adjacent.children.length)out.append(text(tr('선택 조건 안에서 같은 레벨의 이웃 채보','条件内でレベルが同じで定数が近い譜面')),adjacent)
  }
  function unit(i,v){
   if(i==='gap')return (v>0?'+':'')+(v/1000).toFixed(3);
-  if(game.value==='taiko'&&i===1)return v.toFixed(1)+'초';
-  if(game.value==='taiko'&&i===2)return v.toFixed(2)+'타/초';
+  if(game.value==='taiko'&&i===1)return v.toFixed(1)+tr('초','秒');
+  if(game.value==='taiko'&&i===2)return v.toFixed(2)+tr('타/초','打/秒');
   if(game.value!=='taiko'&&i>0&&i<src.axes91.length-1)return v.toFixed(2)+'%';
   return v.toLocaleString('ko-KR')
  }
@@ -4362,18 +4373,18 @@ function open94(start){
     groups.get(r.level).push(r.fine)
    }
    for(const [k,a] of groups)med.set(k,(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2);
-   out.append(text('같은 레벨의 전체 현행 채보 중앙값을 기준으로 해요. 양수는 더 높은 상수예요.'))
+   out.append(text(tr('같은 레벨의 전체 현행 채보 중앙값을 기준으로 해요. 양수는 더 높은 상수예요.','同レベルの現行全譜面の定数の中央値との差です。プラスは中央値より高いことを示します。')))
   }
   const ranked=pool.map(r=>({r,v:i==='gap'?r.fine-med.get(r.level):r.dna91?.[i]})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>(b.v-a.v)*Number(direction.value)||a.r.rank-b.r.rank);
-  out.append(text('집계 '+ranked.length.toLocaleString()+'채보 · 자료 없음 '+(pool.length-ranked.length)+'개 · 동점은 주관적 상수 순위로 구분'));
+  out.append(text(tr('집계 ','集計 ')+ranked.length.toLocaleString()+tr('채보 · 자료 없음 ','譜面・データなし ')+(pool.length-ranked.length)+tr('개 · 동점은 주관적 상수 순위로 구분','譜面・同点時は主観を含む定数順位で並べます')));
   const list=el('div','rank94');out.append(list);
   let rank=0;
   for(let j=0;j<Math.min(limit,ranked.length);j++){
    const {r,v}=ranked[j];rank=j+1;
    const line=el('article'),info=el('div'),value=el('b','',unit(i,v));
-   value.append(text(rank+'위'));info.append(btn(r.title,()=>src.open(r,()=>{})),text(label(r)+' · '+fine(r)));line.append(value,info);list.append(line)
+   value.append(text(rank+tr('위','位')));info.append(btn(r.title,()=>src.open(r,()=>{})),text(label(r)+' · '+fine(r)));line.append(value,info);list.append(line)
   }
-  if(limit<ranked.length)out.append(btn('더 보기 · '+limit+' / '+ranked.length,()=>{limit+=20;render()}))
+  if(limit<ranked.length)out.append(btn(tr('더 보기 · ','もっと見る・')+limit+' / '+ranked.length,()=>{limit+=20;render()}))
  }
  modes.forEach((name,i)=>tabs.append(btn(name,()=>{mode=i;render()})));
  game.onchange=load;level.onchange=scope.onchange=reset;metric.onchange=direction.onchange=()=>{limit=20;render()};
