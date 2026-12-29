@@ -11,7 +11,7 @@ with sync_playwright() as p:
  q=page.locator
  page.set_default_timeout(45000)
  errors=[]
- page.on('pageerror',lambda e:(errors.append(str(e)),print(e)))
+ page.on('pageerror',lambda e:(errors.append(str(e)),print(e,e.stack)))
  page.on('dialog',lambda d:d.accept())
  def route(r):
   url=r.request.url
@@ -28,44 +28,58 @@ with sync_playwright() as p:
  page.goto('http://localhost/index.html')
  page.wait_for_function("window.archiveProviders?.maimai?.catalog().length && window.archiveProviders.chuni.catalog().length && document.querySelector('.taikoSong')")
  page.set_default_timeout(18000)
- import csv, collections, bisect
+
  page.set_viewport_size(dict(width=344,height=820))
- for g,k in [('sdvx','s'),('maimai',''),('chuni','c'),('taiko','t')]:
-  page.set_viewport_size(dict(width=344,height=820))
-  q('.gameBtn[data-game="'+g+'"]').evaluate('e=>e.click()')
+ for g in ['maimai','sdvx','chuni','taiko']:
+  q('.games48').select_option(g)
   root=q('#'+g+'App')
-  root.locator('[data-'+k+'view=constants]').first.click()
-  panel=root.locator('.simple98')
-  rows=root.locator('.song98')
-  assert rows.nth(2).bounding_box()['y']<820
-  assert root.locator('.quick92 button:visible').count()==4
-  def fits():assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  fits()
-  f=panel.locator('.filterBtn98')
-  y=f.bounding_box()['y']
-  f.click()
-  assert panel.locator('.filter98').is_visible() and abs(y-f.bounding_box()['y'])<2
-  fits()
-  view=panel.locator('select:has(option[value="compact96"])')
-  view.select_option('compact96')
-  assert root.locator('.raList > details').count()
-  view.select_option('rank')
-  panel.locator('.toolsBtn98').click()
-  assert panel.locator('.tools98').is_visible() and not panel.locator('.filter98').is_visible()
-  fits()
-  panel.locator('.toolsBtn98').click()
-  rows.first.locator('.inline98 button').last.click()
+  menu=root.locator('.more48')
+  drawer=root.locator('.drawer105')
+  menu.click()
+  drawer.wait_for()
+  page.wait_for_timeout(300)
+  print(g,'drawer',drawer.inner_text())
+  page.screenshot(path='/tmp/'+g+'D.png')
+  drawer.locator('.links105 button').nth(2).click()
+  root.locator('.board103 .entry103').first.wait_for()
+  menu.click()
+  drawer.locator('.links105 button').first.click()
+  def edit():
+   page.evaluate("""g=>{let a=archiveProviders[g],c=a.catalog().find(c=>a.eligible32(c)&&(c.ds>14||c.level>17||c.star==10));a.edit(g==='maimai'?a.key(c):c.key)}""",g)
+  edit()
+  d=q('.editor105[open]')
+  d.wait_for()
+  memo=d.locator('textarea').first
+  memo.fill('hello105')
+  def bounds():
+   return d.evaluate("""d=>[d.scrollWidth-d.clientWidth,d.querySelector('.modalFoot').getBoundingClientRect().bottom-innerHeight,d.querySelector('.pane105:not([hidden])').scrollWidth-d.querySelector('.pane105:not([hidden])').clientWidth]""")
+  for i in [0,1,2]:
+   d.locator('.tabs105 button').nth(i).click()
+   assert all(v<=1 for v in bounds()),(g,i,bounds())
+   if i==2:assert d.locator('.change43,.nearRow').count()
+   print(g,i,bounds(),d.locator('.pane105:visible').inner_text()[:75])
+   page.screenshot(path='/tmp/'+g+str(i)+'.png')
+  d.locator('.tabs105 button').first.click()
+  assert memo.input_value()=='hello105'
+  d.locator('.modalFoot button').last.click()
+  edit()
+  assert memo.input_value()=='hello105'
+  d.locator('.modalFoot button').nth(1).click()
+  menu.click()
   page.keyboard.press('Escape')
-  root.locator('.more48').click()
-  root.locator('.menu98').get_by_text('프로필',exact=True).click()
-  assert panel.locator('.personal98').is_visible() and not root.locator('.menu98').is_visible()
-  panel.locator('.personal98 > summary').click()
-  page.set_viewport_size(dict(width=1280,height=820))
-  fits()
-  root.locator('.more48').click()
+  assert not drawer.is_visible()
+  menu.click()
+  drawer.locator('.links105 button').nth(4).click()
+  assert root.locator('.simple98:visible').count()
+  menu.click()
+  drawer.locator('.launch94').click()
+  assert not drawer.is_visible() and q('dialog[open]').count()
   page.keyboard.press('Escape')
-  assert not root.locator('.menu98').is_visible()
   q('#themeToggle').click()
-  print(g,'OK')
+ q('#lang100').click()
+ menu.click()
+ page.wait_for_timeout(300)
+ page.screenshot(path='/tmp/jaD.png')
+ assert 'ショートカット' in drawer.inner_text()
  assert not errors,errors
  b.close()

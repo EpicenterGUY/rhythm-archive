@@ -1102,6 +1102,64 @@ html:lang(ja) body .legend103 button.btn{font-size:12px}
 .art104 b{font-size:21px}
 .grid104 .more103{grid-column:1/-1}
 .grid104 .entry103 small{font-size:10px}
+</style><style>body:has(dialog:is(.editor105,.drawer105)[open]){overflow:hidden}
+body .gameShell dialog.drawer105{
+ position:fixed;inset:0 0 0 auto;margin:0;padding:0 18px max(24px,env(safe-area-inset-bottom));box-sizing:border-box;
+ width:min(370px,90vw);height:100dvh;max-height:100dvh;max-width:none;background:var(--panel);color:var(--text);
+ border:0;border-left:1px solid var(--line);border-radius:20px 0 0 20px;overscroll-behavior:contain;overflow-y:auto;text-align:left
+}
+@media(prefers-reduced-motion:no-preference){.drawer105[open]{animation:drawer105 .2s ease-out}@keyframes drawer105{from{transform:translateX(100%)}}}
+.drawer105 header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--panel);padding:14px 0;border-bottom:1px solid var(--line);z-index:1;font-size:17px}
+.drawer105 h3{font-size:12px;letter-spacing:.03em;color:var(--muted);margin:19px 0 8px}
+body .drawer105 :is(.links105,.vhead,.duo94){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0;margin:0;border:0;background:none}
+body .drawer105 .duo94{grid-template-columns:1fr}
+body .drawer105 button.btn{width:100%;min-width:0;min-height:44px;padding:8px 5px!important;line-height:1.4;font-size:13px!important;border-radius:11px;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--text)!important;white-space:normal;box-shadow:none}
+body .drawer105 header button.btn{width:auto;padding:6px 12px!important;min-height:38px}
+body .drawer105 button.btn:is(:hover,.here105,:focus-visible){background:color-mix(in srgb,var(--game) 13%,var(--panel))!important;border-color:var(--game)!important}
+body .gameShell:not(:has(.active .simple98))>.quick92{display:none}
+body dialog.editor105{width:min(580px,calc(100vw - 24px));max-width:none;max-height:92dvh;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:0;overflow:hidden;border-radius:18px;overflow-wrap:anywhere}
+body dialog.editor105[open]{display:flex;flex-direction:column}
+.editor105 #editForm{display:contents}
+body .editor105 :is(.modalHead,.modalFoot,.tabs105){flex:none}
+body dialog.editor105 .modalHead{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 8px;border:0}
+.editor105 .modalHead h3{font-size:18px;line-height:1.32;max-height:2.64em;overflow:auto;grid-column:1;min-width:0}
+body .editor105 .modalHead p{grid-column:1/-1;font-size:12px;line-height:1.45;margin:0;color:var(--muted);max-height:3em;overflow:auto}
+body .editor105 .modalHead .raStar{grid-area:1/2;font-size:12px;padding:7px 9px;margin:0;white-space:nowrap;min-height:36px}
+.editor105 #nearBack{grid-column:1/-1;justify-self:start}
+body dialog.editor105 .tabs105{display:flex;margin:0 16px;padding:0;gap:0;background:none;box-shadow:none;border:0;border-bottom:1px solid var(--line)}
+body dialog.editor105 .tabs105 button{flex:1;text-align:center;border:0;background:transparent!important;color:var(--muted)!important;font-weight:700;font-size:14px;padding:11px 0;min-height:44px;border-radius:0;border-bottom:2px solid transparent}
+body dialog.editor105 .tabs105 button[aria-pressed=true]{color:var(--accent)!important;border-bottom-color:currentColor}
+body dialog.editor105 .pane105{padding:16px;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;font-size:14px;line-height:1.5}
+body dialog.editor105 [hidden]{display:none!important}
+body dialog.editor105 .record105{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.editor105 .record105 .wide{grid-column:1/-1}
+.editor105 .record105 .field{min-width:0}
+.editor105 .record105 label{display:block;text-transform:none;letter-spacing:0;font-size:12px;color:var(--muted);margin:0 0 5px}
+body .editor105 .record105 :is(input,select,textarea){width:100%;min-width:0;min-height:42px;font-size:15px;padding:9px;border-radius:10px}
+body .editor105 .record105 textarea{min-height:60px!important;height:60px}
+.editor105 .record105 summary{font-size:13px;color:var(--muted);cursor:pointer;padding:7px 0}
+body dialog.editor105 .modalFoot{padding:12px;display:flex;gap:7px;flex-wrap:nowrap;border-top:1px solid var(--line);background:var(--panel);justify-content:flex-end}
+body dialog.editor105 .modalFoot button{min-height:42px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.editor105 .modalFoot button:first-child{margin-right:auto}
+.editor105 .matches105 small{display:block;color:var(--muted)}
+.editor105 .matches105 .change43{border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
+.editor105 .matches105 a{color:var(--text);font-weight:bold}
+@media(max-height:510px){
+ body dialog.editor105{max-height:98dvh}
+ body dialog.editor105 :is(.modalHead,.modalFoot){padding:5px 10px}
+ body dialog.editor105 .modalHead h3,body dialog.editor105 .modalHead p{max-height:1.5em}
+}
+body .gameShell .drawer105 .vhead,#sdvxApp .drawer105 .vhead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+body .gameShell .drawer105 .vhead .btn{font-size:12px!important}
+body dialog.editor105,body #sdvxEditDialog.editor105{height:min(700px,92dvh);max-height:92dvh;overflow:hidden}
+body dialog.editor105 .pane105{flex:1 1 0}
+body #sdvxEditDialog #editRecord{overflow:auto}
+.editor105 .matches105 .change43{padding:12px}
+@media(max-height:510px){body dialog.editor105,body #sdvxEditDialog.editor105{height:98dvh;max-height:98dvh}}
+body #taikoEditDialog .record105{grid-template-columns:repeat(6,minmax(0,1fr))}
+#taikoEditDialog .record105>.field:not(.wide){grid-column:span 3}
+#taikoEditDialog .record105>.field:has(:is(#taikoEditGood,#taikoEditOk,#taikoEditBad)){grid-column:span 2}
+#editDialog .record105>.field:has(#editGoal){grid-column:1/-1}
 </style></head>
 <body>
 
@@ -3612,7 +3670,7 @@ function editView(view){
  for(const t of editTabs){
   const active=t.dataset.editView===view;
   t.setAttribute('aria-pressed',String(active));
-  $(t.getAttribute('aria-controls')).hidden=!active;
+  const pane=$(t.getAttribute('aria-controls'));pane.hidden=!active;if(active)pane.scrollTop=0;
  }
  $('sdvxDeleteOne').hidden=view!=='record';
  if(view==='near')showSimilar();
@@ -6302,8 +6360,8 @@ function mountConstants(game,nav,first,table){
   row.append(a,el('small','',display40(x.c)+(r.personal39?' · 개인 '+(r.personal39/1000).toFixed(3):'')+' · '+(r.label||'점수 없음')),el('small','',why),star);
   return row
  }
- function similar47(r,host){
-  const data=catalog47(),src=data.get(r.key);
+ function similar47(r,host,source=all){
+  const data=catalog47(source),src=data.get(r.key);
   if(!src){host.append(el('p','raHint','현행 플레이 대상 채보만 비교할 수 있어요.'));return}
   const tags=tags47(src),items=[],seen=new Set([r.title]);
   const bands=sd||taiko?1:.5;
@@ -6618,7 +6676,59 @@ function mountConstants(game,nav,first,table){
  }
  const starEdit=button('☆ 북마크');starEdit.type='button';starEdit.classList.add('raStar');
  id(mai?'editDialog':game+'EditDialog').querySelector('.modalHead').append(starEdit);
+ const editor105=id(mai?'editDialog':game+'EditDialog');
+ editor105.classList.add('editor105');
+ const form105=mai?id('editForm'):editor105,record105=form105.querySelector('.modalBody');
+ const foot105=form105.querySelector('.modalFoot');
+ const tabs105=sd?id('editTabs'):el('nav');
+ tabs105.classList.add('tabs105');
+ tabs105.setAttribute('aria-label','기록 · 채보 분석 · 유사곡');
+ editor105.setAttribute('aria-labelledby',form105.querySelector('.modalHead h3').id);
+ record105.classList.add('record105','pane105');
+ for(const field of record105.querySelectorAll('.field')){
+  const input=field.querySelector('input,textarea,select'),label=field.querySelector('label');
+  if(label&&input?.id)label.htmlFor=input.id
+ }
+ if(mai){
+  id('deleteOne').textContent='기록 삭제';
+  id('editMemo').previousElementSibling.textContent='메모';
+  const help=record105.querySelector('.help'),more=fold('DX NET');
+  more.classList.add('wide');more.append(help);record105.append(more)
+ }
+ let openRecord105=()=>{};
+ if(sd){
+  for(const node of [id('editStats'),id('editNear')])node.classList.add('pane105')
+ }else{
+  const stats=el('div','pane105'),near=el('div','pane105 matches105');
+  const panes=[record105,stats,near];
+  stats.append(id(mai?'editChartFeatures':game+'EditFeatures'));
+  record105.before(tabs105);foot105.before(stats,near);
+  let key,loaded=false;
+  function show(n){
+   panes.forEach((pane,i)=>{
+    pane.hidden=i!==n;
+    tabs105.children[i].setAttribute('aria-pressed',String(i===n))
+   });
+   foot105.firstElementChild.hidden=n!==0;
+   if(n===2&&!loaded){
+    const source=rows23('',false,true),row=source.find(x=>x.key===key);
+    if(row)similar47(row,near,source);
+    else near.append(el('p','raHint','현행 플레이 대상 채보만 비교할 수 있어요.'));
+    for(const b of near.querySelectorAll('button'))b.type='button';
+    loaded=true
+   }
+   panes[n].scrollTop=0
+  }
+  ['기록','채보 분석','유사곡'].forEach((name,i)=>{
+   const b=button(name);b.type='button';b.autofocus=i===0;
+   panes[i].id=game+'Pane105_'+i;b.setAttribute('aria-controls',panes[i].id);
+   b.onclick=()=>show(i);tabs105.append(b)
+  });
+  openRecord105=k=>{key=k;loaded=false;near.replaceChildren();show(0)};
+  show(0)
+ }
  api.editStar=key=>{
+  openRecord105(key);
   const r={uid:JSON.stringify(['',key])};
   const paint=()=>{const active=!!db.get(r.uid)?.star;starEdit.textContent=active?'★ 북마크':'☆ 북마크';starEdit.setAttribute('aria-pressed',String(active))};
   paint();starEdit.onclick=()=>{if(write(r,{star:!db.get(r.uid)?.star})){paint();draw(true)}}
@@ -7875,13 +7985,31 @@ function mountConstants(game,nav,first,table){
  openGuide52.classList.add('openGuide52');openGuide52.onclick=()=>open52();nav.append(openGuide52);
  launch53.onclick=()=>open52(true);
  const more48=button('메뉴'),primary48=[first,tab];
- const menu98=el('div','menu98'),head98=root.querySelector(':scope > .vhead');
- menu98.id=game+'Menu98';more48.setAttribute('aria-controls',menu98.id);
- menu98.append(head98,duo94);nav.after(menu98);
- menu98.addEventListener('click',e=>{if(e.target.closest('button'))expand48(false)});
- nav.addEventListener('keydown',e=>{if(e.key==='Escape'){expand48(false);more48.focus()}});
- menu98.addEventListener('keydown',e=>{if(e.key==='Escape'){expand48(false);more48.focus()}});
- root.querySelector('.quick92').addEventListener('click',()=>expand48(false));
+ const menu98=el('dialog','menu98 drawer105'),head98=root.querySelector(':scope > .vhead');
+ menu98.id=game+'Menu98';more48.setAttribute('aria-controls',menu98.id);more48.setAttribute('aria-haspopup','dialog');
+ const bar105=el('header'),name105=el('strong','',names50[game]),dismiss105=button('닫기');
+ name105.id=game+'MenuTitle105';menu98.setAttribute('aria-labelledby',name105.id);
+ dismiss105.autofocus=true;bar105.append(name105,dismiss105);menu98.append(bar105);nav.after(menu98);
+ const sections105=[];
+ function group105(ko,ja,items){
+  const h=el('h3'),box=el('div','links105');
+  h.translate=false;sections105.push(()=>h.textContent=document.documentElement.lang==='ja'?ja:ko);
+  for(const target of items){
+   const b=button('');b.translate=false;
+   sections105.push(()=>{
+    b.textContent=target.textContent;
+    b.classList.toggle('here105',target.classList.contains('active'));
+    b.disabled=target.disabled
+   });
+   b.onclick=()=>{target.click();if(target.parentElement===nav&&!target.classList.contains('openGuide52'))window.scrollTo(0,0)};
+   box.append(b)
+  }
+  menu98.append(h,box)
+ }
+ menu98.addEventListener('click',e=>{
+  if(e.target===menu98&&e.clientX<menu98.getBoundingClientRect().left||e.target.closest('button'))expand48(false)
+ },true);
+ menu98.addEventListener('cancel',e=>{e.preventDefault();expand48(false)});
  // Level bands use the entire active edition before local search and filters.
  const tier103=button('서열표'),board103=el('div','board103');
  tier103.className=tab.className+' tier103';
@@ -8060,20 +8188,24 @@ function mountConstants(game,nav,first,table){
  primary48.push(tier103);
  for(const b of nav.children)b.classList.toggle('extra48',!primary48.includes(b));
  more48.classList.add('more48');nav.append(more48);
+ const extras105=[...nav.querySelectorAll('.extra48')];
+ const summary105=extras105.find(b=>Object.values(b.dataset).includes('summary'));
+ group105('바로가기','ショートカット',[...primary48,summary105].filter(Boolean));
+ group105('난이도 분석','難易度分析',root.querySelector('.quick92').children);
+ group105('연습과 공략','練習と攻略',[openGuide52,...extras105.filter(b=>b!==openGuide52&&b!==summary105)]);
+ menu98.append(el('h3','','내 활동'),head98,el('h3','','둘러보기'),duo94);
  function expand48(open){
-  nav.classList.toggle('expanded48',open);
   more48.setAttribute('aria-expanded',String(open));
-  const active=nav.querySelector('.extra48.active');
-  menu98.hidden=!open;
-  more48.textContent=open?'닫기 ×':active?(active.dataset.source100||active.textContent)+' ▾':'메뉴 ☰';
-  more48.classList.toggle('current48',!!active)
+  more48.classList.toggle('current48',!!nav.querySelector('.extra48.active'));
+  if(open&&!menu98.open){
+   sections105.forEach(f=>f());menu98.showModal();menu98.scrollTop=0
+  }else if(!open&&menu98.open)menu98.close()
  }
- more48.onclick=()=>expand48(!nav.classList.contains('expanded48'));
- nav.addEventListener('click',e=>{if(e.target.closest('button')!==more48)expand48(false)});
- const watch48=new MutationObserver(()=>{if(!nav.classList.contains('expanded48'))expand48(false)});
- for(const b of nav.querySelectorAll('.extra48'))watch48.observe(b,{attributes:true,attributeFilter:['class']});
+ more48.textContent='메뉴 ☰';
+ more48.onclick=()=>expand48(true);
+ const watch48=new MutationObserver(()=>more48.classList.toggle('current48',!!nav.querySelector('.extra48.active')));
+ for(const b of extras105)watch48.observe(b,{attributes:true,attributeFilter:['class']});
  expand48(false);
-
  const sheet49=el('dialog','arcade41 sheet49');
  sheet49.setAttribute('aria-label','곡 상세');document.body.append(sheet49);
  const historyDB49=new Promise((resolve,reject)=>{
@@ -8905,6 +9037,11 @@ externalScores();schedule49();
 (()=>{
  const key='rhythm-archive:language',toggle=document.getElementById('lang100');
  const labels={
+ "내 활동":"マイページ","둘러보기":"探索","유사 채보 · 최대 5곡":"類似譜面・最大5曲",
+ "유형 정보 부족 · 난이도로 비교":"傾向データ不足のため難易度で比較",
+ "현행 플레이 대상 채보만 비교할 수 있어요.":"現在プレイできる譜面のみ比較できます。",
+ "가까운 난이도에 다른 곡이 없어요.":"近い難易度の曲がありません。",
+ "공통 유형 없음 · 난이도 근접":"共通傾向なし・難易度が近い譜面",
  "사볼 원표":"SDVX原表","기록 · 백업":"記録・バックアップ","게임 선택": "ゲーム選択",
  "전체": "すべて",
  "태고의 달인": "太鼓の達人",
