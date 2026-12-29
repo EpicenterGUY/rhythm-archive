@@ -55,7 +55,7 @@ with sync_playwright() as p:
   root.locator(".chips98 button").last.click()
   assert not inp.input_value()
   assert board.locator(".legend103 span").all_inner_texts()==counts
-  board.locator('.legend103 button').nth(2).click()
+  board.locator('.legend103 button:enabled').first.click()
   assert board.locator('.band103').count()==1
   entry.click()
   q('.sheet49[open]').wait_for()
