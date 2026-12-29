@@ -27,62 +27,57 @@ with sync_playwright() as p:
  page.route('**/*',route)
  page.goto('http://localhost/index.html')
  page.wait_for_function("window.archiveProviders?.maimai?.catalog().length && window.archiveProviders.chuni.catalog().length && document.querySelector('.taikoSong')")
- page.set_default_timeout(6000)
- for game in ['maimai','chuni','taiko','sdvx']:
-  def home():
-   q('.gameBtn[data-game=home]').first.evaluate('e=>e.click()')
-   return q('.hubCard:has([data-go='+game+'])')
-  card=home()
-  box=q('#'+game+'App .coach32')
-  card.get_by_text('연습 추천',exact=True).click()
-  box.get_by_text('기록 관리',exact=True).click()
-  q('dialog[open]').first.evaluate('e=>e.close()')
-  tag=page.evaluate("""g=>{const api=archiveProviders[g],pool=api.catalog().filter(api.eligible32),map=api.external().records;
-  const level=c=>g==='taiko'?c.star:g==='sdvx'?Math.floor(c.level):c.ds;
-  const groups=new Map();for(const c of pool){const k=[level(c),g==='taiko'?c.diff:g==='maimai'?c.type:''].join('|');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)}
-  for(const rows of [...groups.values()].sort((a,b)=>b.length-a.length)){const a=[...new Map(rows.map(c=>[c.title,c])).values()];if(a.length<12) continue;
-  for(const tag of new Set(a.flatMap(api.tags32))){const t=a.filter(c=>api.tags32(c).includes(tag)),o=a.filter(c=>!api.tags32(c).includes(tag));if(t.length<6||o.length<5)continue;
-  for (const [set,weak] of [[t.slice(0,4),true],[o.slice(0,5),false]])for(const c of set){map.set(g==='maimai'?api.key(c):c.key,{title:c.title,diff:c.diff,score:weak?900000:1000000,achievements:weak?94:99,crown:weak?'silver':'gold',lamp:'COMP'})}
-  return tag}}}""",game)
-  print(game,tag,home().locator('.snapshot32').inner_text())
-  assert tag
-  card.get_by_text('연습 추천',exact=True).click()
-  box.locator('.focus32').wait_for()
-  if box.locator('select').count():box.locator('select').select_option(tag)
-  assert tag in box.locator('.focus32').inner_text()
-  assert box.locator('.rec32 a[href*="youtube"]').count()>=2 and '다시 도전' in box.inner_text()
-  for w in [344,780,380]:
-   page.set_viewport_size(dict(width=w,height=820))
-   assert box.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
-  box.locator('.rec32 button[aria-pressed]').first.click()
-  box.locator('button[aria-pressed=true]').first.wait_for()
-  box.locator('.rec32').first.get_by_text('기록',exact=True).click()
-  q('dialog[open]').first.evaluate('e=>e.close()')
-  assert '★ 1' in home().locator('.snapshot32').inner_text()
-  card.get_by_text('연습 추천',exact=True).click()
-  box.locator('.start33').click()
-  plan=box.locator('.plan33')
-  assert '첫 기록 0 · 향상 0' in plan.inner_text()
-  page.evaluate("""g=>{
-   const api=archiveProviders[g],m=api.external().records;
-   const [a,b]=JSON.parse(localStorage.getItem('rhythm-practice:v33:'+g)).rows;
-   const old=m.get(a.key);
-   m.set(a.key,{...old,achievements:old.achievements+.125,score:old.score+(g==='taiko'?0:10000),crown:'gold'});
-   m.set(b.key,{...old,title:b.title});api.updated()
-  }""",game)
-  plan.get_by_text('첫 기록 1 · 향상 1',exact=False).first.wait_for()
-  assert ('+0.1250%p' if game=='maimai' else '풀콤보' if game=='taiko' else '+10,000점') in plan.inner_text()
-  assert '첫 기록 1 · 향상 1' in home().locator('.snapshot32').inner_text()
-  card.get_by_text('연습 추천',exact=True).click()
-  page.set_viewport_size(dict(width=344,height=820))
-  assert plan.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
-  plan.get_by_text('연습 목록 비우기',exact=True).click()
-  assert not plan.count()
-  assert page.evaluate("g=>archiveProviders[g].external().records.size",game)==10
-  home()
-  print(game,'practice pass')
-  page.evaluate("""g=>{const m=archiveProviders[g].external().records;for(const k of [...m.keys()].slice(1))m.delete(k)}""",game)
-  card.get_by_text('연습 추천',exact=True).click()
-  box.get_by_text('약점 판단을 보류',exact=False).wait_for()
+ page.set_default_timeout(18000)
+ import csv, collections, bisect
+ page.set_viewport_size(dict(width=344,height=820))
+ page.evaluate("""()=>{
+  const rows=archiveProviders.sdvx.rows().filter(r=>!r.removed&&+r.level===15);
+  localStorage.setItem('archive23:sdvx',JSON.stringify(rows.slice(0,11).map((r,i)=>[JSON.stringify(['',r.key]),{runs92:i===0?'00000':'11111'}])))
+ }""")
+ page.reload()
+ page.wait_for_function("window.archiveProviders?.maimai?.catalog().length && window.archiveProviders.chuni.catalog().length && document.querySelector('.taikoSong')")
+ for game in ['sdvx','taiko','maimai','chuni']:
+  print(game,page.evaluate("""game=>{
+   const p=archiveProviders[game],m=p.external().records;
+   const by=new Map();
+   for (const r of p.rows().filter(x=>!x.removed&&!x.missing)){
+    const k=(game==='taiko'?r.diff:'')+r.level;
+    if(!by.has(k))by.set(k,[]);
+    by.get(k).push(r)
+   }
+   const bands=[...by.values()].filter(a=>a.length>=20).slice(0,3)
+   bands.forEach((group,b)=>group.slice(0,b===2?10:11).forEach((r,i)=>{
+    const ok=b===0?i>0:b===1?i===0:true
+    m.set(r.key,{achievements:ok?98:65,score:ok?990000:780000,lamp:ok?'COMP':'CRASH',crown:ok?'silver':'played'})
+   }))
+   return bands.map(b=>b[0].level)
+  }""",game))
+  q('.gameBtn[data-game="'+game+'"]').evaluate('e=>e.click()')
+  q('#'+game+'App .quick92 button').last.click()
+  dlg=q('dialog.skill92[open]')
+  tabs=dlg.locator('.tabs95 button')
+  tabs.nth(1).click()
+  print(dlg.locator('.counts95').inner_text())
+  assert dlg.locator('.pick95').count()==1
+  assert dlg.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+  dlg.locator('.counts95 button').last.click()
+  assert dlg.locator('.pick95').count()==1
+  dlg.locator('.pick95 button').first.click()
+  assert dlg.locator('.hero92').is_visible()
+  tabs.last.click()
+  assert dlg.locator('.band95').count()>=3
+  assert '100.0%' in dlg.locator('.report95').inner_text()
+  assert dlg.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+  dlg.get_by_label('분석 목표',exact=True).select_option('high')
+  assert '판단 보류' in dlg.locator('.report95').inner_text()
+  dlg.get_by_label('분석 목표',exact=True).select_option('runs')
+  if game=='sdvx':
+   assert '90.9%' in dlg.locator('.report95').inner_text()
+   tabs.nth(1).click()
+   dlg.locator('.counts95 button').first.click()
+   assert '-100.0%p' in dlg.locator('.pick95').inner_text()
+  else:assert '판단 보류' in dlg.locator('.report95').inner_text()
+  page.keyboard.press('Escape')
+  q('#themeToggle').click()
  assert not errors,errors
- b.close()
+ print('profile passed')

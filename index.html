@@ -633,6 +633,27 @@ body .map93 .matrix93 .heat93{color:#fff!important;background:var(--heat,#293b56
 .quick92 .btn:first-child,.quick92 .btn:hover,.skill92 .btn[aria-pressed=true]{color:#fff;background:#2355ad}
 .jump92{scroll-margin-top:85px}
 .jump92 .level92{width:100%;margin:8px 0;font-size:14px;min-height:38px}
+.skill92 [hidden]{display:none!important}
+.tabs95,.pair95,.counts95{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0}
+.tabs95{grid-template-columns:repeat(3,minmax(0,1fr))}
+.report95 select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 5px;border-radius:10px;font-size:13px;min-height:42px}
+.tile95,.counts95 button[aria-pressed=true]{background:linear-gradient(125deg,#133863,#11243e);padding:11px;color:#dbf5ff;border-radius:12px;font-size:12px}
+.tile95 b{display:block;font-size:18px;color:#73ecda;margin:8px 0}
+.tile95+.tile95,.counts95 button[aria-pressed=true]:first-child{background:linear-gradient(115deg,#592f4c,#292542);color:#ffe2de}
+.tile95+.tile95 b{color:#ffc5ab}
+.band95,.pick95{display:grid;align-items:center;grid-template-columns:1fr 1fr 1.6fr;gap:6px;font-size:12px;border-bottom:1px solid var(--line);padding:9px 0}
+.band95 progress{width:100%;accent-color:#198d9d}
+.band95 span{text-align:right}
+.low95 progress{visibility:hidden}
+.pick95{grid-template-columns:1fr auto}
+.pick95 small{grid-column:1/-1;margin:0}
+.skill92 .pick95 button:first-child{background:transparent!important;color:var(--text)!important;font-size:15px;font-weight:bold;text-align:left;padding:0;border:none}
+.pick95>button:last-child{justify-self:start;padding:6px 10px}
+.pick95>b{color:var(--accent)}
+.report95>select+select{margin-top:7px}
+.skill92 .report95 .counts95 button.btn[aria-pressed=true]:first-child{background:#863355!important;border-color:#b7577d!important}
+.skill92 .report95 .pick95 small{font-size:12px;line-height:1.55}
+.skill92 .report95 .pick95 button:first-child{justify-content:flex-start}
 .skill92.panel50{width:min(95vw,560px);padding:14px}
 .skill92 *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
 .skill92 input{width:100%;font-size:16px;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:11px;border-radius:12px}
@@ -6793,8 +6814,121 @@ function mountConstants(game,nav,first,table){
   const label=r=>[r.type,r.diff,'Lv.'+r.level].filter(Boolean).join(' · ');
   input.type='search';input.placeholder='곡 검색 · 시도 기록 추가';input.setAttribute('aria-label','실력 분석 곡 검색');
   let a=origin&&!origin.removed?origin:live.find(r=>log92(r))||live.find(r=>best92(r,records)!=null)||live[0];
-  dlg.append(input,match,view);
-  function select(r){a=r;input.value='';match.replaceChildren();paint();dlg.scrollTop=0}
+  const tabs95=el('div','tabs95'),report95=el('section','report95');
+  const target95=el('select'),level95=el('select');
+  const high95=mai?'100% 이상':sd?'S 이상 · 9,900,000점':taiko?'풀콤보 이상':'SSS 이상 · 1,007,500점';
+  const options95=(s,name,values)=>{
+   s.setAttribute('aria-label',name);
+   for(const [value,title] of values)s.add(new Option(title,value))
+  };
+  options95(target95,'분석 목표',[['base','저장 · '+goal92],['high','저장 · '+high95],['runs','실전 · 클리어율']]);
+  let showGood95=false;
+  level95.setAttribute('aria-label','분석 레벨');
+  let tab95=0,limit95=12;
+  dlg.append(tabs95,input,match,view,report95);
+  function switch95(i){
+   tab95=i;limit95=12;
+   [...tabs95.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   input.hidden=match.hidden=view.hidden=!!i;report95.hidden=!i;
+   if(i)report();else paint();
+   dlg.scrollTop=0
+  }
+  for(const [i,title] of ['실전 기록','천적·효자곡','실력 한계선'].entries()){
+   const b=button(title);b.onclick=()=>switch95(i);tabs95.append(b)
+  }
+  for(const s of [target95,level95])s.onchange=()=>{limit95=12;report()};
+  function report(){
+   const runs=target95.value==='runs',high=target95.value==='high';
+   const tiny=t=>el('small','',t),pct=v=>(100*v).toFixed(1)+'%';
+   const data=[],candidates=[];
+   const weight=r=>parseInt(r.level)+(String(r.level).includes('+')?.5:0);
+   for(const [name,group] of groups){
+    const scores=[];
+    for(const r of group){
+     const logs=log92(r);
+     if(runs){
+      if(logs.length>=5)scores.push({r,v:wins92(logs)/logs.length,info:wins92(logs)+' / '+logs.length+'회 성공'});
+      continue
+     }
+     const rec=r.extra?null:records.get(r.key);
+     let ok=best92(r,records);
+     if(high&&!taiko)ok=Number.isFinite(r.score)?!!r.sss:null;
+     if(high&&taiko&&ok!=null)ok=!!r.sss;
+     if(ok==null)continue;
+     const mark=taiko?({played:'플레이',silver:'은왕관',gold:'풀콤보',donderfull:'전량'})[rec?.crown]:sd&&!high?rec?.lamp:r.label;
+     scores.push({r,v:Number(ok),info:mark||(ok?'달성':'미달성')})
+    }
+    const n=scores.length,sum=scores.reduce((t,x)=>t+x.v,0);
+    const g={name,n,sum,rate:n?sum/n:0,scores,course:taiko?group[0].diff:'',lv:weight(group[0])};
+    if(n||group.includes(a))data.push(g);
+    if(n<11)continue;
+    for(const x of scores){
+     const other=(sum-x.v)/(n-1),gap=x.v-other;
+     if(Math.abs(gap)+1e-10<(runs?.4:.75))continue;
+     candidates.push({...x,g,other,gap})
+    }
+   }
+   data.sort((x,y)=>x.course.localeCompare(y.course)||y.lv-x.lv);
+   report95.replaceChildren(target95);
+   const explain=fold('판정 기준과 표본');
+   explain.append(tiny(runs?'채보마다 최근 30회 중 직접 입력한 시도가 5회 이상일 때만 사용해요. 먼저 채보별 성공률을 구한 뒤 채보마다 같은 비중으로 평균을 내요.':'선택한 목표를 달성한 채보 수를 판정 가능한 저장 기록 수로 나눠요. 미기록과 목표 판정 정보가 없는 채보는 제외해요.'),
+    tiny('같은 레벨의 다른 채보 10개 이상과 비교해요. '+(runs?'내 성공률이 나머지 평균보다 40%p 이상 낮으면 천적곡, 높으면 효자곡 후보예요.':'다른 채보 달성률이 75% 이상일 때 미달성한 곡은 천적곡, 25% 이하일 때 달성한 곡은 효자곡 후보예요.')),
+    tiny('한계선은 기록이 10채보 이상인 레벨 중 목표 달성률이 각각 80%, 50% 이상인 최고 레벨이에요. 빠진 레벨은 추정하지 않아요. 선곡에 따라 결과가 달라질 수 있어요.'+(taiko?' 태고는 코스를 구분해요.':'')+(sd&&!high&&!runs?' 기존 기록에는 기본 램프 COMP가 포함될 수 있어요.':'')));
+   const valid=data.filter(g=>g.n>=10);
+   if(tab95===2){
+    report95.append(tiny('기록 10채보 이상인 레벨만 집계해요. 지금까지 기록한 범위에서의 참고선이에요.'));
+    for(const course of new Set(data.map(g=>g.course))){
+     const rows=data.filter(g=>g.course===course);
+     if(course)report95.append(el('strong','',course));
+     const pair=el('div','pair95');
+     for(const [t,title] of [[.8,'안정선'],[.5,'도전선']]){
+      const top=rows.find(g=>g.n>=10&&g.rate+1e-10>=t);
+      const tile=el('div','tile95');
+      tile.append(el('span','',title+' · '+pct(t)),el('b','',top?top.name:'판단 보류'),el('span','',top?pct(top.rate)+' · '+top.n+'채보':'충족 레벨 없음'));pair.append(tile)
+     }
+     report95.append(pair);
+     for(const g of rows){
+      const line=el('div','band95'),bar=el('progress');bar.max=1;bar.value=g.rate;bar.setAttribute('aria-label',g.name);
+      line.append(el('b','',g.name),bar,el('span','',g.n>=10?pct(g.rate)+' · '+g.n+'개':g.n+' / 10개'));
+      if(g.n<10)line.classList.add('low95');
+      report95.append(line)
+     }
+    }
+    if(!valid.length)report95.append(tiny(runs?'실전 기록이 5회 이상인 채보를 같은 레벨에 10개 모으면 한계선이 열려요.':'같은 레벨에 목표 판정이 가능한 기록을 10개 모으면 한계선이 열려요.'));
+    report95.append(explain);return
+   }
+   const old=level95.value;
+   level95.replaceChildren(new Option('전체 레벨',''),...data.map(g=>new Option(g.name+' · '+g.n+'개',g.name)));
+   if(data.some(g=>g.name===old))level95.value=old;
+   report95.append(level95);
+   const good=showGood95,set=candidates.filter(x=>!level95.value||x.g.name===level95.value);
+   const list=set.filter(x=>(x.gap>0)===good).sort((x,y)=>Math.abs(y.gap)-Math.abs(x.gap)||y.g.n-x.g.n||y.r.fine-x.r.fine);
+   const counts=el('div','counts95');
+   for(const side of [false,true]){
+    const b=button((side?'효자곡 ':'천적곡 ')+set.filter(x=>(x.gap>0)===side).length+'개');
+    b.setAttribute('aria-pressed',String(side===good));
+    b.onclick=()=>{showGood95=side;limit95=12;report()};
+    counts.append(b)
+   }
+   report95.append(counts,tiny((runs?'실전 5회 이상 · 평균과 40%p 이상 차이':good?'나머지 달성률 25% 이하에서 목표 달성':'나머지 달성률 75% 이상에서 목표 미달성')+' · 같은 레벨의 다른 채보 10개 이상'),explain);
+   if(!list.length){
+    const n=Math.max(0,...data.filter(g=>!level95.value||g.name===level95.value).map(g=>g.n));
+    report95.append(el('p','raHint',n<11?'표본 부족 · '+(runs?'실전 5회 이상인 채보가 ':'판정 가능한 기록이 ')+'같은 레벨에서 '+(11-n)+'개 더 필요해요.':'현재 조건에 해당하는 후보가 없어요.'))
+   }
+   for(const x of list.slice(0,limit95)){
+    const row=el('article','pick95'),song=button(x.r.title),save=button('폴더 담기');
+    song.onclick=()=>select(x.r);save.onclick=()=>quick57(item56(game,x.r));
+    const gap=el('b','',runs?(x.gap>0?'+':'')+(x.gap*100).toFixed(1)+'%p':good?'달성':'미달성');
+    row.append(song,gap,tiny(label(x.r)+(x.r.fine?' · ≈'+(x.r.fine/1000).toFixed(3):'')+' · '+x.info),tiny('다른 '+(x.g.n-1)+'채보 평균 '+pct(x.other)));
+    if(!x.r.extra)row.append(save);
+    report95.append(row)
+   }
+   if(list.length>limit95){
+    const more=button('더 보기 · '+limit95+' / '+list.length);more.onclick=()=>{limit95+=12;report()};report95.append(more)
+   }
+  }
+
+  function select(r){a=r;input.value='';match.replaceChildren();switch95(0)}
   function search(){
    match.replaceChildren();
    const terms=input.value.trim().toLowerCase().split(/\s+/);
@@ -6872,7 +7006,7 @@ function mountConstants(game,nav,first,table){
     const line=el('div','tag92');line.append(el('span','',name),el('span','',ratio(k,n)),el('b','',(gap>0?'+':'')+gap+'%p'));stats.append(line)
    }
   }
-  paint();dlg.showModal();dlg.scrollTop=0
+  switch95(0);dlg.showModal();dlg.scrollTop=0
  }
  function shortcuts92(){
   const bar=el('div','quick92');bar.setAttribute('role','group');bar.setAttribute('aria-label','상수표 바로가기');
