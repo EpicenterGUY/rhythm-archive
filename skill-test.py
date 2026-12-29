@@ -32,10 +32,11 @@ with sync_playwright() as p:
  page.set_viewport_size(dict(width=344,height=820))
  for g,k,lv in [('sdvx','s','15'),('maimai','','=14+'),('chuni','c','=14+'),('taiko','t','10')]:
   q('.gameBtn[data-game=home]').evaluate('e=>e.click()')
-  home=q('.hubCard').filter(has=q('.hubGo[data-go="'+g+'"]')).locator('.quick92')
-  home.locator('button').first.click()
+  home=q('.hubCard').filter(has=q('.hubGo[data-go="'+g+'"]')).locator('.actions32')
+  home.locator('button').nth(1).click()
   root=q('#'+g+'App')
   bar=root.locator('.quick92 button')
+  bar.first.click()
   lab=root.locator('.lab90')
   lab.locator('.level92').select_option(lv)
   lab.locator('.goalRow88').first.wait_for()
