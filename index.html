@@ -900,6 +900,60 @@ body .library56 button.btn[aria-pressed=true]{background:#156783!important;color
 body .panel50.library56 .tools50 button.btn[aria-pressed=false],body .library56 button.btn[aria-pressed=false]{background:var(--panel)!important;color:var(--muted)!important;border-color:var(--line)}
 .hubHero .tools50{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .hubHero .tools50 button.btn{padding:6px;min-width:0;white-space:normal;height:auto}
+</style><style>/* Unified navigation and compact chart list */
+.gameShell .menu98[hidden],.simple98 [hidden]{display:none!important}
+.gameShell .menu98{padding:10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin:0 0 10px}
+.menu98>.vhead,.menu98>.duo94{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.menu98>.duo94{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:6px}
+.menu98>.vhead strong{display:none}
+.menu98 .btn,.menu98 .btn.daily48{display:block;font-size:12px;white-space:normal;height:auto;min-height:40px;padding:6px 3px;margin:0}
+body .gameShell>nav.moduleTabs:not(.expanded48) .extra48{display:none}
+body .gameShell>nav.moduleTabs button.more48{display:block;order:1}
+.gameShell>nav.moduleTabs .extra48{order:2}
+body :is(#maimaiApp,#chuniApp,#taikoApp,#sdvxApp)>nav.moduleTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0 8px;overflow:visible}
+body #sdvxApp.gameShell>nav.moduleTabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+body :is(#maimaiApp,#chuniApp,#taikoApp,#sdvxApp)>nav.moduleTabs button{padding:5px 2px;white-space:normal;min-height:40px;line-height:1.35;height:auto}
+body .gameShell>.quick92{margin:0 0 12px;padding:3px;gap:2px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+body .gameShell>.quick92 button.btn{background:transparent!important;color:var(--muted)!important;border:0!important;font-size:12px;min-height:35px;padding:6px 1px;border-radius:9px;letter-spacing:-.35px}
+body .gameShell>.quick92 button.btn:hover,body .gameShell:has(.simple98:is(.active *))>.quick92 button.btn[aria-pressed=true]{background:#2158ad!important;color:#fff!important}
+body .gameShell .raPanel.simple98{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:7px 5px;align-items:start;margin-bottom:4px}
+.simple98>*{grid-column:1/-1;min-width:0}
+.simple98>.raFold{margin:0}
+.simple98>.filterBtn98,.simple98>.toolsBtn98,.simple98>.star98{grid-column:auto;min-height:39px;padding:8px 2px;line-height:21px;font-size:12px;text-align:center;white-space:normal;height:auto}
+.simple98>.filter98[open],.simple98>.tools98[open]{grid-column:1/-1;grid-row:3;padding:10px;text-align:left}
+.simple98>.filterBtn98{grid-column:1;grid-row:2}
+.simple98>.star98{grid-column:2;grid-row:2}
+.simple98>.toolsBtn98{grid-column:3;grid-row:2}
+.simple98 .sdQuick98{grid-template-columns:1fr}
+.simple98 .raQuick:not(.sdQuick98){grid-template-columns:1fr 1fr}
+.simple98 .status98{display:flex;align-items:center;gap:6px;min-height:36px;grid-column:1/3;font-size:12px;color:var(--muted)}
+.simple98 .rank98:not([open]){grid-column:3;text-align:right}
+.simple98 .rank98{padding:6px 0;background:transparent;border:0;font-size:12px;color:var(--muted)}
+.simple98 .status98 .btn{font-size:11px;padding:3px 5px}
+.simple98 .chips98{display:flex;flex-wrap:wrap;gap:5px}
+.simple98 .chips98 button.btn{font-size:12px;padding:5px 8px;min-height:32px}
+.simple98>.jump92:not([open]),.simple98>.personal98:not([open]){display:none}
+.simple98 .tools98 .vhead{display:grid;grid-template-columns:1fr 1fr}
+.simple98 .tools98 .btn{height:auto;white-space:normal}
+.raList article.song98{display:grid;grid-template-columns:65px minmax(0,1fr) 46px;gap:2px 9px;align-items:center;padding:10px 9px;margin:7px 0}
+.song98 .raNum{grid-column:1;grid-row:1/3;align-self:start;padding-top:5px;text-align:center}
+.song98 .raNum strong{display:block;font-size:15px;letter-spacing:-.65px}
+.song98 .brief98{min-width:0;overflow-wrap:anywhere}
+body .song98 .brief98 .title98.btn{display:block;width:100%;background:transparent!important;color:var(--text)!important;border:none;padding:3px 0;min-height:30px;height:auto;text-align:left;font-weight:750;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.song98 .warning98{color:var(--accent)}
+.song98 .inline98{grid-column:3;grid-row:1/3;display:grid;gap:3px;align-self:start}
+.song98 .inline98 .btn{padding:4px 0;min-height:35px;height:auto}
+.song98 .inline98 .raStar{font-size:18px}
+.song98 .row98{grid-column:1/-1;grid-row:2;min-width:0}
+.raList .song98 .row98>summary{margin:0 53px 0 74px;border:0;padding:5px 0;font-size:12px;color:var(--muted)}
+.song98 .row98[open]{grid-row:3}
+.song98 .controls98{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.song98 .controls98 .btn{flex:1;width:auto;min-height:37px;margin:0}
+.song98 .raText{overflow-wrap:anywhere}
+.simple98>:is(.filter98,.tools98):not([open]),.simple98>:is(.filter98,.tools98)>summary{display:none}
+.simple98>button[aria-expanded=true]{color:white;background:#2158ad}
+.song98 .row98:not([open]){grid-column:2}
+.raList .song98 .row98:not([open])>summary{margin:0}
 </style></head>
 <body>
 
@@ -4948,8 +5002,8 @@ for(const [game,title,view,search,min,max,random,total,top] of config){
 mountConstants('sdvx',id('sdvxApp').querySelector('nav'),document.querySelector('[data-sview=table]'),id('sdvxViewTable'));
 function mountConstants(game,nav,first,table){
  const taiko=game==='taiko',sd=game==='sdvx',mai=game==='maimai',api=window.archiveProviders[game];
- const tab=el('button',first.className.replace('active','').trim(),sd?'보관함':'상수표');
- tab.dataset[mai?'view':sd?'sview':taiko?'tview':'cview']='constants';if(sd)nav.append(tab);else first.after(tab);
+ const tab=el('button',first.className.replace('active','').trim(),'상수표');
+ tab.dataset[mai?'view':sd?'sview':taiko?'tview':'cview']='constants';first.after(tab);if(sd)nav.querySelector('[data-sview=bridge]').textContent='서열표';
  const section=el('section',mai?'view':sd||taiko?'moduleView':'chuniView');section.id=mai?'viewConstants':game+'ViewConstants';table.after(section);
  const box=el('div','raPanel'),line=el('div','raLine'),q=el('input'),level=el('select');
  q.placeholder='곡명 · 아티스트 검색';q.type='search';q.setAttribute('aria-label','상수표 검색');
@@ -6346,7 +6400,7 @@ function mountConstants(game,nav,first,table){
  };
 
  const status=select('상태',[['','전체'],['new','미플레이'],['played','플레이'],['goal','목표곡'],['sss',sd?'S 이상':taiko?'풀콤보 이상':'SSS 이상']]);
- const sort=select('보기',[['group','세 자리 묶음'],['compact96','두 자리 접기'],['rank','전체 순위'],['personal39','개인 상수 순위'],['low','낮은 순'],['base',game==='chuni'?'기준 상수별':'원상수별']]);
+ const sort=select('보기',[['rank','전체 순위'],['group','세 자리 묶음'],['compact96','두 자리 접기'],['personal39','개인 상수 순위'],['low','낮은 순'],['base',game==='chuni'?'기준 상수별':'원상수별']]);
  const genre=select('장르',[['','전체']]);
  const basis=game==='chuni'?select('상수 근거',[['','전체'],['db','수록 DB'],['rule','고정 규칙'],['reference','타 자료 참고'],['cohort','동일 레벨 중앙값 추정'],['disputed','표기 불일치'],['archive','삭제곡 레벨 추정'],['unknown','미평가']]):null;
  const type=mai?select('채보 종류',[['','전체'],['DX','DX'],['STD','STANDARD']]):null;
@@ -7179,6 +7233,8 @@ function mountConstants(game,nav,first,table){
      return
     }
     const target=i?box88:lab90;
+    (i?lab90:box88).open=false;
+    tools98.open=false;filter.open=false;
     target.open=true;
     target.querySelector('summary').focus({preventScroll:true});
     requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
@@ -7195,8 +7251,28 @@ function mountConstants(game,nav,first,table){
  }
  box88.ontoggle=draw88;
  distribution.ontoggle=showStats;
- bar.append(csv,reset);box.append(line,quick,filter,profile,bar,hint,dnaButton91,box88,lab90,distribution,history43,about);
- if(taiko){const goals=el('div','raFields');goals.append(goalMode.parentElement);filter.before(goals)}
+ const tools98=fold('분석 · CSV'),status98=el('div','status98'),caption98=el('span'),rank98=fold('순위 근거');
+ box.classList.add('simple98');tools98.classList.add('tools98');filter.classList.add('filter98');
+ status98.append(caption98,reset);
+ rank98.classList.add('rank98');rank98.append(hint);
+ bar.append(csv,dnaButton91);tools98.append(bar,distribution,history43,about);
+ filter.append(quick);quick.prepend(region,scope);favorite.classList.add('star98');
+ if(sd){region.hidden=true;quick.classList.add('sdQuick98')}
+ profile.classList.add('personal98');
+ function opener98(panel,other,cls){
+  const btn=button(panel.firstChild.textContent);
+  panel.id=game+cls;btn.classList.add(cls);btn.setAttribute('aria-controls',panel.id);
+  const sync=()=>btn.setAttribute('aria-expanded',String(panel.open));
+  btn.onclick=()=>{other.open=false;panel.open=!panel.open;sync()};
+  panel.addEventListener('toggle',sync);sync();return btn
+ }
+ const filterBtn=opener98(filter,tools98,'filterBtn98'),toolsBtn=opener98(tools98,filter,'toolsBtn98');
+ box.append(line,filterBtn,favorite,toolsBtn,filter,tools98,status98,rank98,profile,box88,lab90);
+ for(const node of [box88,lab90])node.addEventListener('toggle',()=>{
+  const key=node===box88?1:0;
+  root.querySelector('.quick92').children[key].setAttribute('aria-pressed',String(node.open))
+ });
+ if(taiko)fields.prepend(goalMode.parentElement);
  const out=el('div','raList');section.append(box,out);
  let all=[],shown=[],cache=null,expanded=new Set();
  // Estimate only chart groups with a measured validation baseline.
@@ -7321,7 +7397,7 @@ function mountConstants(game,nav,first,table){
   status.querySelector('[value=manual46]').disabled=restricted;
   if(restricted&&status.value==='manual46')status.value='';
   sort.querySelector('[value=personal39]').disabled=restricted;
-  if(restricted&&sort.value==='personal39')sort.value='group';
+  if(restricted&&sort.value==='personal39')sort.value='rank';
   ready88=false;all=rows23();
   common49(all);compute90();
   track43();
@@ -7565,7 +7641,14 @@ function mountConstants(game,nav,first,table){
  const openGuide52=button('공략'),launch53=button('개인 로드맵');
  openGuide52.classList.add('openGuide52');openGuide52.onclick=()=>open52();nav.append(openGuide52);
  launch53.onclick=()=>open52(true);
- const more48=button('더보기'),primary48=[first,tab];
+ const more48=button('메뉴'),primary48=[first,tab];
+ const menu98=el('div','menu98'),head98=root.querySelector(':scope > .vhead');
+ menu98.id=game+'Menu98';more48.setAttribute('aria-controls',menu98.id);
+ menu98.append(head98,duo94);nav.after(menu98);
+ menu98.addEventListener('click',e=>{if(e.target.closest('button'))expand48(false)});
+ nav.addEventListener('keydown',e=>{if(e.key==='Escape'){expand48(false);more48.focus()}});
+ menu98.addEventListener('keydown',e=>{if(e.key==='Escape'){expand48(false);more48.focus()}});
+ root.querySelector('.quick92').addEventListener('click',()=>expand48(false));
  if(sd)primary48.push(nav.querySelector('[data-sview=bridge]'));
  for(const b of nav.children)b.classList.toggle('extra48',!primary48.includes(b));
  more48.classList.add('more48');nav.append(more48);
@@ -7573,7 +7656,8 @@ function mountConstants(game,nav,first,table){
   nav.classList.toggle('expanded48',open);
   more48.setAttribute('aria-expanded',String(open));
   const active=nav.querySelector('.extra48.active');
-  more48.textContent=open?'접기':active?active.textContent+' ▾':'더보기 ▾';
+  menu98.hidden=!open;
+  more48.textContent=open?'닫기 ×':active?active.textContent+' ▾':'메뉴 ☰';
   more48.classList.toggle('current48',!!active)
  }
  more48.onclick=()=>expand48(!nav.classList.contains('expanded48'));
@@ -7803,7 +7887,17 @@ function mountConstants(game,nav,first,table){
   const details=button('상세');details.classList.add('detail49');
   details.onclick=()=>detail49(r,all,enabled46());left.append(details);
   const compare=button('DNA · VS');compare.classList.add('compare91');compare.onclick=()=>open91(r,all);left.append(compare);
-  row.append(left,middle,actions);return row;
+  const brief=el('div','brief98'),more=el('details','row98'),title98=button(r.title);
+  title98.classList.add('title98');title98.onclick=details.onclick;
+  const meta98=[r.type,r.diff,'Lv.'+r.level,r.local?r.local+'위':'',r.removed?'삭제':'',r.label].filter(Boolean).join(' · ');
+  brief.append(title98,el('small','',meta98));
+  if(r.fallback97)brief.append(el('small','warning98','동점 · 표시 순서만 구분'));
+  const rowHead=el('summary','',r.tie?'동점 근거 · 도구':'근거 · 도구'),extra=el('div','controls98');
+  const inline=el('div','inline98');inline.append(star,edit);
+  extra.append(compare,details,...Array.from(actions.children));
+  more.append(rowHead,extra,middle);
+  if(sort.value.startsWith('vf87')||sort.value==='avg87')more.open=true;
+  row.classList.add('song98');row.append(left,brief,inline,more);return row;
  }
  function fill(host,items){
   let n=0;
@@ -7847,7 +7941,18 @@ function mountConstants(game,nav,first,table){
    const n=key=>shown.filter(r=>r.origin===key).length;
    hint.append(el('br'),el('span','','중앙값 추정 '+n('cohort')+' · 고정 규칙 '+n('rule').toLocaleString()+' · 타 자료 참고 '+n('reference').toLocaleString()+' · 표기 불일치 '+n('disputed')));
   }
-  filter.firstChild.textContent='필터 · 정렬'+(controls.some(s=>s.selectedIndex>0)?' • 적용 중':'');
+  const filters98=controls.filter(s=>s.selectedIndex>0);
+  filterBtn.textContent=filter.firstChild.textContent='필터 · 정렬'+(filters98.length?' ('+filters98.length+')':'');
+  caption98.textContent=shown.length.toLocaleString()+'채보 · 주관적 순위';
+  rank98.firstChild.textContent='순위 근거';
+  reset.hidden=!(filters98.length||level.value||q.value||savedOnly);
+  const chips=box.querySelector('.chips98')||el('div','chips98');
+  chips.replaceChildren();
+  for(const s of filters98){
+   const chip=button(s.selectedOptions[0].text+' ×');
+   chip.setAttribute('aria-label',s.selectedOptions[0].text+' 해제');chip.onclick=()=>{s.selectedIndex=0;s.onchange()};chips.append(chip)
+  }
+  chips.hidden=!filters98.length;status98.before(chips);
   csv.disabled=!shown.length;out.replaceChildren();
   if(!shown.length){out.append(el('p','raHint',statSort?'선택한 조건에 통계 표본이 없어요.':region.value&&!taiko&&!api.editions?'판본별 원자료가 없어요. 기록 관리에서 갱신해 주세요.':all.length?'조건에 맞는 채보가 없어요.':'데이터가 없어요. 기록 관리에서 곡 데이터를 갱신해 주세요.'));return}
   if(sort.value==='personal39')hint.append(el('div','', '통합 현행 · 개인 보정 '+shown.filter(r=>r.tags39).length+'개 · 나머지는 공통값 유지 · 프로필에서 계산 기준 확인'));

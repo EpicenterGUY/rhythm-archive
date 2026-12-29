@@ -67,6 +67,7 @@ with sync_playwright() as p:
  page.keyboard.press('Escape')
  q('#themeToggle').click()
  q('.gameBtn[data-game=maimai]').evaluate('e=>e.click()')
+ q('#maimaiApp .more48').click()
  q('#maimaiApp .launch93').click()
  cells.first.wait_for()
  assert 'maimai' in dlg.locator('.detail93 strong').inner_text()

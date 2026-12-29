@@ -55,10 +55,11 @@ with sync_playwright() as p:
     if str(j)+'위와 비교 · 체인 수 기준' in r['동점 정렬']:
      assert (float(r['DNA · 체인 수'])-float(ordered[j-1]['DNA · 체인 수']))*(j-i-1)>0
   print(g,len(data),len(weak))
+  panel.locator('.rank98 > summary').click()
   panel.locator('.filter97').click()
   subset=export()
   assert subset and subset==weak
-  panel.locator('.raList > details').first.evaluate('e=>e.open=true')
+  panel.locator('.song98 .row98 > summary').first.click()
   panel.locator('.weak97').first.click()
   dlg=q('dialog.peers97[open]')
   assert '표시 순서만' in dlg.inner_text()

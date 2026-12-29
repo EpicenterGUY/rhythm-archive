@@ -58,6 +58,7 @@ with sync_playwright() as p:
     num+=len(ranked)
    print(g,len(records),num)
   inspect(data)
+  panel.locator('.filterBtn98').click()
   panel.get_by_label('수록 상태').select_option('all')
   inspect(export())
   if g!='sdvx':

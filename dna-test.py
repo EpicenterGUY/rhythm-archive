@@ -42,7 +42,7 @@ with sync_playwright() as p:
   complete=sum(all(v for key,v in r.items() if key.startswith('DNA ·')) for r in data)
   print(g,complete,len(data))
   assert complete and any(key.startswith('DNA ·') for key in data[0])
-  panel.locator('.launch91').click()
+  q('#'+g+'App .quick92 button').nth(2).click()
   dlg=q('dialog.dna91[open]')
   picks=dlg.locator('.picks91 button')
   picks.first.click()
@@ -65,7 +65,7 @@ with sync_playwright() as p:
   dlg.locator(".matches91 button").filter(has_text="DNA 제공").first.click()
   assert dlg.locator("svg polygon").count()==6
   page.keyboard.press('Escape')
-  panel.locator(".raList > details").first.evaluate("e=>e.open=true")
+  panel.locator('.song98 .row98 > summary').first.click()
   panel.locator('.compare91').first.click()
   assert dlg.is_visible()
   page.keyboard.press('Escape')

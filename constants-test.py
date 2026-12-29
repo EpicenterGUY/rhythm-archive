@@ -60,7 +60,7 @@ with sync_playwright() as p:
     assert abs(float(r['물렙 지수'])-max(-signed,0))<.051
   print('indices',g,[sum(bool(r[k]) for r in data) for k in ['불렙 지수','논란 지수','개인차 표기']],flush=True)
   lab=panel.locator('.lab90')
-  lab.locator('summary').first.click()
+  q('#'+g+'App .quick92 button').nth(0).click()
   for j in [2,3,1,0]:
    lab.locator('.tabs90 button').nth(j).click()
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -103,7 +103,7 @@ with sync_playwright() as p:
     assert v[-int(r[name+' · 전체 순위'])]==x
     assert len(r[name+' · 상수'].split('.')[-1])==3
   box=panel.locator('.goal88')
-  box.locator('summary').first.click()
+  q('#'+g+'App .quick92 button').nth(1).click()
   box.locator('.six88 button').nth(5).wait_for()
   assert box.locator('.six88 button').count()==6
   for j in [1,2,3,4,5,0]:
@@ -172,6 +172,7 @@ with sync_playwright() as p:
    print(panel.locator('.raSong').first.text_content(),flush=True)
    assert export()==[r for r in sub if r['곡명']=='キュリオシティ']
   panel.get_by_label('상수표 검색').fill('')
+  panel.locator('.filterBtn98').click()
   panel.get_by_label('수록 상태').select_option('all')
   incl=export()
   assert len(incl)>=len(sub)

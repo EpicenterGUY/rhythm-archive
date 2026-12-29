@@ -47,6 +47,7 @@ with sync_playwright() as p:
   d.locator('.vote94').first.click()
   page.keyboard.press('Escape')
   q('.gameBtn[data-game="'+g+'"]').evaluate('e=>e.click()')
+  q('#'+g+'App .more48').click()
   q('#'+g+'App .launch94').click()
   assert '2 / 2' in d.locator('h3').inner_text()
   d.get_by_text('직전 선택 취소',exact=True).click()
@@ -83,6 +84,7 @@ with sync_playwright() as p:
   print(g,'passed')
   page.keyboard.press('Escape')
   q('#themeToggle').click()
+  q('#'+g+'App .more48').click()
   q('#'+g+'App .launch94').click()
  assert not errors,errors
  pick('게임','sdvx')
