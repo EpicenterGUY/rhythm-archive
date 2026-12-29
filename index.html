@@ -553,6 +553,47 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .manual89 label{display:grid;gap:3px;font-size:12px}
 .manual89 input,.manual89 .btn{width:100%;max-width:100%;min-width:0;padding:7px;white-space:normal;overflow-wrap:anywhere}
 .manual89 input{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:8px}
+body .gameShell>.duo94{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:-5px 0 10px}
+.duo94 button.btn{padding:6px 2px;min-width:0;font-size:12px;height:auto;min-height:40px;white-space:normal}
+body .duo94 .launch94{background:linear-gradient(120deg,#314caf,#7143ae)!important;color:white!important}
+.play94.panel50{width:min(96vw,600px);padding:13px}
+.play94 *{min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.play94 .btn,.play94 select{height:auto;min-height:40px;padding:7px 4px;font-size:12px;white-space:normal;line-height:1.4}
+.play94 select{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px}
+.play94 h3{font-size:16px;margin:10px 0}
+.tabs94,.fields94,.pair94,.links94{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}
+.fields94{grid-template-columns:1.24fr 1fr 1.1fr}
+.pair94,.links94{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.play94 .tabs94 button[aria-pressed=true],.play94 button.main94{background:#2755b6!important;color:#fff!important}
+.play94 progress{width:100%;height:9px;accent-color:#549af0}
+.card94{display:flex;flex-direction:column;gap:6px;background:linear-gradient(145deg,#18395c,#0e1c34);padding:14px;border-radius:16px;color:#ecf6ff;font-size:13px;line-height:1.45}
+.pair94 .card94{padding:11px}
+.card94.right94{background:linear-gradient(145deg,#502f59,#231a39)}
+.card94.winner94{background:linear-gradient(145deg,#674622,#25182e)}
+.card94 strong{display:block;font-size:16px;flex:1}
+.card94>span,.card94>b{font-weight:750;color:#7de4ff}
+.right94>span,.right94>b{color:#ffb5e8}
+.winner94>span,.winner94>b{color:#ffe196}
+.play94 .card94 small{color:#d0dcf1!important;font-size:11px;margin:0 0 4px}
+.play94 .card94 button.btn{color:white!important;background:#ffffff12!important;border-color:#ffffff40!important}
+.play94 .card94 button.vote94{background:#8eeafa!important;color:#0d2242!important}
+.play94 .right94 button.vote94{background:#ffc0ea!important}
+.stats94{display:flex;flex-wrap:wrap;gap:6px}
+.stats94 span{font-size:12px;background:#ffffff12;border-radius:7px;padding:5px 7px}
+.neighbors94{display:grid;gap:6px}
+.rank94 article{display:grid;grid-template-columns:76px 1fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.rank94 article b{color:var(--accent)}
+.rank94 article small{font-size:11px;margin:1px 0}
+.play94 .rank94 button.btn{background:transparent!important;color:var(--text)!important;border:none;text-align:left;font-size:14px;min-height:28px;padding:3px 0}
+.play94 select{white-space:nowrap;text-overflow:ellipsis}
+.play94 .pair94 .card94 small{min-height:34px}
+.play94 .pair94 .card94>div{min-height:36px}
+.play94 .pair94 .card94 strong{min-height:45px}
+.play94 .pair94 .card94>span{align-self:flex-start;line-height:1.5;font-size:12px;border:1px solid currentColor;border-radius:7px;padding:1px 8px}
+.play94 .out94>progress{appearance:none;background:#7386a333;border-radius:5px;overflow:hidden}
+.play94 .out94>progress::-webkit-progress-bar{background:transparent}
+.play94 .out94>progress::-webkit-progress-value{background:linear-gradient(90deg,#20c4de,#9b70fa)}
+.play94 .card94 small{white-space:pre-line}
 body .gameShell>.launch93{display:block;width:100%;font-size:13px;min-height:38px;margin:-5px 0 10px;border-radius:12px;color:var(--text);background:linear-gradient(110deg,#239ddb15,#1bba9a18)}
 body .gameShell>.launch93:before{content:"";display:inline-block;margin-right:8px;width:30px;height:10px;border-radius:3px;background:linear-gradient(90deg,#336395 31%,transparent 31% 35%,#13878e 35% 65%,transparent 65% 69%,#21bd98 69%)}
 .map93.panel50{width:min(97vw,630px);padding:13px}
@@ -4011,6 +4052,182 @@ function launch93(game){
  b.classList.add('launch93');b.onclick=()=>open93(game);return b
 }
 tools50.prepend(launch93(''));
+function launch94(game){
+ const b=button('월드컵 · 탐험 · 순위');b.classList.add('launch94');b.onclick=()=>open94(game||'maimai');return b
+}
+tools50.insertBefore(launch94(''),lookup56);
+function open94(start){
+ const d=panel50('채보 월드컵 · 탐험 · 순위'),tabs=el('div','tabs94'),fields=el('div','fields94'),out=el('div','out94'),summary=el('small'),note=el('small');
+ d.classList.add('play94');
+ function pick(label,pairs){
+  const e=el('select');e.setAttribute('aria-label',label);
+  for(const [v,t] of pairs)e.add(new Option(t,v));
+  return e
+ }
+ const game=pick('게임',Object.entries({...names50,sdvx:'SDVX',taiko:'태고'})),level=pick('레벨',[]),scope=pick('기록 조건',[['','전체 채보'],['new','미플레이'],['played','플레이 기록'],['star','북마크']]);
+ game.value=start;
+ const size=pick('월드컵 규모',[4,8,16,32].map(n=>[n,n+'강']));size.value='8';
+ const metric=pick('순위 기준',[]),direction=pick('정렬 방향',[[1,'높은 순'],[-1,'낮은 순']]);
+ const text=t=>el('small','',t);
+ function btn(t,fn,cls){const b=button(t);b.onclick=fn;if(cls)b.classList.add(cls);return b}
+ const label=r=>item56(game.value,r).label;
+ const fine=r=>'≈'+(r.fine/1000).toFixed(3);
+ const modes=['월드컵','상수표 탐험','이색 순위'];
+ let mode=0,src,byKey,pool=[],cup=null,deck=[],seen=[],pos=-1,limit=20,storeKey;
+ const matches=r=>!level.value||String(r.level)===level.value;
+ function shuffle(list){
+  const a=list.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a
+ }
+ function readCup(){
+  try{
+   const x=JSON.parse(localStorage.getItem(storeKey));
+   if(x&&Array.isArray(x.ids)&&[4,8,16,32].includes(x.ids.length)&&new Set(x.ids).size===x.ids.length&&x.ids.every(k=>byKey.has(k))&&typeof x.votes==='string'&&/^[01]*$/.test(x.votes)&&x.votes.length<x.ids.length)return x
+  }catch{}
+  return null
+ }
+ function save(){
+  try{localStorage.setItem(storeKey,JSON.stringify(cup));note.textContent='이 기기에 게임별 최근 대회 1개가 저장돼요.'}
+  catch{note.textContent='저장 공간이 부족해 이번 창에서만 진행돼요.'}
+ }
+ function load(){
+  src=library56.get(game.value)();
+  byKey=new Map(src.rows.filter(r=>!r.removed&&r.fine>0).map(r=>[r.key,r]));
+  const levels=[...new Set([...byKey.values()].map(r=>String(r.level)))].sort((a,b)=>parseInt(b)-parseInt(a)||b.localeCompare(a));
+  level.replaceChildren(new Option('전체 레벨',''),...levels.map(v=>new Option('Lv.'+v,v)));
+  scope.value='';storeKey='rhythm-cup:v94:'+game.value;cup=readCup();note.textContent='';
+  metric.replaceChildren(...src.axes91.map((t,i)=>new Option(t,i)),new Option('상수 차이','gap'));
+  reset()
+ }
+ function reset(){
+  pool=[...byKey.values()].filter(r=>matches(r)&&(!scope.value||(scope.value==='star'?r.star:src.flags93(r)[0]===(scope.value==='played'))));
+  deck=[];seen=[];pos=-1;limit=20;
+  for(const o of size.options)o.disabled=+o.value>pool.length;
+  if(size.selectedOptions[0]?.disabled)size.value=[...size.options].reverse().find(o=>!o.disabled)?.value||'4';
+  render()
+ }
+ function links(r){
+  const line=el('div','links94');
+  line.append(btn('곡 상세',()=>src.open(r,()=>{})),btn('폴더 담기',()=>quick57(item56(game.value,r))));
+  return line
+ }
+ function card(r,kind,caption){
+  const c=el('article','card94 '+kind);
+  c.append(el('span','',caption),el('strong','',r.title),el('div','',label(r)),el('b','',fine(r)),text('전체 '+r.rank.toLocaleString()+'위\n레벨 내 '+r.local+'위'));
+  return c
+ }
+ function render(){
+  out.replaceChildren();
+  [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+  summary.textContent='통합 현행 · 상수 평가 '+pool.length.toLocaleString()+'채보';
+  note.hidden=mode!==0;
+  if(!byKey.size){out.append(text('목록을 불러온 후 다시 시도해 주세요.'),btn('다시 불러오기',load));return}
+  if(mode===0){tournament();return}
+  if(!pool.length){out.append(text('해당하는 채보가 없어요. 레벨이나 기록 조건을 바꿔 보세요.'));return}
+  if(mode===1)explore();else ranking()
+ }
+ function tournament(){
+  const controls=el('div','pair94');
+  const start=btn(cup?'새 대회 시작':'월드컵 시작',()=>{
+   if(cup&&!confirm('이 게임의 이전 대회를 새 대회로 교체할까요?'))return;
+   cup={ids:shuffle(pool).slice(0,+size.value).map(r=>r.key),votes:'',group:level.selectedOptions[0].text+' · '+scope.selectedOptions[0].text};save();render()
+  },'main94');
+  start.disabled=size.disabled=pool.length<4;controls.append(size,start);
+  if(!cup){
+   out.append(el('h3','','두 채보 중 더 좋아하는 쪽은?'),text('선택한 조건에서 무작위로 대진을 짜요. 같은 곡의 다른 난이도가 만날 수도 있어요.'),controls);
+   if(pool.length<4)out.append(text('월드컵은 최소 4채보가 필요해요.'));
+   return
+  }
+  let round=cup.ids.map(k=>byKey.get(k)),next=[],runner=null;
+  const path=[];
+  for(const v of cup.votes){
+   const i=next.length*2,w=round[i+Number(v)],l=round[i+1-Number(v)];
+   path.push([round.length,w,l]);next.push(w);
+   if(round.length===2)runner=l;
+   if(next.length===round.length/2){round=next;next=[]}
+  }
+  const done=round.length===1,progress=el('progress');
+  progress.max=cup.ids.length-1;progress.value=cup.votes.length;progress.setAttribute('aria-label','대회 진행률');
+  out.append(text('현재 대회 · '+cup.group+' · '+cup.ids.length+'강'),progress);
+  if(done){
+   const c=card(round[0],'winner94','우승');c.append(links(round[0]));out.append(c,text('준우승 · '+runner.title+' · '+label(runner)))
+  }else{
+   const i=next.length*2,pair=el('div','pair94');
+   out.append(el('h3','',round.length===2?'결승':round.length+'강 · '+(next.length+1)+' / '+round.length/2));
+   for(const side of [0,1]){
+    const r=round[i+side],c=card(r,side?'right94':'left94',side?'B':'A');
+    const choose=btn('선택',()=>{cup.votes+=side;save();render()},'vote94');
+    c.append(choose,btn('곡 상세',()=>src.open(r,()=>{})));pair.append(c)
+   }
+   out.append(pair)
+  }
+  if(path.length){
+   const history=fold('대진 기록 · '+path.length+'경기');
+   for(const [n,w,l] of path)history.append(text((n===2?'결승':n+'강')+' · '+w.title+' ('+label(w)+') 승 / '+l.title+' ('+label(l)+')'));
+   out.append(btn('직전 선택 취소',()=>{cup.votes=cup.votes.slice(0,-1);save();render()}),history)
+  }
+  out.append(text('위 조건은 새 대회에 적용돼요.'),controls)
+ }
+ function explore(){
+  if(pos<0){deck=shuffle(pool);seen.push(deck.pop());pos=0}
+  const r=seen[pos],c=card(r,'explore94','탐험 '+(pos+1)+' / '+pool.length);
+  const stats=el('div','stats94');
+  src.axes91.forEach((name,i)=>{
+   const v=r.dna91?.[i];if(Number.isFinite(v))stats.append(el('span','',name+' '+unit(i,v)))
+  });
+  c.append(stats,links(r));out.append(c);
+  const pair=el('div','pair94');
+  const back=btn('이전 채보',()=>{pos--;render()});back.disabled=!pos;
+  const forward=btn(pos+1===pool.length?'다시 섞기':'다음 채보',()=>{
+   if(pos+1===pool.length){seen=[];pos=-1}
+   else{if(pos+1===seen.length)seen.push(deck.pop());pos++}
+   render()
+  },'main94');
+  pair.append(back,forward);out.append(pair,text('한 바퀴 돌 때까지 같은 채보를 다시 뽑지 않아요.'));
+  const band=pool.filter(x=>x!==r&&x.level===r.level);
+  const adjacent=el('div','neighbors94');
+  for(const [direction,title] of [[-1,'한 단계 아래'],[0,'같은 상수'],[1,'한 단계 위']]){
+   const x=band.filter(x=>Math.sign(x.fine-r.fine)===direction).sort((a,b)=>Math.abs(a.fine-r.fine)-Math.abs(b.fine-r.fine))[0];
+   if(x)adjacent.append(btn(title+' · '+fine(x)+'　'+x.title+' '+label(x),()=>src.open(x,()=>{})))
+  }
+  if(adjacent.children.length)out.append(text('선택 조건 안에서 같은 레벨의 이웃 채보'),adjacent)
+ }
+ function unit(i,v){
+  if(i==='gap')return (v>0?'+':'')+(v/1000).toFixed(3);
+  if(game.value==='taiko'&&i===1)return v.toFixed(1)+'초';
+  if(game.value==='taiko'&&i===2)return v.toFixed(2)+'타/초';
+  if(game.value!=='taiko'&&i>0&&i<src.axes91.length-1)return v.toFixed(2)+'%';
+  return v.toLocaleString('ko-KR')
+ }
+ function ranking(){
+  const pair=el('div','pair94');pair.append(metric,direction);out.append(pair);
+  const i=metric.value==='gap'?'gap':Number(metric.value),med=new Map();
+  if(i==='gap'){
+   const groups=new Map();
+   for(const r of byKey.values()){
+    if(!groups.has(r.level))groups.set(r.level,[]);
+    groups.get(r.level).push(r.fine)
+   }
+   for(const [k,a] of groups)med.set(k,(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2);
+   out.append(text('같은 레벨의 전체 현행 채보 중앙값을 기준으로 해요. 양수는 더 높은 상수예요.'))
+  }
+  const ranked=pool.map(r=>({r,v:i==='gap'?r.fine-med.get(r.level):r.dna91?.[i]})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>(b.v-a.v)*Number(direction.value)||a.r.rank-b.r.rank);
+  out.append(text('집계 '+ranked.length.toLocaleString()+'채보 · 자료 없음 '+(pool.length-ranked.length)+'개 · 원수치 동점은 공동 순위'));
+  const list=el('div','rank94');out.append(list);
+  let rank=0;
+  for(let j=0;j<Math.min(limit,ranked.length);j++){
+   const {r,v}=ranked[j];if(!j||ranked[j-1].v!==v)rank=j+1;
+   const line=el('article'),info=el('div'),value=el('b','',unit(i,v));
+   value.append(text(rank+'위'));info.append(btn(r.title,()=>src.open(r,()=>{})),text(label(r)+' · '+fine(r)));line.append(value,info);list.append(line)
+  }
+  if(limit<ranked.length)out.append(btn('더 보기 · '+limit+' / '+ranked.length,()=>{limit+=20;render()}))
+ }
+ modes.forEach((name,i)=>tabs.append(btn(name,()=>{mode=i;render()})));
+ game.onchange=load;level.onchange=scope.onchange=reset;metric.onchange=direction.onchange=()=>{limit=20;render()};
+ fields.append(game,level,scope);d.append(tabs,fields,summary,out,note);d.showModal();load()
+}
+
 function open93(start){
  const dlg=panel50('통합 정복 지도'),tabs=el('div','modes93'),hero=el('div','hero93'),matrix=el('div','matrix93'),badges=fold('통합 업적'),rules=fold('난이도 환산 · 목표 기준'),detail=el('section','detail93');
  dlg.classList.add('map93');
@@ -6679,7 +6896,7 @@ function mountConstants(game,nav,first,table){
   }
   return bar
  }
- nav.after(shortcuts92(),launch93(game));snapshot.before(shortcuts92());
+ const duo94=el('div','duo94');duo94.append(launch93(game),launch94(game));nav.after(shortcuts92(),duo94);snapshot.before(shortcuts92());
  for(const target of [lab90,box88]){
   const lv=level.cloneNode(true);lv.className='level92';lv.setAttribute('aria-label',target===lab90?'난이도 지수 레벨':'6종 상수 레벨');
   lv.onchange=()=>{level.value=lv.value;level.onchange();target.scrollIntoView({block:'start',behavior:'instant'})};
@@ -7099,7 +7316,7 @@ function mountConstants(game,nav,first,table){
    const goal=best92(r,records),played=r.score!=null||goal!=null||!!log92(r);
    return [played,goal===true,!!r.sss]
   }
-  return {rows,flags93,charts:new Map(api.catalog().map(c=>[key40(c),c])),open:(r,done)=>{
+  return {rows,flags93,axes91,charts:new Map(api.catalog().map(c=>[key40(c),c])),open:(r,done)=>{
    detail49(r,rows,true);
    sheet49.addEventListener('close',()=>{
     const editor=r.extra?dialog:id(mai?'editDialog':game+'EditDialog');
