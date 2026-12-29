@@ -954,6 +954,17 @@ body .song98 .brief98 .title98.btn{display:block;width:100%;background:transpare
 .simple98>button[aria-expanded=true]{color:white;background:#2158ad}
 .song98 .row98:not([open]){grid-column:2}
 .raList .song98 .row98:not([open])>summary{margin:0}
+</style><style>
+.near99 .tabs90{grid-template-columns:1fr 1fr}
+.sheet49 .near99 strong{font-size:14px}
+.sheet49 .facts49>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px}
+.sheet49 .facts49 b{font-size:14px}
+.sheet49 .rankNote96{font-size:12px}
+.near99 .tabs90 button[aria-pressed=true]{background:#2158ad!important;color:white!important}
+.near99 .peer99.btn{display:grid;gap:4px;width:100%;padding:10px;margin-top:6px;height:auto;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.near99 .peer99 small,.audit99 small{display:block;color:var(--muted);line-height:1.5}
+.audit99{padding:10px;background:rgba(129,149,187,.11);border-radius:12px;font-size:13px}
+.lab90 .switch99{margin:0 0 8px;width:100%;font-size:12px}
 </style></head>
 <body>
 
@@ -5362,8 +5373,8 @@ function mountConstants(game,nav,first,table){
   const {value,unit,pctText,points,origin}=profile29(true);
   const main=el('div','number32',value?format29(value):'—');
   const count=api.external().records.size,stars=Array.from(db.values()).filter(x=>x.star).length;
-  snapshot.replaceChildren(el('small','','현재 '+unit+' · '+origin),main,el('b','',pctText),
-   el('div','','통합 기록 '+count.toLocaleString()+' · ★ '+stars.toLocaleString()),graph37(points,true));
+  snapshot.replaceChildren(el('small','','현재 '+unit+' · '+origin),main,...(value?[el('b','',pctText)]:[]),
+   el('div','','통합 기록 '+count.toLocaleString()+' · ★ '+stars.toLocaleString()),...(points.length>1?[graph37(points,true)]:[]));
   const plan=readPlan();
   if(plan)snapshot.append(el('div','',progress33(plan).label));
   const today=read41();
@@ -6465,10 +6476,10 @@ function mountConstants(game,nav,first,table){
   stats.append(el('p','raHint','평가 '+n+' · 미평가 '+(shown.length-n)+' · 신뢰도 보통 '+count('보통')+' / 낮음 '+count('낮음')+' / 매우 낮음 '+count('매우 낮음')))
  }
  const indexNames90=['불렙','물렙','개인차','논란'];
- const lab90=fold('난이도 지수 · 불렙 / 물렙 / 개인차 / 논란'),tabs90=el('div','tabs90'),results90=el('div','sixList88'),info90=el('p','raHint');
+ const lab90=fold('난이도 지수 · TOP 100'),tabs90=el('div','tabs90'),results90=el('div','sixList88'),info90=el('p','raHint');
  lab90.classList.add('lab90');
  const session90=new Map();
- let mode90=0;
+ let mode90=0,limit99=true;
  const key90=r=>JSON.stringify([r.uid,r.level,r.removed||false,goalMode?.value]);
  const indexText90=x=>Number.isFinite(x)?x.toFixed(1):'미확인';
  const range90=xs=>Math.round(1000*(Math.max(...xs)-Math.min(...xs)))/1000;
@@ -6484,7 +6495,7 @@ function mountConstants(game,nav,first,table){
  function compute90(){
   const groups=new Map();
   for(const r of all){
-   r.i90=[null,null,null,null];r.why90=['비교군 부족','비교군 부족','',''];evidence90(r);
+   r.raw99=0;r.i90=[null,null,null,null];r.why90=['비교군 부족','비교군 부족','',''];evidence90(r);
    if(!r.fine)continue;
    const k=JSON.stringify([r.level,taiko?r.diff:mai?r.type:'']);
    if(!groups.has(k))groups.set(k,[]);
@@ -6497,10 +6508,10 @@ function mountConstants(game,nav,first,table){
     let j=i+1;
     while(j<n&&rows[j].fine===rows[i].fine)j++;
     const d=rows[i].fine-mid;
-    const score=Math.round(1000*(n-i-j)/n*Math.min(1,Math.abs(d)/50))/10;
+    const raw=100*(n-i-j)/n*Math.min(1,Math.abs(d)/50),score=Math.round(raw*10)/10;
     const why=n+'채보 · 중앙 '+(mid/1000).toFixed(3)+' · 차이 '+signed39(d)+' · '+(i+1)+(j>i+1?'~'+j:'')+'위';
     for(;i<j;i++){
-     const r=rows[i];r.i90[0]=Math.max(0,score);r.i90[1]=Math.max(0,-score);
+     const r=rows[i];r.raw99=Math.abs(raw);r.i90[0]=Math.max(0,score);r.i90[1]=Math.max(0,-score);
      r.why90[0]=r.why90[1]=why
     }
    }
@@ -6512,7 +6523,7 @@ function mountConstants(game,nav,first,table){
  '같은 목표를 평가한 자료의 최대·최소 환산값 차이 0.100당 10점이에요. 다른 판본의 레벨 차이나 다른 목표 간 차이는 제외해요.'
  ];
  const rules90=fold('계산 기준과 표본 입력');
- rules90.append(el('p','raHint','네 지수 모두 100점이 상한이에요. 불렙·물렙은 같은 레벨 10채보 이상에서 계산하고 마이마이는 DX·STD, 태고는 코스를 나눠요. 더 낮은 채보와 더 높은 채보의 수 차이를 전체 수로 나눠 방향별로 환산해요. 중앙값과 차이가 0.050 미만이면 비례해 줄여요. 동점은 같은 점수예요.'),
+ rules90.append(el('p','raHint','불렙과 물렙은 반올림 전 지수가 높은 순서예요. 같으면 공통 상수 순위를 따라요. 조건에 맞는 채보가 100개보다 적으면 있는 만큼만 보여요.'),el('p','raHint','네 지수 모두 100점이 상한이에요. 불렙·물렙은 같은 레벨 10채보 이상에서 계산하고 마이마이는 DX·STD, 태고는 코스를 나눠요. 더 낮은 채보와 더 높은 채보의 수 차이를 전체 수로 나눠 방향별로 환산해요. 중앙값과 차이가 0.050 미만이면 비례해 줄여요. 동점은 같은 점수예요.'),
  el('p','raHint','판본·수록 범위·태고 목표 변경 시 다시 계산해요. 검색은 결과만 좁혀요. 개인차는 조건을 충족한 마이마이 통계 또는 입력 표본, 논란은 사볼·태고의 비교 가능한 평가 또는 입력 자료로 계산해요. 지수는 공통 상수에 영향을 주지 않아요.'),
  el('p','raHint','채보의 지수 상세에서 임시 자료를 입력할 수 있어요. 입력한 항목은 이 화면에서 외부 자료보다 우선하며 새로고침하면 사라져요. CSV에는 지수와 근거 요약만 담아요.'));
  lab90.append(tabs90,info90,results90,rules90);
@@ -6566,13 +6577,20 @@ function mountConstants(game,nav,first,table){
   indexNames90.forEach((name,i)=>{
    const b=button(name);b.setAttribute('aria-pressed',String(i===mode90));b.onclick=()=>{mode90=i;draw90()};tabs90.append(b)
   });
-  const axis=mode90,rows=shown.filter(r=>r.i90[axis]>0||(axis===2&&r.flag90)).sort((a,b)=>(b.i90[axis]??-1)-(a.i90[axis]??-1)||a.rank-b.rank);
+  const axis=mode90,candidates=shown.filter(r=>r.i90[axis]>0||(axis===2&&r.flag90)).sort((a,b)=>(b.i90[axis]??-1)-(a.i90[axis]??-1)||(axis<2?b.raw99-a.raw99:0)||a.rank-b.rank);
+  const rows=axis<2&&limit99?candidates.slice(0,100):candidates;
+  lab90.firstChild.textContent='난이도 지수 · '+indexNames90[axis]+(axis<2&&limit99?' TOP 100':' 전체');
+  const old=lab90.querySelector('.switch99');if(old)old.remove();
+  if(axis<2){
+   const swap=button(limit99?'전체 '+candidates.length.toLocaleString()+'개 보기':'TOP 100만 보기');
+   swap.classList.add('switch99');swap.onclick=()=>{limit99=!limit99;draw90()};info90.after(swap)
+  }
   const n=shown.filter(r=>r.i90[axis]!=null).length;
   info90.textContent='주관적 순위 · 검색 결과 내 순번 · '+why90[axis]+' 산출 '+n+' / '+shown.length+'개 · 0점 제외'+(axis===2?' · 공략 표기 포함':'');
   if(!rows.length)results90.append(el('p','raHint',n?'현재 조건에서 0점보다 높은 채보가 없어요.':'자료가 부족해요. 아래 채보의 지수 상세에서 임시 표본을 입력할 수 있어요.'));
   let j=0;
   function more(){
-   const end=Math.min(j+15,rows.length);
+   const end=axis<2&&limit99?rows.length:Math.min(j+15,rows.length);
    for(;j<end;j++){
     const r=rows[j],v=r.i90[axis],line=el('article','goalRow88'),left=el('div'),right=el('div'),title=button(r.title);
     title.onclick=()=>detail49(r,all,enabled46());
@@ -7221,7 +7239,7 @@ function mountConstants(game,nav,first,table){
  }
  function shortcuts92(){
   const bar=el('div','quick92');bar.setAttribute('role','group');bar.setAttribute('aria-label','상수표 바로가기');
-  for(const [i,title] of ['난이도 지수','6종 상수','DNA 비교','내 실력'].entries()){
+  for(const [i,title] of ['불·물 TOP','6종 상수','DNA 비교','내 실력'].entries()){
    const b=button(title);
    b.onclick=()=>{
     if(!root.classList.contains('active'))document.querySelector('.gameBtn[data-game="'+game+'"]').click();
@@ -7235,6 +7253,7 @@ function mountConstants(game,nav,first,table){
     const target=i?box88:lab90;
     (i?lab90:box88).open=false;
     tools98.open=false;filter.open=false;
+    if(!i&&!target.open){mode90=0;limit99=true}
     target.open=true;
     target.querySelector('summary').focus({preventScroll:true});
     requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}))
@@ -7777,7 +7796,62 @@ function mountConstants(game,nav,first,table){
    },{once:true})
   }}
  });
- function detail49(origin,list,unified){
+ // External references cover the named chart and field only.
+ function audit99(r){
+  const [title,diff,metric,expected,a,b]={
+   maimai:['PANDORA PARADOXXX','Re:MASTER','원상수',15,'https://dxrating.net/ko/constants/15','https://gamerch.com/maimai/533605'],
+   chuni:['World Vanquisher','MAS','원상수',15.5,'https://critlog.me/ko/chunithm/songs','https://wikiwiki.jp/chunithmwiki/World%20Vanquisher'],
+   sdvx:['Everlasting Message','ULT','체인 수',4000,'https://sdvx.info/songs/1731','https://w.atwiki.jp/sdvx/pages/3366.html'],
+   taiko:['幽玄ノ乱','oni','최대 콤보',1262,'https://taiko.wiki/song/463?diff=oni','https://wikiwiki.jp/taiko-fumen/収録曲/おに/幽玄ノ乱']
+  }[game];
+  if(r.title!==title||r.diff!==diff||r.removed||(mai&&r.type!=='STD'))return;
+  const value=sd||taiko?r.dna91?.[0]:r.ds;
+  const note=el('div','audit99'),fmt=n=>sd||taiko?String(n):Number(n).toFixed(3);
+  note.append(el('b','',metric+' '+fmt(expected)+' · '+(value==null?'비교 불가':+value===expected?'자료 일치':'판본 확인 필요')),
+   el('small','','2026.12.29 표본 대조 · 보정값과 순위는 별도 추정이에요.'));
+  for(const url of [a,b]){
+   const link=el('a','raWiki',new URL(url).hostname+' ↗');link.href=url;link.target='_blank';link.rel='noopener noreferrer';note.append(link,' ')
+  }
+  return note
+ }
+ function near99(r,list,unified99,initial){
+  const block=el('section','near99'),bar=el('div','tabs90');
+  const rows=list.filter(x=>x.rank&&x.fine).sort((a,b)=>a.rank-b.rank);
+  if(!rows.includes(r))return block;
+  const group=rows.filter(x=>x.level===r.level),cards=el('div');
+  block.append(bar,cards);
+  function show(local){
+   const arr=local?group:rows,k=arr.indexOf(r);
+   [...bar.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===local)));
+   cards.replaceChildren();
+   for(const j of [k-1,k+1]){
+    const p=arr[j];if(!p)continue;
+    const card=button(''),d=p.fine-r.fine;
+    card.classList.add('peer99');
+    const first=el('strong','',(j<k?'↑ ':'↓ ')+(local?p.local:p.rank)+'위 · '+p.title);
+    const meta=[p.type,p.diff,'Lv.'+p.level,(p.fine/1000).toFixed(3),d?signed39(d):'동점',p.removed?'삭제':''].filter(Boolean).join(' · ');
+    const info=[];
+    if(!d)info.push(compare96(r,p,true));
+    else if(p.ds&&r.ds&&!sd&&!taiko)info.push(p.ds===r.ds?'같은 원상수 · 세부 보정 차이':'원상수 차이 '+signed39(Math.round((p.ds-r.ds)*1000)));
+    const changes=axes91.map((name,i)=>{
+     const a=p.dna91?.[i],b=r.dna91?.[i];
+     if(!Number.isFinite(a)||!Number.isFinite(b)||a===b)return null;
+     const delta=+(a-b).toFixed(2);
+     return delta?name+' '+(delta>0?'+':'')+delta+(taiko?i===1?'초':i===2?'타/초':'':i>0&&i<axes91.length-1?'%p':''):null
+    }).filter(Boolean);
+    info.push(...changes.slice(0,2));
+    card.append(first,el('small','',meta),el('small','',info.join(' · ')||'구성 차이 확인 불가'));
+    card.onclick=()=>detail49(p,list,unified99,local);
+    cards.append(card)
+   }
+   if(!cards.children.length)cards.append(el('small','','이 범위에 다른 평가 채보가 없어요.'))
+  }
+  for(const [i,label] of ['전체 앞뒤','레벨 앞뒤'].entries()){
+   const b=button(label);b.onclick=()=>show(i);bar.append(b)
+  }
+  show(initial);return block
+ }
+ function detail49(origin,list,unified,initial99=0){
   capture49();
   const head=el('div','vhead'),close=button('닫기'),pick=el('select'),body=el('div','body49');
   const charts=new Map(api.catalog().map(c=>[key40(c),c]));
@@ -7811,24 +7885,26 @@ function mountConstants(game,nav,first,table){
    fact('레벨 순위',r.local?r.local.toLocaleString()+'위':'—');
    if(unified&&r.fine){
     const feel=manual46(item),a=skills39().adjustment.get(r.key);
-    fact(feel!=null?'개인 · '+labels46[feel+2]:'개인 상수',((r.fine+(feel!=null?feel*100:a?.delta||0))/1000).toFixed(3))
+    if(feel!=null||a?.delta)fact(feel!=null?'개인 · '+labels46[feel+2]:'개인 상수',((r.fine+(feel!=null?feel*100:a?.delta||0))/1000).toFixed(3))
    }
    const flag=taiko?({played:'플레이',silver:'클리어',gold:'풀콤보',donderfull:'전량'})[rec?.crown]:sd?rec?.lamp:rec?.fc;
    if(flag)fact(taiko?'왕관':sd?'램프':'콤보',flag);
-   else if(unified&&r.fine)fact('공통 대비',signed39(manual46(item)!=null?manual46(item)*100:skills39().adjustment.get(r.key)?.delta||0));
+   if(!sd&&!taiko&&r.ds&&!r.approx&&Math.round(r.ds*1000)!==r.fine)fact('원상수',Number(r.ds).toFixed(3));
    const meta=[r.removed?'삭제곡':'',r.place||'통합 현행',mai&&/^\d+$/.test(r.version)?'':r.version,r.genre,c?.artist||c?.artists,c?.bpm?'BPM '+c.bpm:c?.bpmMin?'BPM '+c.bpmMin+(c.bpmMax>c.bpmMin?'~'+c.bpmMax:''):'',c?.effector?'이펙터 '+c.effector:''].filter(Boolean).join(' · ');
    const chart=el('div','chart49'),why=fold('상수 근거 · '+(r.confidence||'참고'));
    why.append(el('p','raHint',[r.reason,r.range43,r.tieRange?'동점 '+r.tieRange+' · '+r.tieReason:''].filter(Boolean).join(' · ')));
    body.replaceChildren(el('small','',meta),facts,el('small','rankNote96',notice96),actions);
+   const check=audit99(r);if(check)body.append(check);
+   if(r.rank)facts.after(near99(r,list,unified,initial99));
    if(list===all)body.append(strip88(r),indexDetail90(r));
    if(r.medals87||r.avg87)body.append(stats87(r,true));
    if(c&&!r.removed&&!r.missing){const tags=api.tags32(c);if(tags.length)body.append(el('small','',tags.join(' · ')))}
    if(unified&&enabled46()&&!r.removed&&all.includes(r)){
     const feel=button('내 체감 · 유사곡');feel.onclick=()=>{sheet49.close();edit46(r)};body.append(feel)
    }
-   body.append(el('b','','기록 변화'),chart,why);graph49(r,chart)
+   body.append(why);const history=fold('기록 변화');history.append(chart);body.append(history);graph49(r,chart)
   }
-  pick.onchange=paint;paint();sheet49.showModal();sheet49.scrollTop=0
+  pick.onchange=paint;paint();if(!sheet49.open)sheet49.showModal();sheet49.scrollTop=0
  }
  table.addEventListener('click',e=>{
   if(!e.target.closest('.detail49'))return;
