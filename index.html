@@ -553,6 +553,39 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .manual89 label{display:grid;gap:3px;font-size:12px}
 .manual89 input,.manual89 .btn{width:100%;max-width:100%;min-width:0;padding:7px;white-space:normal;overflow-wrap:anywhere}
 .manual89 input{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:8px}
+body .gameShell>.launch93{display:block;width:100%;font-size:13px;min-height:38px;margin:-5px 0 10px;border-radius:12px;color:var(--text);background:linear-gradient(110deg,#239ddb15,#1bba9a18)}
+body .gameShell>.launch93:before{content:"";display:inline-block;margin-right:8px;width:30px;height:10px;border-radius:3px;background:linear-gradient(90deg,#336395 31%,transparent 31% 35%,#13878e 35% 65%,transparent 65% 69%,#21bd98 69%)}
+.map93.panel50{width:min(97vw,630px);padding:13px}
+.map93 *{min-width:0;box-sizing:border-box}
+.map93 .btn{font-size:12px;white-space:normal;height:auto;min-height:38px;padding:6px 3px;overflow-wrap:anywhere}
+.modes93,.matrix93,.award93,.tools93,.rows93 article{display:grid;gap:5px;align-items:center}
+.modes93{grid-template-columns:repeat(3,1fr)}
+.map93 .modes93 button[aria-pressed=true]{background:#1c57af!important;color:white!important}
+.hero93{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 14px;padding:14px;margin-top:10px;border-radius:15px;background:linear-gradient(120deg,#102139,#163955);color:white;font-size:14px}
+.hero93 b{grid-row:span 2;color:#67e3cf;font-size:24px}
+.map93 .hero93 small{color:#dfedff!important;margin:0;font-size:11px}
+.matrix93{grid-template-columns:repeat(6,1fr);gap:4px}
+.matrix93 button.btn{font-size:clamp(10px,2.75vw,13px);padding:0;letter-spacing:-.35px;min-height:39px;border-radius:8px}
+body .map93 .matrix93 .heat93{color:#fff!important;background:var(--heat,#293b56)!important;border:1px solid transparent!important}
+.heat93[data-shade="1"]{--heat:#315a95}.heat93[data-shade="2"]{--heat:#16679b}.heat93[data-shade="3"]{--heat:#087483}.heat93[data-shade="4"]{--heat:#066e55}.heat93[data-shade="5"]{--heat:#236536}
+.map93 .matrix93 button[aria-pressed=true]{outline:2px solid #e59925;outline-offset:-2px}
+.award93{grid-template-columns:1.3fr 1fr auto;font-size:12px;padding:5px 0}
+.award93 progress{width:100%;accent-color:#14a895}
+.detail93{margin-top:14px}
+.detail93 strong{font-size:14px}
+.detail93>button{margin-left:6px}
+.tools93{grid-template-columns:1fr 1fr;margin-top:8px}
+.tools93 select,.tools93 input{background:var(--panel);color:var(--text);padding:8px;border:1px solid var(--line);border-radius:10px;width:100%;font-size:14px}
+.tools93 input{grid-column:span 2;font-size:16px}
+.rows93 article{grid-template-columns:46px 1fr 44px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.rows93 b{color:var(--accent)}
+.map93 .rows93 article div button.btn{background:transparent!important;text-align:left;display:block;font-size:14px;padding:3px 0;border:none;min-height:30px;color:var(--text)!important}
+.rows93 article small{font-size:11px;margin:0}
+.map93 [hidden]{display:none!important}
+.map93 .meter93 small{font-size:12px}
+.map93 .detail93>.btn{margin-left:6px}
+.map93 .matrix93 .heat93[data-shade="5"]{background:#8ce6bc!important;color:#103a31!important}
+.map93 .matrix93 button[aria-pressed=true]{box-shadow:0 0 0 1px #e59925 inset}
 .quick92{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0 12px}
 .quick92 .btn,.skill92 .btn{height:auto;min-width:0;white-space:normal;line-height:1.35;overflow-wrap:anywhere;font-size:12px;padding:9px 3px;min-height:40px}
 .quick92 .btn{font-weight:750;letter-spacing:-.5px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));color:var(--text);border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));border-radius:11px}
@@ -3973,6 +4006,123 @@ function quick57(item){
  add.onclick=()=>{if(add57(store,item))box.close()};
  box.classList.add('library56');box.append(el('b','',item.title),el('small','',names50[item.game]+' · '+item.label),pick.controls,add);paint();box.showModal()
 }
+function launch93(game){
+ const b=button('통합 난이도 · 정복 지도');
+ b.classList.add('launch93');b.onclick=()=>open93(game);return b
+}
+tools50.prepend(launch93(''));
+function open93(start){
+ const dlg=panel50('통합 정복 지도'),tabs=el('div','modes93'),hero=el('div','hero93'),matrix=el('div','matrix93'),badges=fold('통합 업적'),rules=fold('난이도 환산 · 목표 기준'),detail=el('section','detail93');
+ dlg.classList.add('map93');
+ const short={maimai:'마이',chuni:'츄니',sdvx:'사볼',taiko:'태고'};
+ const targets=['플레이','기본 목표','고득점·FC'];
+ const goals=['점수, 램프, 왕관 또는 직접 입력한 실전 시도','마이 80% · 츄니 S · 사볼 클리어 램프 · 태고 은왕관 이상','마이 100% · 츄니 1,007,500점 · 사볼 9,900,000점 · 태고 풀콤보 이상'];
+ const bands=['0–20','20–40','40–60','60–80','80–100'];
+ const small=t=>el('small','',t),fmt=n=>n.toLocaleString('ko-KR'),rate=(k,n)=>!n?'—':k===n?'100%':!k?'0%':k*100<n?'<1%':Math.floor(k*100/n)+'%';
+ const data=new Map(),items=[],status=el('div','status93'),meter=el('div','meter93');
+ let game=start,band=-1,mode=0,filter='left',level='',query='',limit=20;
+ const refresh=button('다시 불러오기');
+ refresh.onclick=load;
+ rules.append(small('통합 현행 목록에서 게임별 세부 상수 순위를 0~100으로 환산해요. 높은 쪽이 더 어려운 구간이에요. 게임 간 같은 수치는 각 목록에서의 상대 위치를 뜻해요.'),
+  small('나보다 낮은 채보 수에 동점 수의 절반을 더한 뒤 평가 채보 수로 나눠요. 구간은 시작값을 포함하고 끝값은 다음 구간에 들어가요. 상수 추정치는 포함하고 삭제곡과 미평가는 제외해요.'),
+  ...goals.map((v,i)=>small(targets[i]+' · '+v)),small('통합 저장 기록 기준이에요. 판본별 별도 기록은 제외해요. 실전 로그는 플레이에만 반영하며, 사볼은 기존 기록에 기본 램프 COMP가 들어 있을 수 있어요. 업적은 현재 목록과 기록에 따라 다시 계산해요.'),refresh);
+ const tools=el('div','tools93'),heading=el('strong'),summary=small(''),rows=el('div','rows93'),search=el('input'),lv=el('select'),state=el('select'),back=button('전체 구간');
+ search.type='search';search.placeholder='곡명 · 아티스트';search.setAttribute('aria-label','정복 지도 검색');
+ lv.setAttribute('aria-label','정복 지도 레벨');state.setAttribute('aria-label','목표 달성 상태');
+ for(const [k,v] of [['left','남은 채보'],['done','달성'],['all','전체']])state.add(new Option(v,k));
+ const reset=()=>{limit=20;showRows()};
+ state.onchange=()=>{filter=state.value;reset()};lv.onchange=()=>{level=lv.value;reset()};search.oninput=()=>{query=norm56(search.value);reset()};
+ back.onclick=()=>choose('',-1);
+ tools.append(lv,state,search);
+ detail.append(heading,back,tools,summary,rows);
+ targets.forEach((t,i)=>{const b=button(t);b.onclick=()=>{mode=i;filter='left';limit=20;paint()};tabs.append(b)});
+ dlg.append(tabs,hero,status,matrix,meter,badges,rules,detail);
+ status.textContent='네 게임의 채보와 기록을 불러오고 있어요…';
+ dlg.showModal();requestAnimationFrame(()=>requestAnimationFrame(load));
+ function load(){
+  if(!dlg.open)return;
+  items.length=0;data.clear();
+  const missing=[];let excluded=0;
+  for(const g of ids50){
+   const source=library56.get(g)(),list=source.rows.filter(r=>!r.removed&&r.fine>0);
+   excluded+=source.rows.length-list.length;
+   const entries=[];
+   if(!list.length)missing.push(short[g]);
+   for(let i=0;i<list.length;){
+    let j=i+1;
+    while(j<list.length&&list[j].fine===list[i].fine)j++;
+    const pct=100*(2*list.length-i-j)/(2*list.length),bucket=Math.floor(pct/20);
+    for(let k=i;k<j;k++){
+     const r=list[k],x={r,g,pct,bucket,flags:source.flags93(r),rank:i+1};
+     entries.push(x);items.push(x)
+    }
+    i=j
+   }
+   data.set(g,{source,entries})
+  }
+  items.sort((a,b)=>b.pct-a.pct||a.g.localeCompare(b.g)||a.r.title.localeCompare(b.r.title));
+  status.replaceChildren();
+  if(missing.length)status.append(small(missing.join(' · ')+' 자료 대기 중 · 집계에서 제외'),refresh);
+  else rules.append(refresh);
+  status.append(small('통합 현행 · 미평가 '+fmt(excluded)+'개 제외'));
+  paint()
+ }
+ function choose(g,b){
+  game=g;band=b;level='';search.value=query='';limit=20;paint()
+ }
+ function paint(){
+  [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)));
+  const done=items.filter(x=>x.flags[mode]);
+  hero.replaceChildren(el('b','',rate(done.length,items.length)),el('div','',fmt(done.length)+' / '+fmt(items.length)+'채보'),small(goals[mode]));
+  matrix.replaceChildren();const allBtn=button('전체');allBtn.onclick=()=>choose('',-1);allBtn.setAttribute('aria-pressed',String(!game&&band<0));matrix.append(allBtn);
+  bands.forEach((name,i)=>{const b=button(name);b.onclick=()=>choose('',i);b.setAttribute('aria-pressed',String(!game&&band===i));matrix.append(b)});
+  for(const g of ids50){
+   const a=data.get(g).entries,b=button(short[g]);b.onclick=()=>choose(g,-1);b.setAttribute('aria-pressed',String(game===g&&band<0));matrix.append(b);
+   bands.forEach((name,i)=>{
+    const group=a.filter(x=>x.bucket===i),n=group.length,k=group.filter(x=>x.flags[mode]).length;
+    const cell=button(rate(k,n));cell.disabled=!n;
+    cell.classList.add('heat93');cell.dataset.shade=!k?0:k===n?5:Math.ceil(4*k/n);
+    cell.setAttribute('aria-pressed',String(game===g&&i===band));
+    cell.setAttribute('aria-label',names50[g]+' '+name+' · '+k+' / '+n);
+    cell.onclick=()=>choose(g,i);matrix.append(cell)
+   })
+  }
+  const focused=scopeRows(),won=focused.filter(x=>x.flags[mode]).length;
+  meter.replaceChildren(small(game||band>=0?[(short[game]||'네 게임'),(bands[band]||'전체 구간'),fmt(won)+' / '+fmt(focused.length)+'채보'].join(' · '):'쉬움 → 어려움　·　칸을 눌러 남은 채보 보기'));
+  const counts=ids50.map(g=>data.get(g).entries.filter(x=>x.flags[mode]));
+  const complete=counts.reduce((n,a)=>n+new Set(a.map(x=>x.bucket)).size,0);
+  const awards=[['첫 발걸음',done.length,1],['네 게임 순회',counts.filter(a=>a.length).length,4],['백곡 돌파',done.length,100],['최상위 도전',counts.filter(a=>a.some(x=>x.bucket===4)).length,4],['전 구간 탐험',complete,20]];
+  badges.firstChild.textContent=targets[mode]+' 업적 · '+awards.filter(([,k,n])=>k>=n).length+' / '+awards.length;
+  badges.replaceChildren(badges.firstChild,small('순회와 최상위 도전은 각각 전 구간 또는 80–100 구간에서 목표를 달성한 게임 수예요. 탐험은 한 번 이상 달성한 칸을 세요.'));
+  for(const [name,k,n] of awards){
+   const line=el('div','award93'),bar=el('progress');bar.max=n;bar.value=Math.min(n,k);bar.setAttribute('aria-label',name);
+   line.append(el('span','',(k>=n?'✓ ':'')+name),bar,el('span','',Math.min(k,n)+'/'+n));badges.append(line)
+  }
+  const levels=[...new Set(scopeRows().map(x=>String(x.r.level)))].sort((a,b)=>parseInt(b)-parseInt(a)||b.localeCompare(a));
+  lv.replaceChildren(new Option('전체 레벨',''));levels.forEach(v=>lv.add(new Option('Lv.'+v,v)));
+  if(!levels.includes(level))level='';
+  lv.value=level;state.value=filter;showRows()
+ }
+ function scopeRows(){return items.filter(x=>(!game||game===x.g)&&(band<0||x.bucket===band))}
+ function showRows(){
+  const a=scopeRows().filter(({r})=>(!level||String(r.level)===level)&&(!query||norm56(r.title+' '+r.search).includes(query)));
+  const k=a.filter(x=>x.flags[mode]).length;
+  const list=a.filter(x=>filter==='all'||x.flags[mode]===(filter==='done'));
+  heading.textContent=(names50[game]||'네 게임')+' · '+(bands[band]||'모든 구간');
+  back.hidden=!game&&band<0;
+  summary.textContent='달성 '+fmt(k)+' / '+fmt(a.length)+' · 남은 채보 '+fmt(a.length-k);
+  rows.replaceChildren();
+  if(!list.length)rows.append(small(a.length&&filter==='left'?'이 범위의 목표를 모두 달성했어요.':'해당 조건의 채보가 없어요.'));
+  for(const x of list.slice(0,limit)){
+   const {r,g,pct,rank}=x,line=el('article'),song=button(r.title),save=button('담기'),item=item56(g,r);
+   const score=el('b','',(Math.floor(pct*100)/100).toFixed(2));score.title='게임 내 난이도 백분위';
+   song.onclick=()=>data.get(g).source.open(r,load);save.onclick=()=>quick57(item);
+   const info=el('div');info.append(song,small(short[g]+' · '+item.label+' · ≈'+(r.fine/1000).toFixed(3)+' · '+fmt(rank)+'위'+(x.flags[mode]?' · 달성':'')));
+   line.append(score,info,save);rows.append(line)
+  }
+  if(list.length>limit){const more=button('더 보기 · '+limit+' / '+fmt(list.length));more.onclick=()=>{limit+=20;showRows()};rows.append(more)}
+ }
+}
 const norm56=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/gu,'');
 lookup56.onclick=()=>{
  const box=panel50('통합 검색 · 연습 폴더'),tabs=el('div','tools50'),find=button('곡 검색'),manage=button('연습 폴더'),results=el('div'),bar=el('div'),q=el('input'),scope=el('select'),area=el('select'),filters=el('div','grid52'),note=el('small','');
@@ -6529,7 +6679,7 @@ function mountConstants(game,nav,first,table){
   }
   return bar
  }
- nav.after(shortcuts92());snapshot.before(shortcuts92());
+ nav.after(shortcuts92(),launch93(game));snapshot.before(shortcuts92());
  for(const target of [lab90,box88]){
   const lv=level.cloneNode(true);lv.className='level92';lv.setAttribute('aria-label',target===lab90?'난이도 지수 레벨':'6종 상수 레벨');
   lv.onchange=()=>{level.value=lv.value;level.onchange();target.scrollIntoView({block:'start',behavior:'instant'})};
@@ -6944,7 +7094,12 @@ function mountConstants(game,nav,first,table){
  library56.set(game,()=>{
   const rows=rows23('',false,true);
   common49(rows);
-  return {rows,charts:new Map(api.catalog().map(c=>[key40(c),c])),open:(r,done)=>{
+  const records=records40();
+  function flags93(r){
+   const goal=best92(r,records),played=r.score!=null||goal!=null||!!log92(r);
+   return [played,goal===true,!!r.sss]
+  }
+  return {rows,flags93,charts:new Map(api.catalog().map(c=>[key40(c),c])),open:(r,done)=>{
    detail49(r,rows,true);
    sheet49.addEventListener('close',()=>{
     const editor=r.extra?dialog:id(mai?'editDialog':game+'EditDialog');
