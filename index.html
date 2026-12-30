@@ -722,6 +722,9 @@ body button.btn.weak97{border:1px solid #c48435!important}
 .exam122 canvas,.exam122 input,.tree121 .go122.btn,.exam122 .save122.btn{display:block;width:100%;border-radius:12px;margin:10px 0}
 .exam122 input{padding:11px;background:var(--panel);color:var(--text);border:1px solid var(--line)}
 .tree121 .go122.btn,.exam122 .save122.btn{font-size:14px;min-height:42px}
+.exam122 [aria-pressed=true]{background:#2059ad!important;color:white!important}
+.exam122 .focus123{margin:8px 0;font-size:13px;line-height:1.6}
+.exam122 .focus123 summary{cursor:pointer;padding:7px 0;font-weight:700}
 .exam122 .save122.btn{background:#2059ad!important;color:white!important}
 .tree121.panel50{width:min(96vw,540px);padding:14px;overflow-wrap:anywhere}
 .tree121 .options121{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin:10px 0}
@@ -16330,29 +16333,80 @@ function mountConstants(game,nav,first,table){
   field(tr('시험 레벨','試験レベル'),lv);field(tr('달성 조건','達成条件'),goal);
   const names=['keys','hand','fx','knob','beat'].map(k=>{const g=groups118.find(a=>a[0]===k);return [k,tr(g[1],g[2])]});
   const note=el('small','',tr('아카이브 자체 선정 A세트 · 기존 최고 기록을 인정해요. 공식 자격이나 실시간 플레이 검증은 없어요.','アーカイブ独自のAセット。保存済みのベスト記録も対象です。公式認定やリアルタイムのプレイ検証はありません。'));
-  d.append(controls,output,note);
-  let nickname='';
+  const tabs=el('div','options121'),fixed=button(tr('지정곡 A','課題曲 A')),custom=button(tr('내 약점 시험','苦手対策'));
+  tabs.append(fixed,custom);
+  d.append(tabs,controls,output,note);
+  const fixedNote=note.textContent,session=new Map();
+  let nickname='',personal=false,plan=null;
+  fixed.onclick=()=>{personal=false;render()};
+  custom.onclick=()=>{personal=true;render()};
+  function storageKey(){return 'archive:sdvx:exam123:'+lv.value+':'+goal.value}
+  function prepare(){
+   const key=storageKey(),records=records40(),level=Number(lv.value);
+   const ids=new Map(api.catalog().map(c=>[c.key,c.sid+c.diff]));
+   const pools=new Map(names.map(([k])=>[k,tree121(all,records,k,level,goal.value)[3].items]));
+   let saved=session.get(key);
+   try{saved??=JSON.parse(localStorage.getItem(key))}catch{}
+   if(saved&&Array.isArray(saved.items)&&saved.items.length===5&&saved.items.every((v,i)=>
+    Array.isArray(v)&&pools.get(v[5])?.some(x=>ids.get(x.r.key)===v[0]&&x.r.title===v[1]&&x.r.diff===v[2]&&x.match.includes(v[4]))&&
+    (i<3?v[5]===saved.axis:v[5]!==saved.axis))&&new Set(saved.items.map(v=>v[1])).size===5&&new Set(saved.items.map(v=>v[5])).size===3&&Number.isFinite(saved.gap)&&Number.isInteger(saved.n))return saved;
+   const model=patternModel119(all,records,lv.value);
+   const weak=model.axes.filter(a=>a.state==='practice').sort((a,b)=>a.gap-b.gap)[0];
+   if(!weak)return {message:model.axes.some(a=>a.state==='wait')?
+    tr('아직 뚜렷한 약점을 찾지 못했어요. 같은 레벨에서 상수가 비슷한 해당 유형 5곡과 다른 유형 5곡 이상에 점수를 남겨 보세요.','苦手傾向はまだ不明です。同レベルで定数が近い対象曲と比較曲に各5曲以上のスコアを登録してください。'):
+    tr('이 레벨에서 뚜렷한 약점이 없어요. 지정곡 A에 도전해 보세요.','このレベルに目立つ苦手傾向はありません。課題曲 A に挑戦しましょう。')};
+   const catalog=new Map(api.catalog().map(c=>[c.key,c])),items=[],seen=new Set();
+   function take(k){
+    const x=pools.get(k).find(x=>!seen.has(x.r.title)&&catalog.has(x.r.key));
+    if(!x)return;
+    const r=x.r;
+    items.push([ids.get(r.key),r.title,r.diff,api.count109(catalog.get(r.key)),x.match[0],k]);
+    seen.add(r.title)
+   }
+   for(let i=0;i<3;i++)take(weak.id);
+   if(items.length===3)for(const a of model.axes.filter(a=>a.id!==weak.id).sort((a,b)=>(a.gap??Infinity)-(b.gap??Infinity))){
+    if(items.length<5)take(a.id)
+   }
+   if(items.length!==5)return {message:tr('중복 없이 5곡을 구성하기 어려워요. 지정곡 A를 이용해 주세요.','重複なしで5曲選べません。課題曲 A をお試しください。')};
+   const result={items,axis:weak.id,n:weak.n,gap:weak.gap};
+   try{localStorage.setItem(key,JSON.stringify(result))}catch{result.temporary=true}
+   session.set(key,result);
+   return result
+  }
   function check(){
    const catalog=new Map(api.catalog().map(c=>[c.sid+c.diff,c]));
    const active=new Map(all.filter(r=>!r.removed&&!r.extra&&!r.missing).map(r=>[r.key,r]));
    const records=records40();
-   return exams122[lv.value].map(([id,title,diff,count,tag],i)=>{
+   return (plan?.items||exams122[lv.value]).map(([id,title,diff,count,tag,axis],i)=>{
     const c=catalog.get(id),r=c&&active.get(c.key);
     const valid=r&&r.title===title&&r.diff===diff&&+r.level===+lv.value&&api.count109(c)===count&&r.guide107&&!r.guide107.old108&&r.guide107.labels.includes(tag);
     const rec=valid?records.get(r.key):null;
     const score=Number.isInteger(rec?.score)&&rec.score>0&&rec.score<=10000000?rec.score:null;
     const pass=!!valid&&(goal.value==='s'?score>=9900000:best92(r,records)===true);
     const record=goal.value==='s'?(score?score.toLocaleString('en-US'):'—'):(rec?.lamp||'—');
-    return {id,title,diff,tag:tr(tag,jp107[tag]),name:names[i][1],r:valid?r:null,pass,record}
+    return {id,title,diff,tag:tr(tag,jp107[tag]),name:(axis?names.find(v=>v[0]===axis):names[i])[1],r:valid?r:null,pass,record}
    })
   }
   function render(){
+   fixed.setAttribute('aria-pressed',String(!personal));custom.setAttribute('aria-pressed',String(personal));
+   plan=personal?prepare():null;
+   note.textContent=personal?tr('저장한 최고 기록을 반영하는 비공식 개인 시험이에요.','保存済みのベスト記録に基づく非公式の個人試験です。'):fixedNote;
+   if(plan?.message){output.replaceChildren(el('p','',plan.message));return}
    const rows=check(),n=rows.filter(x=>x.pass).length,passed=n===5;
    const hero=el('div','hero121'),line=el('div','line121'),bar=el('progress');
-   line.append(el('b','',passed?tr('졸업 달성','卒業達成'):tr('지정곡 5곡에 도전','課題曲5曲に挑戦')),el('b','',n+' / 5'));
+   line.append(el('b','',passed?tr('졸업 달성','卒業達成'):personal?tr('맞춤 5곡에 도전','個別課題5曲に挑戦'):tr('지정곡 5곡에 도전','課題曲5曲に挑戦')),el('b','',n+' / 5'));
    bar.max=5;bar.value=n;bar.setAttribute('aria-label',tr('통과한 곡','達成曲数'));
    hero.append(line,bar,el('small','',goal.value==='s'?tr('각 곡 9,900,000점 이상','各曲990万点以上'):tr('각 곡 COMP 이상 램프','全曲COMP以上のランプ')));
    output.replaceChildren(hero);
+   if(plan){
+    const name=names.find(a=>a[0]===plan.axis)[1],gap=plan.gap.toLocaleString('en-US');
+    const info=el('details','focus123'),reset=button(tr('현재 기록으로 다시 선정','最新記録で再選曲'));
+    info.append(el('summary','',name+tr(' 집중 3곡',' 集中3曲')+' · '+gap+tr('점','点')),
+     el('p','',tr('선정 당시 '+plan.n+'곡의 비교 점수 차이 중앙값이에요. 같은 레벨에서 상수 차이 0.200 이내인 다른 유형과 비교했어요. 여러 패턴이 섞여 있어 추정치예요. 다시 선정하면 시험곡만 바뀌고 기록은 유지돼요.','選曲時の'+plan.n+'曲の点差の中央値です。同レベルで定数差0.200以内の他の配置と比較した推定です。再選曲しても記録は残ります。')),reset);
+    if(plan.temporary)info.prepend(el('small','',tr('이 창에서만 유지돼요.','この画面のみ有効です。')));
+    reset.onclick=()=>{session.delete(storageKey());try{localStorage.removeItem(storageKey())}catch{}render()};
+    output.append(info)
+   }
    const tasks=el('div','tasks121');
    for(const x of rows){
     const b=button(''),line=el('div','line121');
@@ -16391,7 +16445,7 @@ function mountConstants(game,nav,first,table){
     }
     c.restore();
     rect(70,68,12,32,mint);text('RHYTHM ARCHIVE',100,96,32);
-    text('SDVX   /   SET A',1008,96,26,gray,400,'right');
+    text(personal?'SDVX   /   PERSONAL':'SDVX   /   SET A',1008,96,26,gray,400,'right');
     text(tr('레벨 졸업 인증서','レベル卒業証明書'),70,199,48,mint);
     text('Lv.'+lv.value,62,364,160);
     text(goal.value==='s'?'ALL S':'CLEAR',1008,337,62,mint,390,'right');
@@ -16412,7 +16466,7 @@ function mountConstants(game,nav,first,table){
    nick.oninput=paint;paint();
    save.onclick=()=>{
     if(!check().every(x=>x.pass)){render();return}
-    paint();const file='RhythmArchive-SDVX-Lv'+lv.value+'-'+goal.value+'-A.png';
+    paint();const file='RhythmArchive-SDVX-Lv'+lv.value+'-'+goal.value+(personal?'-personal.png':'-A.png');
     card.toBlob(blob=>{
      if(blob)send50(blob,file);
      else feedback.textContent=tr('이미지 생성 실패 · 다시 시도해 주세요.','画像を作成できません。再試行してください。')
