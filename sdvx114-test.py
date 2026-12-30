@@ -44,7 +44,7 @@ with sync_playwright() as p:
   return [rows.length,count]
  }""")
  print(results)
- assert results[0]==83
+ assert results[0]==108
  q('.games48').select_option('sdvx')
  root=q('#sdvxApp')
  root.locator('[data-sview=constants]').first.click()

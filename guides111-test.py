@@ -30,7 +30,7 @@ with sync_playwright() as p:
  page.set_default_timeout(18000)
 
  page.set_viewport_size(dict(width=344,height=820))
- for g,n in [('chuni',16),('taiko',16),('maimai',40),('sdvx',36)]:
+ for g,n in [('chuni',16),('taiko',16),('maimai',40),('sdvx',48)]:
   items=page.evaluate('''g=>archiveProviders[g].catalog().filter(c=>match107(g,c)?.deep).map(c=>{
    const b=match107(g,c).deep;
    if(b.tags.some(t=>!jp107[t])||b.refs.some(t=>!sources107[t])||b.axes.length!==8)throw Error(c.title)
