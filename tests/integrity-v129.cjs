@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const {taikoKey129,integrity129}=vm.runInNewContext(html.slice(html.indexOf('function taikoKey129'),html.indexOf('const evidenceText127='))+';({taikoKey129,integrity129})');
+const row={title:'ALiVE',diff:'oni',type:'',key:'alive|oni',songNo129:'930',axes:[9346,9346,null,null,null],evidence127:[{grade:'B'}]};
+const archived={...row,title:'ALIVE',removed:true,songNo129:'1143'};
+assert.notEqual(taikoKey129(row),taikoKey129(archived));
+assert.notEqual(taikoKey129(row),taikoKey129({...row,diff:'hard'}));
+assert.equal(taikoKey129(row),taikoKey129({songNo:'930',diff:'oni',key:'suffix'}));
+const other={...row,title:'ＡＬＩＶＥ',key:'second',songNo129:'2',missing:true,axes:[null,null,null,null,null],gap:true,evidence127:[{grade:'U'}]};
+const s=integrity129([row,archived,other]);
+assert.deepEqual(JSON.parse(JSON.stringify(s)),{live:2,archived:1,missingBase:1,missingOverall:1,weak:1,conflict:1,missingAxes:[1,1,2,2,2],duplicateKeys:[row.key],sameNames:[[row.key,other.key]]});
+assert.equal(integrity129([row,archived]).sameNames.length,0);
+assert.ok(html.includes('modes[0].get(taikoKey129(r))')&&html.includes('map.get(taikoKey129(r))'));
+console.log('V129 integrity checks passed');

@@ -9904,6 +9904,38 @@ oni125('t128c','チルノのパーフェクトさんすう教室','8',692,['변�
  '前半 A · ゴーゴーで力を使い切らず中盤の密度が落ちた所で手を休める;45〜46小節 S · 長い複合は色の変化で区切り、最初の一打を取る手を決める;72小節 A · BPMが約44に落ちる。直前の速さを引きずらず間隔を数え直す',
  '클리어는 중반의 체력 회복, 풀콤보는 긴 복합과 감속을 따로 봐. 감속에서만 끊기면 타격 속도보다 첫 타를 기다리는 데 집중해.','クリアは中盤の体力回復、FCは長複合と減速を別々に確認。減速で切れる場合は最初の一打を待つ意識で。');
 
+oni125('t129m','もぺもぺ','10',501,['변속','인식난','국소난'],[5,3,4,5,4,5,3,4],
+ '41·43마디 A · 마지막 한 타가 앞 묶음에서 떨어져 보일 때 색이 바뀌는 지점까지 한 호흡으로 쳐;80마디 이후 S · 전체 501타 중 321타가 남아 있어. 마디선이 사라져도 기준 박을 유지하고 판정선 가까이에서 음표가 갈라져 보일 때 타격을 서두르지 마',
+ '41・43小節 A · 末尾の一打が離れて見えても、色が変わる所まで一続きで叩く;80小節以降 S · 全501打のうち321打が残る。小節線が消えても拍を刻み、判定枠の手前で音符が分かれて見えても走らない',
+ '41마디는 가장자리, 43마디는 중앙으로 끝나. 끝음만 놓쳤다면 마지막 손이 어디로 가는지 먼저 확인해.','41小節は縁、43小節は面で終わる。末尾だけ抜けたら最後の手がどこに向かうか確かめよう。');
+oni125('t129z','残酷な天使のテーゼ','7',345,['변속','초견주의'],[2,2,3,3,2,3,2,2],
+ '첫 마디 B · 첫 마디에는 칠 음표가 없어. 반주가 시작될 때 한 마디를 세고 첫 음표를 기다려;두 번째 연타 A · 첫 연타보다 짧아. 첫 연타와 같은 횟수를 채우려 하지 말고 끝나는 위치를 먼저 봐',
+ '冒頭 B · 1小節目は休み。伴奏に合わせてひと小節数えてから最初の音符を迎える;2本目の連打 A · 1本目より短い。前と同じ回数を狙わず、先に終点を確認する',
+ '연타 직후에 자꾸 끊기면 두 번째 연타를 짧게 끊고 다음 음표의 색을 미리 읽어.','連打明けで切れる時は2本目を早めに切り上げて次の音符の色を先に読もう。');
+function taikoKey129(r){
+ return JSON.stringify([r.songNo129||r.songNo||r.key,r.diff])
+}
+function integrity129(rows){
+ const keys=new Set(),duplicates=new Set(),groups=new Map();
+ const live=rows.filter(r=>!r.removed);
+ const stats={live:live.length,archived:rows.length-live.length,missingBase:0,missingOverall:0,weak:0,conflict:0,missingAxes:[0,0,0,0,0],duplicateKeys:[],sameNames:[]};
+ for(const r of rows){
+  if(keys.has(r.key))duplicates.add(r.key);
+  keys.add(r.key);
+  if(r.removed)continue;
+  const k=JSON.stringify([r.title.normalize('NFKC').trim().toLowerCase(),r.type,r.diff]);
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(r.key);
+  if(r.missing)stats.missingBase++;
+  if(r.axes[0]==null)stats.missingOverall++;
+  if(['C','U'].includes(r.evidence127[0].grade))stats.weak++;
+  if(r.gap)stats.conflict++;
+  r.axes.forEach((v,i)=>{if(v==null)stats.missingAxes[i]++})
+ }
+ stats.duplicateKeys=[...duplicates];
+ stats.sameNames=[...groups.values()].filter(a=>a.length>1);
+ return stats
+}
 const evidenceText127={
  absent:['목표별 자료 없음','目標別の資料なし'],
  personal:['내 기기에서 입력 · 공통 평가 제외','端末の自己評価・共通評価から除外'],
@@ -12603,7 +12635,7 @@ window.archiveProviders.sdvx={
      return [lv===16&&mode==='p'?Number(x.rank):v,(mode==='p'?'PUC ':'S ')+x.rank+' · 서열 환산']
     }):null,
     from127:b?.from,state127:b?.state,gap90:b?.gap90,flag90:!c.removed&&[source(c)?.clear==='?'?'첫 클리어':null,source(c)?.pt==='개인차'?'PUC':null,source(c)?.st==='개인차'?'S':null,source(c)?.tags?.includes('개인차')?'채보 분류':null].filter(Boolean).map(x=>x+' 개인차').join(' · '),
-    cover104:catalog.get(c.key)?.link,fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,sdOrder97:ranked(c),conflict97:!!source(c)?.conflict,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
+    cover104:catalog.get(c.key)?.link,fit:b?.fit,gap:b?.state==='gap'||b?.state==='opposed',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,sdOrder97:ranked(c),conflict97:!!source(c)?.conflict,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
     url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=9900000,goal:note(c).goal}
  })
 };
@@ -12699,7 +12731,7 @@ window.archiveProviders.taiko={
     if(valid)ds+=Math.max(-.02,Math.min(.02,(center-t[2])*.08));
     else ds=c.star+center+((p??.5)-.5)*.14
    }
-   return {key:c.key,title:c.title,type:'',diff:c.diff,level:String(c.star),genre:c.genres,ds,
+   return {key:c.key,songNo129:c.songNo,title:c.title,type:'',diff:c.diff,level:String(c.star),genre:c.genres,ds,
    korean:c.titleKo,artist:c.artists,checked:archive23.checked[c.songNo],removed:!!c.removed,nac:c.nac,asia:c.asia,kr:c.kr,version:c.nac?'NAC':'기타·미확인',
    gap90:match&&valid?{d:Math.abs(t[2]-center),from:history35.split(' · ')[0]+' / 태고위키 '+t[1]}:null,
    flag90:!c.removed&&((mode==='clear'&&({'235ura':9,'405ura':9,'1271ura':9,'869oni':10,'84ura':10,'811ura':10,'831ura':10,'1450ura':10})[c.songNo+c.diff]===c.star)||(mode!=='clear'&&valid&&t[1].startsWith('p')))?'태고위키 '+label+' 개인차':'',
@@ -15289,7 +15321,7 @@ function mountConstants(game,nav,first,table){
     reason:base?'과거 원상수':'원상수 미제공',search:[title,artist].join(' ').toLowerCase(),url:'https://www.youtube.com/results?search_query='+encodeURIComponent(game+' '+title+' '+type+' '+diff)})
    }
   }
-  const cards107=new Map(api.catalog().map(c=>[key40(c),c]));
+  const cards107=new Map(api.catalog().map(c=>[taiko?taikoKey129(c):key40(c),c]));
   if(taiko)list=list.filter(r=>!area||r.nac&&(area==='jp'||r.asia&&(area!=='kr'||r.kr)));
   const seen=new Set(),result=[];
   for(const r of list){
@@ -15314,7 +15346,7 @@ function mountConstants(game,nav,first,table){
    r.confidence=!(r.ds>0)?'미평가':r.approx?'매우 낮음':r.confidence||(r.origin==='db'||r.origin==='rule'?'보통':'낮음');
    if(!r.removed){
     if(game==='chuni'&&r.missing&&r.dna91?.[0])r.guideCard125={title:r.title,diff:r.diff,level:r.level,notes:r.dna91[0]};
-    const card=r.guideCard125||cards107.get(r.key);
+    const card=r.guideCard125||cards107.get(taiko?taikoKey129(r):r.key);
     if(!r.missing||r.guideCard125)r.guide107=match107(game,card)
    }
    r.plan113=plan113(game,r);
@@ -15432,7 +15464,7 @@ function mountConstants(game,nav,first,table){
    const refs=new Set((info?.parts||[]).map(x=>x[0][1]));
    for(const id of info?.deep?.refs||[])if(sources107[id])refs.add(sources107[id][1]);
    const axes=r.six88.slice(0,5).map(x=>x&&!x.mine?x.v:null);
-   return {key:r.key,title:r.title,type:r.type,diff:r.diff,level:r.level,place:r.place,region:r.region,
+   return {key:r.key,songNo:r.songNo129,title:r.title,type:r.type,diff:r.diff,level:r.level,place:r.place,region:r.region,
     removed:!!r.removed,missing:!!r.missing,approx:!!r.approx||!!(taiko&&r.reason?.includes('별점 중앙 추정')),origin:r.origin,confidence:r.confidence,
     evidence:r.evidence125||undefined,
     levelOnly:sdChecked?'https://sdvx.info/const/15':undefined,
@@ -15444,7 +15476,7 @@ function mountConstants(game,nav,first,table){
     evidence127:r.six88.slice(0,5).map((x,i)=>evidence127(game,r,i,x)),
     vfBasis:sd&&!r.removed?r.rawLevel:null,dbBasis:!sd&&!taiko&&!r.removed&&!r.missing&&(!r.origin||r.origin==='db')?r.ds:null}
   });
-  return {version:128,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+  return {version:129,integrity:integrity129(rows),game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
  }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
@@ -15471,9 +15503,9 @@ function mountConstants(game,nav,first,table){
   download.type='button';download.onclick=()=>{
    // Resolve collisions in the same catalog as the audit before excluding removed charts.
    const catalog128=rows23(region.value,true,false,true);
-   const output={version:128,game,region:region.value||'all',items:queue113(game,catalog128),
+   const output={version:129,game,region:region.value||'all',items:queue113(game,catalog128),
     expand:catalog128.filter(r=>target111(r)&&guideStatus128(r.guide107)?.scope==='focus').map(r=>({key:r.key,title:r.title,level:r.level,difficulty:r.diff,refs:r.guide107.deep.refs.map(k=>sources107[k][1])}))};
-   const a=el('a');a.download=game+'-guides-128.json';
+   const a=el('a');a.download=game+'-guides-129.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15483,12 +15515,21 @@ function mountConstants(game,nav,first,table){
   export124.type='button';export124.className='export124';
   export124.onclick=()=>{
    const data=audit124(region.value),a=el('a');
-   a.download=game+'-'+data.area+'-audit-v128.json';
+   a.download=game+'-'+data.area+'-audit-v129.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
   const split=el('small','',tr('여러 구간 ','複数区間 ')+(total-focus)+tr(' · 한 구간 집중 ','・一区間集中 ')+focus);
-  coverage111.append(split,summary,download,export124,el('small','',tr('대장은 선택 지역의 삭제곡도 포함해요. 개인 평가를 제외하며 상수는 1000분의 1 단위예요.','台帳は選択地域の削除曲も含みます。個人評価を除き、定数は千分の一単位です。')));
+  const check=button(tr('상수표 점검','定数表を点検')),result=el('small');
+  check.type='button';check.className='check129';result.setAttribute('aria-live','polite');
+  check.onclick=()=>{
+   const data=audit124(region.value),s=data.integrity;
+   result.textContent=tr('현행 ','現行 ')+s.live+tr(' · 원상수 누락 ','・元定数なし ')+s.missingBase+tr(' · 종합값 없음 ','・総合値なし ')+s.missingOverall+
+    tr(' · 근거 C/U ','・根拠 C/U ')+s.weak+tr(' · 자료 차이 ','・資料差 ')+s.conflict+
+    tr(' · 동명 후보 ','・同名候補 ')+s.sameNames.length+tr('쌍/그룹 · 전체 키 중복 ','組・全キー重複 ')+s.duplicateKeys.length+
+    tr(' · 항목 간 중복 가능. 동명곡은 별도 유지해요.','・各項目は重複あり。同名曲は別々に保持します。');
+  };
+  coverage111.append(split,summary,download,export124,check,result,el('small','',tr('대장은 선택 지역의 삭제곡도 포함해요. 개인 평가를 제외하며 상수는 1000분의 1 단위예요.','台帳は選択地域の削除曲も含みます。個人評価を除き、定数は千分の一単位です。')));
   return total
  }
  function list107(){
@@ -16164,12 +16205,12 @@ function mountConstants(game,nav,first,table){
   calculate109(all,true);ready88=true
  }
  function calculate109(all,personal,includeSaved=true){
-  const modes=taiko?['clear','fc','dfc'].map(m=>new Map(api.rows(m).map(x=>[x.key,x]))):[];
+  const modes=taiko?['clear','fc','dfc'].map(m=>new Map(api.rows(m).map(x=>[taikoKey129(x),x]))):[];
   const adj=personal&&enabled46()?skills39().adjustment:null,groups=new Map();
   for(const r of all){
    const a=r.six88=Array(6).fill(null);
    const put=(i,v,why)=>{if(Number.isFinite(v)&&v>0)a[i]={v:Math.round(v),why}};
-   const base=taiko&&modes[0].get(r.key);
+   const base=taiko&&modes[0].get(taikoKey129(r));
    r.clearFlag90=base?.flag90;
    put(0,base?base.ds*1000:r.fine,base?'기본 클리어표 · '+base.confidence:'공통 · '+r.confidence);
    if(base&&a[0])a[0].base127={grade88:base.grade88,history35:base.history35,gap:base.gap,gap90:base.gap90,center127:base.center127};
@@ -16177,7 +16218,7 @@ function mountConstants(game,nav,first,table){
     if(entry)put([1,2,4][i],entry[0]*1000,entry[1])
    }
    if(taiko)for(const [i,map] of modes.entries()){
-    const x=map.get(r.key);
+    const x=map.get(taikoKey129(r));
     if(x?.grade88&&x.level===r.level)put([1,3,4][i],x.ds*1000,'태고위키 '+x.grade88+' · '+x.confidence+(x.flag90?' · 개인차':''));
     if(i===0&&a[1]){a[1].gap127=x.gap;a[1].cross127=!!x.gap90&&!x.gap}
    }
