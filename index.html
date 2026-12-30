@@ -1899,8 +1899,8 @@ const books109={
    "luna"
   ],
   "sections": [
-   "초반 B · BPM 120;가속 S · 점차 빨라지다가 400으로 전환;고속 A · 양노브 중 한쪽만 조작;감속 A · 240 부근의 노브",
-   "序盤 B · BPM 120;加速 S · 徐々に加速して400へ;高速 A · 両つまみから片側操作へ;減速 A · 240付近のつまみ"
+   "초반 B · BPM 120의 박을 세면서 가속 직전의 노브 위치를 확인해;가속 S · 점차 빨라지다가 400으로 전환;고속 A · 양노브 중 한쪽만 조작;감속 A · 240 부근의 노브",
+   "序盤 B · BPM120の拍を数えながら加速直前のつまみの位置を確認;加速 S · 徐々に加速して400へ;高速 A · 両つまみから片側操作へ;減速 A · 240付近のつまみ"
   ],
   "tip": [
    "초견은 속도 변화 직전에 보이는 노브를 기준점으로 삼아. 익숙해지면 고속에서 멈춰 둘 손을 미리 정해 탈선을 줄여 봐.",
@@ -9851,6 +9851,59 @@ oni125('t127s','千本桜','7',831,['체력'],[2,3,2,2,3,4,2,2],
  '序盤 B · 単色3打と5打の終わりを区別し、振り上げを抑える;57〜60小節 S · 同じ色が続いても休符を目印に区切る;後半 A · 約3分の長さなので腕が固まるなら黄色連打で力を抜く',
  'BPM 154의 박을 유지하고 57마디 앞에서 서두르지 마. 마지막에만 밀리면 초반 타격 높이를 줄여 봐.','BPM154の拍を保ち、57小節前で走らない。終盤だけ遅れるなら序盤の振り幅を抑えよう。');
 // V127. Evidence strength describes support for the selected goal, not player skill.
+function section128(value){
+ return String(value||'').split(';').map(part=>{
+  const m=part.match(/^(.+?) ([SAB]) · (.+)$/);
+  return m?{label:m[1],grade:m[2],text:m[3]}:null
+ })
+}
+function check128(book){
+ const issues=[];
+ const pair=a=>Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='string'&&x.trim())&&/[가-힣]/.test(a[0])&&/[ぁ-ヿ一-龯]/.test(a[1]);
+ if(!Number.isInteger(book.count)||book.count<1)issues.push('count');
+ if(!book.refs?.length||!book.refs.every(id=>sources107[id]?.[0]&&/^https:\/\/[^/]+\//.test(sources107[id][1])))issues.push('refs');
+ if(!book.tags?.length||!book.tags.every(t=>jp107[t]))issues.push('tags');
+ if(book.brief){
+  if(!pair(book.brief)||book.sections||book.axes)issues.push('brief');
+  return {scope:'memo',sections:0,issues}
+ }
+ if(!pair(book.tip))issues.push('tip');
+ if(!Array.isArray(book.axes)||book.axes.length!==8||!book.axes.every(x=>Number.isInteger(x)&&x>=1&&x<=5))issues.push('axes');
+ const ko=section128(book.sections?.[0]),ja=section128(book.sections?.[1]);
+ if(!pair(book.sections)||ko.length!==ja.length||ko.some((p,i)=>!p||!ja[i]||p.grade!==ja[i].grade||!pair([p.text,ja[i].text])))issues.push('sections');
+ return {scope:ko.length===1?'focus':'multi',sections:ko.length,issues}
+}
+function guideStatus128(info){
+ if(!info?.deep)return null;
+ return check128(info.deep)
+}
+// V128 · structured entries. Identity checks are performed by match107.
+Object.assign(sources107,{
+ trip128:['SOUND VOLTEX @ wiki · EXH','https://w.atwiki.jp/sdvx/pages/226.html'],
+ doll128:['メモ · Re:MASTER','https://note.com/maikami_memo/n/n31b768936615'],
+ lady128:['CHUNITHM 攻略 Wiki · MASTER','https://wikiwiki.jp/chunithmwiki/Grievous%20Lady']
+});
+sd114['01076EXH']={title:'セツナトリップ',level:15,count:1180,tags:['동시치기','직각','트릴'],refs:['trip128'],axes:[4,3,4,3,4,3,4,3],sections:[
+ '건반 A · 겹치는 두 버튼이 옆으로 옮겨 갈 때 가운데 버튼도 매번 떼고 다시 눌러;후렴 A · 빨강과 파랑이 번갈아 꺾여. 안쪽에서 바깥쪽으로 바뀌는 첫 직각에 시선을 둬;후반 S · 파란 노브를 오른쪽으로 돌릴 때 두 롱을 누르고 왼쪽으로 돌릴 때 손을 떼는 동작을 묶어 봐',
+ '鍵盤 A · 同時押しが横へずれる時は共通の鍵盤も毎回離して押し直す;サビ A · 赤と青の直角が交互に来る。内から外に変わる最初の直角を目印にする;終盤 S · 青を右に回す時にロングを2本押し、左に回す時に離す動きで覚える'
+],tip:['클리어는 짧은 동시치기에서 양손을 나눠 써 봐. 점수를 노릴 땐 후반 두 롱을 누르는 순간과 떼는 순간을 따로 점검해.','クリア狙いなら短い同時押しに両手を使おう。スコア狙いでは終盤のロングの押し始めと離す瞬間を別々に確認。']};
+mai115['Garakuta Doll Play|STD4']={level:'14+',count:1010,tags:['회전','슬라이드'],refs:['doll128'],axes:[5,4,5,4,5,5,4,4],sections:[
+ '도입 A · 지그재그 슬라이드를 전부 한 번에 밀지 말고 홀드를 누르는 박을 다음 출발의 기준으로 잡아;후렴 직전 S · 왼손으로 홀드를 남기고 오른손으로 짧은 회전을 시작해 봐. 손이 꼬이면 회전을 나눠 맡아;마지막 S · 곡선의 끝점을 먼저 보고 손을 빼. 마지막 회전에서 8번을 다시 건드리는지 확인해',
+ '序盤 A · ジグザグスライドは一気に払わず、HOLDを押す拍を次の始動の目印にする;サビ前 S · 左手でHOLDを残し右手から短い回転へ。手が絡むなら回転を分担する;終盤 S · 曲線の終点を見てから手を離す。最後の回転で8番を巻き込んでいないか確認'
+],tip:['8분 동시치기에서 팔을 크게 들지 말고 회전에 들어갈 손을 미리 정해. 끝에서 빠른 판정이 몰리면 바로 앞 슬라이드의 종점을 확인해.','8分の同時押しでは腕を上げすぎず、回転に入る手を決めよう。終盤でFASTが続くなら直前のSLIDE終点を確認。']};
+guide116['chuni|Grievous Lady|MAS']={level:'14+',count:2472,tags:['정지','트릴'],refs:['lady128'],axes:[4,5,4,4,5,4,5,4],sections:[
+ '정지·역주행 A · 노트가 되돌아오는 동안 손을 따라 움직이지 말고 판정선에 다시 도달하는 박을 세어;후렴 첫 6마디 S · 16분 3타의 에어가 붙은 첫 탭만 한 손에 주고 나머지 두 탭은 반대 손의 두 손가락으로 나눠 봐',
+ '停止・逆走 A · ノーツの戻りに手を合わせず判定線へ再び届く拍を数える;サビ冒頭6小節 S · 16分3打のAIR付きの頭を片手で取り、残る2打を逆手の指2本で分担する'
+],tip:['에어가 빠지면 첫 탭 직후 손을 올리는 시점을 확인해. 지상에서만 놓친다면 반대 손의 두 번째와 세 번째 타 간격을 점검해.','AIR抜けは最初のTAP直後に手を上げるタイミングを確認。地上だけ抜けるなら逆手が取る2打目と3打目の間隔を見直そう。']};
+oni125('t128g','GERBERA','10',973,['24분음표','박자난'],[5,4,4,5,5,4,4,4],
+ '9~15마디 B · 69~75마디에도 같은 배치가 나와. 첫 구간에서 손이 꼬인 곳을 두 번째에 다시 확인해;86마디 A · 빠르게 지나가는 풍선에 끌려 다음 일반 음표를 놓치지 않도록 시선을 먼저 옮겨;92마디 S · 16분 6타 뒤에 붙은 24분 7타에서만 간격을 좁혀;100마디 A · 홀수 24분 사이의 12분 한 타를 따로 세어',
+ '9〜15小節 B · 69〜75小節も同じ配置。最初に手が絡んだ所を二度目に確認;86小節 A · 高速の風船を追いすぎず、次の通常音符へ視線を移す;92小節 S · 16分6打の後に続く24分7打だけ間隔を詰める;100小節 A · 奇数の24分に挟まれる12分の一打を数える',
+ '두 번째 고고 후반의 부점과 92마디 가속을 나눠 연습해. 끝까지 버티기 어렵다면 첫 고고에서 타격 높이를 낮춰.','第2ゴーゴー後半の付点と92小節の加速は分けて練習。最後まで持たないなら第1ゴーゴーから振りを小さくしよう。');
+oni125('t128c','チルノのパーフェクトさんすう教室','8',692,['변속','체력','장복합'],[3,4,3,3,4,4,4,2],
+ '전반 A · 고고에서 힘을 쏟지 말고 중간에 밀도가 낮아질 때 손을 풀어;45~46마디 S · 긴 복합은 색이 바뀌는 곳을 기준으로 나눠 읽고 첫 타를 어느 손으로 칠지 정해;72마디 A · BPM이 약 44까지 떨어져. 앞의 속도로 치지 않도록 느려진 간격을 다시 세어',
+ '前半 A · ゴーゴーで力を使い切らず中盤の密度が落ちた所で手を休める;45〜46小節 S · 長い複合は色の変化で区切り、最初の一打を取る手を決める;72小節 A · BPMが約44に落ちる。直前の速さを引きずらず間隔を数え直す',
+ '클리어는 중반의 체력 회복, 풀콤보는 긴 복합과 감속을 따로 봐. 감속에서만 끊기면 타격 속도보다 첫 타를 기다리는 데 집중해.','クリアは中盤の体力回復、FCは長複合と減速を別々に確認。減速で切れる場合は最初の一打を待つ意識で。');
+
 const evidenceText127={
  absent:['목표별 자료 없음','目標別の資料なし'],
  personal:['내 기기에서 입력 · 공통 평가 제외','端末の自己評価・共通評価から除外'],
@@ -15385,12 +15438,13 @@ function mountConstants(game,nav,first,table){
     levelOnly:sdChecked?'https://sdvx.info/const/15':undefined,
     review:sdChecked?(r.gap?'conflict':'model'):undefined,
     sample:mai&&r.sample88?{n:r.sample88.cnt,via:r.sample88.direct125?'Diving Fish':'SaltMeta'}:undefined,
+    guideReview:guideStatus128(info)||undefined,
     gap:!!(r.gap||r.conflict97||r.origin==='disputed'),axes,guide,refs:[...refs],target:scope113(game,r)>0,
     count:r.dna91?.[0]??null,structure:structure126(game,r),
     evidence127:r.six88.slice(0,5).map((x,i)=>evidence127(game,r,i,x)),
     vfBasis:sd&&!r.removed?r.rawLevel:null,dbBasis:!sd&&!taiko&&!r.removed&&!r.missing&&(!r.origin||r.origin==='db')?r.ds:null}
   });
-  return {version:127,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+  return {version:128,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
  }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
@@ -15403,6 +15457,7 @@ function mountConstants(game,nav,first,table){
    if(r.plan113)group[1]++;
    if(r.guide107?.deep){group[2]++;total++}
   }
+  const focus=population.filter(r=>guideStatus128(r.guide107)?.scope==='focus').length;
   const heading=el('summary','',tr('중난도 이상 · 심층 공략 ','中級以上・詳細攻略 ')+total+' / '+population.length);
   const grid=el('div','grid111');
   for(const label of [tr('레벨','レベル'),tr('대상','対象'),tr('자동','自動'),tr('심층','詳細'),tr('남음','残り')])grid.append(el('b','',label));
@@ -15412,10 +15467,13 @@ function mountConstants(game,nav,first,table){
   }
   coverage111.replaceChildren(heading,el('small','',tr('선택 지역 현행 기준 · 자동은 출처 태그 기반 연습 팁이며 심층 공략 남은 수에 포함돼요.','選択地域の現行譜面。出典タグから作った自動練習案は詳細攻略の残りに含みます。')),grid);
   const priority=population.filter(r=>scope113(game,r)===2&&!r.guide107?.deep).length;
-  const download=button(tr('미작성 목록 저장','未作成リストを保存')+' · JSON');
+  const download=button(tr('미작성·보강 목록 저장','未作成・加筆リストを保存')+' · JSON');
   download.type='button';download.onclick=()=>{
-   const output={version:124,game,region:region.value||'all',items:queue113(game,all)};
-   const a=el('a');a.download=game+'-guides-124.json';
+   // Resolve collisions in the same catalog as the audit before excluding removed charts.
+   const catalog128=rows23(region.value,true,false,true);
+   const output={version:128,game,region:region.value||'all',items:queue113(game,catalog128),
+    expand:catalog128.filter(r=>target111(r)&&guideStatus128(r.guide107)?.scope==='focus').map(r=>({key:r.key,title:r.title,level:r.level,difficulty:r.diff,refs:r.guide107.deep.refs.map(k=>sources107[k][1])}))};
+   const a=el('a');a.download=game+'-guides-128.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15425,11 +15483,12 @@ function mountConstants(game,nav,first,table){
   export124.type='button';export124.className='export124';
   export124.onclick=()=>{
    const data=audit124(region.value),a=el('a');
-   a.download=game+'-'+data.area+'-audit-v127.json';
+   a.download=game+'-'+data.area+'-audit-v128.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
-  coverage111.append(summary,download,export124,el('small','',tr('대장은 선택 지역의 삭제곡도 포함해요. 개인 평가를 제외하며 상수는 1000분의 1 단위예요.','台帳は選択地域の削除曲も含みます。個人評価を除き、定数は千分の一単位です。')));
+  const split=el('small','',tr('여러 구간 ','複数区間 ')+(total-focus)+tr(' · 한 구간 집중 ','・一区間集中 ')+focus);
+  coverage111.append(split,summary,download,export124,el('small','',tr('대장은 선택 지역의 삭제곡도 포함해요. 개인 평가를 제외하며 상수는 1000분의 1 단위예요.','台帳は選択地域の削除曲も含みます。個人評価を除き、定数は千分の一単位です。')));
   return total
  }
  function list107(){
@@ -15442,7 +15501,7 @@ function mountConstants(game,nav,first,table){
   }
   report111(jp);
   const target=sd?'15–18':taiko?'★9–10':mai?'13+–15':'13+–16';
-  for(const [key,label] of [['auto113',jp?'タグからの練習案':'태그 기반 자동 팁'],['priority113',(jp?'優先調査 ':'우선 조사 ')+target],['deep109',jp?'詳細攻略あり':'심층 공략 있음'],['todo111',jp?'中級以上・詳細攻略なし':'중난도 이상 · 심층 공략 미작성']]){
+  for(const [key,label] of [['auto113',jp?'タグからの練習案':'태그 기반 자동 팁'],['priority113',(jp?'優先調査 ':'우선 조사 ')+target],['focus128',jp?'一区間集中':'한 구간 집중'],['multi128',jp?'複数区間':'여러 구간'],['deep109',jp?'詳細攻略あり':'심층 공략 있음'],['todo111',jp?'中級以上・詳細攻略なし':'중난도 이상 · 심층 공략 미작성']]){
    const opt=new Option(label,key);opt.translate=false;pattern107.add(opt)
   }
   {
@@ -15472,7 +15531,7 @@ function mountConstants(game,nav,first,table){
     pattern107.append(group)
    }
   }else for(const t of remaining)add118(pattern107,t,jp?jp107[t]:t);
-  pattern107.value=(sd&&family118.has(selected))||available.has(selected)||['*','guides','old','deep109','todo111','priority113','brief114','auto113','mid110','full110','sparse110'].includes(selected)?selected:''
+  pattern107.value=(sd&&family118.has(selected))||available.has(selected)||['*','guides','old','deep109','focus128','multi128','todo111','priority113','brief114','auto113','mid110','full110','sparse110'].includes(selected)?selected:''
  }
  document.addEventListener('archive-language',list107);
  const controls=[diff,region,scope,status,sort,pattern107,genre,trust,...(taiko?[goalMode]:[]),...(basis?[basis]:[]),...(type?[type]:[])];
@@ -15682,12 +15741,15 @@ function mountConstants(game,nav,first,table){
   node.translate=false;
   const tags=el('div','traits106');
   for(const t of info.labels)tags.append(el('em','guide107',tr(t,jp107[t])));
-  node.append(el('b','',tr('심층 공략','詳細攻略')),tags,el('small','',tr('주관적 구간 평가 · S 최대 고비 / A 주의 / B 준비','主観評価 · S 最難所 / A 注意 / B 準備')));
-  for(const part of tr(...book.sections).split(';')){
-   const [name,text]=part.split(' · '),line=el('div','part109'+(name.endsWith(' S')?' s109':''));
-   line.append(el('b','',name),el('span','',text));node.append(line)
+  const parts=section128(tr(...book.sections));
+  const scope=parts.length===1?tr('한 구간 집중','一区間集中'):parts.length+tr('개 구간','区間');
+  node.append(el('b','',tr('심층 공략 · ','詳細攻略・')+scope),tags,el('small','',tr('주관적 구간 평가 · S 최대 고비 / A 주의 / B 준비','主観評価 · S 最難所 / A 注意 / B 準備')));
+  for(const part of parts){
+   if(!part)continue;
+   const line=el('div','part109'+(part.grade==='S'?' s109':''));
+   line.append(el('b','',part.label+' '+part.grade),el('span','',part.text));node.append(line)
   }
-  node.append(el('p','',tr(...book.tip)));
+  node.append(el('b','',tr('연습 포인트','練習のポイント')),el('p','',tr(...book.tip)),el('b','',tr('공략 출처','攻略の出典')));
   const link=(name,url)=>{
    const a=el('a','',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a
   };
@@ -18423,7 +18485,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
