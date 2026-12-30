@@ -53,6 +53,7 @@ with sync_playwright() as p:
    return bands.map(b=>b[0].level)
   }""",game))
   q('.gameBtn[data-game="'+game+'"]').evaluate('e=>e.click()')
+  q("#"+game+"App [data-"+{"sdvx":"s","maimai":"","chuni":"c","taiko":"t"}[game]+"view=constants]").first.click()
   q('#'+game+'App .quick92 button').last.click()
   dlg=q('dialog.skill92[open]')
   tabs=dlg.locator('.tabs95 button')

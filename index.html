@@ -636,6 +636,28 @@ body .map93 .matrix93 .heat93{color:#fff!important;background:var(--heat,#293b56
 .skill92 [hidden]{display:none!important}
 .tabs95,.pair95,.counts95{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0}
 .tabs95{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill92 .with119{grid-template-columns:repeat(2,minmax(0,1fr))}
+.diag119{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.diagHead119,.axis119>summary{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.diag119 .diagHead119 select{width:auto;max-width:46%}
+.diag119 small{display:block;color:var(--muted);font-size:12px;line-height:1.6}
+.diag119 .overview119,.diag119 details{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.diag119 .overview119{padding:12px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));font-weight:700}
+.diag119 .overview119 small{margin-top:5px;font-weight:400}
+.diag119 .strong{color:var(--accent)}
+.diag119 .practice{color:#ffb780}
+body.light .diag119 .practice{color:#97340d}
+.diag119 summary{padding:12px 10px;cursor:pointer;font-size:13px}
+.diag119 .method119 small{padding:0 12px 10px}
+.diag119 .axis119 summary b{font-size:12px;text-align:right}
+.diag119 .axis119 summary span:before{content:'▸ ';color:var(--muted)}
+.diag119 .axis119[open] summary span:before{content:'▾ '}
+.diag119 .body119,.diag119 .proof119{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.diag119 .body119{padding:0 10px 12px}
+.diag119 .body119 strong:empty{display:none}
+.diag119 .proof119>b{font-size:12px;margin-top:5px}
+.skill92 .diag119 button.song119{display:block;padding:9px 10px;width:100%;text-align:left;font-size:13px}
+.diag119 .song119 small{margin-top:3px;font-variant-numeric:tabular-nums}
 .report95 select{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 5px;border-radius:10px;font-size:13px;min-height:42px}
 .tile95,.counts95 button[aria-pressed=true]{background:linear-gradient(125deg,#133863,#11243e);padding:11px;color:#dbf5ff;border-radius:12px;font-size:12px}
 .tile95 b{display:block;font-size:18px;color:#73ecda;margin:8px 0}
@@ -15950,9 +15972,62 @@ function mountConstants(game,nav,first,table){
   d.append(why);range.onchange=mode.onchange=only.onchange=paint;
   paint();d.showModal()
  }
- function open92(origin,list){
+ // Compare saved scores within a level. A missing tag is not proof of absence.
+ function patternModel119(rows,records,level=''){
+  const pool=[],known=[],byLevel=new Map(),seen=new Set();
+  for(const r of rows){
+   if(r.removed||r.missing||r.extra||seen.has(r.key)||level&&String(r.level)!==level)continue;
+   seen.add(r.key);
+   const score=Number(records.get(r.key)?.score);
+   const played=Number.isInteger(score)&&score>0&&score<=10000000;
+   const tags=r.guide107?.old108?null:r.guide107?.labels;
+   const comparable=!!(tags?.length&&r.fine>0);
+   const item={r,score:played?score:null,tags:comparable?tags:[]};
+   if(played)pool.push(item);
+   if(!comparable)continue;
+   known.push(item);
+   if(!played)continue;
+   const k=String(r.level);
+   if(!byLevel.has(k))byLevel.set(k,[]);
+   byLevel.get(k).push(item)
+  }
+  const recorded=[...byLevel.values()].flat();
+  function analyze(tags){
+   const has=x=>x.tags.some(t=>tags.includes(t)),titles=new Map(),refs=new Set(),examples=[];
+   for(const levelRows of byLevel.values()){
+    const others=levelRows.filter(x=>!has(x));
+    for(const x of levelRows){
+     if(!has(x))continue;
+     const candidates=others.filter(y=>y.r.title!==x.r.title&&Math.abs(y.r.fine-x.r.fine)<=200)
+       .sort((a,b)=>Math.abs(a.r.fine-x.r.fine)-Math.abs(b.r.fine-x.r.fine)||a.r.key.localeCompare(b.r.key));
+     const peers=new Map();
+     for(const p of candidates){
+      if(!peers.has(p.r.title))peers.set(p.r.title,p);
+      if(peers.size===7)break
+     }
+     if(peers.size<3)continue;
+     const base=median32([...peers.values()].map(p=>p.score)),gap=x.score-base;
+     examples.push({...x,base,gap,n:peers.size});
+     if(!titles.has(x.r.title))titles.set(x.r.title,[]);
+     titles.get(x.r.title).push(gap);
+     for(const title of peers.keys())refs.add(title)
+    }
+   }
+   const diffs=[...titles.values()].map(median32),n=diffs.length;
+   const enough=n>=5&&refs.size>=5;
+   const gap=enough?median32(diffs):null;
+   const consistent=enough&&diffs.filter(x=>x*gap>0).length*3>=2*n;
+   const state=!enough?'wait':Math.abs(gap)<50000?'even':!consistent?'mixed':gap>0?'strong':'practice';
+   examples.sort((a,b)=>a.gap-b.gap);
+   const tagged=recorded.filter(has),count=new Set(tagged.map(x=>x.r.title)).size;
+   return {tags,count,n,controls:refs.size,state,gap,examples,tagged}
+  }
+  const axes=groups118.map(([id,ko,ja,tags])=>({id,ko,ja,...analyze(tags)}));
+  return {pool,recorded,known,axes,analyze}
+ }
+ function open92(origin,list,start119=0){
   const live=list.filter(r=>!r.removed),records=records40();
-  const dlg=panel50('내 실력 · 예상 클리어'),input=el('input'),match=el('div','match92'),view=el('div','view92');
+  const dlg=panel50(sd?tr106('내 실력','実力'):'내 실력 · 예상 클리어'),input=el('input'),match=el('div','match92'),view=el('div','view92');
   dlg.classList.add('skill92');
   const groups=new Map(),charts=new Map(api.catalog().map(c=>[key40(c),c]));
   for(const r of live){
@@ -15975,15 +16050,107 @@ function mountConstants(game,nav,first,table){
   level95.setAttribute('aria-label','분석 레벨');
   let tab95=0,limit95=12;
   dlg.append(tabs95,input,match,view,report95);
+  let lv119='';
+  function report119(){
+   const tr=tr106,wrap=el('div','diag119'),level=el('select');
+   wrap.translate=false;
+   const score=v=>Math.round(v).toLocaleString('en-US'),delta=v=>(v>0?'+':'')+score(v);
+   const track=r=>r.title+' · '+r.diff+' Lv.'+r.level;
+   const status={strong:tr('강점','得意'),practice:tr('연습 추천','要練習'),even:tr('비슷함','同程度'),mixed:tr('편차 큼','ばらつき'),wait:tr('자료 부족','資料不足')};
+   const name=x=>tr(x.ko,x.ja);
+   const hint=t=>el('small','',t);
+   const data=patternModel119(live,records,lv119);
+   report95.replaceChildren(wrap);
+   const head=el('div','diagHead119');
+   level.setAttribute('aria-label',tr('진단 레벨','診断レベル'));
+   level.add(new Option(tr('전체 레벨','全レベル'),''));
+   for(const l of [...new Set(live.filter(r=>r.guide107&&!r.guide107.old108&&r.fine).map(r=>String(r.level)))].sort((a,b)=>b-a))level.add(new Option('Lv.'+l,l));
+   level.value=lv119;level.onchange=()=>{lv119=level.value;report119()};
+   head.append(el('b','',tr('패턴별 점수 진단','配置別スコア診断')),level);
+   wrap.append(head,hint(tr('저장한 최고 점수 ','保存スコア ')+data.pool.length+tr('채보 중 비교 후보 ','譜面のうち比較候補 ')+data.recorded.length+tr('채보','譜面')));
+   const axes=data.axes,order=['practice','strong','mixed','even','wait'];
+   axes.sort((a,b)=>order.indexOf(a.state)-order.indexOf(b.state)||b.n-a.n||b.count-a.count);
+   const weak=axes.find(x=>x.state==='practice'),best=axes.find(x=>x.state==='strong');
+   const overview=el('div','overview119');
+   if(best||weak){
+    for(const x of [best,weak].filter(Boolean))overview.append(el('div',x.state,status[x.state]+' · '+name(x)+'  '+delta(x.gap)+tr('점','点')))
+   }else overview.append(el('b','',axes.some(x=>x.gap!=null)?tr('뚜렷한 강약이 아직 없어요','明確な偏りはまだありません'):tr('비교할 곡을 더 모아 보세요','比較できる曲を増やしましょう')));
+   overview.append(hint(tr('같은 레벨·비슷한 상수에서 내 다른 곡보다 얼마나 높거나 낮은지 보여줘요.','同レベルで定数が近い自分の他の曲との点差です。')));
+   wrap.append(overview);
+   const why=el('details','method119');
+   why.append(el('summary','',tr('판정 기준과 한계','判定基準と限界')));
+   for(const pair of [
+    ['현행 채보의 저장 점수만 사용해요. 공략 태그나 상수가 없는 곡, 구표만 있는 곡은 제외해요. 실전 시도와 램프는 별도예요.','現行譜面の保存スコアを使用。攻略タグや定数なし、旧表のみの譜面は除外。プレイ履歴とランプは別集計です。'],
+    ['같은 레벨에서 상수 차이 0.200 이내이고 해당 태그가 없는 다른 곡을 가까운 순으로 3~7곡 골라 중앙값과 비교해요. 같은 제목은 한 곡으로 묶고 곡별 점수 차이의 중앙값을 표시해요.','同レベルで定数差0.200以内、対象タグのない他の曲を近い順に3〜7曲選び、その中央値と比較。同名曲をまとめて曲ごとの点差の中央値を表示します。'],
+    ['비교 가능한 대상 5곡과 비교곡 합계 5곡 이상이 필요해요. 차이가 5만 점 이상이고 대상의 3분의 2 이상이 같은 방향일 때만 강점이나 연습 추천으로 표시해요.','比較可能な対象曲と比較先が各5曲以上必要です。差が5万点以上で対象の3分の2以上が同方向なら得意・要練習とします。'],
+    ['태그 누락, 복합 패턴, 플레이 횟수에 따라 결과가 달라져요. 실점 원인을 확정할 수 없고 상수와 순위에 반영하지 않아요.','タグの漏れ、複合配置、プレイ回数による偏りがあります。失点の原因は特定できず、定数や順位には反映しません。']
+   ])why.append(hint(tr(...pair)));
+   wrap.append(why);
+   function chart(item,caption){
+    const b=button('');b.classList.add('song119');b.append(el('b','',track(item.r)),hint(caption));
+    b.onclick=()=>{dlg.close();detail49(item.r,list,enabled46())};return b
+   }
+   function evidence(host,x){
+    host.replaceChildren();
+    host.append(hint(tr('기록 ','記録 ')+x.count+tr('곡 · 비교 가능 ','曲 · 比較可能 ')+x.n+tr('곡 · 비교 상대 ','曲 · 比較先 ')+x.controls+tr('곡','曲')));
+    if(x.state==='wait'){
+     const more=Math.max(0,5-x.count);
+     host.append(hint(more?tr('이 패턴이 있는 다른 곡을 최소 '+more+'곡 더 기록해 보세요.','対象曲をあと最低'+more+'曲記録しましょう。'):tr('같은 레벨에서 이 태그가 없는 비슷한 상수의 곡을 더 기록해 보세요.','同じレベルでこのタグがなく定数が近い曲の記録を増やしましょう。')))
+    }
+    const samples=x.state==='strong'?x.examples.slice(-2).reverse():x.examples.slice(0,2);
+    if(samples.length){
+     host.append(el('b','',tr('내 비교 사례','比較例')));
+     for(const v of samples)host.append(chart(v,score(v.score)+tr('점 · 비교 ','点 · 比較 ')+v.n+tr('곡 중앙 ','曲の中央値 ')+score(v.base)+' ('+delta(v.gap)+')'))
+    }
+    const target=x.examples[0]?.r||x.tagged[0]?.r||data.recorded[0]?.r||data.pool[0]?.r;
+    const needsPeers=x.state==='wait'&&x.count>=5;
+    const matches=y=>y.tags.some(t=>x.tags.includes(t));
+    const distance=y=>target?Math.abs(+y.r.level-Number(target.level))*2000+Math.abs(y.r.fine-(target.fine||Number(target.level)*1000)):Math.abs(+y.r.level-15)*2000+y.r.fine;
+    const candidates=data.known.filter(y=>!y.score&&(!target||y.r.level===target.level)&&
+     (needsPeers?!matches(y)&&Math.abs(y.r.fine-target.fine)<=200:matches(y)));
+    candidates.sort((a,b)=>distance(a)-distance(b));
+    if(candidates.length){
+     host.append(el('b','',needsPeers?tr('비교용 추천곡','比較用の曲'):tr('기록 없는 연습곡','未記録の練習曲')));
+     for(const y of candidates.slice(0,2)){
+      const t=needsPeers?y.tags[0]:y.tags.find(t=>x.tags.includes(t));
+      host.append(chart(y,tr(t,jp107[t])+' · ≈'+(y.r.fine/1000).toFixed(3)+tr(' · 상세 열기',' · 詳細を開く')))
+     }
+    }
+   }
+   for(const x of axes){
+    const box=el('details','axis119'),summary=el('summary'),body=el('div','body119');
+    box.dataset.group=x.id;box.dataset.state=x.state;
+    const reading=y=>status[y.state]+' · '+(y.gap==null?y.n+tr('곡','曲'):delta(y.gap)+tr('점','点'));
+    summary.append(el('span','',name(x)),el('b',x.state,reading(x)));
+    box.append(summary,body);wrap.append(box);
+    box.ontoggle=()=>{
+     if(!box.open||body.childElementCount)return;
+     const filter=el('select'),info=el('div','proof119'),out=el('strong');
+     filter.setAttribute('aria-label',tr('세부 패턴','詳細パターン'));
+     filter.add(new Option(name(x)+tr(' 전체',' 全体'),''));
+     for(const t of x.tags)if(data.known.some(y=>y.tags.includes(t)))filter.add(new Option(tr(t,jp107[t]),t));
+     filter.onchange=()=>{
+      const y=filter.value?data.analyze([filter.value]):x;
+      out.textContent=filter.value?reading(y):'';out.className=y.state;evidence(info,y)
+     };
+     body.append(filter,out,info);filter.onchange()
+    }
+   }
+   if(!data.recorded.length)wrap.append(hint(tr('패턴을 펼쳐 곡을 고르고 상세에서 점수를 입력해 보세요.','配置を開いて曲を選び、詳細でスコアを入力しましょう。')))
+  }
   function switch95(i){
    tab95=i;limit95=12;
-   [...tabs95.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   [...tabs95.children].forEach(b=>b.setAttribute('aria-pressed',String(i===+b.dataset.tab95)));
    input.hidden=match.hidden=view.hidden=!!i;report95.hidden=!i;
-   if(i)report();else paint();
+   if(i===3)report119();else if(i)report();else paint();
    dlg.scrollTop=0
   }
-  for(const [i,title] of ['실전 기록','천적·효자곡','실력 한계선'].entries()){
-   const b=button(title);b.onclick=()=>switch95(i);tabs95.append(b)
+  const tabLabels=['실전 기록','천적·효자곡','실력 한계선',tr106('패턴 진단','配置診断')];
+  if(sd)tabs95.classList.add('with119');
+  for(const i of sd?[0,1,3,2]:[0,1,2]){
+   const b=button(tabLabels[i]);b.dataset.tab95=i;
+   if(i===3)b.translate=false;
+   b.onclick=()=>switch95(i);tabs95.append(b)
   }
   for(const s of [target95,level95])s.onchange=()=>{limit95=12;report()};
   function report(){
@@ -16155,7 +16322,7 @@ function mountConstants(game,nav,first,table){
     const line=el('div','tag92');line.append(el('span','',name),el('span','',ratio(k,n)),el('b','',(gap>0?'+':'')+gap+'%p'));stats.append(line)
    }
   }
-  switch95(0);dlg.showModal();dlg.scrollTop=0
+  switch95(start119);dlg.showModal();dlg.scrollTop=0
  }
  function shortcuts92(){
   const bar=el('div','quick92');bar.setAttribute('role','group');bar.setAttribute('aria-label','상수표 바로가기');
@@ -16819,7 +16986,18 @@ function mountConstants(game,nav,first,table){
  const extras105=[...nav.querySelectorAll('.extra48')];
  const summary105=extras105.find(b=>Object.values(b.dataset).includes('summary'));
  group105('바로가기','ショートカット',[...primary48,summary105].filter(Boolean));
- group105('난이도 분석','難易度分析',root.querySelector('.quick92').children);
+ const tools119=[...root.querySelector('.quick92').children];
+ if(sd){
+  const launch119=button('');
+  sections105.push(()=>launch119.textContent=tr106('패턴 진단','配置診断'));
+  launch119.onclick=()=>{
+   if(!section.classList.contains('active')||mode103)tab.click();
+   if(all.length)open92(null,all,3);
+   else alert(tr106('채보를 불러온 뒤 다시 시도해 주세요.','譜面の読み込み後にお試しください。'))
+  };
+  tools119.push(launch119)
+ }
+ group105('난이도 분석','難易度分析',tools119);
  group105('연습과 공략','練習と攻略',[openGuide52,...extras105.filter(b=>b!==openGuide52&&b!==summary105)]);
  menu98.append(el('h3','','내 활동'),head98,el('h3','','둘러보기'),duo94);
  function expand48(open){

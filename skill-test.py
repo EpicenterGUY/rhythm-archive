@@ -87,6 +87,7 @@ with sync_playwright() as p:
  rows.slice(0,80).forEach((r,i)=>m.set(r.key,{score:9500000,lamp:i<50?'COMP':'CRASH'}));
  }""")
  q('.gameBtn[data-game=sdvx]').evaluate('e=>e.click()')
+ q('#sdvxApp [data-sview=constants]').first.click()
  q('#sdvxApp .quick92 button').last.click()
  dlg=q('dialog.skill92[open]')
  assert '50/80' in dlg.locator('.levels92').inner_text()
