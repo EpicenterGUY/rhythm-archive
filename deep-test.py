@@ -30,7 +30,7 @@ with sync_playwright() as p:
  page.set_default_timeout(18000)
 
  page.set_viewport_size(dict(width=344,height=820))
- for g,n in [('maimai',22),('sdvx',30)]:
+ for g,n in [('maimai',34),('sdvx',30)]:
   items=page.evaluate("""g=>archiveProviders[g].catalog().flatMap(c=>{let k=g==='maimai'?c.title+'@'+c.type+c.idx:c.sid+c.diff;if(!books109[k])return [];return [[k,c.title,c.level,!!match107(g,c)?.deep,archiveProviders[g].dims106?.(c)?.[0]]]})""",g)
   assert len(items)==n and all(i[3] for i in items),items
   print(g,n)
