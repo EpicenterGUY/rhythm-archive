@@ -30,11 +30,14 @@ with sync_playwright() as p:
  page.set_default_timeout(18000)
 
  page.set_viewport_size(dict(width=344,height=820))
- for g,n in [('chuni',8),('taiko',10),('maimai',16),('sdvx',12)]:
+ for g,n in [('chuni',8),('taiko',10),('maimai',22),('sdvx',22)]:
   items=page.evaluate('''g=>archiveProviders[g].catalog().filter(c=>match107(g,c)?.deep).map(c=>{
    const b=match107(g,c).deep;
    if(b.tags.some(t=>!jp107[t])||b.refs.some(t=>!sources107[t])||b.axes.length!==8)throw Error(c.title)
    if(['chuni','taiko'].includes(g)&&match107(g,{...c,notes:0,maxCombo:0})?.deep)throw Error('bad count')
+   if(g==='maimai'&&match107(g,{...c,chartNote106:{total:0}})?.deep)throw Error('bad maimai count')
+   if(g==='sdvx'&&match107(g,{...c,diff:'NO_CHART'})?.deep)throw Error('bad SDVX chart')
+   if(b.sections.length!==2||b.sections.some(s=>!s.includes(' · '))||b.axes.some(x=>x<1||x>5))throw Error('bad guide')
    return c.title
   })''',g)
   print(g,len(items),items)
