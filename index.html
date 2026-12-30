@@ -1211,6 +1211,11 @@ body .traits106 em.guide107{background:color-mix(in srgb,#a377ff 15%,var(--panel
 .grid111{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 0;text-align:right;font-variant-numeric:tabular-nums;margin-top:9px}
 .grid111>:nth-child(5n+1){text-align:left}
 .flag111{display:inline-block;margin-inline-start:6px;padding:1px 5px;border-radius:6px;font-size:11px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);vertical-align:middle}
+</style><style>
+.coverage111>small{display:block;margin:8px 0;line-height:1.5}
+.coverage111>button{font-size:12px;padding:6px 10px}
+.auto113{margin:8px 0;padding:10px;border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,transparent);overflow-wrap:anywhere;line-height:1.6}
+.auto113 strong{color:var(--accent);font-size:12px}
 </style></head>
 <body>
 
@@ -3400,6 +3405,322 @@ const books111={
   ]
  }
 };
+const ranges113={maimai:[12,13.5,15],chuni:[12,13.5,16],sdvx:[14,15,18],taiko:[7,9,10]};
+function level113(r){
+ const s=String(r.level);
+ return /^\d+\+?$/.test(s)?parseInt(s)+(s.endsWith('+')?.5:0):NaN
+}
+function scope113(g,r){
+ const [min,lo,hi]=ranges113[g],v=level113(r);
+ if(r.removed||r.missing||!(v>=min))return 0;
+ return v>=lo&&v<=hi?2:1
+}
+const drills113=[
+ [
+  [
+   "직각",
+   "연속 직각",
+   "노브 교대",
+   "노브 인식",
+   "노브"
+  ],
+  [
+   "꺾는 색과 방향을 먼저 읽고 한 번에 한 동작만 해 봐.",
+   "色と方向を先に読み、一動作ずつ切り返そう。"
+  ],
+  [
+   "꺾은 직후 손이 반대로 되돌아가 탈선하는지 확인해.",
+   "切り返した直後に逆へ戻して外していないか確認しよう。"
+  ]
+ ],
+ [
+  [
+   "곡선",
+   "왕복",
+   "양노브"
+  ],
+  [
+   "방향이 바뀌는 꼭짓점만 먼저 따라가 봐.",
+   "まず向きが変わる頂点だけを追おう。"
+  ],
+  [
+   "한 색씩 보면서 회전을 너무 일찍 멈추는 쪽을 찾아 봐.",
+   "色ごとに追い、回す手を早く止めてしまう側を探そう。"
+  ]
+ ],
+ [
+  [
+   "한손 트릴",
+   "세로 트릴",
+   "FX 트릴",
+   "트릴"
+  ],
+  [
+   "첫 두 타를 치는 손가락을 정하고 마지막 타까지 세어 봐.",
+   "最初の二打の指を決め、最後まで数えよう。"
+  ],
+  [
+   "첫 타부터 빠른지, 중간부터 두 타 간격이 좁아지는지 구분해.",
+   "頭から走るのか、途中から間隔が詰まるのか区別しよう。"
+  ]
+ ],
+ [
+  [
+   "원핸드",
+   "손교대",
+   "FX 롱",
+   "롱 복합"
+  ],
+  [
+   "유지할 손과 움직일 손을 구분하고 다음 버튼 위치를 먼저 짚어 봐.",
+   "固定する手と動く手を分け、次のボタンの位置を確認しよう。"
+  ],
+  [
+   "손을 옮기기 직전과 직후 중 어느 쪽에서 입력이 빠지는지 비교해.",
+   "手を移す直前と直後のどちらで抜けるか比べよう。"
+  ]
+ ],
+ [
+  [
+   "FX 칩",
+   "건반",
+   "난타",
+   "폭타"
+  ],
+  [
+   "첫 박과 끝 박을 기준으로 짧은 묶음으로 나눠 쳐 봐.",
+   "先頭と末尾の拍を目印に短く区切って叩こう。"
+  ],
+  [
+   "묶음의 첫 타가 늦는지, 끝 타가 당겨지는지 들어 봐.",
+   "まとまりの頭が遅れるか、末尾が走るか聴こう。"
+  ]
+ ],
+ [
+  [
+   "계단",
+   "겹계단",
+   "대계단",
+   "나선"
+  ],
+  [
+   "좌우 손이 바뀌는 위치를 정하고 양쪽 한 타씩 연결해 봐.",
+   "左右の分担を決め、境目の一打ずつをつなごう。"
+  ],
+  [
+   "방향을 바꿀 때 같은 위치를 두 번 누르는지 확인해.",
+   "折り返しで同じ位置を二度押していないか確認しよう。"
+  ]
+ ],
+ [
+  [
+   "후살",
+   "국소난"
+  ],
+  [
+   "난관 직전의 마지막 입력부터 다음 묶음까지 이어 봐.",
+   "難所直前の最後の一打から次のまとまりまでつなごう。"
+  ],
+  [
+   "난관에 들어가기 전 점수를 기록해 그 구간의 실점만 비교해.",
+   "突入前のスコアを控えて難所での失点だけを比べよう。"
+  ]
+ ],
+ [
+  [
+   "세로 연타",
+   "짧은 연타",
+   "교대 2연타",
+   "짝수 연타"
+  ],
+  [
+   "연타 횟수를 세고 다음 첫 타를 어느 손으로 칠지 정해 봐.",
+   "連打の数を確認し、次にどちらの手で入るか決めよう。"
+  ],
+  [
+   "마지막 한 타가 빨라지거나 빠지지 않는지 들어 봐.",
+   "最後の一打が走ったり抜けたりしていないか聴こう。"
+  ]
+ ],
+ [
+  [
+   "장복합",
+   "복합"
+  ],
+  [
+   "색이 바뀌는 첫 타를 기준으로 나누고 시작 손을 정해 봐.",
+   "色が変わる一打目で区切り、入り手を決めよう。"
+  ],
+  [
+   "색 전환 전후 세 타만 떼어 같은 간격으로 이어지는지 확인해.",
+   "色の切替前後の三打を取り出し、間隔が崩れないか確認しよう。"
+  ]
+ ],
+ [
+  [
+   "24분음표",
+   "32분음표",
+   "12분음표"
+  ],
+  [
+   "세분된 박에서 원래 박으로 돌아오는 첫 타를 표시해 봐.",
+   "細かい刻みから元の拍に戻る一打目を目印にしよう。"
+  ],
+  [
+   "진입과 복귀 중 어느 쪽에서 박이 밀리는지 따로 확인해.",
+   "入りと戻りのどちらで遅れるか別々に確認しよう。"
+  ]
+ ],
+ [
+  [
+   "변속",
+   "정지",
+   "추월"
+  ],
+  [
+   "속도 변화 전후에 들리는 소리를 하나씩 기준으로 정해 봐.",
+   "速度変化の前後で目印になる音を一つずつ決めよう。"
+  ],
+  [
+   "보이는 간격에 끌려 기준 박보다 빨리 입력하는지 확인해.",
+   "見た目の間隔につられて基準の拍より早く打っていないか確認しよう。"
+  ]
+ ],
+ [
+  [
+   "슬라이드",
+   "긴 슬라이드",
+   "쓸기",
+   "회전"
+  ],
+  [
+   "출발점과 종점을 먼저 정하고 이동하는 손을 따라가 봐.",
+   "始点と終点を決めて移動する手を追おう。"
+  ],
+  [
+   "중간 지점부터 늦는지, 끝까지 닿기 전에 손을 떼는지 확인해.",
+   "途中から遅れるか、終点の手前で離すか確認しよう。"
+  ]
+ ],
+ [
+  [
+   "교차",
+   "출장",
+   "손꼬임 주의",
+   "넓은 이동"
+  ],
+  [
+   "멀리 이동할 손의 도착점과 돌아올 자리를 함께 봐.",
+   "移動する手の着地点と戻る位置を一緒に見よう。"
+  ],
+  [
+   "손을 되돌린 뒤 첫 타와 반대 손의 판정을 나눠 확인해.",
+   "戻った直後の一打と逆手の判定を分けて確認しよう。"
+  ]
+ ],
+ [
+  [
+   "동시치기"
+  ],
+  [
+   "동시에 눌러야 하는 위치를 먼저 묶어서 읽어 봐.",
+   "同時に押す位置をひとまとまりで読もう。"
+  ],
+  [
+   "한쪽이 먼저 닿는다면 두 손의 출발 높이를 맞춰 봐.",
+   "片方が先に触れるなら両手の出発の高さをそろえよう。"
+  ]
+ ],
+ [
+  [
+   "체력",
+   "반복",
+   "무휴 구간"
+  ],
+  [
+   "반복되는 동작의 폭을 줄이고 끝까지 같은 크기로 유지해.",
+   "反復動作を小さくし、最後まで同じ幅を保とう。"
+  ],
+  [
+   "앞뒤 절반의 오차를 비교해서 시간이 갈수록 늦어지는지 봐.",
+   "前後半の判定を比べ、時間とともに遅れていないか確認しよう。"
+  ]
+ ],
+ [
+  [
+   "박자난",
+   "정밀도 주의",
+   "엇박",
+   "셔플 리듬",
+   "복합 리듬"
+  ],
+  [
+   "기준 박만 세고 사이에 들어가는 입력을 한 번에 하나씩 더해 봐.",
+   "基準の拍を数え、間に入る打点を一つずつ足そう。"
+  ],
+  [
+   "간격이 긴 쪽을 짧게 치거나 짧은 쪽을 늘이는지 들어 봐.",
+   "長い間隔を詰めたり短い間隔を伸ばしたりしていないか聴こう。"
+  ]
+ ],
+ [
+  [
+   "인식난",
+   "큰 음표 인식난",
+   "시야 방해",
+   "암기",
+   "초견주의"
+  ],
+  [
+   "헷갈리는 부분의 첫 입력과 마지막 입력을 먼저 찾아 봐.",
+   "読みづらい部分の最初と最後の入力を先に探そう。"
+  ],
+  [
+   "처음 틀린 곳을 기준으로 직전 두 타까지 거슬러 순서를 확인해.",
+   "最初のミスから二打さかのぼって順番を確認しよう。"
+  ]
+ ],
+ [
+  [
+   "교대"
+  ],
+  [
+   "시작 손을 바꿔 가며 다음 동작에 유리한 쪽을 찾아 봐.",
+   "入り手を替えて次の動作に移りやすい方を探そう。"
+  ],
+  [
+   "한 손의 타격 간격만 듣고 양손을 합쳤을 때와 비교해.",
+   "片手の間隔を聴いて両手を合わせた時と比べよう。"
+  ]
+ ]
+];
+const byTag113=new Map(drills113.flatMap(([tags],i)=>tags.map(t=>[t,i])));
+function plan113(g,r){
+ const info=r.guide107;
+ if(!scope113(g,r)||!info||info.old108||info.deep)return null;
+ const votes=new Map();
+ for(const [[,url],raw] of info.parts){
+  if(!url.startsWith('https://')||url.includes('docs.google.com'))continue;
+  for(const name of raw){
+   const t=name==='손교차'?'교차':name;
+   if(!byTag113.has(t)||!jp107[t])continue;
+   if(!votes.has(t))votes.set(t,new Set());
+   votes.get(t).add(url.split('/')[2]);
+  }
+ }
+ const keys=[...votes.keys()].sort((a,b)=>votes.get(b).size-votes.get(a).size||byTag113.get(a)-byTag113.get(b));
+ if(!keys.length)return null;
+ const drill=keys[0],score=keys.find(t=>byTag113.get(t)!==byTag113.get(drill))||drill;
+ return {drill,score}
+}
+function queue113(g,rows){
+ return rows.filter(r=>scope113(g,r)&&!r.guide107?.deep).map(r=>({
+  game:g,key:r.key,title:r.title,type:r.type,difficulty:r.diff,level:r.level,count:r.dna91?.[0]??null,
+  priority:scope113(g,r)===2,practice:r.plan113||null,
+  sources:(r.guide107?.parts||[]).map(([[name,url],tags])=>({name,url,tags,legacy:url.includes('docs.google.com')})),
+  needsReview:true
+ })).sort((a,b)=>b.priority-a.priority||Number(!!b.practice)-Number(!!a.practice)||level113(b)-level113(a)||String(a.key).localeCompare(String(b.key),'en'))
+}
 function match107(g,c){
  if(!c||c.removed||c.orphan||c.missing)return null;
  let parts=[];
@@ -8682,6 +9003,7 @@ function mountConstants(game,nav,first,table){
    if(r.extra){r.score=item?.score??null;r.label=r.score==null?'':mai?r.score.toFixed(4)+'%':r.score.toLocaleString();r.sss=r.score>=(mai?100:sd?9900000:taiko?Infinity:1007500);r.goal=false}
    r.confidence=!(r.ds>0)?'미평가':r.approx?'매우 낮음':r.confidence||(r.origin==='db'||r.origin==='rule'?'보통':'낮음');
    if(!r.removed&&!r.missing)r.guide107=match107(game,cards107.get(r.key));
+   r.plan113=plan113(game,r);
    if(sd)attachStats87(r);
    result.push(r)
   }
@@ -8785,7 +9107,7 @@ function mountConstants(game,nav,first,table){
  pattern107.className='pattern107';
  const coverage111=el('details','coverage111');
  coverage111.translate=false;
- function target111(r){return !r.removed&&!r.missing&&parseInt(r.level)>=(taiko?6:10)}
+ function target111(r){return scope113(game,r)>0}
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
   let total=0;
@@ -8794,28 +9116,39 @@ function mountConstants(game,nav,first,table){
    if(!groups.has(key))groups.set(key,[0,0,0]);
    const group=groups.get(key);
    group[0]++;
-   if(r.guide107)group[1]++;
+   if(r.plan113)group[1]++;
    if(r.guide107?.deep){group[2]++;total++}
   }
   const heading=el('summary','',tr('중난도 이상 · 심층 공략 ','中級以上・詳細攻略 ')+total+' / '+population.length);
   const grid=el('div','grid111');
-  for(const label of [tr('레벨','レベル'),tr('대상','対象'),tr('태그','タグ'),tr('심층','詳細'),tr('남음','残り')])grid.append(el('b','',label));
+  for(const label of [tr('레벨','レベル'),tr('대상','対象'),tr('자동','自動'),tr('심층','詳細'),tr('남음','残り')])grid.append(el('b','',label));
   const val=k=>parseInt(k)+(k.includes('+')?.5:0);
   for(const [key,[n,guide,deep]] of [...groups].sort(([a],[b])=>val(b)-val(a))){
    for(const x of [key,n,guide,deep,n-deep])grid.append(el('span','',String(x)))
   }
-  coverage111.replaceChildren(heading,el('small','',tr('선택 지역 현행 전체 기준 · 태그는 공략 출처가 있는 채보, 남음은 심층 공략 미작성 수','選択地域の現行全譜面・タグは出典あり、残りは詳細攻略未作成数')),grid);
+  coverage111.replaceChildren(heading,el('small','',tr('선택 지역 현행 기준 · 자동은 출처 태그 기반 연습 팁이며 심층 공략 남은 수에 포함돼요.','選択地域の現行譜面。出典タグから作った自動練習案は詳細攻略の残りに含みます。')),grid);
+  const priority=population.filter(r=>scope113(game,r)===2&&!r.guide107?.deep).length;
+  const download=button(tr('미작성 목록 저장','未作成リストを保存')+' · JSON');
+  download.type='button';download.onclick=()=>{
+   const output={version:113,game,region:region.value||'all',items:queue113(game,all)};
+   const a=el('a');a.download=game+'-guides-113.json';
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  };
+  const summary=el('small','',tr('자동 팁 ','自動練習案 ')+population.filter(r=>r.plan113).length+tr(' · 우선 조사 ','・優先調査 ')+priority);
+  coverage111.append(summary,download);
   return total
  }
  function list107(){
   const selected=pattern107.value,jp=document.documentElement.lang==='ja';
   pattern107.length=2;
-  const min110=taiko?6:10;
+  const min110=ranges113[game][0];
   for(const [key,title] of [['mid110',jp?'中級以上':'중난도 이상'],['full110',jp?'構成データあり':'구성 자료 있음'],['sparse110',jp?'構成資料不足':'구성 자료 부족']]){
-   const opt=new Option(title+(key==='mid110'?' · '+(taiko?'★':'Lv.')+min110+'+':''),key);opt.translate=false;pattern107.add(opt)
+   const opt=new Option(title+(key==='mid110'?' · '+(taiko?'★':'Lv.')+min110+(jp?'以上':' 이상'):''),key);opt.translate=false;pattern107.add(opt)
   }
   report111(jp);
-  for(const [key,label] of [['deep109',jp?'詳細攻略あり':'심층 공략 있음'],['todo111',jp?'中級以上・詳細攻略なし':'중난도 이상 · 심층 공략 미작성']]){
+  const target=sd?'15–18':taiko?'★9–10':mai?'13+–15':'13+–16';
+  for(const [key,label] of [['auto113',jp?'タグからの練習案':'태그 기반 자동 팁'],['priority113',(jp?'優先調査 ':'우선 조사 ')+target],['deep109',jp?'詳細攻略あり':'심층 공략 있음'],['todo111',jp?'中級以上・詳細攻略なし':'중난도 이상 · 심층 공략 미작성']]){
    const opt=new Option(label,key);opt.translate=false;pattern107.add(opt)
   }
   if(sd){
@@ -8827,7 +9160,7 @@ function mountConstants(game,nav,first,table){
   for(const t of tags107)if(available.has(t)){
    const opt=new Option(jp?jp107[t]:t,t);opt.translate=false;pattern107.add(opt)
   }
-  pattern107.value=available.has(selected)||['*','guides','old','deep109','todo111','mid110','full110','sparse110'].includes(selected)?selected:''
+  pattern107.value=available.has(selected)||['*','guides','old','deep109','todo111','priority113','auto113','mid110','full110','sparse110'].includes(selected)?selected:''
  }
  document.addEventListener('archive-language',list107);
  const controls=[diff,region,scope,status,sort,pattern107,genre,trust,...(taiko?[goalMode]:[]),...(basis?[basis]:[]),...(type?[type]:[])];
@@ -9211,13 +9544,24 @@ function mountConstants(game,nav,first,table){
     }
     line.append(a);group.append(line)
    }
+   const plan=peers.find(r=>r.dna91===d)?.plan113;
+   if(plan){
+    const panel=el('div','auto113');
+    panel.append(el('b','',tr('태그 기반 자동 연습 팁','タグから作成した練習案')));
+    for(const [k,i,label] of [[plan.drill,1,tr('연결','接続')],[plan.score,2,tr('정확도','精度')]]){
+     const tip=drills113[byTag113.get(k)][i];
+     const p=el('p');p.append(el('strong','',label+' · '+tr(k,jp107[k])+'  '),tr(...tip));panel.append(p)
+    }
+    panel.append(el('small','',tr('실제 등장 구간과 패턴 조합은 미확인','出現箇所と配置の組み合わせは未確認')));
+    group.append(panel)
+   }
    const onlyOld=info.old108;
    if(onlyOld)group.append(el('small','',tr('과거 첫 클리어표 분류 · 세부 배치 미확인','旧クリア表の分類・配置の詳細は未確認')));
    const t=info.labels.find(t=>t===pattern107.value&&drills107[t])||info.labels.find(t=>drills107[t]);
    const advice=mai&&advice108[c.title+'|'+c.type+c.idx];
    if(advice)group.append(el('p','',tr(...advice)));
    else if(sd&&c.sid==='03075'&&c.diff==='ULT')group.append(el('p','',tr('후렴 전 트릴과 마지막 고밀도 구간을 나눠 연습해 봐. 마지막은 왼손 동시치기의 박을 유지하면서 오른손의 버튼 이동을 따로 짚어 봐.','サビ前のトリルと最後の高密度地帯を分けて練習しよう。終盤は左手の同時押しの拍を保ち、右手の移動を別に確認しよう。')));
-   else if(t)group.append(el('p','',tr(t,jp107[t])+' · '+tr(...drills107[t])));
+   else if(t&&!plan&&!onlyOld)group.append(el('p','',tr(t,jp107[t])+' · '+tr(...drills107[t])));
    group.append(el('small','',tr('공략·토론의 주관적 평가 · 상수와 순위에 추가 반영하지 않아요.','攻略・議論に基づく主観評価。定数・順位への追加補正はありません。')));
    }
    box.append(group)
@@ -10863,7 +11207,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&parseInt(r.level)>=(taiko?6:10)||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||r.guide107.labels.includes(pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||r.guide107.labels.includes(pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
