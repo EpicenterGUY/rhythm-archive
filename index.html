@@ -3505,14 +3505,16 @@ const books111={
   ]
  }
 };
-const ranges113={maimai:[12,13.5,15],chuni:[12,13.5,16],sdvx:[14,15,18],taiko:[7,9,10]};
+const ranges113={maimai:[12.5,13.5,15],chuni:[12.5,13.5,16],sdvx:[13,15,18],taiko:[7,9,10]};
 function level113(r){
  const s=String(r.level);
  return /^\d+\+?$/.test(s)?parseInt(s)+(s.endsWith('+')?.5:0):NaN
 }
 function scope113(g,r){
  const [min,lo,hi]=ranges113[g],v=level113(r);
- if(r.removed||r.missing||!(v>=min))return 0;
+ if(r.removed)return 0;
+ if(g==='taiko'&&r.diff==='ura')return v>=lo?2:1;
+ if((g==='taiko'&&r.diff!=='oni')||!(v>=min))return 0;
  return v>=lo&&v<=hi?2:1
 }
 const drills113=[
@@ -9669,6 +9671,45 @@ const guide116={
   ]
  }
 };
+
+// V124. Exact match by game, chart, level and note count via match107.
+Object.assign(sources107,{
+ nightS:['SDVX Info · EXH','https://sdvx.info/songs/2148/EXH'],
+ nightM:['maimai攻略wiki · STD / DX','https://gamerch.com/maimai/533529'],
+ nightC:['CHUNITHM 攻略 Wiki','https://wikiwiki.jp/chunithmwiki/ナイト・オブ・ナイツ'],
+ nightT:['太鼓の達人 譜面とか Wiki · おに','https://wikiwiki.jp/taiko-fumen/収録曲/おに/ナイト・オブ・ナイツ'],
+ redT:['太鼓の達人 譜面とか Wiki · 紅','https://wikiwiki.jp/taiko-fumen/収録曲/おに/紅'],
+ saitamaT:['太鼓の達人 譜面とか Wiki · さいたま2000','https://wikiwiki.jp/taiko-fumen/収録曲/おに/さいたま2000']
+});
+sd114['01135EXH']={title:'ナイト・オブ・ナイツ',level:15,count:1275,tags:['계단','건반↔노브'],refs:['nightS'],brief:[
+ '계단의 첫 버튼과 지그재그 노브의 전환 방향을 따로 확인해. 한손 동시치기는 두 손가락을 먼저 벌려 두고, 노브 이탈과 착지 실수를 따로 세어 봐.',
+ '階段の始点とジグザグつまみの切り返しを別々に確認。片手同時押しは指を先に開き、つまみ外れと着地ミスを別々に数えよう。'
+]};
+mai115['ナイト・オブ・ナイツ|STD3']={level:'13',count:675,tags:['정밀도 주의'],refs:['nightM'],brief:[
+ '일반 탭 596개에 슬라이드는 10개야. 탭을 치던 손이 별을 친 직후 바로 움직이지 않게 한 박을 세어 봐. 브레이크 56개의 판정은 탭과 따로 비교해 봐.',
+ 'TAP596個に対してSLIDEは10本。連打の勢いで星を押した瞬間に滑らせず、始動までの1拍を数えよう。BREAK56個の判定はTAPと分けて確認。'
+]};
+mai115['ナイト・オブ・ナイツ|DX3']={level:'13',count:708,tags:['슬라이드'],refs:['nightM'],brief:[
+ 'DX는 슬라이드가 137개야. 별을 누를 때 끝점을 먼저 보고, 반대 손이 이어서 처리할 탭을 찾아. 터치 27개에서 손이 중앙에 남아 다음 별을 놓치는지도 확인해 봐.',
+ 'DXはSLIDEが137本。星を押す時に終点を見て、逆の手が拾うTAPを探そう。TOUCH27個の処理後、手が中央に残って次の星を逃していないかも確認。'
+]};
+guide116['chuni|ナイト・オブ・ナイツ|MAS']={level:'12',count:1148,tags:['정밀도 주의'],refs:['nightC'],brief:[
+ '탭 696개와 홀드 238개를 나눠 점검해 봐. 탭은 맞는데 홀드가 끊긴다면 에어를 올릴 때 바닥에 남길 손부터 정해. 플릭 36개는 손을 크게 빼지 말고 짧게 밀어 봐.',
+ 'TAP696個とHOLD238個を分けて確認。TAPが取れてもHOLDが切れるなら、AIRを上げる際に地面へ残す手を先に決めよう。FLICK36個は短い動きで。'
+]};
+guide116['taiko|ナイト・オブ・ナイツ|oni']={level:'9',count:651,tags:['체력','짝수 연타'],refs:['nightT'],axes:[3,3,3,4,3,4,3,2],sections:[
+ '기본 B · 16분 3타와 5타 사이에서 2타를 만나면 다음 묶음의 시작 손을 확인해;달인 49~64마디 S · 음표가 늘어나는 구간이야. 달인 분기의 테두리 24분 3타와 일반 16분을 구별해;78마디 A · 7타를 4+3으로 읽되 넷째 타 뒤에 틈을 넣지 마',
+ '基本 B · 16分の3打と5打に混じる2打では次の入り手を確認;達人49〜64小節 S · 音符が増える区間。達人で現れる縁の24分3打と通常の16分を区別しよう;78小節 A · 7打を4＋3と読み、4打目の後に間を空けない'
+],tip:['달인 분기의 2타는 색이 바뀌어. 첫 타의 색만 보고 두 번 치는 습관을 점검하고 분기별로 기록을 비교해 봐.','達人の2打はすべて複合。最初の色を続けて叩く癖がないか確認し、分岐ごとに成績を比べよう。']};
+guide116['taiko|紅|oni']={level:'8',count:999,tags:['장복합','체력','후살'],refs:['redT'],axes:[4,3,4,2,4,5,3,2],sections:[
+ '준비 B · 두 타 단위로 색이 바뀔 때와 네 타가 이어질 때의 손 순서를 비교해;47~53마디 S · 15타 여섯 묶음 다음은 17타야. 마지막 묶음을 두 타 일찍 끊지 말고 이어지는 3＋3에 대비해;92마디부터 S · 3＋3형 15타가 세 번 나와. 색이 바뀔 때마다 시작 손도 바뀌는지 봐',
+ '準備 B · 2打交代と4打続く部分で手順を比べる;47〜53小節 S · 15打が6組続いた後は17打。最後を2打早く切らず、直後の3＋3に備えよう;92小節から S · 3＋3型の15打が3組。色が変わるごとに入り手が替わることを確認'
+],tip:['교대로 치면 3＋3의 네 번째 타는 반대 손이야. 풀콤보를 노릴 땐 중반 17타 직후와 마지막 세 묶음의 실수를 따로 기록해.','交互なら3＋3の4打目は逆手。フルコン狙いでは中盤の17打直後とラスト3組のミスを分けて記録しよう。']};
+guide116['taiko|さいたま2000|oni']={level:'7',count:570,tags:['국소난','교대'],refs:['saitamaT'],axes:[4,3,3,3,4,3,3,3],sections:[
+ '도입 B · BPM 200의 박을 유지해. 초반 분기 표시가 바뀌어도 손 순서를 바꿀 필요는 없어;61마디 A · 여기부터 달인 배치가 달라져. 두 번째 연타가 끝나기 전에 분기를 확인해;68·76·84·92마디 S · 달인 7타의 첫 손을 정하고 마지막 타 다음에 오는 음표까지 이어서 연습해',
+ '序盤 B · BPM200の拍を保つ。早い段階で分岐表示が変わっても手順はそのまま;61小節 A · ここから達人の配置が変わる。2本目の連打が終わる前に分岐を確認;68・76・84・92小節 S · 達人の7打は入り手を決め、最後の一打から次の音符までつなげて練習'
+],tip:['클리어는 두 번째 연타 뒤의 게이지 유지가 중요해. 달인 풀콤보는 8마디마다 돌아오는 7타 중 어느 곳에서 끊겼는지 표시해 봐.','クリアは2本目の連打後のゲージ維持が鍵。達人フルコン狙いでは8小節ごとの7打のうち切れた場所を記録しよう。']};
+
 function match107(g,c){
  if(!c||c.removed||c.orphan||c.missing)return null;
  let parts=[];
@@ -14931,14 +14972,14 @@ function mountConstants(game,nav,first,table){
    el('p','raHint','현행 기록 '+live.length+' · 삭제곡 기록 '+(played.length-live.length)+' · 평균 '+(avg==null?'—':mai?avg.toFixed(4)+'%':Math.round(avg).toLocaleString())),
    el('b','','레벨별 플레이 비율 · '+(scope.value==='live'?'현행곡':'삭제 포함')),stats)
  }
- function rows23(area=region.value,importing=false,detail=false){
+ function rows23(area=region.value,importing=false,detail=false,auditing=false){
   const ed=api.editions;
   if(!importing&&!detail){
   if(taiko)status.options[4].disabled=!!area;
   status.options[3].disabled=!!area;
   if(status.selectedOptions[0]?.disabled)status.selectedIndex=0;
   }
-  let list=api.rows(taiko?(detail?'clear':goalMode.value):undefined);
+  let list=api.rows(taiko?(detail||auditing?'clear':goalMode.value):undefined);
   if(!taiko&&!sd){
    const current=new Set(list.map(r=>r.key));
    const jp=new Set(ed?.jp.map(api.key)),intl=new Set(ed?.intl.map(api.key));
@@ -15080,6 +15121,22 @@ function mountConstants(game,nav,first,table){
  const coverage111=el('details','coverage111');
  coverage111.translate=false;
  function target111(r){return scope113(game,r)>0}
+ function audit124(area=''){
+  const list=rows23(area,true,false,true);
+  common49(list);calculate109(list,false,false);
+  const rows=list.map(r=>{
+   const info=r.guide107;
+   const guide=info?.deep?'deep':info?.brief114?'brief':r.plan113?'auto':info?'tag':'none';
+   const refs=new Set((info?.parts||[]).map(x=>x[0][1]));
+   for(const id of info?.deep?.refs||[])if(sources107[id])refs.add(sources107[id][1]);
+   const axes=r.six88.slice(0,5).map(x=>x&&!x.mine?x.v:null);
+   return {key:r.key,title:r.title,type:r.type,diff:r.diff,level:r.level,place:r.place,region:r.region,
+    removed:!!r.removed,missing:!!r.missing,approx:!!r.approx||!!(taiko&&r.reason?.includes('별점 중앙 추정')),origin:r.origin,confidence:r.confidence,
+    gap:!!(r.gap||r.conflict97||r.origin==='disputed'),axes,guide,refs:[...refs],target:scope113(game,r)>0,
+    count:r.dna91?.[0]??null}
+  });
+  return {version:124,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+ }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
   let total=0;
@@ -15102,14 +15159,22 @@ function mountConstants(game,nav,first,table){
   const priority=population.filter(r=>scope113(game,r)===2&&!r.guide107?.deep).length;
   const download=button(tr('미작성 목록 저장','未作成リストを保存')+' · JSON');
   download.type='button';download.onclick=()=>{
-   const output={version:113,game,region:region.value||'all',items:queue113(game,all)};
-   const a=el('a');a.download=game+'-guides-113.json';
+   const output={version:124,game,region:region.value||'all',items:queue113(game,all)};
+   const a=el('a');a.download=game+'-guides-124.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
   const summary=el('small','',tr('자동 팁 ','自動練習案 ')+population.filter(r=>r.plan113).length+tr(' · 우선 조사 ','・優先調査 ')+priority);
   summary.append(tr(' · 곡별 메모 ','・個別メモ ')+population.filter(r=>r.guide107?.brief114).length);
-  coverage111.append(summary,download);
+  const export124=button(tr('전 레벨 상수·공략 대장','全レベル定数・攻略台帳')+' · JSON');
+  export124.type='button';export124.className='export124';
+  export124.onclick=()=>{
+   const data=audit124(region.value),a=el('a');
+   a.download=game+'-'+data.area+'-audit-v124.json';
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  };
+  coverage111.append(summary,download,export124,el('small','',tr('대장은 선택 지역의 삭제곡도 포함해요. 개인 평가를 제외하며 상수는 1000분의 1 단위예요.','台帳は選択地域の削除曲も含みます。個人評価を除き、定数は千分の一単位です。')));
   return total
  }
  function list107(){
@@ -15118,7 +15183,7 @@ function mountConstants(game,nav,first,table){
   pattern107.length=2;
   const min110=ranges113[game][0];
   for(const [key,title] of [['mid110',jp?'中級以上':'중난도 이상'],['full110',jp?'構成データあり':'구성 자료 있음'],['sparse110',jp?'構成資料不足':'구성 자료 부족']]){
-   const opt=new Option(title+(key==='mid110'?' · '+(taiko?'★':'Lv.')+min110+(jp?'以上':' 이상'):''),key);opt.translate=false;pattern107.add(opt)
+   const opt=new Option(title+(key==='mid110'?' · '+(taiko?(jp?'鬼★7以上・裏':'오니 ★7 이상·우라'):'Lv.'+String(min110).replace('.5','+')+(jp?'以上':' 이상')):''),key);opt.translate=false;pattern107.add(opt)
   }
   report111(jp);
   const target=sd?'15–18':taiko?'★9–10':mai?'13+–15':'13+–16';
@@ -15779,7 +15844,7 @@ function mountConstants(game,nav,first,table){
   if(ready88)return;
   calculate109(all,true);ready88=true
  }
- function calculate109(all,personal){
+ function calculate109(all,personal,includeSaved=true){
   const modes=taiko?['clear','fc','dfc'].map(m=>new Map(api.rows(m).map(x=>[x.key,x]))):[];
   const adj=personal&&enabled46()?skills39().adjustment:null,groups=new Map();
   for(const r of all){
@@ -15822,7 +15887,7 @@ function mountConstants(game,nav,first,table){
    }
   }
   for(const r of all){
-   const saved=db.get(r.uid)?.goals89;
+   const saved=includeSaved?db.get(r.uid)?.goals89:null;
    if(saved&&valid89(saved))saved.forEach((v,i)=>{
     if(v&&!r.six88[i+1])r.six88[i+1]={v,why:'내 평가 · 이 기기',mine:true}
    })
