@@ -1101,6 +1101,14 @@ html:lang(ja) body .legend103 button.btn{font-size:12px}
 </style><style>.axis104{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);padding:4px;border-radius:12px;margin:6px 0 12px}
 .axis104 button.btn{flex:1;min-width:0;font-size:13px;height:auto;min-height:36px;padding:4px 0;border:none;background:none!important}
 .axis104 button.btn[aria-pressed=true],.board103 .legend103 button.btn[aria-pressed=true]{background:#2457af!important;color:white!important}
+.board103 .info120{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;font-size:12px;line-height:1.55}
+.info120 summary{font-weight:700;cursor:pointer}
+.info120 .jump120.btn{display:block;text-align:left;width:100%;margin:5px 0;font-size:12px;white-space:normal;overflow-wrap:anywhere;height:auto;min-height:36px}
+.info120 details{margin-top:9px}
+.info120 p{margin:8px 0;color:var(--muted)}
+.board103 .entry103 .why120{color:var(--accent);font-weight:650;white-space:normal;overflow-wrap:anywhere}
+.board103 .entry103[data-source120=base] .why120{color:var(--muted)}
+.board103 .axis104:has(.mine120) button.btn{font-size:12px;white-space:normal}
 .axis104 .layout104.btn{border-left:1px solid var(--line);border-radius:0;color:var(--muted)!important}
 .board103 .legend103{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px}
 .board103 [data-band="0"]{--tone:#b23fb0}
@@ -12171,6 +12179,10 @@ $('vLevel').onchange=()=>{const lv=val('vLevel');$('sdvxMinLv').value=lv||1;$('s
 $('manage').onclick=()=>$('manager').showModal();
 $('vDone').onclick=()=>$('sxMore').open=false;
 window.archiveProviders.sdvx={
+ input120:r=>{
+  const n=note(r);
+  return {v:personalNumber(n.personal)?Math.round(n.personal*1000):null,feel:n.feel>=1&&n.feel<=5?Number(n.feel)-3:null}
+ },
  external:()=>({records:records,key:KR,refresh:render}),
  pool45:vfData,sim40:(c,d=vfData())=>{
   return {group:'상위 50',filled:d.top.length,cap:50,full:d.top.length===50,base:d.vf,
@@ -16504,7 +16516,7 @@ function mountConstants(game,nav,first,table){
   if(restricted&&status.value==='manual46')status.value='';
   sort.querySelector('[value=personal39]').disabled=restricted;
   if(restricted&&sort.value==='personal39')sort.value='rank';
-  ready88=false;all=rows23();list107();
+  cache120=null;ready88=false;all=rows23();list107();
   common49(all);compute90();
   track43();
   updateProfile();const prev=genre.value;genre.length=1;
@@ -16783,8 +16795,51 @@ function mountConstants(game,nav,first,table){
  let activeBand=-1,mode103=false,previousLevel='',previousSort='',lastLevel='',axis104=0,grid104=false;
  try{grid104=localStorage.getItem('archive:layout104')==='grid'}catch{}
  const format103=n=>(n/1000).toFixed(3);
- const value104=r=>axis104?r.six88?.[axis104]?.v:r.fine;
- const rank104=r=>axis104?r.six88?.[axis104]?.local:r.local;
+ // Separate from common ranks, VF and the legacy personal-constant sort.
+ let mine120=false,cache120=null;
+ function build120(){
+  const model=patternModel119(all,records40());
+  const axes=model.axes.filter(x=>x.state==='practice'||x.state==='strong');
+  const ratings=new Map(),levels=new Map();
+  for(const r of all){
+   if(!r.fine||r.removed||r.missing||r.extra)continue;
+   const input=api.input120(r),feel=input.feel??manual46(r);
+   const tags=r.guide107&&!r.guide107.old108?r.guide107.labels:[];
+   let source='base',v=r.fine,used=[];
+   if(input.v!=null){source='direct';v=input.v}
+   else if(feel!=null){source='feel';v+=feel*100}
+   else{
+    used=axes.filter(x=>x.tags.some(t=>tags.includes(t)));
+    if(used.length){
+     // Each 50k of median score difference is worth 0.050 before sample shrinkage.
+     const delta=Math.round(used.reduce((sum,x)=>sum-Math.max(-200,Math.min(200,x.gap/1000))*x.n/(x.n+5),0)/used.length);
+     v+=delta;source='estimate'
+    }
+   }
+   v=Math.max(1,v);
+   const p={r,v,source,used};
+   ratings.set(r,p);
+   if(!levels.has(r.level))levels.set(r.level,[]);
+   levels.get(r.level).push(p)
+  }
+  for(const rows of levels.values()){
+   rows.sort((a,b)=>b.v-a.v||a.r.local-b.r.local);
+   rows.forEach((p,i)=>{
+    p.rank=i+1;p.shift=p.r.local-p.rank;
+    p.tie=rows[i-1]?.v===p.v||rows[i+1]?.v===p.v
+   })
+  }
+  return ratings
+ }
+ function reason120(p,full=false){
+  const tr=tr106,r=p.r;
+  const who={base:tr('공통 유지','共通値'),direct:tr('직접 입력','直接入力'),feel:tr('직접 평가','自己評価'),estimate:tr('기록 추정','記録から推定')};
+  const patterns=p.used.map(x=>tr(x.ko,x.ja)+(full?' '+(x.gap>0?'+':'')+Math.round(x.gap).toLocaleString('en-US')+tr('점','点')+' · '+x.n+tr('곡','曲'):''));
+  const shift=p.shift?(p.shift>0?'↑':'↓')+Math.abs(p.shift):'';
+  return [who[p.source],patterns.join(' / '),full?format103(r.fine)+' → '+format103(p.v):p.v!==r.fine?signed39(p.v-r.fine):'',full?'#'+r.local+' → #'+p.rank:shift].filter(Boolean).join(' · ')
+ }
+ const value104=r=>mine120?cache120?.get(r)?.v??r.fine:axis104?r.six88?.[axis104]?.v:r.fine;
+ const rank104=r=>mine120?cache120?.get(r)?.rank??r.local:axis104?r.six88?.[axis104]?.local:r.local;
  function scale104(){
   if(axis104)prepare88();
   const seq=[];
@@ -16793,7 +16848,7 @@ function mountConstants(game,nav,first,table){
    if((mai||game==='chuni')&&n>=7&&n<(mai?15:16))seq.push(n+'+')
   }
   const lv=level.value.replace(/^=/,''),k=seq.indexOf(lv);
-  const values=l=>all.filter(r=>String(r.level)===l).map(value104).filter(v=>v>0).sort((a,b)=>a-b);
+  const values=l=>all.filter(r=>String(r.level)===l).map(r=>mine120?r.fine:value104(r)).filter(v=>v>0).sort((a,b)=>a-b);
   const own=values(lv),above=values(seq[k+1]),below=values(seq[k-1]);
   const median=a=>a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null;
   const center=median(own),mad=median(own.map(x=>Math.abs(x-center)).sort((a,b)=>a-b));
@@ -16839,6 +16894,8 @@ function mountConstants(game,nav,first,table){
   const labels=jp?jp103:names103;
   const meaning={0:tr('다음 레벨에 도전하기 전 마지막 관문','次のレベルに挑む前の腕試し'),8:tr('이 레벨을 처음 시작할 때 추천','このレベルで最初に挑むならここから')};
   board103.replaceChildren();board103.setAttribute('translate','no');
+  if(!enabled46())mine120=false;
+  if(mine120)cache120??=build120();
   const scale=scale104(),buckets=labels.map(()=>[]);
   for(const r of shown)buckets[scale.grade(r)].push(r);
   for(const rows of buckets)rows.sort((a,b)=>compare106(bandSort106,a,b)||(rank104(a)||Infinity)-(rank104(b)||Infinity));
@@ -16850,9 +16907,15 @@ function mountConstants(game,nav,first,table){
   const axes=jp?['総合','クリア','高スコア']:['종합','클리어','고득점'];
   axes.forEach((title,i)=>{
    const b=button(title);
-   b.setAttribute('aria-pressed',String(i===axis104));
-   b.onclick=()=>{axis104=i;activeBand=-1;draw103()};bar.append(b)
+   b.setAttribute('aria-pressed',String(!mine120&&i===axis104));
+   b.onclick=()=>{mine120=false;axis104=i;activeBand=-1;draw103()};bar.append(b)
   });
+  if(sd&&enabled46()){
+   const mine=button(tr('내 체감','体感'));mine.classList.add('mine120');
+   mine.setAttribute('aria-pressed',String(mine120));
+   mine.onclick=()=>{mine120=!mine120;cache120=null;axis104=0;activeBand=-1;draw103()};
+   bar.append(mine)
+  }
   const layout=button(grid104?tr('☰ 목록','☰ 一覧'):tr('▦ 격자','▦ タイル'));
   layout.classList.add('layout104');bar.append(layout);
   layout.onclick=()=>{
@@ -16861,6 +16924,30 @@ function mountConstants(game,nav,first,table){
    draw103()
   };
   board103.classList.toggle('grid104',grid104);board103.append(bar);
+  if(mine120){
+   const rows=shown.map(r=>cache120.get(r)).filter(Boolean);
+   const manual=rows.filter(p=>p.source==='direct'||p.source==='feel').length;
+   const guessed=rows.filter(p=>p.source==='estimate').length;
+   const info=el('details','info120'),summary=el('summary');
+   summary.textContent=tr('직접 ','自己評価 ')+manual+tr(' · 추정 ',' · 推定 ')+guessed+tr(' · 공통 유지 ',' · 共通値 ')+(rows.length-manual-guessed);
+   info.append(summary);
+   const help=el('details');help.append(el('summary','',tr('보정 방식','補正方法')));
+   if(!manual&&!guessed)info.append(el('p','',tr('기록 입력에서 내 체감 상수나 5단계 평가를 저장해 보세요. 패턴 진단에서 강점·연습 추천이 나오면 해당 유형도 자동 조정돼요.','記録入力で体感定数か5段階評価を保存してください。配置診断で得意・要練習と判定された種類も自動補正します。')));
+   help.append(el('p','',tr('레벨 내 공통 순위에서 얼마나 이동했는지 ↑↓로 표시해요. 등급 기준은 종합과 같고 동점은 공통 순위순이에요.','矢印は同レベル内の共通順位からの変動です。区分基準は総合と同じで、同点は共通順位順です。')),
+    el('p','',tr('직접 입력한 상수 → 기록의 5단계 평가 → 상수표 체감 평가 → 패턴 진단 순으로 한 가지만 적용해요. 5단계는 −0.200부터 +0.200까지 0.100 간격이에요.','入力した定数、記録の5段階評価、定数表の体感評価、配置診断の順に一つだけ使用。5段階は−0.200から+0.200まで0.100刻みです。')),
+    el('p','',tr('강점은 낮추고 연습 추천은 높여요. 진단 점수 차이 5만 점당 0.050(최대 0.200)에 비교 곡 수 n에 따른 n/(n+5)를 곱해요. 겹치는 유형은 평균을 써요. 이 서열표만의 추정이며 VF와 공통 순위는 그대로예요.','得意は下げ、要練習は上げます。診断の点差5万点ごとに0.050（最大0.200）を対象曲数nに応じてn/(n+5)倍し、複数の種類は平均します。この表のみの推定でVFや共通順位は変わりません。')));
+   const launch=button(tr('패턴 진단','配置診断'));launch.onclick=()=>open92(null,all,3);info.append(launch);
+   const moved=rows.filter(p=>p.shift&&p.v!==p.r.fine).sort((a,b)=>Math.abs(b.shift)-Math.abs(a.shift)||a.rank-b.rank).slice(0,3);
+   if(moved.length){
+    info.append(el('p','',tr('순위 변화가 큰 채보','順位変動の大きい譜面')));
+    for(const p of moved){
+     const entry=button(p.r.title+' · '+p.r.diff+'  #'+p.r.local+' → #'+p.rank);
+     entry.classList.add('jump120');entry.onclick=()=>detail49(p.r,all,enabled46());info.append(entry)
+    }
+   }
+   info.append(help);
+   info.open=!manual&&!guessed;board103.append(info)
+  }
   const count=shown.length-buckets[9].length;
   note.append(el('strong','',tr('주관적 서열','主観評価')+' · '+count.toLocaleString()+' / '+shown.length.toLocaleString()),about);
   const stats=[tr('중앙','中央値'),tr('위 레벨','上のLv'),tr('아래 레벨','下のLv')].map((t,i)=>{
@@ -16913,7 +17000,12 @@ function mountConstants(game,nav,first,table){
       if(r.gap)tag(tr('자료 차이','資料差'));
       if(axis104&&r.six88[axis104]?.mine)tag(tr('내 평가','自己評価'));
       if(axis104&&r.six88[axis104]?.why?.includes('추정'))tag(tr('추정','推定'));
-      if(!axis104&&r.tie||axis104&&r.six88[axis104]?.why?.includes('동점'))tag(tr('동점','同点'));
+      const personal=mine120&&cache120.get(r);
+      if(personal){
+       row.dataset.source120=personal.source;
+       caption.append(el('small','why120',reason120(personal)))
+      }
+      if(personal?personal.tie:(!axis104&&r.tie||axis104&&r.six88[axis104]?.why?.includes('동점')))tag(tr('동점','同点'));
       row.append(el('span','',rank?'#'+rank:'—'),caption,el('b','',v?format103(v):'—'));
       row.onclick=()=>detail49(r,all,enabled46());list.append(row)
      }
@@ -16947,7 +17039,7 @@ function mountConstants(game,nav,first,table){
  }
  function setMode103(on){
   if(mode103===on)return;
-  mode103=on;activeBand=-1;
+  mode103=on;activeBand=-1;if(!on)mine120=false;
   section.classList.toggle('tiers103',on);
   sort.parentElement.hidden=on;
   for(const opt of level.options){
@@ -17216,7 +17308,11 @@ function mountConstants(game,nav,first,table){
    fact('공통 상수',r.fine?(r.fine/1000).toFixed(3):'미평가');
    fact('전체 순위',r.rank?r.rank.toLocaleString()+'위':'—');
    fact('레벨 순위',r.local?r.local.toLocaleString()+'위':'—');
-   if(unified&&r.fine){
+   const personal=mode103&&mine120&&list===all&&cache120?.get(r);
+   if(personal){
+    const cell=el('div','detail120');cell.translate=false;
+    cell.append(el('small','',tr106('내 체감','体感')),el('b','',format103(personal.v)+' · #'+personal.rank));facts.append(cell)
+   }else if(unified&&r.fine){
     const feel=manual46(item),a=skills39().adjustment.get(r.key);
     if(feel!=null||a?.delta)fact(feel!=null?'개인 · '+labels46[feel+2]:'개인 상수',((r.fine+(feel!=null?feel*100:a?.delta||0))/1000).toFixed(3))
    }
@@ -17230,6 +17326,10 @@ function mountConstants(game,nav,first,table){
    const review107=review106(r.dna91,r.removed||r.missing?null:c,r.level,list);
    actions.after(review107);
    const check=audit99(r);if(check)body.append(check);
+   if(personal){
+    const explanation=el('div','audit99 detail120',reason120(personal,true));
+    explanation.translate=false;facts.after(explanation)
+   }
    if(mode103&&list===all&&axis104){
     const obj=r.six88?.[axis104],jp=document.documentElement.lang==='ja';
     const t=axis104===1?(jp?'クリア':'클리어'):(jp?'高スコア':'고득점');
