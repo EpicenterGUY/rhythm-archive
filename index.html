@@ -714,6 +714,15 @@ body button.btn.weak97{border:1px solid #c48435!important}
 .route96>label input[type=checkbox]{display:inline-block!important;width:19px!important;min-height:19px!important;height:19px!important;padding:0;margin:0;accent-color:#1686a6}
 #chuniApp .chuniDs{font-size:17px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .map93 .export96{margin:8px 0;padding:6px 9px}
+.tree121.exam122 .options121{grid-template-columns:1fr 1fr}
+.tree121.exam122 .tasks121{margin:0;padding:0}
+.exam122 .task121 .line121{color:var(--accent);font-size:12px;margin-bottom:3px}
+.exam122 .task121>b{font-size:14px}
+.exam122 .result122 p{font-size:13px;line-height:1.55}
+.exam122 canvas,.exam122 input,.tree121 .go122.btn,.exam122 .save122.btn{display:block;width:100%;border-radius:12px;margin:10px 0}
+.exam122 input{padding:11px;background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.tree121 .go122.btn,.exam122 .save122.btn{font-size:14px;min-height:42px}
+.exam122 .save122.btn{background:#2059ad!important;color:white!important}
 .tree121.panel50{width:min(96vw,540px);padding:14px;overflow-wrap:anywhere}
 .tree121 .options121{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin:10px 0}
 .tree121 label,.tree121 small{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.5}
@@ -16044,6 +16053,377 @@ function mountConstants(game,nav,first,table){
   }
   return stages
  }
+ // Fixed set A. Require the exact catalog identity, current level and matching guide tag.
+ const exams122={
+ "14": [
+  [
+   "04292EXH",
+   "プレインエイジア(MRM REMIX)",
+   "EXH",
+   1342,
+   "트릴"
+  ],
+  [
+   "04119EXH",
+   "SACRIFICE feat. ayame",
+   "EXH",
+   2075,
+   "출장"
+  ],
+  [
+   "03012EXH",
+   "飛花落葉",
+   "EXH",
+   1457,
+   "FX 칩"
+  ],
+  [
+   "04403ADV",
+   "Cross Fire",
+   "ADV",
+   1546,
+   "직각"
+  ],
+  [
+   "01164EXH",
+   "ドロボウナイトトリック",
+   "EXH",
+   1395,
+   "셔플 리듬"
+  ]
+ ],
+ "15": [
+  [
+   "04039EXH",
+   "キュリオシティ",
+   "EXH",
+   1724,
+   "계단"
+  ],
+  [
+   "04041EXH",
+   "準備運動",
+   "EXH",
+   1610,
+   "한손 트릴"
+  ],
+  [
+   "04268EXH",
+   "New Leaf",
+   "EXH",
+   1466,
+   "FX 롱"
+  ],
+  [
+   "02192EXH",
+   "WAVE",
+   "EXH",
+   1719,
+   "노브"
+  ],
+  [
+   "02267EXH",
+   "ぼくらのタイムカプセル",
+   "EXH",
+   1775,
+   "12분음표"
+  ]
+ ],
+ "16": [
+  [
+   "03373EXH",
+   "MAGATORO",
+   "EXH",
+   1715,
+   "동시치기"
+  ],
+  [
+   "04025MXM",
+   "斑鳩",
+   "MXM",
+   2164,
+   "한손 BT 3개"
+  ],
+  [
+   "02276EXH",
+   "KHAMEN BREAK",
+   "EXH",
+   2027,
+   "FX 섞인 계단"
+  ],
+  [
+   "05263EXH",
+   "Innocent",
+   "EXH",
+   2249,
+   "노브 교대"
+  ],
+  [
+   "04129EXH",
+   "PUPA",
+   "EXH",
+   1850,
+   "변속"
+  ]
+ ],
+ "17": [
+  [
+   "04125MXM",
+   "rhythmology study",
+   "MXM",
+   1745,
+   "짧은 연타"
+  ],
+  [
+   "05287MXM",
+   "Non RolicK!!大冒険",
+   "MXM",
+   2476,
+   "출장"
+  ],
+  [
+   "04099MXM",
+   "Vigor",
+   "MXM",
+   1700,
+   "FX 2타→BT"
+  ],
+  [
+   "05281EXH",
+   "Daisycutter",
+   "EXH",
+   2395,
+   "곡선"
+  ],
+  [
+   "05106MXM",
+   "エンゲージ〆ント",
+   "MXM",
+   2199,
+   "변속"
+  ]
+ ],
+ "18": [
+  [
+   "06309MXM",
+   "trea→journey",
+   "MXM",
+   2171,
+   "건반"
+  ],
+  [
+   "05158MXM",
+   "pique",
+   "MXM",
+   2148,
+   "원핸드"
+  ],
+  [
+   "04186MXM",
+   "GERBERA",
+   "MXM",
+   2970,
+   "롱 복합"
+  ],
+  [
+   "06155MXM",
+   "Unleashed Redness",
+   "MXM",
+   2329,
+   "직각"
+  ],
+  [
+   "05153EXH",
+   "* Erm, could it be a Spatiotemporal ShockWAVE Syndrome...?",
+   "EXH",
+   2125,
+   "박자난"
+  ]
+ ],
+ "19": [
+  [
+   "04137MXM",
+   "Dyscontrolled Galaxy",
+   "MXM",
+   2334,
+   "트릴"
+  ],
+  [
+   "06317MXM",
+   "Glory of Fighters",
+   "MXM",
+   2407,
+   "출장"
+  ],
+  [
+   "06619MXM",
+   "EROICA",
+   "MXM",
+   2366,
+   "롱 복합"
+  ],
+  [
+   "03152XCD",
+   "veRtrageS",
+   "XCD",
+   3195,
+   "노브"
+  ],
+  [
+   "06593MXM",
+   "黒蝶のワルツ",
+   "MXM",
+   1872,
+   "박자난"
+  ]
+ ],
+ "20": [
+  [
+   "06458MXM",
+   "NEMSYS ARENA World Hexathlon",
+   "MXM",
+   2904,
+   "세로 연타"
+  ],
+  [
+   "06595MXM",
+   "神凪",
+   "MXM",
+   3473,
+   "원핸드"
+  ],
+  [
+   "03075ULT",
+   "Everlasting Message",
+   "ULT",
+   4000,
+   "FX 트릴"
+  ],
+  [
+   "06471MXM",
+   "{ eXLIPXe }",
+   "MXM",
+   2257,
+   "왕복"
+  ],
+  [
+   "05153MXM",
+   "* Erm, could it be a Spatiotemporal ShockWAVE Syndrome...?",
+   "MXM",
+   2548,
+   "변속"
+  ]
+ ]
+};
+ function open122(initial=16,mode='clear'){
+  const tr=tr106,d=panel50(tr('레벨 졸업 시험','レベル卒業試験'));
+  d.translate=false;d.classList.add('tree121','exam122');
+  d.querySelector('.tools50 button').textContent=tr('닫기','閉じる');
+  const controls=el('div','options121'),output=el('div','result122'),lv=el('select'),goal=el('select');
+  function field(title,input){
+   const label=el('label','',title);input.setAttribute('aria-label',title);
+   label.append(input);controls.append(label);input.onchange=render
+  }
+  for(const k of Object.keys(exams122))lv.add(new Option('Lv.'+k,k));
+  goal.add(new Option(tr('클리어','クリア'),'clear'));goal.add(new Option(tr('S 이상','S以上'),'s'));
+  lv.value=exams122[initial]?initial:16;goal.value=mode;
+  field(tr('시험 레벨','試験レベル'),lv);field(tr('달성 조건','達成条件'),goal);
+  const names=['keys','hand','fx','knob','beat'].map(k=>{const g=groups118.find(a=>a[0]===k);return [k,tr(g[1],g[2])]});
+  const note=el('small','',tr('아카이브 자체 선정 A세트 · 기존 최고 기록을 인정해요. 공식 자격이나 실시간 플레이 검증은 없어요.','アーカイブ独自のAセット。保存済みのベスト記録も対象です。公式認定やリアルタイムのプレイ検証はありません。'));
+  d.append(controls,output,note);
+  let nickname='';
+  function check(){
+   const catalog=new Map(api.catalog().map(c=>[c.sid+c.diff,c]));
+   const active=new Map(all.filter(r=>!r.removed&&!r.extra&&!r.missing).map(r=>[r.key,r]));
+   const records=records40();
+   return exams122[lv.value].map(([id,title,diff,count,tag],i)=>{
+    const c=catalog.get(id),r=c&&active.get(c.key);
+    const valid=r&&r.title===title&&r.diff===diff&&+r.level===+lv.value&&api.count109(c)===count&&r.guide107&&!r.guide107.old108&&r.guide107.labels.includes(tag);
+    const rec=valid?records.get(r.key):null;
+    const score=Number.isInteger(rec?.score)&&rec.score>0&&rec.score<=10000000?rec.score:null;
+    const pass=!!valid&&(goal.value==='s'?score>=9900000:best92(r,records)===true);
+    const record=goal.value==='s'?(score?score.toLocaleString('en-US'):'—'):(rec?.lamp||'—');
+    return {id,title,diff,tag:tr(tag,jp107[tag]),name:names[i][1],r:valid?r:null,pass,record}
+   })
+  }
+  function render(){
+   const rows=check(),n=rows.filter(x=>x.pass).length,passed=n===5;
+   const hero=el('div','hero121'),line=el('div','line121'),bar=el('progress');
+   line.append(el('b','',passed?tr('졸업 달성','卒業達成'):tr('지정곡 5곡에 도전','課題曲5曲に挑戦')),el('b','',n+' / 5'));
+   bar.max=5;bar.value=n;bar.setAttribute('aria-label',tr('통과한 곡','達成曲数'));
+   hero.append(line,bar,el('small','',goal.value==='s'?tr('각 곡 9,900,000점 이상','各曲990万点以上'):tr('각 곡 COMP 이상 램프','全曲COMP以上のランプ')));
+   output.replaceChildren(hero);
+   const tasks=el('div','tasks121');
+   for(const x of rows){
+    const b=button(''),line=el('div','line121');
+    b.classList.add('task121');b.dataset.done=String(x.pass);b.dataset.id=x.id;
+    line.append(el('strong','',x.name),el('span','',!x.r?tr('자료 확인 필요','要確認'):(x.pass?'✓ ':'')+x.record));
+    b.append(line,el('b','',x.title),el('small','',x.diff+' · '+x.tag+(x.r?.fine?' · ≈'+(x.r.fine/1000).toFixed(3):'')));
+    b.disabled=!x.r;b.onclick=()=>detail49(x.r,all,enabled46());tasks.append(b)
+   }
+   output.append(tasks);
+   if(!passed){
+    output.append(el('p','',tr('곡을 눌러 공략을 보거나 기록을 입력하세요. 5곡을 모두 통과하면 인증서를 저장할 수 있어요.','曲を選ぶと攻略の確認や記録入力ができます。5曲達成で証明書を保存できます。')));
+    return
+   }
+   const nick=el('input'),card=el('canvas'),save=button(tr('인증서 PNG 저장','証明書をPNGで保存')),feedback=el('small');
+   nick.maxLength=24;nick.value=nickname;nick.placeholder=tr('닉네임 (선택)','ニックネーム（任意）');
+   nick.setAttribute('aria-label',nick.placeholder);nick.autocomplete='off';
+   card.width=1080;card.height=1350;card.setAttribute('role','img');
+   card.setAttribute('aria-label',tr('비공식 졸업 인증서','非公式卒業証明書')+' Lv.'+lv.value);
+   save.classList.add('save122');
+   output.append(nick,card,save,feedback);
+   const paint=()=>{
+    nickname=nick.value;
+    const c=card.getContext('2d'),white='#f3f6ff',mint='#77f7d4',gray='#acbad8';
+    const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+    const text=(s,x,y,size,color=white,max=930,align='left')=>{
+     c.textAlign=align;c.font='700 '+size+'px system-ui,sans-serif';c.fillStyle=color;
+     c.fillText(s,x,y,max)
+    };
+    const bg=c.createLinearGradient(0,0,1080,1350);
+    bg.addColorStop(0,'#22245a');bg.addColorStop(.45,'#101634');bg.addColorStop(1,'#071e2c');
+    rect(0,0,1080,1350,bg);
+    c.save();c.translate(850,235);c.rotate(-.38);
+    for(let i=0;i<8;i++){
+     c.strokeStyle='rgba(136,154,255,'+(.34-i*.032)+')';c.lineWidth=3;
+     c.strokeRect(-116-i*23,-116-i*23,232+i*46,232+i*46)
+    }
+    c.restore();
+    rect(70,68,12,32,mint);text('RHYTHM ARCHIVE',100,96,32);
+    text('SDVX   /   SET A',1008,96,26,gray,400,'right');
+    text(tr('레벨 졸업 인증서','レベル卒業証明書'),70,199,48,mint);
+    text('Lv.'+lv.value,62,364,160);
+    text(goal.value==='s'?'ALL S':'CLEAR',1008,337,62,mint,390,'right');
+    text('05 / 05',1008,387,29,white,340,'right');
+    text(nickname.trim()||'PLAYER',72,466,54,white,922);
+    for(const [i,x] of rows.entries()){
+     const y=508+134*i;
+     rect(70,y,940,120,'rgba(123,148,221,.12)');rect(70,y,6,120,mint);
+     text('0'+(i+1)+'   '+x.name+'   /   '+x.diff,99,y+41,26,gray,610);
+     text(x.record,980,y+47,32,mint,280,'right');
+     text(x.title,98,y+93,36,white,876)
+    }
+    const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+    text(tr('비공식 · 사용자 저장 기록 기준','非公式・ユーザーの保存記録に基づく'),70,1234,27,gray,570);
+    text(tr('발급 ','発行 ')+day,1008,1234,25,gray,335,'right');
+    for(let i=0;i<5;i++)rect(70+i*190,1280,178,6,i<4?'#808efa':mint)
+   };
+   nick.oninput=paint;paint();
+   save.onclick=()=>{
+    if(!check().every(x=>x.pass)){render();return}
+    paint();const file='RhythmArchive-SDVX-Lv'+lv.value+'-'+goal.value+'-A.png';
+    card.toBlob(blob=>{
+     if(blob)send50(blob,file);
+     else feedback.textContent=tr('이미지 생성 실패 · 다시 시도해 주세요.','画像を作成できません。再試行してください。')
+    },'image/png')
+   }
+  }
+  function refresh(){if(d.open)render()}
+  editor105.addEventListener('close',refresh);
+  d.addEventListener('close',()=>editor105.removeEventListener('close',refresh),{once:true});
+  render();d.showModal()
+ }
  function open121(start='',requested=0){
   const tr=tr106,storeKey='archive:sdvx:tree121';
   let prev={};
@@ -16096,7 +16476,9 @@ function mountConstants(game,nav,first,table){
     }
     if(actions.childElementCount)hero.append(actions)
    }
-   out.replaceChildren(hero);
+   const exam=button(tr('Lv.'+target+' 졸업 시험','Lv.'+target+' 卒業試験'));
+   exam.classList.add('go122');exam.onclick=()=>open122(target,goal);
+   out.replaceChildren(hero,exam);
    stages.forEach((s,i)=>{
     const box=el('details','step121'),summary=el('summary'),body=el('div','tasks121');
     box.dataset.stage=i;box.dataset.state=s.complete?'done':i===next?'next':'open';
@@ -17248,7 +17630,18 @@ function mountConstants(game,nav,first,table){
   tools119.push(launch119,tree)
  }
  group105('난이도 분석','難易度分析',tools119);
- group105('연습과 공략','練習と攻略',[openGuide52,...extras105.filter(b=>b!==openGuide52&&b!==summary105)]);
+ const practice122=[openGuide52,...extras105.filter(b=>b!==openGuide52&&b!==summary105)];
+ if(sd){
+  const launch=button('');
+  sections105.push(()=>launch.textContent=tr106('레벨 졸업 시험','レベル卒業試験'));
+  launch.onclick=()=>{
+   if(!section.classList.contains('active')||mode103)tab.click();
+   if(all.length)open122();
+   else alert(tr106('채보를 불러온 뒤 다시 시도해 주세요.','譜面の読み込み後にお試しください。'))
+  };
+  practice122.unshift(launch)
+ }
+ group105('연습과 공략','練習と攻略',practice122);
  menu98.append(el('h3','','내 활동'),head98,el('h3','','둘러보기'),duo94);
  function expand48(open){
   more48.setAttribute('aria-expanded',String(open));
