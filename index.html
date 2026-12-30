@@ -9823,6 +9823,92 @@ function structure126(game,r){
  return {composition,seconds,meanPerSec:avg?+avg.toFixed(3):null,sections,patterns:info?.labels||[],peak1s:null}
 }
 
+for(const [id,sid,title,count,tags,ko,ja] of [
+ [150,'06590','テレパシ',2026,['트릴','직각'],'트릴이 무너질 때 노브까지 크게 돌리고 있지 않은지 봐. FX와 버튼을 오가는 손은 한쪽으로 쏠리지 않게 두고 트릴 첫 타의 판정을 확인해.','トリルが崩れる時につまみを大きく回していないか確認。FXと鍵盤を行き来する手が偏らないようにして入りの判定を見よう。'],
+ [975,'05034','君は Fantasista',2026,['폭타','직각'],'롱을 눌러 둔 손가락에 힘이 몰리면 옆 버튼을 반복하기 어려워. 롱의 유지와 연타의 손 떼기를 따로 의식하고 지그재그의 꺾임은 짧게 처리해.','ロングを押す指に力が入ると隣のボタンを連打しにくい。保持と離鍵を分けて意識し、ジグザグの切り返しを小さく。'],
+ [1205,'04196','Goddess Bless you',2040,['계단','엇박'],'엇박을 정박으로 당기지 않게 계단 첫 칸을 기준으로 박을 세어. 노브를 놓고 돌아온 첫 타와 트릴 끝 타의 실수를 구분해 봐.','階段の頭を基準に拍を数え、裏拍を早く取らないようにする。つまみからの着地とトリル終端のミスを分けて確認。'],
+ [519,'06210','Corrupting Wonderland',1869,['곡선','직각'],'서로 다른 모양의 노브를 한 동작으로 처리하지 않도록 꺾이는 지점을 색별로 찾아. 한손 롱잡은 누른 손가락이 옆 버튼을 따라 움직이는지 확인해.','左右非対称のつまみは色ごとに折り返しを探そう。片手ロング中は隣の鍵盤に釣られて保持する指が動いていないか確認。']
+]){
+ const ref='s127'+id;
+ sources107[ref]=['SDVX Info · EXH','https://sdvx.info/songs/'+id+'/EXH'];
+ sd114[sid+'EXH']={title,level:15,count,tags,refs:[ref],brief:[ko,ja]}
+}
+Object.assign(sources107,{air127:['CHUNITHM 攻略 Wiki','https://wikiwiki.jp/chunithmwiki/Air'],ger127:['CHUNITHM 攻略 Wiki','https://wikiwiki.jp/chunithmwiki/GERBERA'],xe127:['maimai攻略wiki','https://gamerch.com/maimai/533463'],fl127:['maimai攻略wiki','https://gamerch.com/maimai/533733']});
+guide116['chuni|Air|ULT']={level:'15',count:3210,tags:['트릴','슬라이드'],axes:[5,5,5,4,5,5,4,4],refs:['air127'],sections:[
+ '12마디 A · 24분이 섞인 트릴에서 간격이 좁아지는 부분을 따로 짚어;29~52마디 A · 겹친 슬라이드의 끝을 놓치지 않게 네 자리를 나눠 맡아;75·83·91마디 S · 건반이 한꺼번에 몰리는 세 지점을 따로 기록하고 가장 먼저 끊기는 위치부터 연습해',
+ '12小節 A · トリルに混じる24分の間隔を意識;29〜52小節 A · 重なるSLIDEの終点を逃さないよう4か所を分担;75・83・91小節 S · 鍵盤が密集する3か所を別々に記録し、最初に切れる場所から練習'
+],tip:['초반 트릴과 후반 밀집 구간의 판정을 나눠 봐. 중간에 점수가 많이 깎이면 겹친 슬라이드가 먼저 끊어지는지 확인해.','序盤のトリルと後半の密集地帯を分けて確認。中盤で失点が多ければ重なるSLIDEの抜けを先に見よう。']};
+guide116['chuni|Air|MAS']={level:'14+',count:1856,tags:['트릴'],refs:['air127'],brief:['12마디의 24분 혼합 트릴에서 짧아지는 간격을 먼저 확인해. ULTIMA와 총 노트 수가 다르므로 MASTER의 판정만 비교해 봐.','12小節の24分混じりトリルは間隔の変化に注目。ULTIMAとは総数が異なるのでMASTER同士で判定を比べよう。']};
+guide116['chuni|GERBERA|MAS']={level:'14+',count:2209,tags:['정밀도 주의'],refs:['ger127'],brief:['에어 468개와 플릭 159개를 따로 점검해. 홀드가 끊기면 위로 들 손과 옆으로 밀 손을 먼저 정하고 남는 손가락으로 홀드를 유지해.','AIR468個とFLICK159個を別々に確認。HOLDが切れる時は上げる手と払う手を決め、残った指で保持しよう。']};
+mai115['Xevel|STD3']={level:'14',count:1169,tags:['슬라이드'],refs:['xe127'],brief:['도입의 동시 브레이크 슬라이드는 느린 박을 먼저 잡아. BPM 176에서 185로 바뀔 때 앞 구간의 간격을 그대로 유지하면 뒤처지기 쉬워.','冒頭の同時BREAKスライドは遅い拍を確認。BPM176から185に切り替わる時に前の間隔のままだと遅れやすい。']};
+mai115['FLOWER|STD3']={level:'13+',count:812,tags:['슬라이드'],refs:['fl127'],brief:['탭 648개 사이에서 슬라이드 78개의 시작과 끝을 따로 점검해. 홀드 56개를 먼저 놓는다면 다음 버튼을 반대 손으로 맡겨 봐.','TAP648個の中でSLIDE78本の始点と終点を確認。HOLD56個を早く離す時は次のボタンを逆手で取ろう。']};
+oni125('t127x','Xevel','10',1129,['장복합','체력'],[5,4,5,4,5,5,4,4],
+ '27~31마디 S · 63타 중 29마디의 두 번째 캇은 첫 캇을 친 손의 반대 손으로 준비해;47마디 A · 16분에서 24분으로 넘어갈 때 타격 폭을 줄여;48~51마디 B · 쉬는 틈에 힘을 빼고 51마디 7타부터 마지막까지 이어갈 체력을 남겨',
+ '27〜31小節 S · 63打のうち29小節の2つ目の縁は最初の縁と逆の手で準備;47小節 A · 16分から24分に移る時は振り幅を小さく;48〜51小節 B · 休憩で力を抜き、51小節の7打から最後まで体力を残す',
+ '51마디 7타부터 623노트가 남아 있어. 풀콤보는 29마디에서 손 순서가 바뀌는 지점과 47마디의 간격을 구분해 연습해.','51小節の7打から623ノーツが残る。FC狙いは29小節の手順と47小節の間隔を分けて練習。');
+oni125('t127s','千本桜','7',831,['체력'],[2,3,2,2,3,4,2,2],
+ '도입 B · 단색 3타와 5타의 끝을 구별하고 손을 크게 들지 마;57~60마디 S · 같은 색이 이어져도 쉼표를 기준으로 묶음을 나눠 봐;후반 A · 약 3분의 긴 곡이라 팔에 힘이 들어가면 연타에서 먼저 힘을 줄여',
+ '序盤 B · 単色3打と5打の終わりを区別し、振り上げを抑える;57〜60小節 S · 同じ色が続いても休符を目印に区切る;後半 A · 約3分の長さなので腕が固まるなら黄色連打で力を抜く',
+ 'BPM 154의 박을 유지하고 57마디 앞에서 서두르지 마. 마지막에만 밀리면 초반 타격 높이를 줄여 봐.','BPM154の拍を保ち、57小節前で走らない。終盤だけ遅れるなら序盤の振り幅を抑えよう。');
+// V127. Evidence strength describes support for the selected goal, not player skill.
+const evidenceText127={
+ absent:['목표별 자료 없음','目標別の資料なし'],
+ personal:['내 기기에서 입력 · 공통 평가 제외','端末の自己評価・共通評価から除外'],
+ midpoint:['중앙값 대체 · 평가 보류','中央値で補完・判定保留'],
+ archived:['삭제 채보의 과거 값','削除譜面の過去値'],
+ conflict:['자료 간 차이 · 판본 재확인 필요','資料間の差・版の確認が必要'],
+ cross:['여러 평가의 차이가 허용 범위 이내','複数評価の差が許容範囲内'],
+ fit:['첫 클리어 회귀 추정','初クリアの回帰推定'],
+ model:['구성 또는 간접 자료로 추정','構成または間接資料から推定'],
+ sd:['서열표·공략 환산','難易度表・攻略から換算'],
+ clear:['첫 클리어 구간 중앙','初クリア区間の中央'],
+ s:['S 서열 환산','S難易度表から換算'],
+ puc:['PUC 서열 환산','PUC難易度表から換算'],
+ db:['DB 상수 기반 · 세부값은 추정','DB定数に基づく細分値'],
+ rule:['저레벨 고정 규칙','低レベルの固定規則'],
+ reference:['외부 참고값 · 원상수 미확인','外部参考値・元定数未確認'],
+ wiki:['태고위키 등급 기반','太鼓Wikiの評価に基づく'],
+ proxy:['클리어 기준을 종합에 사용','クリア基準を総合に使用'],
+ history:['과거 난이도 토론 참고','過去の難易度議論を参照'],
+ sample:['달성 비율로 추정','達成率から推定'],
+ adjusted:['DB 상수와 달성 통계로 보정','DB定数と達成統計で補正']
+};
+function evidence127(g,r,i,x){
+ const mark=(grade,source)=>({grade,source});
+ if(!x?.v)return mark('U','absent');
+ if(x.mine)return mark('U','personal');
+ const main=i===0,base=x.base127||r;
+ if(main&&(base.approx||base.center127))return mark('U','midpoint');
+ if(r.removed)return mark('C','archived');
+ if(r.conflict97||(main&&base.gap)||(g==='taiko'&&i===1&&x.gap127))return mark('C','conflict');
+ if(g==='sdvx'){
+  if((main||i===1)&&r.fit)return mark('C','fit');
+  if(!main)return mark('B',['','clear','s','','puc'][i]||'sd');
+  if(r.state127==='agree')return mark('A','cross');
+  if(r.state127==='opposed')return mark('C','conflict');
+  if(r.from127==='model'||r.from127==='provisional'||r.model36)return mark('C','model');
+  return mark('B','sd')
+ }
+ if(g==='taiko'){
+  if(!main)return mark(i===1&&x.cross127?'A':'B',i===1&&x.cross127?'cross':'wiki');
+  if(base.grade88&&base.gap90)return mark('A','cross');
+  if(base.grade88)return mark('B','proxy');
+  return base.history35?mark('C','history'):mark('C','model')
+ }
+ if(g==='maimai'){
+  if(!main)return mark(r.sample88?.cnt>=300?'B':'C','sample');
+  return mark('B',r.sample88?'adjusted':'db')
+ }
+ if(r.origin==='rule')return mark('C','rule');
+ if(r.origin==='reference')return mark(r.support?'B':'C','reference');
+ return mark('B','db')
+}
+function eligible127(g,r,i=0){
+ if(r.removed||r.approx||r.conflict97)return false;
+ const x=i?r.six88?.[i]:{v:r.fine};
+ return ['A','B','S'].includes(evidence127(g,r,i,x).grade)
+}
+
 function match107(g,c){
  if(!c||c.removed||c.orphan||c.missing)return null;
  let parts=[];
@@ -12463,7 +12549,7 @@ window.archiveProviders.sdvx={
      const v=lv===17?c.level+.4*x.pos:lv+.999*x.pos;
      return [lv===16&&mode==='p'?Number(x.rank):v,(mode==='p'?'PUC ':'S ')+x.rank+' · 서열 환산']
     }):null,
-    gap90:b?.gap90,flag90:!c.removed&&[source(c)?.clear==='?'?'첫 클리어':null,source(c)?.pt==='개인차'?'PUC':null,source(c)?.st==='개인차'?'S':null,source(c)?.tags?.includes('개인차')?'채보 분류':null].filter(Boolean).map(x=>x+' 개인차').join(' · '),
+    from127:b?.from,state127:b?.state,gap90:b?.gap90,flag90:!c.removed&&[source(c)?.clear==='?'?'첫 클리어':null,source(c)?.pt==='개인차'?'PUC':null,source(c)?.st==='개인차'?'S':null,source(c)?.tags?.includes('개인차')?'채보 분류':null].filter(Boolean).map(x=>x+' 개인차').join(' · '),
     cover104:catalog.get(c.key)?.link,fit:b?.fit,gap:b?.state==='gap',player22:c.level===16&&player22[c.sid+c.diff],model36:b?.model36,history35:b?.history35,link35:b?.link35,support:b?.support,confidence:b?.confidence,ds:b?.lo,artist:c.artist,bpm:c.bpm,sid:c.sid,rawLevel:c.level,original:ranked(c)?.all,sdOrder97:ranked(c),conflict97:!!source(c)?.conflict,orderInfo:ranked(c)?.tie?ranked(c).reason:null,removed:!!c.removed,reason:c.removed?'삭제 '+c.removed:b?[b.reason,levelCheck(c)].filter(Boolean).join(' · '):'미평가',
     url:yt(c),search:[c.title,c.artist].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:r?.score>=9900000,goal:note(c).goal}
  })
@@ -12565,7 +12651,7 @@ window.archiveProviders.taiko={
    gap90:match&&valid?{d:Math.abs(t[2]-center),from:history35.split(' · ')[0]+' / 태고위키 '+t[1]}:null,
    flag90:!c.removed&&((mode==='clear'&&({'235ura':9,'405ura':9,'1271ura':9,'869oni':10,'84ura':10,'811ura':10,'831ura':10,'1450ura':10})[c.songNo+c.diff]===c.star)||(mode!=='clear'&&valid&&t[1].startsWith('p')))?'태고위키 '+label+' 개인차':'',
    dbDensity126:c.maxDensity||null,dna91:[c.maxCombo||null,c.playTime||null,c.playTime&&c.maxCombo?c.maxCombo/c.playTime:null,c.bpmMax&&c.bpmMin?c.bpmMax-c.bpmMin:null,c.bpmMax||null],
-   grade88:valid?t[1]:null,gap:!!conflict,history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
+   center127:!valid&&!match&&p==null,grade88:valid?t[1]:null,gap:!!conflict,history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
    confidence:conflict?'낮음':valid?'보통':match||p!=null?'낮음':'매우 낮음',signal:weights.get(c),
    support:!!(match||check||verified||wikiOnly),verified,reason:label+(valid?' · 태고위키 '+t[1]:match?'':' · 외부 등급 없음')+(match?' · '+history35:'')+' · '+(p!=null?'밀도·콤보 추정':valid||match?'등급 추정':'별점 중앙 추정')+(check?' · '+check:'')+(specs?' · '+specs:''),
    url:'https://www.youtube.com/results?search_query='+encodeURIComponent('太鼓の達人 '+c.title+' '+({oni:'おに',ura:'裏',easy:'かんたん',normal:'ふつう',hard:'むずかしい'})[c.diff]),
@@ -15300,9 +15386,11 @@ function mountConstants(game,nav,first,table){
     review:sdChecked?(r.gap?'conflict':'model'):undefined,
     sample:mai&&r.sample88?{n:r.sample88.cnt,via:r.sample88.direct125?'Diving Fish':'SaltMeta'}:undefined,
     gap:!!(r.gap||r.conflict97||r.origin==='disputed'),axes,guide,refs:[...refs],target:scope113(game,r)>0,
-    count:r.dna91?.[0]??null,structure:structure126(game,r)}
+    count:r.dna91?.[0]??null,structure:structure126(game,r),
+    evidence127:r.six88.slice(0,5).map((x,i)=>evidence127(game,r,i,x)),
+    vfBasis:sd&&!r.removed?r.rawLevel:null,dbBasis:!sd&&!taiko&&!r.removed&&!r.missing&&(!r.origin||r.origin==='db')?r.ds:null}
   });
-  return {version:126,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+  return {version:127,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
  }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
@@ -15337,7 +15425,7 @@ function mountConstants(game,nav,first,table){
   export124.type='button';export124.className='export124';
   export124.onclick=()=>{
    const data=audit124(region.value),a=el('a');
-   a.download=game+'-'+data.area+'-audit-v126.json';
+   a.download=game+'-'+data.area+'-audit-v127.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15449,7 +15537,9 @@ function mountConstants(game,nav,first,table){
   const groups=new Map();
   for(const r of all){
    r.raw99=0;r.i90=[null,null,null,null];r.why90=['비교군 부족','비교군 부족','',''];evidence90(r);
-   if(!r.fine)continue;
+   if(!eligible127(game,r)){
+    r.why90[0]=r.why90[1]='직접 비교 근거 부족 · 판정 보류';continue
+   }
    const k=JSON.stringify([r.level,taiko?r.diff:mai?r.type:'']);
    if(!groups.has(k))groups.set(k,[]);
    groups.get(k).push(r)
@@ -15476,7 +15566,7 @@ function mountConstants(game,nav,first,table){
  '같은 목표를 평가한 자료의 최대·최소 환산값 차이 0.100당 10점이에요. 다른 판본의 레벨 차이나 다른 목표 간 차이는 제외해요.'
  ];
  const rules90=fold('계산 기준과 표본 입력');
- rules90.append(el('p','raHint','불렙과 물렙은 반올림 전 지수가 높은 순서예요. 같으면 공통 상수 순위를 따라요. 조건에 맞는 채보가 100개보다 적으면 있는 만큼만 보여요.'),el('p','raHint','네 지수 모두 100점이 상한이에요. 불렙·물렙은 같은 레벨 10채보 이상에서 계산하고 마이마이는 DX·STD, 태고는 코스를 나눠요. 더 낮은 채보와 더 높은 채보의 수 차이를 전체 수로 나눠 방향별로 환산해요. 중앙값과 차이가 0.050 미만이면 비례해 줄여요. 동점은 같은 점수예요.'),
+ rules90.append(el('p','raHint','근거 B 이상인 현행 채보끼리 비교해요. 불렙과 물렙은 반올림 전 지수가 높은 순서예요. 같으면 공통 상수 순위를 따라요. 조건에 맞는 채보가 100개보다 적으면 있는 만큼만 보여요.'),el('p','raHint','네 지수 모두 100점이 상한이에요. 불렙·물렙은 같은 레벨 10채보 이상에서 계산하고 마이마이는 DX·STD, 태고는 코스를 나눠요. 더 낮은 채보와 더 높은 채보의 수 차이를 전체 수로 나눠 방향별로 환산해요. 중앙값과 차이가 0.050 미만이면 비례해 줄여요. 동점은 같은 점수예요.'),
  el('p','raHint','판본·수록 범위·태고 목표 변경 시 다시 계산해요. 검색은 결과만 좁혀요. 개인차는 조건을 충족한 마이마이 통계 또는 입력 표본, 논란은 사볼·태고의 비교 가능한 평가 또는 입력 자료로 계산해요. 지수는 공통 상수에 영향을 주지 않아요.'),
  el('p','raHint','채보의 지수 상세에서 임시 자료를 입력할 수 있어요. 입력한 항목은 이 화면에서 외부 자료보다 우선하며 새로고침하면 사라져요. CSV에는 지수와 근거 요약만 담아요.'));
  lab90.append(tabs90,info90,results90,rules90);
@@ -16020,12 +16110,14 @@ function mountConstants(game,nav,first,table){
    const base=taiko&&modes[0].get(r.key);
    r.clearFlag90=base?.flag90;
    put(0,base?base.ds*1000:r.fine,base?'기본 클리어표 · '+base.confidence:'공통 · '+r.confidence);
+   if(base&&a[0])a[0].base127={grade88:base.grade88,history35:base.history35,gap:base.gap,gap90:base.gap90,center127:base.center127};
    if(!r.removed&&sd)for(const [i,entry] of (r.goals88||[]).entries()){
     if(entry)put([1,2,4][i],entry[0]*1000,entry[1])
    }
    if(taiko)for(const [i,map] of modes.entries()){
     const x=map.get(r.key);
-    if(x?.grade88&&x.level===r.level)put([1,3,4][i],x.ds*1000,'태고위키 '+x.grade88+' · '+x.confidence+(x.flag90?' · 개인차':''))
+    if(x?.grade88&&x.level===r.level)put([1,3,4][i],x.ds*1000,'태고위키 '+x.grade88+' · '+x.confidence+(x.flag90?' · 개인차':''));
+    if(i===0&&a[1]){a[1].gap127=x.gap;a[1].cross127=!!x.gap90&&!x.gap}
    }
    if(mai&&r.sample88&&!r.removed){
     const st=r.sample88;
@@ -16102,6 +16194,38 @@ function mountConstants(game,nav,first,table){
   };
   return form
  }
+ function panel127(r,peers){
+  const jp=document.documentElement.lang==='ja',tr=(a,b)=>jp?b:a;
+  const d=el('details','audit99 quality127');d.translate=false;
+  const head=el('summary','',tr('5종 상수 · 근거 등급','5種の定数・根拠ランク'));
+  d.append(head);
+  d.ontoggle=()=>{
+   if(!d.open)return;
+   if(peers===all)prepare88();else if(!r.six88)calculate109(peers,false);
+   d.replaceChildren(head);
+   const goal=jp?['総合','クリア','高スコア','フルコンボ','パーフェクト']:names88;
+   const raw=sd?r.rawLevel:taiko?null:!r.missing&&!r.removed&&(!r.origin||r.origin==='db')?r.ds:null;
+   const line=tr('표기 레벨 ','表記レベル ')+r.level+(raw>0?' · '+(sd?tr('VF 기준 ','VF基準 '):tr('DB 상수 ','DB定数 '))+Number(raw).toFixed(3):'');
+   d.append(el('p','raHint',line));
+   for(let i=0;i<5;i++){
+    const x=r.six88[i],{grade,source}=evidence127(game,r,i,x);
+    const target=targets88[i],suffix=target&&/^[A-Z]+$/.test(target)?' ('+target+')':'';
+    const label=grade==='U'?tr('미평가','未評価'):grade;
+    const row=el('p','raHint');
+    row.append(el('b','',goal[i]+suffix+' · '+(x?(x.v/1000).toFixed(3):'—')+' · '+label),el('br'),el('span','',tr(...evidenceText127[source])));
+    if(i===0&&taiko)row.append(el('span','',tr(' · 클리어 기준','・クリア基準')));
+    if((source==='sample'||source==='adjusted')&&r.sample88)row.append(el('span','',tr(' · 표본 ','・標本 ')+r.sample88.cnt));
+    d.append(row)
+   }
+   if(sd&&r.fit&&['15','16'].includes(r.level)){
+    const a=r.level==='15'?'172 · 0.151 / 0.158':'533 · 0.143 / 0.145';
+    d.append(el('p','raHint',tr('첫 클리어 검증 표본 수 · 곡별 / 시리즈별 평균 절대 오차 ','初クリア検証数・曲別 / シリーズ別平均絶対誤差 ')+a+tr(' · 단순 중앙값보다 오차가 커서 불렙·물렙 판정에서 제외했어요.','・中央値より誤差が大きいため詐称・逆詐称の判定対象外です。')))
+   }
+   d.append(el('small','',tr('S 실측·통계·복수 평가 검증 · A 복수 평가 일치 · B 단일 자료 또는 통계 · C 추정·제한적 근거. 미평가에는 개인 입력과 중앙값 대체도 포함돼요.','S 実測・統計・複数評価を検証済み / A 複数評価の一致 / B 単一資料または統計 / C 推定・限定的な根拠。自己評価や中央値補完も未評価です。')))
+  };
+  return d
+ }
+
  function strip88(r){
   const d=fold('6종 상수 · 근거');d.classList.add('strip88');
   d.ontoggle=()=>{
@@ -17446,7 +17570,7 @@ function mountConstants(game,nav,first,table){
      let j=i+1;while(j<values.length&&values[j]===values[i])j++;
      const diff=values[i]-g.mid,edge=Math.floor(values.length/10);
      const kind=values.length>=10&&j<=edge&&diff>=50?'hard':values.length>=10&&i>=values.length-edge&&diff<=-50?'easy':'';
-     for(;i<j;i++)g.rows[i].kind=kind
+     for(;i<j;i++)g.rows[i].kind=eligible127(game,g.rows[i].r)?kind:''
     }
    }
   }
@@ -17476,7 +17600,7 @@ function mountConstants(game,nav,first,table){
    const status=select52('탐색 상태',[['','전체 상태'],['new','미플레이'],['failed','목표 미달'],['star','북마크']],filters.status);
    const goal=select52('탐색 목표',goals.map((t,i)=>[String(i),t]),filters.goal);
    const grid=el('div','grid52'),result=el('div'),criteria=fold('선정 기준');
-   criteria.append(el('p','raHint','플레이 가능한 현행 채보의 공통 상수 기준이에요. 보스곡은 선택 범위 상위 10채보와 경계 동점까지예요. 불렙·물렙 후보는 같은 레벨과 코스 10채보 이상에서 상·하위 10% 안에 온전히 들어오고 중앙값과 0.050 이상 차이 나는 채보예요. 판정 경계에 걸친 동점은 제외해요. 태고는 클리어 상수를 써요. 상태는 분류 후 적용해요.'));
+   criteria.append(el('p','raHint','플레이 가능한 현행 채보의 공통 상수 기준이에요. 보스곡은 선택 범위 상위 10채보와 경계 동점까지예요. 불렙·물렙 후보는 같은 레벨과 코스 10채보 이상에서 상·하위 10% 안에 온전히 들어오고 중앙값과 0.050 이상 차이 나는 채보예요. 판정 경계에 걸친 동점과 근거 C 이하의 후보는 제외해요. 태고는 클리어 상수를 써요. 상태는 분류 후 적용해요.'));
    grid.append(kind,lv,status,goal);body.append(grid,criteria,result);
    function paint(){
     filters={kind:kind.value,lv:lv.value,status:status.value,goal:goal.value};
@@ -17675,7 +17799,7 @@ function mountConstants(game,nav,first,table){
   const high=above.length>=5?median(above):null,low=below.length>=5?median(below):null;
   function exception(r){
    const v=value104(r);
-   if(!v||own.length<5)return null;
+   if(!v||own.length<5||!eligible127(game,r,axis104))return null;
    const dir=Math.sign(v-center),near=dir>0?high:low;
    if(!dir||near==null||dir*(near-center)<=0)return null;
    const delta=Math.abs(v-center),distance=Math.abs(near-center);
@@ -17772,6 +17896,7 @@ function mountConstants(game,nav,first,table){
   const stats=[tr('중앙','中央値'),tr('위 레벨','上のLv'),tr('아래 레벨','下のLv')].map((t,i)=>{
    const v=[scale.center,scale.high,scale.low][i];return t+' '+(v==null?'—':format103(v))
   });
+  about.append(el('p','',tr('불렙·물렙 특별 분류는 선택한 목표의 근거가 B 이상인 현행 채보만 가능해요.','詐称・逆詐称の特別分類は選択目標の根拠がB以上の現行譜面に限ります。')));
   about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 졸업(표기보다 훨씬 어려움), 아래쪽은 입문(표기보다 훨씬 쉬움)으로 분류해요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は卒業（表記よりかなり難しい）、下は入門（表記よりかなり易しい）です。各5譜面以上で中央値が順当な場合のみ比較します。')),
    el('p','',tr('종합에서 두 레벨이 각각 20개 이상이면 추가로 비교해요. %는 두 중앙값 사이를 이동한 비율, ×는 같은 레벨 중앙값에서 벗어난 보정 편차 배수예요. 80%와 3.5배를 모두 넘거나 같으면 통계 이상치예요. 사볼 공략의 불렙·물렙 또는 인접 레벨 평가와 태고위키 S·F는 방향이 일치하면 60%와 1.8배부터 인정해요. 상수 산출에 쓰인 자료와 겹칠 수 있어요. 자료 충돌·삭제곡은 추가 판정에서 제외해요. 검색해도 기준은 그대로예요.','総合で各20譜面以上なら追加判定。%は隣の中央値までの距離に対する割合、×は補正した偏差の倍率です。80%以上かつ3.5倍以上は統計的外れ値。SDVX攻略の詐称・逆詐称や隣接レベル評価、太鼓WikiのS・Fと方向が一致すれば60%以上かつ1.8倍以上。定数と出典が重なる場合があります。資料の矛盾や削除曲は追加判定の対象外。検索で基準は変わりません。')),
    el('p','',tr('개인차는 공략 표기나 30건 이상 점수 표본의 표준편차 5%p 이상을 뜻해요. 실력 차이도 영향을 줄 수 있어요.','個人差は攻略資料の表記、または30件以上のスコアで標準偏差5ポイント以上が目安です。実力差の影響も含みます。')));
@@ -18160,6 +18285,7 @@ function mountConstants(game,nav,first,table){
    const chart=el('div','chart49'),why=fold('상수 근거 · '+(r.confidence||'참고'));
    why.append(el('p','raHint',[r.reason,r.range43,r.tieRange?'동점 '+r.tieRange+' · '+r.tieReason:''].filter(Boolean).join(' · ')));
    body.replaceChildren(el('small','',meta),facts,el('small','rankNote96',notice96),actions);
+   body.append(panel127(r,list));
    const review107=review106(r.dna91,r.removed?null:r.guideCard125||c,r.level,list);
    actions.after(review107);
    if(taiko&&!r.removed){
