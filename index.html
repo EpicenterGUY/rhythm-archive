@@ -714,6 +714,35 @@ body button.btn.weak97{border:1px solid #c48435!important}
 .route96>label input[type=checkbox]{display:inline-block!important;width:19px!important;min-height:19px!important;height:19px!important;padding:0;margin:0;accent-color:#1686a6}
 #chuniApp .chuniDs{font-size:17px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .map93 .export96{margin:8px 0;padding:6px 9px}
+.tree121.panel50{width:min(96vw,540px);padding:14px;overflow-wrap:anywhere}
+.tree121 .options121{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin:10px 0}
+.tree121 label,.tree121 small{display:block;font-size:12px;font-weight:500;color:var(--muted);line-height:1.5}
+.tree121 select{display:block;width:100%;min-width:0;height:42px;border:1px solid var(--line);background:var(--panel);border-radius:10px;color:var(--text);margin-top:4px;font-size:13px;padding:0 3px}
+.tree121 .line121,.step121 summary{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tree121 .line121 span,.tree121 summary span{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tree121 .hero121{background:linear-gradient(120deg,#112c54,#35265e);padding:14px;color:#fff;font-size:15px;border-radius:14px;margin-bottom:10px}
+.tree121 .hero121 small{color:#e0e7ff}
+.tree121 progress{display:block;width:100%;height:10px;accent-color:#51e0ce;margin:9px 0}
+.tree121 .step121{margin:0;padding:0;border:none;position:relative}
+.tree121 .step121:not(:last-child):before{content:'';width:2px;background:var(--line);position:absolute;top:25px;bottom:-25px;left:14px}
+.tree121 .step121 summary{min-height:50px;cursor:pointer;font-size:14px;list-style:none}
+.tree121 summary::-webkit-details-marker{display:none}
+.tree121 .step121 summary:after{content:'⌄';font-size:15px;color:var(--muted)}
+.tree121 .step121[open] summary:after{content:'⌃'}
+.tree121 .node121{position:relative;display:grid;place-items:center;border-radius:50%;width:30px;height:30px;flex:none;background:var(--panel);border:2px solid var(--line);color:var(--muted)}
+.tree121 .step121 strong{flex:1;margin-left:4px}
+.tree121 [data-state=next] .node121{background:#2457af;color:white;border-color:#548cff}
+.tree121 [data-state=done] .node121{background:#126152;color:#fff;border-color:#27a489}
+.tree121 .tasks121{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 0 30px;padding:0 0 8px 4px}
+.tree121 .tasks121 p,.rules121 p{font-size:13px;line-height:1.55;margin:0 0 3px}
+.tree121 .tasks121 .btn{display:block;min-width:0;width:100%;height:auto;min-height:39px;padding:9px;font-size:13px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
+.tree121 .tasks121 .task121{text-align:left;color:var(--text)}
+.tree121 .task121 small{margin-top:3px;font-size:11px}
+.tree121 .task121[data-done=true] span{color:var(--ok);font-weight:700}
+.tree121 .rules121{font-size:13px;margin-top:10px;color:var(--muted)}
+.tree121 .rules121 summary{cursor:pointer;padding:7px 0}
+.tree121 .advance121{display:flex;gap:6px;margin-top:10px}
+.tree121 .advance121 button.btn{flex:1;background:#244d98!important;border:1px solid #7897e2!important;color:white!important;font-size:13px;padding:5px;min-height:38px}
 .skill92.panel50{width:min(95vw,560px);padding:14px}
 .skill92 *{box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
 .skill92 input{width:100%;font-size:16px;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:11px;border-radius:12px}
@@ -15985,6 +16014,125 @@ function mountConstants(game,nav,first,table){
   paint();d.showModal()
  }
  // Compare saved scores within a level. A missing tag is not proof of absence.
+ // Practice progress is derived from saved records. Only preferences are persisted.
+ function tree121(rows,records,id,target,goal){
+  const tags=family118.get('family118_'+id);
+  const stages=Array.from({length:4},(_,i)=>({level:target-3+i,items:[],passed:new Set()}));
+  const seen=new Set();
+  for(const r of rows){
+   const stage=stages[Number(r.level)-target+3],info=r.guide107;
+   if(!stage||!info||info.old108||r.removed||r.missing||r.extra||seen.has(r.key))continue;
+   const match=info.labels.filter(t=>tags.includes(t));
+   if(!match.length)continue;
+   seen.add(r.key);
+   const rec=records.get(r.key),score=rec?.score;
+   const valid=Number.isInteger(score)&&score>0&&score<=10000000;
+   const done=goal==='s'?valid&&score>=9900000:best92(r,records)===true;
+   if(done)stage.passed.add(r.title);
+   stage.items.push({r,match,done,score:valid?score:null,lamp:rec?.lamp,quality:info.deep?2:info.brief114?1:0})
+  }
+  for(const s of stages){
+   s.complete=s.passed.size>=2;
+   s.items.sort((a,b)=>Number(s.passed.has(a.r.title))-Number(s.passed.has(b.r.title))||Number(b.done)-Number(a.done)||b.quality-a.quality||(a.r.fine||Infinity)-(b.r.fine||Infinity)||a.r.key.localeCompare(b.r.key));
+   // Keep the first choices varied even for songs with multiple charts.
+   const titles=new Set(),rest=[];
+   s.items=s.items.filter(x=>{
+    if(titles.has(x.r.title)){rest.push(x);return false}
+    titles.add(x.r.title);return true
+   }).concat(rest);
+   s.total=titles.size
+  }
+  return stages
+ }
+ function open121(start='',requested=0){
+  const tr=tr106,storeKey='archive:sdvx:tree121';
+  let prev={};
+  try{prev=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+  let path=groups118.find(x=>x[0]===(start||prev.path))?.[0]||'hand';
+  let target=Number(requested||prev.target),goal=prev.goal==='s'?'s':'clear';
+  if(!Number.isInteger(target)||target<14||target>20)target=16;
+  const d=panel50(tr('패턴 성장 트리','配置別トレーニング'));
+  d.classList.add('tree121');d.translate=false;
+  d.querySelector('.tools50 button').textContent=tr('닫기','閉じる');
+  const controls=el('div','options121'),out=el('section','road121');
+  const choose=(text,opts,val,change)=>{
+   const field=el('label','',text),s=el('select');s.setAttribute('aria-label',text);
+   for(const [v,title] of opts)s.add(new Option(title,v));
+   s.value=val;s.onchange=()=>{change(s.value);render();d.scrollTop=0};
+   field.append(s);controls.append(field);return s
+  };
+  choose(tr('연습 유형','練習タイプ'),groups118.map(([id,k,j])=>[id,tr(k,j)]),path,v=>path=v);
+  const levelPick=choose(tr('목표 레벨','目標レベル'),Array.from({length:7},(_,i)=>[14+i,'Lv.'+(14+i)]),target,v=>target=+v);
+  const goalPick=choose(tr('달성 조건','達成条件'),[['clear',tr('클리어','クリア')],['s',tr('S 이상','S以上')]],goal,v=>goal=v);
+  const note=el('details','rules121');
+  note.append(el('summary','',tr('진행 기준','進め方')),el('p','',tr('각 단계에서 서로 다른 2곡을 달성하면 통과해요. 순서와 관계없이 저장된 클리어 램프 또는 9,900,000점 이상을 인정해요. 같은 곡의 여러 난이도는 단계당 한 번만 세요.','各段階で異なる2曲を達成すると合格。順序を問わず保存済みのクリアランプまたは990万点以上を集計。同名曲は各段階で1曲と数えます。')),
+   el('p','',tr('현행 공략 태그를 기준으로 추천해요. 구표만 있는 채보와 삭제곡은 제외해요. 단계와 연습법은 주관적인 제안이며 공식 인증과는 무관해요.','現行の攻略タグが対象です。旧表のみの譜面と削除曲は除外。段階と練習法は独自の提案で、公式認定ではありません。')));
+  d.append(controls,out,note);
+  const drills={
+   hand:[['한 손으로 버튼을 누를 때 반대 손이 노브에서 떨어지는지 확인해 봐.','片手で鍵盤を取るとき、反対の手がつまみから離れないか確認しよう。'],['한손 구간의 첫 버튼과 마지막 버튼을 먼저 읽어 봐.','片手の最初と最後の鍵盤を先に読もう。'],['손을 넘기기 전에 원래 자리로 돌아올 첫 음을 골라 둬.','手を伸ばす前に戻り先の一音を決めよう。'],['먼 버튼을 잡은 직후 두 타까지 이어 쳐 봐. 복귀 실수를 따로 세어 봐.','遠い鍵盤の後の2打までつなぎ、戻る時のミスを数えよう。']],
+   fx:[['버튼을 짧게 뗄 곳과 계속 누를 곳부터 나눠 봐.','短く離す所と押し続ける所を区別しよう。'],['FX를 누른 직후 BT를 누를 손가락을 미리 정해 둬.','FXの直後にBTを取る指を決めよう。'],['롱이 끊기는지 다른 버튼이 빠지는지 따로 확인해 봐.','ロングの切れと他の鍵盤の抜けを分けて確認しよう。'],['복합 구간이 끝날 때까지 유지할 손가락과 먼저 뗄 손가락을 구분해.','複合の終わりまで残す指と先に離す指を区別しよう。']],
+   knob:[['시작 색을 읽고 첫 방향을 말해 봐.','始点の色を読み最初の向きを口に出そう。'],['꺾이는 위치만 짚고 불필요하게 반대로 돌리는지 확인해.','折り返しを確認して余計な逆回転を減らそう。'],['건반을 치기 직전에 다음에 돌릴 노브 색을 먼저 봐.','鍵盤の直前に次のつまみの色を見よう。'],['이탈한 곳에서 색을 놓쳤는지 방향 전환이 늦었는지 구분해.','脱線したら色の読み違いか切り返しの遅れかを分けよう。']],
+   keys:[['첫 네 타의 간격을 소리로 확인해 봐.','最初の4打の間隔を音で確認しよう。'],['손이 바뀌는 두 음 사이가 벌어지지 않게 이어 봐.','手が替わる2音の間隔を保とう。'],['반복 구간을 빠져나올 때 첫 음이 당겨지는지 확인해.','反復を抜けた直後の早押しを確認しよう。'],['막히는 부분 앞뒤 두 타까지 연결해 보고 후반에만 느려지는지 비교해.','難所の前後2打までつなぎ、後半だけ遅くなるか比べよう。']],
+   beat:[['눈으로 읽기 어려운 곳은 일정한 박부터 소리 내어 세 봐.','読みにくい所は一定の拍を声に出して数えよう。'],['박이 달라지기 직전 들리는 소리를 기준으로 삼아 봐.','リズムが変わる直前の音を目印にしよう。'],['전환 직후 첫 두 음이 빠른지 느린지 따로 확인해.','切り替え直後の2音の早遅を確認しよう。'],['박을 놓쳤을 때 다시 맞출 강박을 미리 정해 둬.','崩れた時に合わせ直す強拍を先に決めよう。']]
+  };
+  function render(){
+   try{localStorage.setItem(storeKey,JSON.stringify({path,target,goal}))}catch{}
+   const stages=tree121(all,records40(),path,target,goal);
+   const next=stages.findIndex(s=>!s.complete),done=stages.reduce((n,s)=>n+Math.min(2,s.passed.size),0);
+   const hero=el('div','hero121'),meter=el('progress'),name=tr('입문|기초|응용|졸업','入門|基礎|応用|卒業').split('|');
+   const progress=el('div','line121');
+   progress.append(el('b','',next<0?tr('전 단계 달성','全段階達成'):tr('다음 목표 · ','次の目標 · ')+name[next]+' Lv.'+stages[next].level),el('b','',done+' / 8'));
+   meter.max=8;meter.value=done;meter.setAttribute('aria-label',tr('달성한 곡 수','達成曲数'));
+   hero.append(progress,meter,el('small','',tr('단계마다 서로 다른 두 곡 · 기존 기록도 인정','各段階で異なる2曲 · 過去の記録も対象')));
+   if(next<0){
+    const actions=el('div','advance121');
+    if(target<20){
+     const advance=button('Lv.'+(target+1)+tr(' 도전',' に挑戦'));
+     advance.onclick=()=>{levelPick.value=String(target+1);levelPick.onchange()};actions.append(advance)
+    }
+    if(goal==='clear'){
+     const high=button(tr('S 도전','Sに挑戦'));
+     high.onclick=()=>{goalPick.value='s';goalPick.onchange()};actions.append(high)
+    }
+    if(actions.childElementCount)hero.append(actions)
+   }
+   out.replaceChildren(hero);
+   stages.forEach((s,i)=>{
+    const box=el('details','step121'),summary=el('summary'),body=el('div','tasks121');
+    box.dataset.stage=i;box.dataset.state=s.complete?'done':i===next?'next':'open';
+    const marker=el('b','node121',s.complete?'✓':String(i+1));
+    summary.append(marker,el('strong','',name[i]+' · Lv.'+s.level),el('span','',s.complete?tr('통과','達成'):Math.min(2,s.passed.size)+' / 2'));
+    body.append(el('p','',tr(...drills[path][i])));
+    if(s.total<2)body.append(el('small','',tr('후보가 2곡 미만이라 지금은 통과할 수 없어요.','候補が2曲未満のため現在は達成できません。')));
+    const items=s.complete?s.items.slice().sort((a,b)=>Number(b.done)-Number(a.done)):s.items;
+    let j=0;
+    function more(count){
+     const end=Math.min(j+count,items.length);
+     for(;j<end;j++){
+      const x=items[j],r=x.r,b=button(''),meta=el('small'),line=el('div','line121');
+      b.classList.add('task121');b.dataset.chart=r.key;b.dataset.done=String(x.done);
+      const result=goal==='s'?(x.score?x.score.toLocaleString('en-US'):'—'):(x.lamp||'—');
+      line.append(el('b','',r.title),el('span','',(x.done?'✓ ':'')+result));
+      const tags=x.match.slice(0,2).map(t=>tr(t,jp107[t])).join(' · ');
+      meta.textContent=[r.diff,r.fine?'≈'+(r.fine/1000).toFixed(3):'',tags,x.quality===2?tr('공략','攻略'):x.quality===1?tr('메모','メモ'):''].filter(Boolean).join(' · ');
+      b.append(line,meta);
+      b.onclick=()=>detail49(r,all,enabled46());body.append(b)
+     }
+     if(j<items.length){
+      const expand=button(tr('더 보기','もっと見る')+' · '+j+'/'+items.length);
+      expand.classList.add('more121');expand.onclick=()=>{expand.remove();more(10)};body.append(expand)
+     }
+    }
+    more(3);box.append(summary,body);box.open=i===next;
+    box.ontoggle=()=>{if(box.open)for(const sibling of out.querySelectorAll('details[open]'))if(sibling!==box)sibling.open=false};
+    out.append(box)
+   })
+  }
+  const refresh=()=>{if(d.open){render();d.scrollTop=0}};
+  editor105.addEventListener('close',refresh);
+  d.addEventListener('close',()=>editor105.removeEventListener('close',refresh),{once:true});
+  render();d.showModal()
+ }
  function patternModel119(rows,records,level=''){
   const pool=[],known=[],byLevel=new Map(),seen=new Set();
   for(const r of rows){
@@ -16145,7 +16293,10 @@ function mountConstants(game,nav,first,table){
       const y=filter.value?data.analyze([filter.value]):x;
       out.textContent=filter.value?reading(y):'';out.className=y.state;evidence(info,y)
      };
-     body.append(filter,out,info);filter.onchange()
+     const practice=button(tr('이 유형 성장 트리','このタイプを練習'));
+     practice.classList.add('start121');
+     practice.onclick=()=>{dlg.close();open121(x.id,lv119?Math.max(14,+lv119):0)};
+     body.append(filter,out,practice,info);filter.onchange()
     }
    }
    if(!data.recorded.length)wrap.append(hint(tr('패턴을 펼쳐 곡을 고르고 상세에서 점수를 입력해 보세요.','配置を開いて曲を選び、詳細でスコアを入力しましょう。')))
@@ -17087,7 +17238,14 @@ function mountConstants(game,nav,first,table){
    if(all.length)open92(null,all,3);
    else alert(tr106('채보를 불러온 뒤 다시 시도해 주세요.','譜面の読み込み後にお試しください。'))
   };
-  tools119.push(launch119)
+  const tree=button('');
+  sections105.push(()=>tree.textContent=tr106('패턴 성장 트리','配置別トレーニング'));
+  tree.onclick=()=>{
+   if(!section.classList.contains('active')||mode103)tab.click();
+   if(all.length)open121();
+   else alert(tr106('채보를 불러온 뒤 다시 시도해 주세요.','譜面の読み込み後にお試しください。'))
+  };
+  tools119.push(launch119,tree)
  }
  group105('난이도 분석','難易度分析',tools119);
  group105('연습과 공략','練習と攻略',[openGuide52,...extras105.filter(b=>b!==openGuide52&&b!==summary105)]);
