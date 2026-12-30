@@ -3697,7 +3697,7 @@ const drills113=[
 const byTag113=new Map(drills113.flatMap(([tags],i)=>tags.map(t=>[t,i])));
 function plan113(g,r){
  const info=r.guide107;
- if(!scope113(g,r)||!info||info.old108||info.deep)return null;
+ if(!scope113(g,r)||!info||info.old108||info.deep||info.brief114)return null;
  const votes=new Map();
  for(const [[,url],raw] of info.parts){
   if(!url.startsWith('https://')||url.includes('docs.google.com'))continue;
@@ -3716,25 +3716,1454 @@ function plan113(g,r){
 function queue113(g,rows){
  return rows.filter(r=>scope113(g,r)&&!r.guide107?.deep).map(r=>({
   game:g,key:r.key,title:r.title,type:r.type,difficulty:r.diff,level:r.level,count:r.dna91?.[0]??null,
-  priority:scope113(g,r)===2,practice:r.plan113||null,
+  priority:scope113(g,r)===2,hasFocusNote:!!r.guide107?.brief114,practice:r.plan113||null,
   sources:(r.guide107?.parts||[]).map(([[name,url],tags])=>({name,url,tags,legacy:url.includes('docs.google.com')})),
   needsReview:true
  })).sort((a,b)=>b.priority-a.priority||Number(!!b.practice)-Number(!!a.practice)||level113(b)-level113(a)||String(a.key).localeCompare(String(b.key),'en'))
 }
+Object.assign(sources107,{
+ sh15:['しゃばすけ · 15','https://ameblo.jp/sh-ikbkl/entry-12424543473.html'],
+ kos17:['胡椒 · 17','https://note.com/035sk_o/n/n75f2f65e47f1'],
+ kos18:['胡椒 · 18','https://note.com/035sk_o/n/nfb0b1169c7de']
+});
+const sd114={
+ "02019EXH": {
+  "title": "Mother Ship (C-YA MIX)",
+  "level": 15,
+  "count": 1111,
+  "tags": [
+   "박자난"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "건반 사이가 듬성듬성 비어 있어. 일정한 셔플로 가정하지 말고 빈 박도 세어 봐.",
+   "鍵盤の空白が多い。一定のハネと決めつけず休符も数えよう。"
+  ]
+ },
+ "02114EXH": {
+  "title": "曾根崎心中",
+  "level": 15,
+  "count": 1435,
+  "tags": [
+   "트릴",
+   "한손 트릴",
+   "계단"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "양손 교대와 한손 트릴에서 따로 니어를 세고 짧은 계단의 첫 손을 정해 봐.",
+   "両手と片手のトリルでNEARを別に数え、短い階段の入り手を決めよう。"
+  ]
+ },
+ "02111EXH": {
+  "title": "VERSUS!!",
+  "level": 15,
+  "count": 1233,
+  "tags": [
+   "변속"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "저속이 길고 고속은 짧아. 주로 읽는 속도에서 짧은 가속부의 첫 입력을 기억해 둬.",
+   "低速が長く高速は短い。普段読む速度で加速部分の最初の入力を覚えよう。"
+  ]
+ },
+ "02192EXH": {
+  "title": "WAVE",
+  "level": 15,
+  "count": 1719,
+  "tags": [
+   "노브",
+   "직각"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "시작과 끝의 반전 노브를 한 쌍으로 확인해. 마지막에 처음 방향을 그대로 반복하는지 봐.",
+   "冒頭と最後の反転つまみを一組で確認。終点で最初の方向を繰り返していないか見よう。"
+  ]
+ },
+ "02063EXH": {
+  "title": "Lieselotte",
+  "level": 15,
+  "count": 1857,
+  "tags": [
+   "한손 트릴"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "한손 트릴의 첫 손가락을 바꿔서 두 번째 타가 더 또렷한 쪽을 찾아 봐.",
+   "片手トリルの入り指を替え、二打目がはっきり鳴る方を選ぼう。"
+  ]
+ },
+ "02134EXH": {
+  "title": "ワヴル魔法図書館",
+  "level": 15,
+  "count": 1842,
+  "tags": [
+   "한손 트릴"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "한 손으로 교대할 때 손목을 흔들기보다 두 버튼 위에 손가락을 미리 놓아 봐.",
+   "片手交互では手首を振らず、使う二つのボタンに指を先に置こう。"
+  ]
+ },
+ "04293EXH": {
+  "title": "KIMIDORI Streak!!",
+  "level": 15,
+  "count": 1723,
+  "tags": [
+   "계단",
+   "FX 칩"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "짧은 계단에서 FX가 들어가는 자리만 떼어 보고 직전 BT와의 간격을 맞춰 봐.",
+   "短い階段でFXの位置を拾い、直前のBTとの間隔を合わせよう。"
+  ]
+ },
+ "03044EXH": {
+  "title": "鬼KYOKAN",
+  "level": 16,
+  "count": 1691,
+  "tags": [
+   "변속"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "전반 160에서 후렴 182로 가속해. 바꿀 틈이 짧으니 후렴에 맞춘 속도로 전반을 읽어 봐.",
+   "前半160からサビ182へ加速。変更の余裕が少ないのでサビ基準で前半を読んでみよう。"
+  ]
+ },
+ "04012MXM": {
+  "title": "starmine (nora2r Remix)",
+  "level": 16,
+  "count": 1668,
+  "tags": [
+   "셔플 리듬"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "튀는 박에서 두 타를 같은 간격으로 치지 않도록 긴 쪽과 짧은 쪽을 구분해.",
+   "ハネを均等に刻まず、長い間隔と短い間隔を聞き分けよう。"
+  ]
+ },
+ "02057GRV": {
+  "title": "ロストワンの号哭",
+  "level": 16,
+  "count": 1844,
+  "tags": [
+   "건반",
+   "체력"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "물량이 많은 GRV야. 도입과 끝의 건반에 손을 놓는 속도가 달라지는지 비교해.",
+   "物量の多いGRV。冒頭と最後で鍵盤に手を戻す速さを比べよう。"
+  ]
+ },
+ "04129EXH": {
+  "title": "PUPA",
+  "level": 16,
+  "count": 1850,
+  "tags": [
+   "변속",
+   "암기"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "PUPA는 갑작스러운 속도 변화가 반복돼. 감속 직전에 들리는 소리와 재진입 박을 짝지어 봐.",
+   "急な速度変化が繰り返される。減速直前の音と再開の拍を対で覚えよう。"
+  ]
+ },
+ "05160EXH": {
+  "title": "Believe In Yourself",
+  "level": 16,
+  "count": 1834,
+  "tags": [
+   "노브 인식",
+   "직각"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "노브를 그대로 둘 때와 역방향 직각을 돌릴 때를 구분해. Z자는 꺾이는 지점마다 색을 봐.",
+   "放置と逆直角を区別。Z字は切り返しごとに色を確認しよう。"
+  ]
+ },
+ "05263EXH": {
+  "title": "Innocent",
+  "level": 16,
+  "count": 2249,
+  "tags": [
+   "양노브",
+   "노브 인식"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "양 레이저가 길게 이어져. 8분 건반의 박을 유지하며 실제로 움직이는 색만 따라가 봐.",
+   "長く続く両レーザーでは8分の鍵盤を保ち、動く色だけを追おう。"
+  ]
+ },
+ "04251GRV": {
+  "title": "スピーカーガール！",
+  "level": 16,
+  "count": 2126,
+  "tags": [
+   "체력"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "17 입문을 앞두고 물량과 배치를 함께 점검하기 좋아. 같은 자리에서 반복되는 오류부터 표시해.",
+   "17への準備に物量と配置を一緒に確認しよう。同じ場所で繰り返すERRORから印を付けよう。"
+  ]
+ },
+ "02098EXH": {
+  "title": "デストロイマーチ",
+  "level": 16,
+  "count": 1483,
+  "tags": [
+   "세로 트릴",
+   "FX 칩"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "같은 쪽 BT와 FX의 앞뒤 교대가 핵심이야. 손을 크게 들지 않고 두 버튼 간격만 움직여 봐.",
+   "同じ側のBTとFXを前後に交互打ち。手を高く上げずボタン間だけ移動しよう。"
+  ]
+ },
+ "03033EXH": {
+  "title": "メイガスナイト ～ Arr.Demetori",
+  "level": 16,
+  "count": 1631,
+  "tags": [
+   "원핸드",
+   "건반"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "한 손이 세 레인에 걸쳐 움직여. 가운데 레인을 기준으로 양 끝까지 닿는 위치를 찾아 봐.",
+   "片手で三レーンを移動。中央を基準に両端まで届く位置を探そう。"
+  ]
+ },
+ "04011MXM": {
+  "title": "Second Heaven GravityPfArrange",
+  "level": 16,
+  "count": 1455,
+  "tags": [
+   "건반",
+   "박자난"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "재즈풍 선율에 맞춰 간격이 달라져. 멜로디를 먼저 흥얼거리고 건반 타이밍과 비교해.",
+   "ジャズ風の旋律で間隔が変わる。先に口ずさんで打鍵と比べよう。"
+  ]
+ },
+ "03071EXH": {
+  "title": "Wuv U (Colorful QT3 nekomix)",
+  "level": 16,
+  "count": 1756,
+  "tags": [
+   "직각",
+   "원핸드",
+   "복합 리듬"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "목소리에 맞춘 직각과 반대 손 건반을 따로 익혀. 두 손이 같은 박에 끌려가는지 확인해.",
+   "声に合う直角と逆手の鍵盤を別々に練習し、同じ拍に引かれないか確認しよう。"
+  ]
+ },
+ "05022EXH": {
+  "title": "ARROW RAIN feat. ayame",
+  "level": 16,
+  "count": 2016,
+  "tags": [
+   "노브"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "17 입문 전에 노브 조작을 점검하기 좋아. 진입을 놓친 횟수와 도중 탈선을 나눠 세어 봐.",
+   "17に進む前のつまみ確認用。始点の取り損ねと途中の脱線を別々に数えよう。"
+  ]
+ },
+ "05086MXM": {
+  "title": "Get over!!",
+  "level": 16,
+  "count": 1814,
+  "tags": [
+   "초견주의"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "물량에 비해 생소한 배치가 관건이야. 두 번째 판에도 같은 곳이 끊기는지 비교해 봐.",
+   "物量以上に見慣れない配置が鍵。二回目も同じ所で切れるか比べよう。"
+  ]
+ },
+ "06030MXM": {
+  "title": "花は折りたし梢は高し",
+  "level": 16,
+  "count": 1968,
+  "tags": [
+   "셔플 리듬",
+   "건반"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "셔플 건반의 정확도를 볼 때 두 번째 타가 빨라지는지 확인하고 묶음 사이를 충분히 비워 봐.",
+   "ハネ鍵盤の二打目の走りを確認し、次の組までの間を確保しよう。"
+  ]
+ },
+ "04153MXM": {
+  "title": "waxing and wanding(SS Remix)",
+  "level": 16,
+  "count": 1906,
+  "tags": [
+   "원핸드",
+   "노브"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "노브를 돌리면서 반대 손이 내려앉는 위치를 먼저 봐. 첫 버튼을 놓치면 다음 묶음까지 밀리기 쉬워.",
+   "つまみ操作中に逆手の着地を先読み。最初のボタンを外すと次の組まで遅れやすい。"
+  ]
+ },
+ "02080EXH": {
+  "title": "つぶやき魔法少女りむる",
+  "level": 16,
+  "count": 1993,
+  "tags": [
+   "한손 트릴",
+   "동시치기"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "한손 트릴에서 이동을 거쳐 동시치기로 이어져. 트릴 끝에 손을 어느 쪽으로 보낼지 정해 봐.",
+   "片手トリルから移動して同時押しへ。トリルの終わりに動く方向を決めよう。"
+  ]
+ },
+ "03196EXH": {
+  "title": "Blacksphere",
+  "level": 16,
+  "count": 1636,
+  "tags": [
+   "직각",
+   "노브"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "직각을 세게 돌린 뒤 다음 조작까지 손이 따라가는지 봐. 짧게 끊어 움직여 봐.",
+   "直角を強く回した後の余分な動きを確認。短く区切ろう。"
+  ]
+ },
+ "01096HVN": {
+  "title": "Ray",
+  "level": 16,
+  "count": 1918,
+  "tags": [
+   "노브 인식",
+   "초견주의"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "HVN에서 익숙한 노브 모양만 보고 끝까지 돌리지 말고 선이 멈추는 위치를 확인해.",
+   "HVNでは見慣れた形でも回し切る前に線が止まる位置を確認しよう。"
+  ]
+ },
+ "02229EXH": {
+  "title": "REVERSE LIMITED!(SDVX Edit)",
+  "level": 16,
+  "count": 1913,
+  "tags": [
+   "양노브",
+   "한손 트릴"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "brief": [
+   "중반 양 끝의 노브를 유지하는 구간과 한손 트릴을 분리해 채점 손실을 비교해 봐.",
+   "中盤の両端放置と片手トリルを分けて失点を比べよう。"
+  ]
+ },
+ "03377VVD": {
+  "title": "バイナリスター",
+  "level": 17,
+  "count": 1838,
+  "tags": [
+   "노브 인식"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "VVD 노브는 방향뿐 아니라 회전량도 확인해. 시작과 끝 중 어디에서 벗어나는지 구분해 봐.",
+   "VVDでは向きに加えて回す量も確認。始点と終点のどちらで外れるか分けよう。"
+  ]
+ },
+ "05133EXH": {
+  "title": "voltississimo",
+  "level": 17,
+  "count": 1807,
+  "tags": [
+   "건반",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "BPM 225에서 단순한 건반이 이어져. 손가락을 드는 높이가 뒤로 갈수록 커지는지 봐.",
+   "BPM225の素直な鍵盤。後ろほど指が高く浮いていないか確認しよう。"
+  ]
+ },
+ "04290EXH": {
+  "title": "Chrono Diver -PENDULUMs-",
+  "level": 17,
+  "count": 1874,
+  "tags": [
+   "계단",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "16분 계단이 길게 이어져. 매번 손이 바뀌는 두 타 사이의 간격을 일정하게 유지해.",
+   "長く続く16分階段で左右を受け渡す二打の間隔をそろえよう。"
+  ]
+ },
+ "03187EXH": {
+  "title": "Lucky*Clover",
+  "level": 17,
+  "count": 1986,
+  "tags": [
+   "출장",
+   "FX 롱"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "갑작스러운 출장과 FX 롱 위의 BT가 고비야. 이동 후 누를 손가락과 남길 손가락을 구분해.",
+   "急な出張とFXロング中のBTが鍵。移動後に押す指と残す指を分けよう。"
+  ]
+ },
+ "03173EXH": {
+  "title": "ホーンテッド★メイドランチ",
+  "level": 17,
+  "count": 2315,
+  "tags": [
+   "직각",
+   "출장",
+   "복합 리듬"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "선율을 따르는 직각에 반대쪽 버튼 이동이 겹쳐. 건반만 따로 소리 내서 박을 확인해.",
+   "旋律に合う直角と出張が重なる。鍵盤側のリズムだけ声に出して確認しよう。"
+  ]
+ },
+ "05106MXM": {
+  "title": "エンゲージ〆ント",
+  "level": 17,
+  "count": 2199,
+  "tags": [
+   "변속",
+   "원핸드"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "종반 직전 BPM 190에서 230으로 가속해. 가속 뒤 첫 한 손 입력을 먼저 짚어 봐.",
+   "終盤前に190から230へ加速。加速後の片手の入りを先に確認しよう。"
+  ]
+ },
+ "04032MXM": {
+  "title": "インビジブル",
+  "level": 17,
+  "count": 1861,
+  "tags": [
+   "건반",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "빠르고 촘촘하지만 배치가 비교적 규칙적이야. 첫 실수가 속도 때문인지 위치 때문인지 나눠 봐.",
+   "高速で密度も高いが配置は素直。最初のミスが速さか位置かを切り分けよう。"
+  ]
+ },
+ "04057MXM": {
+  "title": "If",
+  "level": 17,
+  "count": 1762,
+  "tags": [
+   "출장",
+   "노브"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "If는 속도보다 출장 뒤 노브를 잘못 잡기 쉬워. 돌아오는 손이 잡을 색을 먼저 읽어 봐.",
+   "Ifでは速さより出張後のつまみ違いに注意。戻る手が取る色を先に読もう。"
+  ]
+ },
+ "05207MXM": {
+  "title": "ラブキラ☆スプラッシュ",
+  "level": 17,
+  "count": 1805,
+  "tags": [
+   "노브 인식",
+   "원핸드"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "레인 밖으로 나가는 선과 반대쪽에서 시작하는 선은 위치보다 색으로 손을 정해 봐.",
+   "枠外へ出る線や逆から始まる線は位置より色で担当を決めよう。"
+  ]
+ },
+ "04166MXM": {
+  "title": "銃弾は解を撃ち抜いて",
+  "level": 17,
+  "count": 2246,
+  "tags": [
+   "노브 인식"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "어느 노브가 움직일지 구분하는 연습곡이야. 먼저 색을 말하고 그다음 방향을 붙여 봐.",
+   "動くつまみを見極める練習。色を口に出してから向きを加えよう。"
+  ]
+ },
+ "04356MXM": {
+  "title": "Invisible Bullets",
+  "level": 17,
+  "count": 1623,
+  "tags": [
+   "셔플 리듬",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "건반에 셔플이 섞이고 쉬는 틈이 적어. 후반에 짧은 박을 길게 늘이는지 들어 봐.",
+   "ハネの混ざる鍵盤が続く。後半で短い間隔が伸びていないか聴こう。"
+  ]
+ },
+ "05015MXM": {
+  "title": "Revolution",
+  "level": 17,
+  "count": 1703,
+  "tags": [
+   "손교대",
+   "노브"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "건반과 노브 사이를 자주 왕복해. 버튼을 뗀 직후부터 다음 노브에 닿기까지 경로를 줄여 봐.",
+   "鍵盤とつまみの往復が多い。離鍵から次のつまみまでの移動を短くしよう。"
+  ]
+ },
+ "05078MXM": {
+  "title": "シープドリーミン",
+  "level": 17,
+  "count": 2123,
+  "tags": [
+   "셔플 리듬",
+   "원핸드"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "한 손으로 셔플을 칠 때 손을 넓게 고정하지 말고 다음 묶음의 중앙으로 옮겨 봐.",
+   "片手のハネでは手を広げたままにせず次の組の中央へ移そう。"
+  ]
+ },
+ "03029EXH": {
+  "title": "Rubeus",
+  "level": 17,
+  "count": 1835,
+  "tags": [
+   "원핸드",
+   "계단",
+   "후살"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "전반에 게이지를 확보해 둬. 중반 출장 뒤 종반에는 한 손 세 레인 계단이 기다려.",
+   "前半でゲージを確保。中盤の出張を越えると終盤に片手三レーン階段が来る。"
+  ]
+ },
+ "05093MXM": {
+  "title": "Into The Madness",
+  "level": 17,
+  "count": 1880,
+  "tags": [
+   "연속 직각"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "직각이 길게 이어져. 한 번 틀렸을 때 다음 색부터 다시 들어가는 연습을 해 봐.",
+   "連続直角が長い。一度外したら次の色から復帰する練習をしよう。"
+  ]
+ },
+ "05281EXH": {
+  "title": "Daisycutter",
+  "level": 17,
+  "count": 2395,
+  "tags": [
+   "곡선",
+   "노브"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "곡선이 많은 EXH야. 방향을 바꾸는 꼭짓점 직전부터 손이 먼저 돌아오는지 확인해.",
+   "曲線の多いEXH。頂点に達する前に手が戻っていないか確認しよう。"
+  ]
+ },
+ "04081MXM": {
+  "title": "Inscape",
+  "level": 17,
+  "count": 1870,
+  "tags": [
+   "계단",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "빠른 16분 계단이 거의 내내 이어져. 끝까지 누르기보다 버튼을 뗄 때 힘을 빼 봐.",
+   "高速16分階段がほぼ全編に続く。押し込まず離す時に脱力しよう。"
+  ]
+ },
+ "04159MXM": {
+  "title": "444",
+  "level": 17,
+  "count": 1843,
+  "tags": [
+   "출장",
+   "롱 복합"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "롱과 레이저가 숫자 4를 그릴 때 모양보다 유지할 버튼과 먼 쪽 입력을 따로 읽어 봐.",
+   "ロングとレーザーの4の形は、保持するボタンと遠い打点を分けて読もう。"
+  ]
+ },
+ "06132EXH": {
+  "title": "竹",
+  "level": 17,
+  "count": 1502,
+  "tags": [
+   "변속",
+   "암기"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "가속과 감속이 모두 커. 최고속 한 곳만 외우지 말고 느려진 뒤 재진입할 박도 표시해.",
+   "加減速の幅が大きい。最高速だけでなく減速後の入りにも印を付けよう。"
+  ]
+ },
+ "05076MXM": {
+  "title": "Tribal Trial",
+  "level": 17,
+  "count": 1546,
+  "tags": [
+   "세로 연타",
+   "트릴",
+   "난타"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "같은 버튼을 다시 누를 때와 트릴로 넘길 때의 니어를 구분해야 스코어 약점을 찾기 쉬워.",
+   "縦連とトリルへの移行でNEARを分けるとスコアの弱点が見つけやすい。"
+  ]
+ },
+ "04115MXM": {
+  "title": "Finale",
+  "level": 17,
+  "count": 2079,
+  "tags": [
+   "FX 롱",
+   "나선"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "8분 동시치기와 FX 롱을 유지한 16분을 구분해. 나선은 방향이 바뀌는 손부터 정해 봐.",
+   "8分同時とFX拘束中の16分を区別。螺旋は折り返しの手から決めよう。"
+  ]
+ },
+ "05105MXM": {
+  "title": "Sunflower Vibes",
+  "level": 17,
+  "count": 2624,
+  "tags": [
+   "노브"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "여러 노브 동작이 나와. 틀린 지점을 색 선택과 실제 회전 방향 두 종류로 나눠 기록해.",
+   "つまみの総合練習。ミスを色選びと回転方向に分けて記録しよう。"
+  ]
+ },
+ "04208MXM": {
+  "title": "ツキアカリ",
+  "level": 17,
+  "count": 1995,
+  "tags": [
+   "트릴",
+   "건반"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "양손 BT 트릴은 왼손과 오른손을 따로 세어 같은 간격으로 반복되는지 들어 봐.",
+   "両手BTトリルは左右を別々に数え、同じ間隔で繰り返せているか聴こう。"
+  ]
+ },
+ "04201MXM": {
+  "title": "PIERROT KNIfE",
+  "level": 17,
+  "count": 2215,
+  "tags": [
+   "건반",
+   "노브"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "종합 연습용으로 건반 실수와 노브 이탈을 따로 세어 다음 연습 목표를 정해 봐.",
+   "総合練習として鍵盤ミスとつまみの脱線を別に数え、次の課題を決めよう。"
+  ]
+ },
+ "04125MXM": {
+  "title": "rhythmology study",
+  "level": 17,
+  "count": 1745,
+  "tags": [
+   "짧은 연타",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "짧은 세로 연타가 쉬지 않고 나와. 종반까지 버튼이 다시 올라올 만큼 손가락을 떼 줘.",
+   "短い縦連が続く。終盤までボタンが戻る分だけ指を離そう。"
+  ]
+ },
+ "04276MXM": {
+  "title": "Iridescent Clouds",
+  "level": 17,
+  "count": 1987,
+  "tags": [
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "한 곳에 몰리기보다 까다로운 배치가 지속돼. 중간 지점마다 누적 실점을 비교해 봐.",
+   "難しめの配置が長く続く。曲を区切って累積の失点を比べよう。"
+  ]
+ },
+ "06116MXM": {
+  "title": "Jailbreaker",
+  "level": 17,
+  "count": 2040,
+  "tags": [
+   "원핸드",
+   "노브"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "후렴 후반이 고비야. 노브에서 한 손 건반으로 복귀하는 첫 타를 먼저 맞춰 봐.",
+   "サビ後半が山場。つまみから片手鍵盤へ戻る一打目を優先しよう。"
+  ]
+ },
+ "02182GRV": {
+  "title": "ウバワレ",
+  "level": 17,
+  "count": 1891,
+  "tags": [
+   "롱 복합"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "GRV 후렴은 BT를 길게 누르면서 나머지 건반을 쳐. 고정할 손가락을 먼저 정해 봐.",
+   "GRVのサビはBTを保持したまま他の鍵盤を叩く。固定する指を先に決めよう。"
+  ]
+ },
+ "05037MXM": {
+  "title": "真夏の海の修道女",
+  "level": 17,
+  "count": 1835,
+  "tags": [
+   "동시치기",
+   "트릴"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "AB와 CD를 바꾸는 동시 트릴과 AC와 BD를 바꾸는 동작은 손의 이동 폭이 달라.",
+   "ABとCDの同時トリルとACとBDの交互では手の移動幅が違う。幅を分けて覚えよう。"
+  ]
+ },
+ "06088MXM": {
+  "title": "WILD FIRE",
+  "level": 17,
+  "count": 1739,
+  "tags": [
+   "직각",
+   "초견주의"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "레인이 기울며 직각 색이 뒤바뀌어. 화면상의 좌우 대신 색을 끝까지 확인해.",
+   "傾きの中で直角の色が入れ替わる。左右の位置より色を最後まで確認しよう。"
+  ]
+ },
+ "02205EXH": {
+  "title": "Fiat Lux",
+  "level": 17,
+  "count": 2364,
+  "tags": [
+   "건반",
+   "체력"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "brief": [
+   "빠른 건반을 따라가다 손이 굳으면 첫 박만 강조하고 나머지 입력 높이를 낮춰 봐.",
+   "高速鍵盤で手が固まるなら拍頭だけを意識して他の打鍵を小さくしよう。"
+  ]
+ },
+ "04118MXM": {
+  "title": "Sweet Requiem",
+  "level": 18,
+  "count": 2405,
+  "tags": [
+   "건반",
+   "체력"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "세밀한 건반이 오래 이어져. 중반의 짧은 노브 난관에서 게이지를 유지할 수 있는지 봐.",
+   "細かな鍵盤が続く。中盤の短いつまみ難所でゲージを維持できるか確認しよう。"
+  ]
+ },
+ "03073EXH": {
+  "title": "tricky trick",
+  "level": 18,
+  "count": 2566,
+  "tags": [
+   "노브 인식",
+   "나선",
+   "출장"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "전반은 노브가 교차하는지 먼저 구분해. 후반은 중속 나선 계단을 치며 갑작스러운 출장에 대비해.",
+   "前半はつまみの交差を見分け、後半は中速の螺旋階段を叩きながら急な出張に備えよう。"
+  ]
+ },
+ "04350MXM": {
+  "title": "Beyond the BLUE",
+  "level": 18,
+  "count": 1959,
+  "tags": [
+   "원핸드"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "한 손으로 누르기 불편한 배치가 반복돼. 손가락을 고정할 곳과 손 전체를 옮길 곳을 구분해 봐.",
+   "押しづらい片手が続く。指を固定する所と手ごと移動する所を分けよう。"
+  ]
+ },
+ "04390GRV": {
+  "title": "真っ白な靴",
+  "level": 18,
+  "count": 2478,
+  "tags": [
+   "출장",
+   "노브 인식"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "후렴마다 반대편 노브를 잡는 동작이 반복돼. 손을 보내기 직전 마지막 버튼부터 확인해.",
+   "サビでつまみ出張を繰り返す。手を送る直前の最後のボタンから確認しよう。"
+  ]
+ },
+ "06155MXM": {
+  "title": "Unleashed Redness",
+  "level": 18,
+  "count": 2329,
+  "tags": [
+   "출장",
+   "초견주의"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "노브 출장과 건반 출장을 구분해서 읽어. 어느 손이 중앙에 남는지부터 따라가 봐.",
+   "つまみ出張と鍵盤出張を区別し、どちらの手が中央に残るか追おう。"
+  ]
+ },
+ "03212EXH": {
+  "title": "Angels And Demons",
+  "level": 18,
+  "count": 1989,
+  "tags": [
+   "세로 트릴",
+   "FX 칩"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "BT와 FX를 오가는 세로 트릴에서 손가락을 바꾸는 지점을 정해 FX 쪽 니어를 줄여 봐.",
+   "BTとFXを行き来する縦トリルは指を替える位置を決めてFXのNEARを減らそう。"
+  ]
+ },
+ "06210MXM": {
+  "title": "Corrupting Wonderland",
+  "level": 18,
+  "count": 2608,
+  "tags": [
+   "건반"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "BPM 250이지만 8분이 중심이야. 숫자에 끌려 서두르지 말고 일정한 박을 유지해.",
+   "BPM250でも中心は8分。数字につられて走らず拍を一定に保とう。"
+  ]
+ },
+ "03268EXH": {
+  "title": "REVOLVER",
+  "level": 18,
+  "count": 2141,
+  "tags": [
+   "노브",
+   "손교대"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "노브와 건반을 자주 오가야 해. 돌아오는 첫 칩에 늦으면 이동 경로를 짧게 바꿔 봐.",
+   "つまみと鍵盤の往復が多い。戻りのチップに遅れるなら移動距離を縮めよう。"
+  ]
+ },
+ "02047VVD": {
+  "title": "こちら、幸福安心委員会です。",
+  "level": 18,
+  "count": 1786,
+  "tags": [
+   "후살",
+   "노브 인식",
+   "원핸드"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "브레이크 뒤 노브를 읽으면서 한 손 건반을 쳐야 해. 후반에 놓친 노브 색부터 기록해 봐.",
+   "ブレイク後はつまみ認識と片手が重なる。後半で見失った色から記録しよう。"
+  ]
+ },
+ "03257EXH": {
+  "title": "JEHANNEDARC",
+  "level": 18,
+  "count": 2230,
+  "tags": [
+   "건반",
+   "체력"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "빠른 계단이 이어져. 앞에서 잘 되던 모양이 뒤에서만 밀리면 손을 드는 높이를 줄여 봐.",
+   "高速階段が続く。同じ形で後半だけ遅れるなら指の浮きを抑えよう。"
+  ]
+ },
+ "05123MXM": {
+  "title": "petits fours",
+  "level": 18,
+  "count": 2442,
+  "tags": [
+   "체력",
+   "건반"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "빠른 8분을 길게 유지해야 해. 짧은 폭타처럼 힘을 몰아 쓰면 뒤에서 박이 처지기 쉬워.",
+   "速い8分を長く保つ。短い発狂のつもりで力を使い切ると後半で遅れやすい。"
+  ]
+ },
+ "04131MXM": {
+  "title": "Theme of Ricerca",
+  "level": 18,
+  "count": 2011,
+  "tags": [
+   "변속",
+   "노브 인식",
+   "암기"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "BPM 변동 외에도 직감과 반대 색을 잡는 노브가 있어. 틀린 곳은 색과 속도를 짝지어 기억해.",
+   "BPM変化に加えて直感と逆の色を取るつまみがある。色と速さを対で覚えよう。"
+  ]
+ },
+ "01146HVN": {
+  "title": "金縛りの逢を",
+  "level": 18,
+  "count": 2349,
+  "tags": [
+   "원핸드",
+   "넓은 이동"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "HVN은 한 손의 이동량이 관건이야. 이동 직전 끝 버튼과 다음 첫 버튼을 한 쌍으로 연습해.",
+   "HVNは片手の移動量が鍵。移動前の末尾と次の頭を一組で練習しよう。"
+  ]
+ },
+ "06144MXM": {
+  "title": "Star☆Beat",
+  "level": 18,
+  "count": 2822,
+  "tags": [
+   "동시치기",
+   "건반"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "세츠나와 BoF 동시치기를 구분해. 각 묶음에서 손가락을 그대로 둘 버튼부터 찾아 봐.",
+   "セツナ押しとBoF押しを分け、各組で指を残せるボタンから探そう。"
+  ]
+ },
+ "05167MXM": {
+  "title": "蛇神",
+  "level": 18,
+  "count": 2319,
+  "tags": [
+   "곡선",
+   "원핸드"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "구불거리는 노브를 따라가며 반대 손이 버튼에 닿는 박을 확인해. 곡선에 건반이 끌리기 쉬워.",
+   "曲線を追いながら逆手の着地の拍を確認。つまみの動きに鍵盤が引かれやすい。"
+  ]
+ },
+ "05158MXM": {
+  "title": "pique",
+  "level": 18,
+  "count": 2148,
+  "tags": [
+   "계단",
+   "짧은 연타",
+   "원핸드"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "brief": [
+   "BPM 162에서 FX가 섞인 빠른 계단과 짧은 연타가 반복돼. 한 손 이동 직전까지 힘을 남겨 둬.",
+   "BPM162でFX混じりの高速階段と短い縦連が続く。片手移動まで余力を残そう。"
+  ]
+ },
+ "04039EXH": {
+  "title": "キュリオシティ",
+  "level": 15,
+  "count": 1724,
+  "tags": [
+   "계단",
+   "트릴",
+   "세로 연타"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "axes": [
+   4,
+   3,
+   4,
+   4,
+   4,
+   3,
+   4,
+   3
+  ],
+  "sections": [
+   "양손 트릴 S · BPM 193에서 왼손부터 번갈아 치는 진입;건반 A · 계단은 옆으로 이동하고 세로 연타는 같은 자리를 다시 눌러야 함",
+   "両手トリル S · BPM 193で左手から交互に入る;鍵盤 A · 横移動する階段と同じ場所を押し直す縦連"
+  ],
+  "tip": [
+   "왼손 첫 타와 세 번째 타만 먼저 짚고 사이에 오른손을 넣어 봐. 트릴이 맞는데도 점수가 낮다면 계단 끝과 연타 첫 타의 니어를 구분해.",
+   "左の一打目と三打目を先に取り、間に右手を入れよう。トリルが安定したら階段の終点と縦連の頭のNEARを分けて確認。"
+  ]
+ },
+ "04041EXH": {
+  "title": "準備運動",
+  "level": 15,
+  "count": 1610,
+  "tags": [
+   "계단",
+   "한손 트릴",
+   "정밀도 주의"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "axes": [
+   3,
+   3,
+   4,
+   4,
+   4,
+   3,
+   3,
+   3
+  ],
+  "sections": [
+   "계단 A · 일정한 방향으로 손가락을 옮기는 동작;ABDC S · A와 B 다음에 C를 건너뛰고 D에서 되돌아옴;원핸드 A · 짧은 한손 트릴에서 박이 좁아지기 쉬움",
+   "階段 A · 同じ方向へ指を送る動作;ABDC S · AとBの後はCを飛ばしてDから戻る;片手 A · 短い片手トリルで走りやすい"
+  ],
+  "tip": [
+   "AB와 DC를 두 손에 한 묶음씩 맡겨 봐. B와 D 사이가 벌어지면 오른손을 D에 미리 올려 두고 네 타를 같은 간격으로 맞춰.",
+   "ABとDCを左右で分担。BからDが遅れるなら右手を先にDに置き、四打を等間隔にそろえよう。"
+  ]
+ },
+ "02267EXH": {
+  "title": "ぼくらのタイムカプセル",
+  "level": 15,
+  "count": 1775,
+  "tags": [
+   "12분음표",
+   "세로 연타",
+   "원핸드",
+   "24분음표"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "axes": [
+   3,
+   4,
+   4,
+   4,
+   5,
+   3,
+   4,
+   4
+  ],
+  "sections": [
+   "시작 A · 같은 버튼 연타로 진입;후렴 A · 원핸드에 비어 있는 박이 있어 연속으로 누르기 쉬움;마지막 마디 S · 12분 위주 흐름에서 FX 24분으로 전환",
+   "開幕 A · 縦連から入る;サビ A · 片手の休符で余計に押しやすい;最終小節 S · 12分主体の流れからFXの24分へ"
+  ],
+  "tip": [
+   "후렴은 치지 않는 박에도 속으로 세어 봐. 마지막 FX는 같은 시간에 타수가 두 배가 되므로 직전 12분 박을 기준으로 간격만 절반으로 줄여.",
+   "サビは休符も数える。最後のFXは直前の12分を目印に打間だけを半分にしよう。"
+  ]
+ },
+ "03373EXH": {
+  "title": "MAGATORO",
+  "level": 16,
+  "count": 1715,
+  "tags": [
+   "동시치기",
+   "12분음표",
+   "계단",
+   "롱 복합"
+  ],
+  "refs": [
+   "kos"
+  ],
+  "axes": [
+   4,
+   3,
+   5,
+   4,
+   5,
+   3,
+   4,
+   4
+  ],
+  "sections": [
+   "롱 유지 A · 버튼을 누른 채 다른 손으로 8분 처리;계단 A · 12분 흐름과 한 손 16분을 구별;끝 S · BPM 184의 8분 간격으로 BT와 FX 동시치기가 교대",
+   "ロング A · 押したまま逆手で8分を処理;階段 A · 12分と片手の16分を区別;ラスト S · BPM 184の8分でBTとFXの同時押しを交互に処理"
+  ],
+  "tip": [
+   "끝부분에서 손 전체를 들지 말고 BT와 FX 사이의 앞뒤 이동을 줄여 봐. 양손이 따로 들리면 속도보다 동시 착지를 먼저 맞춰.",
+   "終盤は手全体を持ち上げずBTとFXの前後移動を小さく。左右の音が割れたらまず着地をそろえよう。"
+  ]
+ },
+ "04005MXM": {
+  "title": "水槽のクジラ",
+  "level": 17,
+  "count": 2228,
+  "tags": [
+   "원핸드",
+   "롱 복합",
+   "복합 리듬"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "axes": [
+   3,
+   4,
+   5,
+   4,
+   5,
+   4,
+   4,
+   3
+  ],
+  "sections": [
+   "전반 S · 한 손 세 버튼 이동과 롱 유지에 서로 다른 박까지 겹침;B멜로 이후 B · 비교적 완만한 노브와 원핸드에서 회복 기회",
+   "前半 S · 片手三鍵とロング拘束に異なるリズムが重なる;Bメロ以降 B · 緩やかなつまみと片手で立て直せる"
+  ],
+  "tip": [
+   "클리어는 전반에 롱을 끝까지 잡고 연속 오류를 줄이는 데 집중해. 점수를 올릴 때는 롱을 잡지 않은 손의 박만 따로 세어 봐.",
+   "クリア狙いは前半のロングを保ち連続ERRORを抑えよう。スコア狙いは空いた手の拍だけを数えて確認。"
+  ]
+ },
+ "05126MXM": {
+  "title": "MARENOL",
+  "level": 17,
+  "count": 2392,
+  "tags": [
+   "인식난",
+   "출장",
+   "손교대",
+   "한손 트릴"
+  ],
+  "refs": [
+   "kos17"
+  ],
+  "axes": [
+   3,
+   5,
+   5,
+   4,
+   5,
+   4,
+   5,
+   5
+  ],
+  "sections": [
+   "전반적 A · 기울어진 레인과 레이저가 건반을 가림;후반 S · 반대편 노브를 처리하며 롱을 넘기는 동작;원핸드 S · AC·BD처럼 간격이 넓은 트릴",
+   "全体 A · 傾きとレーザーで鍵盤が見えづらい;後半 S · つまみ出張とロングの持ち替え;片手 S · AC・BDなど離れたトリル"
+  ],
+  "tip": [
+   "롱을 넘겨받는 손이 닿고 나서 원래 손이 노브로 가는지 확인해. AC와 BD는 각 쌍의 가운데로 손을 옮겨 한쪽 손가락만 멀리 뻗지 않게 해 봐.",
+   "ロングを受ける手が触れてから元の手をつまみに移そう。ACとBDは各組の中央に手を移し、一指だけで遠くを狙わないように。"
+  ]
+ },
+ "05109MXM": {
+  "title": "Cynical Joker",
+  "level": 18,
+  "count": 2178,
+  "tags": [
+   "출장",
+   "FX 칩",
+   "복합 리듬"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "axes": [
+   3,
+   4,
+   4,
+   4,
+   4,
+   3,
+   4,
+   4
+  ],
+  "sections": [
+   "전반 B · 노브와 반대편 FX가 결합하는 지점에서 손 배분 확인;후렴 S · FX 칩이 기준이 되고 다른 건반이 별도 리듬을 담당",
+   "前半 B · つまみと出張FXの担当を確認;サビ S · FXチップを軸に別のリズムを鍵盤で処理"
+  ],
+  "tip": [
+   "후렴에서는 FX만 먼저 박을 짚고 BT를 더해 봐. FX가 빨라지면 BT와 동시에 누르는 박과 따로 누르는 박을 나눠 확인해.",
+   "サビはFXだけで拍を取りBTを重ねよう。FXが走るならBTと合流する拍と別々に打つ拍を分けて確認。"
+  ]
+ },
+ "04320MXM": {
+  "title": "オニユリ",
+  "level": 18,
+  "count": 2660,
+  "tags": [
+   "세로 연타",
+   "노브 인식",
+   "정밀도 주의"
+  ],
+  "refs": [
+   "kos18"
+  ],
+  "axes": [
+   4,
+   4,
+   5,
+   4,
+   5,
+   4,
+   4,
+   4
+  ],
+  "sections": [
+   "시작 A · 예상과 다른 노브 진입에 주의;후렴 S · 긴 세로 연타에 다른 칩이 간헐적으로 끼어듦;종반 A · 노브 방향을 다시 확인해야 하는 구간",
+   "開幕 A · つまみの入りを早合点しやすい;サビ S · 長い縦連の途中に別のチップが加わる;終盤 A · つまみの向きを再確認"
+  ],
+  "tip": [
+   "연타를 담당하는 손이 추가 칩에 끌려가지 않도록 칩을 받을 손가락을 먼저 정해 봐. 연타가 끊긴 직전의 추가 칩만 표시해 두면 운지를 비교하기 쉬워.",
+   "追加チップの担当を先に決めて縦連の手を乱さないようにしよう。切れる直前の追加打だけに印を付けると運指を比較しやすい。"
+  ]
+ }
+};
 function match107(g,c){
  if(!c||c.removed||c.orphan||c.missing)return null;
  let parts=[];
- if(g==='sdvx')parts=archiveProviders.sdvx.hints107(c);
+ let study=null;
+ if(g==='sdvx'){
+  parts=archiveProviders.sdvx.hints107(c);
+  const entry=sd114[c.sid+c.diff];
+  if(entry&&entry.title===c.title&&entry.level===Math.floor(c.level)&&entry.count===archiveProviders.sdvx.count109(c)){
+   study=entry;
+   const ref=sources107[entry.refs[0]],same=parts.find(([src])=>src[1]===ref[1]);
+   if(same)same[1]=[...new Set([...entry.tags,...same[1]])];
+   else parts.unshift([ref,entry.tags])
+  }
+ }
  else{
   const m=g==='maimai',d=m?c.type+c.idx:c.diff;
   const info=catalog107[c.title+'|'+d];
   if(!info||info[1]!==Number(m?(c.chartNote106||c.note)?.total:g==='chuni'?c.notes:c.maxCombo))return null;
   parts=[[sources107[info[0]],info[2].map(t=>terms107[t])]]
  }
- const book=g==='maimai'?books109[c.title+'@'+c.type+c.idx]:g==='sdvx'?books109[c.sid+c.diff]:books111[g+'|'+c.title+'|'+c.diff];
+ const book=study?.axes?study:g==='maimai'?books109[c.title+'@'+c.type+c.idx]:g==='sdvx'?books109[c.sid+c.diff]:books111[g+'|'+c.title+'|'+c.diff];
  const deep=book&&book.count===Number(g==='maimai'?(c.chartNote106||c.note)?.total:g==='sdvx'?archiveProviders.sdvx.count109(c):g==='chuni'?c.notes:c.maxCombo)?book:null;
  const labels=[...new Set(parts.flatMap(x=>x[1]).map(t=>t==='손교차'?'교차':t).filter(t=>jp107[t]))].sort((a,b)=>tags107.indexOf(a)-tags107.indexOf(b));
  if(deep)return {labels:[...new Set([...deep.tags,...labels])],parts,deep,old108:false};
+ if(study?.brief)return {labels:[...new Set([...study.tags,...labels])],parts,brief114:study.brief,old108:false};
  return labels.length?{labels,parts,old108:parts.every(([[,url]])=>url.includes('docs.google.com'))}:null
 }
 function badge107(info,preferred){
@@ -9136,6 +10565,7 @@ function mountConstants(game,nav,first,table){
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
   const summary=el('small','',tr('자동 팁 ','自動練習案 ')+population.filter(r=>r.plan113).length+tr(' · 우선 조사 ','・優先調査 ')+priority);
+  if(sd)summary.append(tr(' · 곡별 메모 ','・個別メモ ')+population.filter(r=>r.guide107?.brief114).length);
   coverage111.append(summary,download);
   return total
  }
@@ -9152,7 +10582,7 @@ function mountConstants(game,nav,first,table){
    const opt=new Option(label,key);opt.translate=false;pattern107.add(opt)
   }
   if(sd){
-   for(const [value,label] of [['guides',jp?'攻略記事あり':'공략 자료 있음'],['old',jp?'旧クリア表のみ':'구 클리어표만']]){
+   for(const [value,label] of [['brief114',jp?'個別練習メモ':'곡별 연습 포인트'],['guides',jp?'攻略記事あり':'공략 자료 있음'],['old',jp?'旧クリア表のみ':'구 클리어표만']]){
     const opt=new Option(label,value);opt.translate=false;pattern107.add(opt)
    }
   }
@@ -9160,7 +10590,7 @@ function mountConstants(game,nav,first,table){
   for(const t of tags107)if(available.has(t)){
    const opt=new Option(jp?jp107[t]:t,t);opt.translate=false;pattern107.add(opt)
   }
-  pattern107.value=available.has(selected)||['*','guides','old','deep109','todo111','priority113','auto113','mid110','full110','sparse110'].includes(selected)?selected:''
+  pattern107.value=available.has(selected)||['*','guides','old','deep109','todo111','priority113','brief114','auto113','mid110','full110','sparse110'].includes(selected)?selected:''
  }
  document.addEventListener('archive-language',list107);
  const controls=[diff,region,scope,status,sort,pattern107,genre,trust,...(taiko?[goalMode]:[]),...(basis?[basis]:[]),...(type?[type]:[])];
@@ -9544,6 +10974,11 @@ function mountConstants(game,nav,first,table){
     }
     line.append(a);group.append(line)
    }
+   if(info.brief114){
+    const memo=el('div','auto113 memo114');
+    memo.append(el('b','',tr('곡별 연습 포인트','個別練習メモ')),el('p','',tr(...info.brief114)));
+    group.append(memo)
+   }
    const plan=peers.find(r=>r.dna91===d)?.plan113;
    if(plan){
     const panel=el('div','auto113');
@@ -9561,7 +10996,7 @@ function mountConstants(game,nav,first,table){
    const advice=mai&&advice108[c.title+'|'+c.type+c.idx];
    if(advice)group.append(el('p','',tr(...advice)));
    else if(sd&&c.sid==='03075'&&c.diff==='ULT')group.append(el('p','',tr('후렴 전 트릴과 마지막 고밀도 구간을 나눠 연습해 봐. 마지막은 왼손 동시치기의 박을 유지하면서 오른손의 버튼 이동을 따로 짚어 봐.','サビ前のトリルと最後の高密度地帯を分けて練習しよう。終盤は左手の同時押しの拍を保ち、右手の移動を別に確認しよう。')));
-   else if(t&&!plan&&!onlyOld)group.append(el('p','',tr(t,jp107[t])+' · '+tr(...drills107[t])));
+   else if(t&&!plan&&!onlyOld&&!info.brief114)group.append(el('p','',tr(t,jp107[t])+' · '+tr(...drills107[t])));
    group.append(el('small','',tr('공략·토론의 주관적 평가 · 상수와 순위에 추가 반영하지 않아요.','攻略・議論に基づく主観評価。定数・順位への追加補正はありません。')));
    }
    box.append(group)
@@ -11207,7 +12642,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||r.guide107.labels.includes(pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||r.guide107.labels.includes(pattern107.value)))&&(!trust.value||(trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
