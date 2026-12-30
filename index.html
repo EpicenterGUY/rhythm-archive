@@ -1383,7 +1383,7 @@ body .traits106 em.guide107{background:color-mix(in srgb,#a377ff 15%,var(--panel
  <label>달성 상태<select id="bStatus"><option value="">전체</option><option value="todo">미달성</option><option value="done">달성</option><option value="unplayed">미플레이</option><option value="goal">목표곡</option></select></label>
  <label>수록 분류<select id="bCategory"></select></label>
  <label>음악 장르<input id="bGenre" list="sxGenres" placeholder="아트코어 등"></label></div> <div class="sxQuick" id="bQuick"><button class="btn ghost" data-bridge="step" hidden>경계 비교</button><button class="btn ghost" data-bridge="new">미평가</button><button class="btn ghost" data-bridge="personal">내 서열표</button> </div><button class="btn ghost" id="bImage">PNG 저장</button></details> <div id="bInfo" aria-live="polite"></div><div id="tierSources"></div>
-<div id="tierList"> <div class="bLegend"><i></i>칩 <i></i>롱 <i></i>레이저</div>
+<div id="tierList"> <div class="bLegend"><i></i>칩(단타) <i></i>롱 <i></i>레이저</div>
  <div id="bGroups"></div></div>
 <section id="finalPane" hidden>
 <div class="vhead"><small>≈ 실질 상수 · VF 제외</small><button class="btn ghost" id="finalCSV">CSV 저장</button></div>
@@ -1405,7 +1405,7 @@ body .traits106 em.guide107{background:color-mix(in srgb,#a377ff 15%,var(--panel
 <p>패턴 순위는 곡 상세 → 채보 분석 → 내 KSH 패턴 분석에서 직접 읽은 파일만 비교합니다. 건반은 1초 최대 입력 수, 지속 밀도는 가장 바쁜 10초의 초당 평균입니다. 노브는 직각과 반전, 복합은 노브 중 버튼 입력 행, 시각 변화는 일부 속도·화면 명령의 분당 횟수입니다. 실제 체력이나 손 교차, 인식 난도를 확정할 수는 없어요. 분석값은 이 브라우저에 저장하며 전적 백업에는 포함되지 않아요.</p>
 <h3>등급과 추정치 읽는 법</h3> <p>첫 클리어, S, PUC, 소수 레벨 중 선택한 기준으로 묶어요. ≈는 앱 환산 범위입니다. 두 레벨의 경계에서는 15 A·B와 16 F↓·EF를 번갈아 비교할 수 있습니다. 같은 등급 안에서는 곡명순입니다. 음악 장르는 직접 입력한 값과 IIDX 참고 장르에서 검색합니다. 원표에 없는 채보는 미평가로 묶습니다.</p>
  <p>16 미평가 중 223개는 체인 구성·BPM·PUC 평가로 첫 클리어 난이도를 세 구간으로 추정했습니다. 수록 시리즈를 하나씩 제외하고 517개를 검증했을 때 구간 일치율은 53.6%입니다. 후보 탐색에만 사용하세요. 15는 기준 모델보다 오차가 커서 추정 등급을 표시하지 않습니다.</p>
- <p>가로 막대는 칩·롱·레이저의 체인 비율입니다. 총 체인과 각 항목의 수량은 난이도 순위가 아닙니다. 목표를 바꾸면 달성 집계만 달라집니다. 내 상수는 채보를 눌러 직접 입력하며 VF에는 반영되지 않습니다.</p><details><summary>출처와 환산 기준 · ≈는 앱 추정 범위</summary>
+ <p>칩(단타)은 BT·FX 버튼을 짧게 누르는 노트예요. 가로 막대는 칩·롱·레이저의 체인 비율입니다. 총 체인과 각 항목의 수량은 난이도 순위가 아닙니다. 목표를 바꾸면 달성 집계만 달라집니다. 내 상수는 채보를 눌러 직접 입력하며 VF에는 반영되지 않습니다.</p><details><summary>출처와 환산 기준 · ≈는 앱 추정 범위</summary>
 <p>현역 8,741채보 / 삭제 182채보. 레벨 교차 일치 8,600개 · 불일치 16개 · 비교값 없음 125개. 2026.12.26 기준. 하루 한 번 앱 실행 시 FairyJoke에서 신규 발매곡을 확인합니다. 삭제 상태와 평가는 내장 목록 기준입니다.</p>
 <p>레벨 A는 SDVX.in과 BEMANIWiki의 수치가 일치하는 경우, B는 한쪽 값만 확인한 경우입니다. 차이가 있으면 SDVX.in 기준으로 표시하고 비교값도 상세에 남깁니다. 한글 독음은 검색용 자동 변환입니다.</p>
 <p><a href="https://sdvx.maya2silence.com/table" target="_blank" rel="noopener">maya2 S·PUC 서열표 ↗</a> · 17 이상 S와 16 이상 PUC는 원등급으로 표시합니다. Tier는 작은 번호가 어렵고 PUC의 숫자 등급은 큰 쪽이 어렵습니다. 등급별 상·하한은 ∇ 레벨로 검색합니다. 비공식 등급은 VF에 영향을 주지 않습니다.</p>
@@ -1570,12 +1570,12 @@ function profile106(g,d=[],pick=-1){
  const order=t?[2,0,3,1]:names.map((_,i)=>i).filter(i=>i&&i<last&&good(i)).sort((i,j)=>d[j]/base[j]-d[i]/base[i]);
  const main=order.find(good);
  const ids=[...new Set([pick,main,...order.filter(i=>!t&&d[i]>=base[i]),0,last,...order])].filter(i=>i>=0&&i<=last&&(good(i)||i===pick&&d[i]===0));
- const label=i=>names[i]+' '+(i===0||i===last?d[i]:t?[null,Math.round(d[i])+'s',d[i].toFixed(2)+'/s',d[i]][i]:d[i].toFixed(1)+'%');
+ const label=i=>(names[i]==='CHIP'?(document.documentElement.lang==='ja'?'チップ':'칩(단타)'):names[i])+' '+(i===0||i===last?d[i]:t?[null,Math.round(d[i])+'s',d[i].toFixed(2)+'/s',d[i]][i]:d[i].toFixed(1)+'%');
  return {main,ids,label}
 }
 const skills106={
  TAP:['탭 정확도','タップ精度'],HOLD:['홀드 유지','ホールド維持'],SLIDE:['슬라이드 동선','スライド運指'],TOUCH:['터치 이동','タッチ移動'],BREAK:['브레이크 정밀도','BREAK精度'],
- AIR:['에어 복귀','AIR復帰'],FLICK:['플릭 전환','フリック移行'],CHIP:['칩 판정','チップ精度'],LONG:['롱 유지','ロング維持'],LASER:['노브 추적','つまみ追従']
+ AIR:['에어 복귀','AIR復帰'],FLICK:['플릭 전환','フリック移行'],CHIP:['칩(단타) 판정','チップ精度'],LONG:['롱 유지','ロング維持'],LASER:['노브 추적','つまみ追従']
 };
 function focus106(g,d,main){
  if(main==null)return null;
@@ -3754,7 +3754,21 @@ const sd114={
   "refs": [
    "sh15"
   ],
-  "brief": [
+  "axes": [
+   3,
+   3,
+   4,
+   3,
+   4,
+   3,
+   3,
+   3
+  ],
+  "sections": [
+   "양손 트릴 B · 좌우 간격이 균등한지 소리로 확인;한손 트릴 S · 두 번째 손가락이 늦으면 다음 첫 타까지 밀림;짧은 계단 A · 트릴의 교대 습관이 남아 같은 자리를 다시 치기 쉬움",
+   "両手トリル B · 左右の間隔を音で確認;片手トリル S · 2本目が遅れると次の頭も遅れやすい;短い階段 A · 交互の癖で同じ位置をもう一度叩きやすい"
+  ],
+  "tip": [
    "양손 교대와 한손 트릴에서 따로 니어를 세고 짧은 계단의 첫 손을 정해 봐.",
    "両手と片手のトリルでNEARを別に数え、短い階段の入り手を決めよう。"
   ]
@@ -3785,7 +3799,21 @@ const sd114={
   "refs": [
    "sh15"
   ],
-  "brief": [
+  "axes": [
+   2,
+   4,
+   3,
+   2,
+   3,
+   3,
+   4,
+   3
+  ],
+  "sections": [
+   "도입 A · 반전된 선의 색과 꺾이는 방향을 차례로 확인;진행 B · 직각을 짧게 돌리고 다음 꺾임까지 기다리기;종결 S · 반전이 다시 나올 때 손이 평소 방향으로 먼저 움직이기 쉬움",
+   "序盤 A · 反転した線の色と折れる向きを順に確認;道中 B · 直角は短く回して次の折り返しを待つ;終盤 S · 再度の反転で普段の向きに手が出やすい"
+  ],
+  "tip": [
    "시작과 끝의 반전 노브를 한 쌍으로 확인해. 마지막에 처음 방향을 그대로 반복하는지 봐.",
    "冒頭と最後の反転つまみを一組で確認。終点で最初の方向を繰り返していないか見よう。"
   ]
@@ -3893,7 +3921,21 @@ const sd114={
   "refs": [
    "kos"
   ],
-  "brief": [
+  "axes": [
+   4,
+   5,
+   4,
+   4,
+   5,
+   4,
+   5,
+   5
+  ],
+  "sections": [
+   "감속 진입 S · 음표 간격이 좁아질 때 앞 박을 유지하면 빠른 판정이 쌓임;저속 A · 겹쳐 보이는 묶음의 첫 타와 끝 타를 소리로 구분;재가속 S · 첫 건반을 놓쳐도 뒤의 밀집 구간에서 기준 박을 다시 잡기",
+   "減速入り S · 間隔が詰まる所で直前のテンポを保つと早判定が続く;低速 A · 重なって見える塊の頭と末尾を音で区別;再加速 S · 最初の鍵盤を落としても続く密集地帯で拍を取り直す"
+  ],
+  "tip": [
    "PUPA는 갑작스러운 속도 변화가 반복돼. 감속 직전에 들리는 소리와 재진입 박을 짝지어 봐.",
    "急な速度変化が繰り返される。減速直前の音と再開の拍を対で覚えよう。"
   ]
@@ -3925,7 +3967,21 @@ const sd114={
   "refs": [
    "kos"
   ],
-  "brief": [
+  "axes": [
+   4,
+   5,
+   4,
+   2,
+   4,
+   4,
+   4,
+   3
+  ],
+  "sections": [
+   "양노브 A · 두 선 중 방향이 바뀌는 쪽만 움직이기;8분 건반 B · 버튼에서 손을 뗄 때 다음 노브 색을 먼저 읽기;교대와 직각 S · 되잡는 손이 늦으면 직각 뒤 레이저까지 이탈",
+   "ダブルレーザー A · 向きが変わる側だけ動かす;8分鍵盤 B · ボタンを離す時点で次のつまみの色を読む;持ち替えと直角 S · 着地が遅れると直角後の線も外れやすい"
+  ],
+  "tip": [
    "양 레이저가 길게 이어져. 8분 건반의 박을 유지하며 실제로 움직이는 색만 따라가 봐.",
    "長く続く両レーザーでは8分の鍵盤を保ち、動く色だけを追おう。"
   ]
@@ -4162,7 +4218,21 @@ const sd114={
   "refs": [
    "kos17"
   ],
-  "brief": [
+  "axes": [
+   5,
+   2,
+   3,
+   4,
+   5,
+   4,
+   3,
+   2
+  ],
+  "sections": [
+   "기본 B · BPM 225에서 단순한 배치에 힘을 쏟으면 종반에 손이 굳음;종반 A · 8분 동시 연타에서 12분 트릴로 넘어갈 때 한 박을 셋으로 나누기;마지막 S · 16분 계단과 트릴의 첫 손가락을 각각 정해 두기",
+   "道中 B · BPM225の単純な配置で力むと終盤で手が固まる;終盤 A · 8分同時縦連から12分トリルへ移る時に一拍を3分割;ラスト S · 16分階段とトリルの入り指をそれぞれ決める"
+  ],
+  "tip": [
    "BPM 225에서 단순한 건반이 이어져. 손가락을 드는 높이가 뒤로 갈수록 커지는지 봐.",
    "BPM225の素直な鍵盤。後ろほど指が高く浮いていないか確認しよう。"
   ]
@@ -4178,7 +4248,21 @@ const sd114={
   "refs": [
    "kos17"
   ],
-  "brief": [
+  "axes": [
+   3,
+   2,
+   3,
+   2,
+   3,
+   4,
+   2,
+   1
+  ],
+  "sections": [
+   "계단 진입 B · 16분 첫 네 타를 같은 크기로 치기;손 전환 A · 담당 손이 바뀌는 두 음 사이가 벌어지기 쉬움;지속 A · 뒤에서 니어가 늘면 손가락을 드는 높이부터 줄이기",
+   "階段の入り B · 16分の最初の4打を同じ強さで取る;手の切り替え A · 担当が替わる2音の間が開きやすい;持続 A · 後ろでNEARが増えたら指を上げる高さを抑える"
+  ],
+  "tip": [
    "16분 계단이 길게 이어져. 매번 손이 바뀌는 두 타 사이의 간격을 일정하게 유지해.",
    "長く続く16分階段で左右を受け渡す二打の間隔をそろえよう。"
   ]
@@ -5137,6 +5221,37 @@ const sd114={
    "연타를 담당하는 손이 추가 칩에 끌려가지 않도록 칩을 받을 손가락을 먼저 정해 봐. 연타가 끊긴 직전의 추가 칩만 표시해 두면 운지를 비교하기 쉬워.",
    "追加チップの担当を先に決めて縦連の手を乱さないようにしよう。切れる直前の追加打だけに印を付けると運指を比較しやすい。"
   ]
+ },
+ "04187EXH": {
+  "title": "BEAST BASS BOMB",
+  "level": 15,
+  "count": 1745,
+  "tags": [
+   "노브"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "노브 연습용 EXH. 끊긴 곳마다 처음 잡는 방향이 틀렸는지, 도중에 반대로 돌렸는지 나눠 기록해 봐.",
+   "つまみ練習向けのEXH。外した所を入りの方向ミスと途中の切り返しミスに分けて記録しよう。"
+  ]
+ },
+ "04274MXM": {
+  "title": "Two of Us",
+  "level": 16,
+  "count": 1094,
+  "tags": [
+   "노브",
+   "원핸드"
+  ],
+  "refs": [
+   "sh15"
+  ],
+  "brief": [
+   "노브를 잡은 채 한 손으로 누를 버튼부터 짚어 봐. WAVE에서 반전 노브를 익힌 뒤 한손 처리까지 연결해 봐.",
+   "つまみ中に片手で拾う鍵盤を確認。WAVEで反転に慣れたら片手処理も組み合わせよう。"
+  ]
  }
 };
 Object.assign(sources107,{
@@ -6005,7 +6120,21 @@ const mai115={
   "refs": [
    "m2"
   ],
-  "brief": [
+  "axes": [
+   4,
+   3,
+   4,
+   2,
+   5,
+   3,
+   4,
+   3
+  ],
+  "sections": [
+   "기본 B · 양손이 멀리 떨어질 때 다음 탭 위치를 먼저 읽기;슬라이드 복합 S · 왼손으로 4번을 잡기 어렵다면 미러 전후의 탭 누락 수 비교",
+   "道中 B · 両手が離れる時は次のタップ位置を先読み;スライド複合 S · 左手で4番が遠いならミラー前後のタップ抜けを比べる"
+  ],
+  "tip": [
    "어깨를 크게 움직이는 슬라이드 구간에서 반대 손이 놓치는 탭부터 확인해. 선을 따라가며 시선이 쏠리기 쉬워.",
    "肩を大きく動かすスライドでは逆手のタップを確認。線に視線を奪われないようにしよう。"
   ]
@@ -6066,7 +6195,21 @@ const mai115={
   "refs": [
    "m2"
   ],
-  "brief": [
+  "axes": [
+   4,
+   5,
+   4,
+   4,
+   5,
+   4,
+   5,
+   5
+  ],
+  "sections": [
+   "배치 인식 S · 동시와 단타가 교차하는 16분은 한 손이 8분을 유지하고 다른 손이 이어 쓸기;물량 A · 손 순서가 맞는데도 후반 판정이 밀리면 이동 거리를 줄이기",
+   "配置認識 S · 同時と単押しが交互に来る16分は片手で8分を刻みもう片手で流す;物量 A · 運指が合っても後ろで遅れるなら移動距離を縮める"
+  ],
+  "tip": [
    "Re:MASTER에서 손 순서를 외워야 풀리는 배치와 단순히 움직임이 많은 부분을 나눠 연습해 봐.",
    "Re:MASTERは運指を決めて覚える所と物量を処理する所を分けて練習しよう。"
   ]
@@ -6126,7 +6269,21 @@ const mai115={
   "refs": [
    "m"
   ],
-  "brief": [
+  "axes": [
+   4,
+   4,
+   4,
+   3,
+   5,
+   3,
+   4,
+   4
+  ],
+  "sections": [
+   "전반 A · 빠른 이동 때문에 다음 위치를 놓치면 BREAK가 있는 곳부터 손 순서 고정;끝 EACH S · 마지막 동시치기에 BREAK가 몰려 한 손의 빠른 판정도 손실이 큼",
+   "前半 A · 移動に追われるならBREAKの位置から運指を固定;最後のEACH S · 終盤の同時押しにBREAKが集中し片手の早押しでも失点が大きい"
+  ],
+  "tip": [
    "끝 EACH에 BREAK가 집중돼. 양손이 떨어진 상태에서 한쪽이 먼저 눌리는지 들어 봐.",
    "最後の同時にBREAKが集中する。離れた両手の打音がずれないか聴こう。"
   ]
@@ -6141,7 +6298,21 @@ const mai115={
   "refs": [
    "m"
   ],
-  "brief": [
+  "axes": [
+   4,
+   3,
+   4,
+   4,
+   5,
+   4,
+   3,
+   2
+  ],
+  "sections": [
+   "16분 진행 A · 마지막 단타를 친 손을 바로 떼어 다음 동시치기 준비;끝 EACH S · 반대 손만 먼저 닿아 양쪽 판정이 갈리는지 확인",
+   "16分 A · 最後の単押しの手をすぐ離して次の同時押しへ;末尾のEACH S · 逆の手だけ先に着いて左右の判定がずれないか確認"
+  ],
+  "tip": [
    "16분의 끝에 EACH가 붙어. 마지막 단타를 친 손이 다음 동시치기까지 늦지 않는지 봐.",
    "16分の末尾に同時が付く。最後の単打の手が次の同時に遅れていないか確認しよう。"
   ]
@@ -6363,7 +6534,21 @@ const mai115={
   "refs": [
    "kondo"
   ],
-  "brief": [
+  "axes": [
+   2,
+   4,
+   4,
+   2,
+   4,
+   3,
+   4,
+   3
+  ],
+  "sections": [
+   "후렴 진입 A · 별을 누른 손이 바로 출발하면 선을 너무 일찍 통과하기 쉬움;후렴 슬라이드 S · 시작점이 맞아도 끝에서 놓친다면 종점까지의 이동 시간을 다시 잡기",
+   "サビ入り A · 星を叩いた直後に動くと早く通過しやすい;サビのスライド S · 始点が合っても終点で抜けるなら移動時間を見直す"
+  ],
+  "tip": [
    "후렴 슬라이드의 별 판정과 선의 판정을 나눠 봐. 별만 맞고 선이 남는다면 출발 박을 바꿔 봐.",
    "サビの星と線の判定を分け、星だけ合うならなぞり始めの拍を調整しよう。"
   ]
@@ -6393,7 +6578,21 @@ const mai115={
   "refs": [
    "kondo"
   ],
-  "brief": [
+  "axes": [
+   4,
+   3,
+   3,
+   2,
+   4,
+   4,
+   3,
+   2
+  ],
+  "sections": [
+   "후렴 A · 양손을 내리기 전에 좌우 시작점을 함께 확인;연속 하강 S · 도착한 손을 위로 되돌리는 시간이 다음 선의 출발을 좌우함",
+   "サビ A · 両手を振り下ろす前に左右の始点を確認;連続振り下ろし S · 終点から上に戻る時間で次の始動が決まる"
+  ],
+  "tip": [
    "양손으로 아래로 긋는 후렴에서 한쪽 선만 남는다면 좌우 종점에 도착하는 시점을 비교해.",
    "サビの両手振り下ろしで片側だけ線が残るなら左右の到着を比べよう。"
   ]
@@ -6961,6 +7160,34 @@ const mai115={
   "tip": [
    "트릴이 가장 빨라지는 지점을 기준으로 가속과 감속을 나눠 봐. 회전 첫 버튼을 정한 뒤 직전 동작을 어느 손으로 끝낼지 거꾸로 짚어 봐.",
    "最速の打点を境に加速と減速を分けよう。回転の始点から逆算して直前の動作を終える手を決めよう。"
+  ]
+ },
+ "Arty Party|DX3": {
+  "level": "13+",
+  "count": 814,
+  "tags": [
+   "체력"
+  ],
+  "refs": [
+   "kondo"
+  ],
+  "brief": [
+   "물량을 버틸 때 초반과 후반의 탭 판정을 비교해 봐. 후반만 느려진다면 버튼을 친 손을 더 낮게 되돌려 봐.",
+   "物量対策に前半と後半のタップ判定を比較。後半だけ遅れるなら叩いた手を低く戻そう。"
+  ]
+ },
+ "Halcyon|STD3": {
+  "level": "14",
+  "count": 1080,
+  "tags": [
+   "슬라이드"
+  ],
+  "refs": [
+   "m"
+  ],
+  "brief": [
+   "후렴 슬라이드가 남는다면 상하 반전으로 한 번 비교해 봐. 후렴 외 구간에서 늘어난 실수도 같이 세야 해.",
+   "サビのスライドが残るなら上下反転を試そう。サビ以外で増えたミスも含めて比べよう。"
   ]
  }
 };
@@ -10958,7 +11185,7 @@ function personalInfo(c){
 }
 // Only compare charts with measured chain counts. Never write estimates into scores.
 const editBox=$('sdvxEditDialog'),editTabs=editBox.querySelectorAll('[data-edit-view]');
-const chainNames=['칩','롱','레이저'];
+const chainNames=['칩(단타)','롱','레이저'];
 const profiles=new Map();
 for(const c of bridgePool){
  const parts=countsFor(c),total=quantity(c,3);
@@ -11328,6 +11555,7 @@ window.archiveProviders.sdvx={
  rows:()=>charts.filter(c=>!c.orphan).map(c=>{
   const b=overview.get(c.key),r=rec(c);
   return {key:c.key,title:c.title,type:'',diff:c.diff,genre:c.genre,level:String(Math.floor(c.level)),version:c.ver,
+    votes117:[higherGuide(c)?1:0,lowerGuide(c)?-1:0,...[guide9(c),...reviews(c).map(x=>x[1])].map(x=>x==='불렙'?1:x==='물렙'?-1:0)].filter(Boolean),
     dna91:noteDNA91(quantity(c,3),Math.max(0,...(String(c.bpm).match(/[0-9]+(?:[.][0-9]+)?/g)||[]).map(Number)),[0,1,2].map(i=>quantity(c,i))),
     goals88:!c.removed&&!source(c)?.conflict?['clear','s','p'].map(mode=>{
      const x=band(c,mode);
@@ -11779,7 +12007,7 @@ function open94(start){
  const scopeNames={'':'전체 채보',new:'미플레이',played:'플레이 기록',star:'북마크'};
  const names={'전체 레벨':'全レベル','전체 채보':'全譜面','미플레이':'未プレイ','플레이 기록':'プレイ済み','북마크':'お気に入り'};
  const groupText=g=>String(g).split(' · ').map(t=>ja?names[t]||t:t).join(' · ');
- const axes={'노트 수':'ノーツ数','탭':'タップ','홀드':'ホールド','슬라이드':'スライド','터치':'タッチ','브레이크':'ブレイク','체인 수':'チェイン数','칩':'チップ','롱':'ロング','레이저':'つまみ','최고 BPM':'最高BPM','최대 콤보':'最大コンボ数','연주 시간':'演奏時間','평균 밀도':'平均密度','BPM 폭':'BPM変動幅','에어':'エアー','플릭':'フリック'};
+ const axes={'노트 수':'ノーツ数','탭':'タップ','홀드':'ホールド','슬라이드':'スライド','터치':'タッチ','브레이크':'ブレイク','체인 수':'チェイン数','칩(단타)':'チップ（単押し）','칩':'チップ','롱':'ロング','레이저':'つまみ','최고 BPM':'最高BPM','최대 콤보':'最大コンボ数','연주 시간':'演奏時間','평균 밀도':'平均密度','BPM 폭':'BPM変動幅','에어':'エアー','플릭':'フリック'};
  const axis=t=>ja?axes[t]||t:t;
  const d=panel50(tr('채보 월드컵 · 탐험 · 순위','譜面トーナメント・探索・順位')),tabs=el('div','tabs94'),fields=el('div','fields94'),out=el('div','out94'),summary=el('small'),note=el('small');
  d.classList.add('play94');d.setAttribute('translate','no');d.querySelector('.tools50 button').textContent=tr('닫기','閉じる');
@@ -14386,8 +14614,8 @@ function mountConstants(game,nav,first,table){
  const tr106=(a,b)=>document.documentElement.lang==='ja'?b:a;
  const options106=[['name106','곡명순','曲名順'],['new106','미플레이 먼저','未プレイ優先'],['star106','북마크 먼저','お気に入り優先']];
  fields106.forEach((name,i)=>{
-  const label=taiko?['최대 콤보','연주 시간','평균 타수/초','BPM 변화폭','최고 BPM'][i]:i===0?(sd?'체인 수':'노트 수'):i===fields106.length-1?'BPM':name+' 비중';
-  const ja=taiko?['最大コンボ','演奏時間','平均打数/秒','BPM変化幅','最高BPM'][i]:i===0?(sd?'チェイン数':'ノーツ数'):i===fields106.length-1?'BPM':name+'比率';
+  const label=taiko?['최대 콤보','연주 시간','평균 타수/초','BPM 변화폭','최고 BPM'][i]:i===0?(sd?'체인 수':'노트 수'):i===fields106.length-1?'BPM':name==='CHIP'?'칩(단타) 비중':name+' 비중';
+  const ja=taiko?['最大コンボ','演奏時間','平均打数/秒','BPM変化幅','最高BPM'][i]:i===0?(sd?'チェイン数':'ノーツ数'):i===fields106.length-1?'BPM':name==='CHIP'?'チップ比率':name+'比率';
   options106.push(['dim106_'+i,label+' ↓',ja+' ↓']);
   if(i===0||i===fields106.length-1)options106.push(['asc106_'+i,label+' ↑',ja+' ↑'])
  });
@@ -14522,7 +14750,7 @@ function mountConstants(game,nav,first,table){
  }
  function analysis110(row,peers,info,box,tips){
   const tr=tr106,ms=row.metrics110,d=row.dna91,last=fields106.length-1;
-  const name=i=>taiko?[tr('콤보','コンボ'),tr('연주 시간','演奏時間'),tr('평균 타수','平均密度'),'ΔBPM','BPM'][i]:fields106[i];
+  const name=i=>taiko?[tr('콤보','コンボ'),tr('연주 시간','演奏時間'),tr('평균 타수','平均密度'),'ΔBPM','BPM'][i]:fields106[i]==='CHIP'?tr('칩(단타)','チップ'):fields106[i];
   const value=(v,i)=>i===0||i===last||taiko&&i===3?String(+v.toFixed(2)):taiko?i===1?v.toFixed(1)+'s':v.toFixed(2)+'/s':v.toFixed(1)+'%';
   const area=el('div',info?.deep?'analysis110':'study109 analysis110');
   const rowLabel=tr('동레벨','同レベル')+(taiko?tr(' · 같은 코스','・同コース'):'');
@@ -14649,7 +14877,7 @@ function mountConstants(game,nav,first,table){
   return box
  }
 
- const axes91=mai?['노트 수','탭','홀드','슬라이드','터치','브레이크','BPM']:sd?['체인 수','칩','롱','레이저','최고 BPM']:taiko?['최대 콤보','연주 시간','평균 밀도','BPM 폭','최고 BPM']:['노트 수','탭','홀드','슬라이드','에어','플릭','BPM'];
+ const axes91=mai?['노트 수','탭','홀드','슬라이드','터치','브레이크','BPM']:sd?['체인 수','칩(단타)','롱','레이저','최고 BPM']:taiko?['최대 콤보','연주 시간','평균 밀도','BPM 폭','최고 BPM']:['노트 수','탭','홀드','슬라이드','에어','플릭','BPM'];
  const dnaButton91=button('채보 DNA · VS');
  dnaButton91.classList.add('launch91');
  dnaButton91.onclick=()=>open91(shown.find(x=>x.uid===pair91[0])||shown[0]||all[0],all,true);
@@ -15738,7 +15966,7 @@ function mountConstants(game,nav,first,table){
  tier103.className=tab.className+' tier103';
  tier103.dataset[mai?'view':sd?'sview':taiko?'tview':'cview']='tiers';
  tab.after(tier103);section.append(board103);
- const names103=['규격 외','최상','상','중상','중','중하','하','최하','역규격 외','미평가'];
+ const names103=['규격외','최상','상','중상','중','중하','하','최하','역규격외','미평가'];
  const jp103=['規格外','最上位','上位','中上位','中位','中下位','下位','最下位','逆規格外','未評価'];
  let activeBand=-1,mode103=false,previousLevel='',previousSort='',lastLevel='',axis104=0,grid104=false;
  try{grid104=localStorage.getItem('archive:layout104')==='grid'}catch{}
@@ -15759,17 +15987,33 @@ function mountConstants(game,nav,first,table){
   const center=median(own),mad=median(own.map(x=>Math.abs(x-center)).sort((a,b)=>a-b));
   const width=Math.max(50,1.4826*mad);
   const high=above.length>=5?median(above):null,low=below.length>=5?median(below):null;
+  function exception(r){
+   const v=value104(r);
+   if(!v||own.length<5)return null;
+   const dir=Math.sign(v-center),near=dir>0?high:low;
+   if(!dir||near==null||dir*(near-center)<=0)return null;
+   const delta=Math.abs(v-center),distance=Math.abs(near-center);
+   const band=dir>0?0:8;
+   if(delta>=distance)return {band,near,kind:'median'};
+   if(axis104||own.length<20||(dir>0?above:below).length<20||r.gap||r.removed||r.missing)return null;
+   const votes=sd?r.votes117||[]:taiko?({S:[1],F:[-1]}[r.grade88]||[]):[];
+   if(votes.includes(-dir))return null;
+   const z=delta/width,ratio=delta/distance;
+   if(z>=1.8&&ratio>=.6&&votes.includes(dir))return {band,near,z,ratio,kind:sd?'SDVX':'TaikoWiki '+r.grade88};
+   if(z>=3.5&&ratio>=.8)return {band,near,z,ratio,kind:'stats'};
+   return null
+  }
   function grade(r){
    const v=value104(r);
    if(!v)return 9;
    if(own.length<5)return 4;
-   if(high!=null&&high>center&&v>=high)return 0;
-   if(low!=null&&low<center&&v<=low)return 8;
+   const out=exception(r);
+   if(out)return out.band;
    const span=v>=center?own.at(-1)-center:center-own[0];
    const z=span>=50?Math.sign(v-center)*Math.max(Math.abs(v-center)/width,1.8*(Math.abs(v-center)/span)):(v-center)/width;
    return z>=1.8?1:z>=1?2:z>=.35?3:z>-.35?4:z>-1?5:z>-1.8?6:7
   }
-  return {grade,center,width,low,high,n:own.length}
+  return {grade,exception,center,width,low,high,n:own.length}
  }
  function cover104(r){
   const key=r.cover104||'';
@@ -15809,7 +16053,8 @@ function mountConstants(game,nav,first,table){
   const stats=[tr('중앙','中央値'),tr('위 레벨','上のLv'),tr('아래 레벨','下のLv')].map((t,i)=>{
    const v=[scale.center,scale.high,scale.low][i];return t+' '+(v==null?'—':format103(v))
   });
-  about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿거나 넘으면 규격 외로 분류해요. 레벨별 5개 이상이고 중앙값 순서가 맞을 때만 비교해요. 동점은 같은 단계, 순번은 기존 상수표 순서예요. 검색은 등급에 영향을 주지 않아요.','同レベルの中央値からの距離を、中央絶対偏差×1.4826（最低0.050）の0.35倍・1倍・1.8倍で7区分します。中央値から端まで0.050以上なら、その側の最外境界を端の値までに制限します。隣のレベルの中央値に達すると規格外扱いです。各5譜面以上で中央値が順当な場合のみ比較します。同点は同じ区分で定数表順です。検索しても区分は変わりません。')),
+  about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 규격외, 아래쪽은 역규격외예요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は規格外、下は逆規格外。各5譜面以上で中央値が順当な場合のみ比較します。')),
+   el('p','',tr('종합에서 두 레벨이 각각 20개 이상이면 추가로 비교해요. %는 두 중앙값 사이를 이동한 비율, ×는 같은 레벨 중앙값에서 벗어난 보정 편차 배수예요. 80%와 3.5배를 모두 넘거나 같으면 통계 이상치예요. 사볼 공략의 불렙·물렙 또는 인접 레벨 평가와 태고위키 S·F는 방향이 일치하면 60%와 1.8배부터 인정해요. 상수 산출에 쓰인 자료와 겹칠 수 있어요. 자료 충돌·삭제곡은 추가 판정에서 제외해요. 검색해도 기준은 그대로예요.','総合で各20譜面以上なら追加判定。%は隣の中央値までの距離に対する割合、×は補正した偏差の倍率です。80%以上かつ3.5倍以上は統計的外れ値。SDVX攻略の詐称・逆詐称や隣接レベル評価、太鼓WikiのS・Fと方向が一致すれば60%以上かつ1.8倍以上。定数と出典が重なる場合があります。資料の矛盾や削除曲は追加判定の対象外。検索で基準は変わりません。')),
    el('p','',tr('개인차는 공략 표기나 30건 이상 점수 표본의 표준편차 5%p 이상을 뜻해요. 실력 차이도 영향을 줄 수 있어요.','個人差は攻略資料の表記、または30件以上のスコアで標準偏差5ポイント以上が目安です。実力差の影響も含みます。')));
   const goal=axis104===0?'':axis104===1?(mai?tr('A 이상','A以上'):tr('클리어','クリア')):(sd?'S':mai||game==='chuni'?'SSS':tr('고득점','高スコア'));
   function display(){
@@ -15831,6 +16076,12 @@ function mountConstants(game,nav,first,table){
       row.classList.add('entry103');
       row.dataset.chart=r.key;
       caption.append(el('strong','',r.title),el('small','',[r.type,r.diff,'Lv.'+r.level,r.removed?tr('삭제','削除'):'',r.star?'★':'',r.label].filter(Boolean).join(' · ')));
+      if(i===0||i===8){
+       const e=scale.exception(r);
+       const why=e.kind==='median'?tr('인접 레벨 중앙값 도달','隣接Lv中央値に到達'):
+        (e.kind==='stats'?tr('통계 이상치','統計的外れ値'):sd?tr('공략 평가 일치','攻略評価と一致'):e.kind)+' · '+(100*e.ratio).toFixed(1)+'% · '+e.z.toFixed(2)+'×';
+       caption.append(el('small','why117',why+' · '+tr('기준 ','基準 ')+format103(e.near)))
+      }
       caption.insertAdjacentHTML('beforeend',tags106(game,r.dna91,dim106(bandSort106),r.guide107,pattern107.value||q.value.trim(),true));
       if(grid104){
        const art=el('div','art104'),url=cover104(r);
@@ -17178,7 +17429,7 @@ externalScores();schedule49();
 };
  const terms=Object.assign({},labels,{
   '현재':'現在','통합 기록':'合計記録','추정':'推定','신곡':'新曲','구곡':'旧曲','상위':'上位','최고 합격 단위':'最高合格段位','단위 선택 필요':'段位未選択','로컬 분석':'ローカル解析',
-  '채보':'譜面','채보 제작':'譜面制作','표기':'表記','총':'全','곡명':'曲名','아티스트':'アーティスト','상수':'定数','주관적 순위':'主観を含む順位','검색 결과 내 순번':'検索結果内の順位','위':'位','일':'日','개':'件','개 보기':'件を表示','개 더 보기':'件を追加表示','위와 비교':'位と比較','만':'のみ','이상':'以上','현황':'状況','적용 중':'適用中','예':'例','예시':'例','초':'秒','점':'点','초고물량':'超物量','초고속':'超高速','고속':'高速','저속':'低速','고물량':'物量','물량':'物量','고밀도':'高密度','장체력':'体力','복합형':'複合','보면분기':'譜面分岐','오니':'おに','우라':'裏','많음':'多め','주의':'注意','중심':'主体','탭':'タップ','노트 수':'ノーツ数','원상수 차이':'元の定数差','홀드':'ホールド','슬라이드':'スライド','터치':'タッチ','에어':'エアー','플릭':'フリック','브레이크':'ブレイク','활용':'使用','기준':'基準','교차 평가':'複数評価','공략 평가':'攻略評価','건반':'鍵盤','칩':'チップ','롱':'ロング','레이저':'つまみ','노브':'つまみ','이펙터':'エフェクター','체인 수':'チェイン数','자료 일치':'資料と一致','연주 시간':'演奏時間','등록자 평균':'登録者平均','평균 점수':'平均スコア','메달 보유율':'メダル所持率','구성 회귀 추정':'構成による回帰推定','동점':'同点','근거':'根拠','종 상수':'種の定数','설정':'設定','일본':'日本','국제':'海外','한국':'韓国','통합 현행':'現行全体','표시 순서만 구분':'表示順のみ','상수 신뢰도':'定数の信頼度','중앙':'中央値','차이':'差','산출':'算出','점 제외':'点を除外','레벨별':'レベル別','게임':'ゲーム','버라이어티':'バラエティ','온게키':'オンゲキ','동방':'東方','애니메':'アニメ','보컬로이드':'ボーカロイド','태고':'太鼓','공통':'共通','저장됨':'保存済み','합계':'合計','곡':'曲','순위':'順位','정렬':'並替','필터':'絞込','난이도 지수 레벨':'難易度指数のレベル','선택':'選択','총점':'合計点','입력':'入力','정확도':'精度','검색 결과':'検索結果','불러오기':'読み込み','선택한 채보':'選択した譜面','비교':'比較','기록 수정':'記録編集','추가':'追加','자동':'自動','직접 입력':'手入力','시작':'開始','초기화':'リセット','최근':'最近','연습 폴더':'練習フォルダ','완료':'完了','아직 기록이 없습니다':'まだ記録がありません'
+  '채보':'譜面','채보 제작':'譜面制作','표기':'表記','총':'全','곡명':'曲名','아티스트':'アーティスト','상수':'定数','주관적 순위':'主観を含む順位','검색 결과 내 순번':'検索結果内の順位','위':'位','일':'日','개':'件','개 보기':'件を表示','개 더 보기':'件を追加表示','위와 비교':'位と比較','만':'のみ','이상':'以上','현황':'状況','적용 중':'適用中','예':'例','예시':'例','초':'秒','점':'点','초고물량':'超物量','초고속':'超高速','고속':'高速','저속':'低速','고물량':'物量','물량':'物量','고밀도':'高密度','장체력':'体力','복합형':'複合','보면분기':'譜面分岐','오니':'おに','우라':'裏','많음':'多め','주의':'注意','중심':'主体','탭':'タップ','노트 수':'ノーツ数','원상수 차이':'元の定数差','홀드':'ホールド','슬라이드':'スライド','터치':'タッチ','에어':'エアー','플릭':'フリック','브레이크':'ブレイク','활용':'使用','기준':'基準','교차 평가':'複数評価','공략 평가':'攻略評価','건반':'鍵盤','칩(단타)':'チップ（単押し）','칩':'チップ','롱':'ロング','레이저':'つまみ','노브':'つまみ','이펙터':'エフェクター','체인 수':'チェイン数','자료 일치':'資料と一致','연주 시간':'演奏時間','등록자 평균':'登録者平均','평균 점수':'平均スコア','메달 보유율':'メダル所持率','구성 회귀 추정':'構成による回帰推定','동점':'同点','근거':'根拠','종 상수':'種の定数','설정':'設定','일본':'日本','국제':'海外','한국':'韓国','통합 현행':'現行全体','표시 순서만 구분':'表示順のみ','상수 신뢰도':'定数の信頼度','중앙':'中央値','차이':'差','산출':'算出','점 제외':'点を除外','레벨별':'レベル別','게임':'ゲーム','버라이어티':'バラエティ','온게키':'オンゲキ','동방':'東方','애니메':'アニメ','보컬로이드':'ボーカロイド','태고':'太鼓','공통':'共通','저장됨':'保存済み','합계':'合計','곡':'曲','순위':'順位','정렬':'並替','필터':'絞込','난이도 지수 레벨':'難易度指数のレベル','선택':'選択','총점':'合計点','입력':'入力','정확도':'精度','검색 결과':'検索結果','불러오기':'読み込み','선택한 채보':'選択した譜面','비교':'比較','기록 수정':'記録編集','추가':'追加','자동':'自動','직접 입력':'手入力','시작':'開始','초기화':'リセット','최근':'最近','연습 폴더':'練習フォルダ','완료':'完了','아직 기록이 없습니다':'まだ記録がありません'
  });
  const keys=Object.keys(terms).filter(k=>/^[가-힣 ]+$/.test(k)).sort((a,b)=>b.length-a.length);
  const token=new RegExp('(?<![가-힣])('+keys.join('|')+')(?![가-힣])','g');

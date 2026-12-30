@@ -51,7 +51,7 @@ with sync_playwright() as p:
   return [seen.size,counts]
  }""")
  print(result)
- assert result[0]==110
+ assert result[0]==112
  q('.games48').select_option('maimai')
  root=q('#maimaiApp')
  root.locator('[data-view=constants]').first.click()

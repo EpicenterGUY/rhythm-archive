@@ -44,7 +44,7 @@ with sync_playwright() as p:
   return [rows.length,count]
  }""")
  print(results)
- assert results[0]==81
+ assert results[0]==83
  q('.games48').select_option('sdvx')
  root=q('#sdvxApp')
  root.locator('[data-sview=constants]').first.click()
@@ -52,7 +52,7 @@ with sync_playwright() as p:
  pat=root.locator('.pattern107')
  pat.select_option('brief114')
  root.locator('.filterBtn98').click()
- for title,term in [('PUPA','감속'),('If','출장'),('pique','FX')]:
+ for title,term in [('Two of Us','노브'),('If','출장'),('pique','FX')]:
   root.locator('.simple98 input[type=search]').first.fill(title)
   root.locator('.title98').filter(has_text=title).first.click()
   panel=q('.sheet49[open] .memo114')
