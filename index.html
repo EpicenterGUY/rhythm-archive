@@ -1028,6 +1028,7 @@ body .song98 .raNum strong{color:var(--ink103);font-variant-numeric:tabular-nums
 .band103{background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid var(--line);min-width:0}
 .head103{display:flex;align-items:center;gap:10px;padding:11px 12px;border-left:5px solid var(--tone)}
 .head103 strong{font-size:15px}
+.meaning117{padding:7px 12px;font-size:12px;color:var(--muted)}
 .head103 span,.head103 small{font-size:12px;font-variant-numeric:tabular-nums}
 .head103 small{margin-left:auto}
 .board103 button.entry103.btn{display:grid;align-items:center;grid-template-columns:38px minmax(0,1fr) auto;gap:5px;width:100%;text-align:left;padding:10px;border-radius:0;border:0;border-bottom:1px solid var(--line);background:none!important;color:var(--text)!important;height:auto;white-space:normal}
@@ -15966,8 +15967,8 @@ function mountConstants(game,nav,first,table){
  tier103.className=tab.className+' tier103';
  tier103.dataset[mai?'view':sd?'sview':taiko?'tview':'cview']='tiers';
  tab.after(tier103);section.append(board103);
- const names103=['규격외','최상','상','중상','중','중하','하','최하','역규격외','미평가'];
- const jp103=['規格外','最上位','上位','中上位','中位','中下位','下位','最下位','逆規格外','未評価'];
+ const names103=['졸업','최상','상','중상','중','중하','하','최하','입문','미평가'];
+ const jp103=['卒業','最上位','上位','中上位','中位','中下位','下位','最下位','入門','未評価'];
  let activeBand=-1,mode103=false,previousLevel='',previousSort='',lastLevel='',axis104=0,grid104=false;
  try{grid104=localStorage.getItem('archive:layout104')==='grid'}catch{}
  const format103=n=>(n/1000).toFixed(3);
@@ -16025,6 +16026,7 @@ function mountConstants(game,nav,first,table){
  function draw103(){
   const jp=document.documentElement.lang==='ja',tr=(ko,ja)=>jp?ja:ko;
   const labels=jp?jp103:names103;
+  const meaning={0:tr('다음 레벨에 도전하기 전 마지막 관문','次のレベルに挑む前の腕試し'),8:tr('이 레벨을 처음 시작할 때 추천','このレベルで最初に挑むならここから')};
   board103.replaceChildren();board103.setAttribute('translate','no');
   const scale=scale104(),buckets=labels.map(()=>[]);
   for(const r of shown)buckets[scale.grade(r)].push(r);
@@ -16053,7 +16055,7 @@ function mountConstants(game,nav,first,table){
   const stats=[tr('중앙','中央値'),tr('위 레벨','上のLv'),tr('아래 레벨','下のLv')].map((t,i)=>{
    const v=[scale.center,scale.high,scale.low][i];return t+' '+(v==null?'—':format103(v))
   });
-  about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 규격외, 아래쪽은 역규격외예요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は規格外、下は逆規格外。各5譜面以上で中央値が順当な場合のみ比較します。')),
+  about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 졸업(표기보다 훨씬 어려움), 아래쪽은 입문(표기보다 훨씬 쉬움)으로 분류해요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は卒業（表記よりかなり難しい）、下は入門（表記よりかなり易しい）です。各5譜面以上で中央値が順当な場合のみ比較します。')),
    el('p','',tr('종합에서 두 레벨이 각각 20개 이상이면 추가로 비교해요. %는 두 중앙값 사이를 이동한 비율, ×는 같은 레벨 중앙값에서 벗어난 보정 편차 배수예요. 80%와 3.5배를 모두 넘거나 같으면 통계 이상치예요. 사볼 공략의 불렙·물렙 또는 인접 레벨 평가와 태고위키 S·F는 방향이 일치하면 60%와 1.8배부터 인정해요. 상수 산출에 쓰인 자료와 겹칠 수 있어요. 자료 충돌·삭제곡은 추가 판정에서 제외해요. 검색해도 기준은 그대로예요.','総合で各20譜面以上なら追加判定。%は隣の中央値までの距離に対する割合、×は補正した偏差の倍率です。80%以上かつ3.5倍以上は統計的外れ値。SDVX攻略の詐称・逆詐称や隣接レベル評価、太鼓WikiのS・Fと方向が一致すれば60%以上かつ1.8倍以上。定数と出典が重なる場合があります。資料の矛盾や削除曲は追加判定の対象外。検索で基準は変わりません。')),
    el('p','',tr('개인차는 공략 표기나 30건 이상 점수 표본의 표준편차 5%p 이상을 뜻해요. 실력 차이도 영향을 줄 수 있어요.','個人差は攻略資料の表記、または30件以上のスコアで標準偏差5ポイント以上が目安です。実力差の影響も含みます。')));
   const goal=axis104===0?'':axis104===1?(mai?tr('A 이상','A以上'):tr('클리어','クリア')):(sd?'S':mai||game==='chuni'?'SSS':tr('고득점','高スコア'));
@@ -16067,7 +16069,9 @@ function mountConstants(game,nav,first,table){
     block.dataset.band=i;
     const hi=Math.max(...items.map(value104))||null,lo=Math.min(...items.map(value104))||null;
     header.append(el('strong','',labels[i]),el('span','',hi?'≈'+format103(hi)+(hi===lo?'':' – '+format103(lo)):''),el('small','',items.length+tr('채보','譜面')));
-    block.append(header,list);groups.append(block);
+    block.append(header);
+    if(meaning[i])block.append(el('div','meaning117',meaning[i]));
+    block.append(list);groups.append(block);
     let j=0;
     function more(){
      const end=Math.min(items.length,j+(activeBand<0?(grid104?6:4):36));
@@ -16114,6 +16118,7 @@ function mountConstants(game,nav,first,table){
   }
   for(let i=0;i<visible;i++){
    const b=button('');b.dataset.band=i;b.disabled=!buckets[i].length;
+   if(meaning[i]){b.title=meaning[i];b.setAttribute('aria-label',labels[i]+' '+buckets[i].length+' · '+meaning[i])}
    b.append(el('strong','',labels[i]),el('span','',String(buckets[i].length)));
    b.onclick=()=>{activeBand=activeBand===i?-1:i;display()};
    legend.append(b)

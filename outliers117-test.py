@@ -60,12 +60,15 @@ with sync_playwright() as p:
    board=root.locator('.board103')
    for i in [0,8]:
     board.locator('button[data-band="'+str(i)+'"]').click()
+    assert ('졸업' if i==0 else '입문') in board.locator('.head103').inner_text()
+    assert ('마지막 관문' if i==0 else '처음 시작') in board.locator('.meaning117').inner_text()
     assert board.locator('.why117').count()>0
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
    board.locator('button[data-band="0"]').click()
    root.locator('.simple98 input[type=search]').first.fill('キュリオシティ')
    assert '공략 평가 일치' in board.locator('.why117').inner_text()
    q('#lang100').click()
+   assert '次のレベルに挑む前の腕試し' in board.locator('.meaning117').inner_text()
    assert '攻略評価と一致' in board.locator('.why117').inner_text()
    q('#lang100').click()
  assert not errors,errors
