@@ -9751,6 +9751,78 @@ oni125('t125d','BATTLE NO.1','10',985,['24분음표','체력'],[5,3,4,4,5,5,4,4]
  '分岐 B · 短い連打が0打なら普通、1打なら玄人、2打以上なら達人へ;57・96小節 A · 後の大連打では分岐を変えられない。先に短い連打を確認;達人 S · 24分2打と4打を区別。2打でバチを上げすぎると次の入りが遅れる',
  '같은 별점이어도 분기에 따라 체력이 달라져. 현인은 82마디의 연속 24분을 따로 보고, 달인은 2타 정확도를 확인해.','同じ星でも分岐で消耗が違う。玄人は82小節の連続する24分、達人は2打の精度を確認。');
 
+// V126. Composition notes and section guides use the same identity checks as V125.
+for(const [sid,title,count,id,tags,ko,ja] of [
+ ["04278EXH","Divine's:Bugscript",2113,1133,['계단','직각'],'계단 첫 타를 놓친다면 직각을 돌린 손이 버튼으로 돌아오는 시간을 확인해. 롱을 누른 손가락은 그대로 두고 빈 손가락으로 첫 타를 준비해.','階段の頭が抜けたら直角から鍵盤に戻る時間を確認。ロングを押さえたまま空いている指で始点を待とう。'],
+ ['06140EXH','藍の華',2138,591,['직각','동시치기'],'한손 동시치기는 두 손가락을 같은 높이에서 내려 봐. 지그재그 전환에서만 틀리면 두 버튼의 간격보다 노브를 돌리는 폭부터 줄여 봐.','片手同時押しは指を同じ高さから下ろす。ジグザグの切り返しでだけ崩れるなら、まずつまみの回し幅を小さくしよう。'],
+ ['04395EXH','セイシュンライナー',2204,2337,['교차','곡선'],'양쪽 선이 비대칭일 때 같은 속도로 따라가지 마. 교차 직전 방향이 먼저 바뀌는 색을 찾고 FX를 맡을 손을 정해 봐.','左右非対称の線を同じ速さで回さない。交差の前にどちらの色が先に折り返すかを読み、FXを取る手を決めよう。'],
+ ['05010EXH','初音ミクの消失(Hommarju Remix)',1956,2332,['엇박','직각'],'연타를 빠르게 시작하면 뒤의 엇박도 앞당기기 쉬워. 정박을 속으로 세면서 연타 첫 타와 노브 전환을 따로 점검해.','連打を急ぐと裏拍まで走りやすい。表拍を数えながら連打の入りとつまみの切り返しを別々に確認。'],
+ ['04111MXM','SprrRush!!',2168,1293,['계단','건반↔노브'],'긴 한손 처리에서 FX로 손 전체를 옮기면 계단 첫 칸이 멀어져. 엄지만 FX 쪽에 두고 나머지 손가락의 이동 폭을 확인해.','長い片手処理で手全体をFXへ寄せると階段の頭が遠くなる。親指だけをFX側に置き、残りの指の移動幅を確認。'],
+ ['06400EXH','KINGWORLD',1869,336,['트릴','직각'],'롱을 유지하는 손가락을 고정하고 트릴의 첫 손을 정해. 스윙을 일정 간격으로 쳐서 판정이 한쪽으로 쏠리는지도 확인해.','ロングを押さえる指を固定し、トリルの入り手を決める。ハネを等間隔で取って判定が偏っていないかも確認。'],
+ ['05262EXH','Ethereal Lotus',2059,759,['계단','곡선'],'곡선 노브는 방향 전환 지점까지 시선을 보내고, 직각은 다음 버튼으로 빨리 시선을 돌려 봐. 같은 버튼이 반복될 때는 손가락을 확실히 떼.','曲線は折り返しまで目で追い、直角では次の鍵盤へ早めに視線を移す。同じボタンが続く時は離す動作を意識。'],
+ ['04364EXH','創世ノート',1960,1046,['한손 트릴','건반↔노브'],'한손 트릴은 들어갈 손가락을 먼저 정해. 양쪽 노브에서 복귀할 때 같은 손이 계속 늦으면 해당 색의 마지막 꺾임을 먼저 읽어.','片手トリルの始動指を先に決める。両つまみから戻る時に同じ手が遅れるなら、その色の最後の折れを先読みしよう。']
+]){
+ const ref='s126'+id;
+ sources107[ref]=['SDVX Info · '+sid.slice(5),'https://sdvx.info/songs/'+id+'/'+sid.slice(5)];
+ sd114[sid]={title,count,level:15,tags,refs:[ref],brief:[ko,ja]}
+}
+for(const [title,level,count,ko,ja] of [
+ ['Xevel','15',2585,'에어 763개에 비해 홀드는 42개야. 손을 높이 들어 다음 탭이 늦는지, 에어를 내릴 때 불필요한 터치가 생기는지 나눠 봐.','AIR763個に対しHOLDは42個。上げすぎで次のTAPが遅れる場合と、下ろす時の巻き込みを分けて確認。'],
+ ['FREEDOM DiVE','15',2222,'탭 1,560개가 중심이야. 양손이 겹치는 곳에서 같은 칸을 두 번 건드리는지 확인하고, 플릭 8개의 실수는 따로 기록해.','TAP1560個が中心。両手が重なる時に同じ位置を二度触れていないか確認し、FLICK8個のミスは別に記録。'],
+ ["Don't Fight The Music",'14+',3070,'슬라이드 657개와 에어 659개가 거의 같아. 공중으로 움직일 손과 바닥에서 끝까지 버틸 손을 나눠 보고 플릭 118개는 짧게 밀어 봐.','SLIDE657個とAIR659個。上げる手と地面で終点まで残す手を分担し、FLICK118個は短く払おう。']
+]){
+ const ref='c126'+count;
+ sources107[ref]=['CHUNITHM 攻略 Wiki','https://wikiwiki.jp/chunithmwiki/'+encodeURIComponent(title)];
+ guide116['chuni|'+title+'|MAS']={level,count,refs:[ref],tags:['정밀도 주의'],brief:[ko,ja]}
+}
+Object.assign(sources107,{p126:['maimai攻略wiki','https://gamerch.com/maimai/533605'],b126:['maimai攻略wiki','https://gamerch.com/maimai/533877'],h126:['maimai攻略wiki','https://gamerch.com/maimai/533550']});
+mai115['BATTLE NO.1|DX3']={level:'14',count:1200,refs:['b126'],tags:['정밀도 주의'],brief:['터치 134개와 브레이크 136개를 따로 봐. 안쪽 터치를 처리한 뒤 팔을 크게 빼면 바깥 브레이크가 늦기 쉬워.','TOUCH134個とBREAK136個を分けて確認。内側の処理後に腕を大きく引くと外側のBREAKが遅れやすい。']};
+mai115['初音ミクの消失|STD3']={level:'13+',count:961,refs:['h126'],tags:['슬라이드'],brief:['STD는 탭 784개와 슬라이드 104개야. 연타 속도에 맞춰 별까지 바로 긋지 않도록 별의 시작 판정과 선을 따라갈 박을 나눠 봐.','STDはTAP784個とSLIDE104本。連打の勢いで星をすぐになぞらず、始点を取る拍と動き出す拍を分けよう。']};
+mai115['PANDORA PARADOXXX|STD3']={level:'14+',count:1309,refs:['p126'],tags:['회전','슬라이드'],axes:[5,4,5,4,5,4,4,4],sections:[
+ '도입 B · 초반 탭은 손이 다음 버튼으로 이동할 만큼만 가볍게 쳐;후렴 뒤 S · 회전이 시작되는 버튼과 빠져나올 버튼을 먼저 읽어;마지막 S · 슬라이드를 맡은 손은 끝점까지 보내고 짧은 세로 연타는 다른 손으로 끊어 쳐',
+ '序盤 B · 次へ動けるよう軽い打鍵で入る;サビ後 S · 回転の始点と抜けるボタンを先読み;ラスト S · 片手でSLIDEを終点まで運び、逆の手で短い縦連を切る'
+],tip:['회전 직후와 마지막 연타의 미스를 구분해. 마지막에만 끊기면 슬라이드가 끝나기 전에 반대 손이 연타를 준비하는지 봐.','回転直後とラストの縦連のミスを分けよう。最後だけ切れるならSLIDEの終点前に逆手が縦連の準備に入れているか確認。']};
+mai115['PANDORA PARADOXXX|STD4']={level:'15',count:1342,refs:['p126'],tags:['회전','후살'],axes:[5,5,5,5,5,5,5,5],sections:[
+ '첫 회전 A · 시계 방향 회전과 반대 손의 입력이 겹치지 않게 두 팔의 높이를 나눠;두 번째 회전 S · 반시계 방향으로 바뀌며 짧은 홀드가 추가돼. 누른 손을 떼는 박을 먼저 확인해;마지막 S · BPM 150의 12분 뒤 BPM 225로 바뀌는 137노트 구간은 첫 박에 맞춰 손의 속도를 바꿔',
+ '最初の回転 A · 時計回りの手と逆手がぶつからないよう高さを分ける;二度目の回転 S · 反時計回りには短いHOLDも加わる。離す拍を先に確認;終盤 S · BPM150の12分からBPM225の137ノーツへ。切り替わりの頭で手の速さを変える'
+],tip:['풀콤보는 두 번째 회전의 홀드 누락을 먼저 줄여. 고득점은 마지막 난타에서 슬라이드를 시작하는 박이 앞당겨지는지 확인해.','FC狙いは二度目の回転のHOLD抜けを減らそう。スコア狙いは最後の乱打でSLIDEの始動が早くなっていないか確認。']};
+oni125('t126a','Infinite Rebellion','10',1304,['장복합','체력'],[5,4,5,5,5,5,5,4],
+ '7~72마디 A · 첫 고밀도 구간부터 타격 높이를 낮춰. 51마디 이후에는 익숙한 모양이어도 색을 다시 확인해;67~72마디 S · 96타는 16분 60타와 33타 사이에 12분 3타가 끼어 있어. 세 타만 간격을 벌려;104마디 A · 앞에서 놓쳤다면 어려운 복합에 들어가기 전에 시작 손을 다시 정해',
+ '7〜72小節 A · 高密度の入りから振りを小さく。51小節以降は見覚えのある形でも色を確認;67〜72小節 S · 96打は16分60打と33打の間に12分が3打。そこだけ間隔を広げる;104小節 A · 直前で崩れたら難複合の入り手を決め直す',
+ '96타 후반이 밀리면 12분에서 속도를 줄인 뒤 16분으로 복귀하는 첫 타를 따로 연습해.','96打の後半で遅れるなら、12分で緩めて16分に戻す最初の一打を練習。');
+oni125('t126b','第六天魔王','10',1396,['체력','장복합'],[5,4,5,4,5,5,5,4],
+ '38~61마디 S · 16분 9·13타와 12분 7타를 구별해. 38~45와 46~53은 색을 바꿔 같은 손 순서로 연습해;79마디 이후 A · 16분 3타의 시작 손을 미리 정해 불필요한 연속 한손 처리를 줄여;139~158마디 S · 후반에 다시 밀도가 올라가. 세게 치기보다 양손 높이를 맞춰',
+ '38〜61小節 S · 16分9・13打と12分7打を区別。38〜45と46〜53は色を入れ替え同じ手順で練習;79小節以降 A · 16分3打の入り手を決め片手への偏りを減らす;139〜158小節 S · 再び密度が上がる。強さより左右の高さを揃える',
+ '38마디와 139마디 진입 후 미스를 비교해 봐. 뒤에서만 밀리면 앞 구간에서 힘을 아껴.','38小節と139小節からのミスを比較。後半だけ遅れるなら前半の力を抜こう。');
+oni125('t126c','燎原ノ舞','10',822,['변속','24분음표'],[5,4,5,4,5,3,5,4],
+ '10마디 A · BPM 104에서 208로 바뀌는 첫 박을 미리 세어;25마디 S · 24분은 초당 20.8타에 해당해. 작은 동작으로 양손의 타격 간격을 맞춰;64~67마디 A · 완전 교대로 치면 시작 손 반대쪽이 동을 맡아. 68마디의 큰 음표를 새 기준으로 봐',
+ '10小節 A · BPM104から208になる頭を先に数える;25小節 S · 24分は秒間20.8打相当。小さな振りで左右の間隔を揃える;64〜67小節 A · 完全交互なら入り手の逆が面を担当。68小節の大音符で区切る',
+ '클리어를 노릴 땐 25마디 직후 복귀할 박을 정해 둬. 풀콤보는 24분 시작과 끝 중 어느 쪽이 끊기는지 확인해.','クリア狙いは25小節直後の復帰位置を決める。FC狙いは24分の入りと終わりのどちらで切れるか確認。');
+oni125('t126d','きたさいたま2000','10',802,['장복합','박자난'],[4,4,5,4,5,4,5,4],
+ '25마디 A · 긴 복합에서 시작 손이 테두리를 맡는 감각을 익혀;78마디 A · 같은 원칙으로 테두리 치는 손을 고정하고 팔의 높이를 줄여;104마디 S · 1＋2 형태에선 반대 손이 맡는 색을 먼저 확인해',
+ '25小節 A · 長複合で入り手が縁を取る感覚をつかむ;78小節 A · 同じ要領で縁の手を固定し振りを小さく;104小節 S · 1＋2型では逆手が担当する色を先に確認',
+ '마지막 폭타는 동의 개수를 세고 캇으로 전환해. 104마디와 마지막 폭타는 따로 점검해 봐.','ラストは面の数を意識して縁へ切り替える。104小節と最後のラッシュは別々に確認しよう。');
+// V126. Only publish section numbers attached to a matched guide.
+const sections126={
+ t126a:[['7–72',13.08],['7–132',12.14]],
+ t126b:[['10–158',11.05],['38–61',13.05],['139–158',13.05]],
+ t126c:[['25',20.8,'burst']]
+};
+function structure126(game,r){
+ const d=r.dna91||[],info=r.guide107,taiko=game==='taiko';
+ const total=d[0],seconds=taiko&&d[1]>0?d[1]:null;
+ const avg=seconds&&total>0?total/seconds:null;
+ const ref=info?.deep?.refs?.find(k=>sections126[k]);
+ const sections=(sections126[ref]||[]).map(([bars,rate,kind='mean'])=>({
+  bars,kind,rate,ratio:kind==='mean'&&avg?+(rate/avg).toFixed(3):null,source:sources107[ref][1]
+ }));
+ const parts=d.slice(1,-1);
+ const keys={maimai:['tap','hold','slide','touch','break'],chuni:['tap','hold','slide','air','flick'],sdvx:['chip','long','laser']}[game];
+ const counts=keys&&total>0&&parts.length===keys.length&&parts.every(Number.isFinite)?parts.map(x=>Math.round(x*total/100)):null;
+ const composition=counts&&counts.reduce((a,b)=>a+b,0)===total?Object.fromEntries(keys.map((k,i)=>[k,counts[i]])):null;
+ return {composition,seconds,meanPerSec:avg?+avg.toFixed(3):null,sections,patterns:info?.labels||[],peak1s:null}
+}
+
 function match107(g,c){
  if(!c||c.removed||c.orphan||c.missing)return null;
  let parts=[];
@@ -12425,9 +12497,10 @@ let archiveTaiko=[];function normalizeDb(rows){const out=[];for(const s of rows|
 async function loadMusic(force=false){$('taikoApiStatus').textContent='곡 데이터 불러오는 중';try{if(!force&&archiveTaiko.length){render();$('taikoApiDot').className='dot ok';$('taikoApiStatus').textContent=`${charts.length.toLocaleString()} 채보 준비됨`;return}const r=await fetch(DB,{cache:force?'reload':'default'});if(!r.ok)throw Error('HTTP '+r.status);const a=normalizeDb(await r.json());if(!a.length)throw Error('데이터 비어 있음');archiveTaiko=a;charts=a.filter(c=>!c.removed);try{localStorage.setItem(KM,JSON.stringify(charts))}catch{}render();$('taikoApiDot').className='dot ok';$('taikoApiStatus').textContent=`${a.length.toLocaleString()} 채보 준비됨`}catch(e){$('taikoApiDot').className='dot '+(charts.length?'ok':'error');$('taikoApiStatus').textContent=charts.length?'온라인 갱신 실패 · 캐시 사용':'곡 DB 로딩 실패';render()}}
 function accuracy(r){const g=Number(r?.good)||0,o=Number(r?.ok)||0,b=Number(r?.bad)||0,t=g+o+b;return t?100*(g+o*.5)/t:null}
 function filtered(){let q=norm($('taikoSearch').value).toLowerCase(),dv=$('taikoDiff').value,st=$('taikoStatus').value,mn=Number($('taikoMinStar').value)||1,mx=Number($('taikoMaxStar').value)||10,a=charts.filter(c=>c.star>=mn&&c.star<=mx);if(q)a=a.filter(c=>(c.title+' '+c.titleKo+' '+c.aliasKo+' '+c.artists).toLowerCase().includes(q));if(dv==='oni+ura')a=a.filter(c=>['oni','ura'].includes(c.diff));else if(dv!=='all')a=a.filter(c=>c.diff===dv);a=a.filter(c=>{let r=rec(c),n=note(c);if(st==='played')return !!r?.score;if(st==='unplayed')return !r?.score;if(st==='clear')return ['silver','gold','donderfull'].includes(r?.crown);if(st==='fc')return ['gold','donderfull'].includes(r?.crown);if(st==='dfc')return r?.crown==='donderfull';if(st==='goal')return n.goal;return true});let so=$('taikoSort').value;a.sort((x,y)=>so==='title'?x.title.localeCompare(y.title,'ja'):so==='score-desc'?(rec(y)?.score||0)-(rec(x)?.score||0):so==='acc-desc'?(accuracy(rec(y))||0)-(accuracy(rec(x))||0):y.star-x.star||x.title.localeCompare(y.title,'ja'));return a}
-function traits(c){let a=[];let bpm=c.bpmMax||c.bpmMin;if(bpm>=220)a.push('고속');else if(bpm&&bpm<=130)a.push('저속');if(c.maxDensity>=8)a.push('고밀도');else if(c.maxDensity>=6)a.push('물량');if(c.maxCombo>=900)a.push('장체력');if(c.branched)a.push('보면분기');if(c.diff==='ura')a.push('우라');return a.slice(0,3)}
-function review(c){let p=[];let bpm=c.bpmMax||c.bpmMin;if(bpm>=220)p.push('빠른 BPM에서 복합을 끊지 않고 처리하는 속도 적응이 중요합니다.');if(c.maxDensity>=8)p.push('최대 밀도가 높아 순간 복합 처리와 체력 유지가 점수에 크게 영향을 줍니다.');else if(c.maxCombo>=900)p.push('노트 수가 많아 후반까지 팔 힘과 판정 안정성을 유지하는 것이 핵심입니다.');if(c.branched)p.push('보면 분기가 있어 조건에 따라 체감 패턴이 달라질 수 있습니다.');if(!p.length)p.push(`★${c.star}에서 요구되는 기본 복합과 판정력을 균형 있게 확인하기 좋은 채보입니다.`);return p.slice(0,2).join(' ')}
-function featureHTML(c){return `<div class="chartFeatureTitle">채보 특징 · ${courseNames[c.diff]} ★${c.star}</div><div class="chartTraits">${traits(c).map(x=>`<span class="traitChip hot">${x}</span>`).join('')}</div><div class="noteBreakdown"><div class="noteCell"><b>${c.maxCombo||'—'}</b><span>최대 콤보</span></div><div class="noteCell"><b>${c.maxDensity?c.maxDensity.toFixed(2):'—'}</b><span>최대 밀도</span></div><div class="noteCell"><b>${c.bpmMin||'—'}${c.bpmMax&&c.bpmMax!==c.bpmMin?'~'+c.bpmMax:''}</b><span>BPM</span></div><div class="noteCell"><b>${c.branched?'있음':'없음'}</b><span>보면 분기</span></div><div class="noteCell"><b>${c.balloon?.length||0}</b><span>풍선 구간</span></div></div><div class="chartReview taikoReview"><b>보면 총평</b><br>${esc(review(c))}</div>`}
+function avg126(c){return c.maxCombo>0&&c.playTime>0?c.maxCombo/c.playTime:0}
+function traits(c){let a=[];let bpm=c.bpmMax||c.bpmMin;if(bpm>=220)a.push('고속');else if(bpm&&bpm<=130)a.push('저속');if(avg126(c)>=8)a.push('고밀도');else if(avg126(c)>=6)a.push('물량');if(c.maxCombo>=900)a.push('장체력');if(c.branched)a.push('보면분기');if(c.diff==='ura')a.push('우라');return a.slice(0,3)}
+function review(c){let p=[];let bpm=c.bpmMax||c.bpmMin;if(bpm>=220)p.push('빠른 BPM에서 복합을 끊지 않고 처리하는 속도 적응이 중요합니다.');if(avg126(c)>=8)p.push('평균 타수가 많아 긴 구간에서 체력과 타격 간격을 유지하는 연습이 중요합니다.');else if(c.maxCombo>=900)p.push('노트 수가 많아 후반까지 팔 힘과 판정 안정성을 유지하는 것이 핵심입니다.');if(c.branched)p.push('보면 분기가 있어 조건에 따라 체감 패턴이 달라질 수 있습니다.');if(!p.length)p.push(`★${c.star}에서 요구되는 기본 복합과 판정력을 균형 있게 확인하기 좋은 채보입니다.`);return p.slice(0,2).join(' ')}
+function featureHTML(c){return `<div class="chartFeatureTitle">채보 특징 · ${courseNames[c.diff]} ★${c.star}</div><div class="chartTraits">${traits(c).map(x=>`<span class="traitChip hot">${x}</span>`).join('')}</div><div class="noteBreakdown"><div class="noteCell"><b>${c.maxCombo||'—'}</b><span>최대 콤보</span></div><div class="noteCell"><b>${avg126(c)?avg126(c).toFixed(2):'—'}</b><span>평균 밀도</span></div><div class="noteCell"><b>${c.bpmMin||'—'}${c.bpmMax&&c.bpmMax!==c.bpmMin?'~'+c.bpmMax:''}</b><span>BPM</span></div><div class="noteCell"><b>${c.branched?'있음':'없음'}</b><span>보면 분기</span></div><div class="noteCell"><b>${c.balloon?.length||0}</b><span>풍선 구간</span></div></div><div class="chartReview taikoReview"><b>보면 총평</b><br>${esc(review(c))}</div>`}
 function crownCls(r){return r?.crown?'crown-'+r.crown:''}
 function cards(){const a=filtered(),p=a.filter(c=>rec(c)?.score),cl=p.filter(c=>['silver','gold','donderfull'].includes(rec(c).crown)).length,fc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).length,dfc=p.filter(c=>rec(c).crown==='donderfull').length,accs=p.map(c=>accuracy(rec(c))).filter(x=>x!=null),av=accs.length?accs.reduce((s,x)=>s+x,0)/accs.length:null,t10=p.filter(c=>c.star===10&&['silver','gold','donderfull'].includes(rec(c).crown)).length;$('taikoStatTotal').textContent=a.length;$('taikoStatPlayed').textContent=p.length;$('taikoStatClear').textContent=cl;$('taikoStatFcDfc').textContent=`${fc} / ${dfc}`;$('taikoStatAcc').textContent=av!=null?av.toFixed(2)+'%':'—';$('taikoStat10').textContent=t10;$('taikoContent').innerHTML=a.length?`<div class="moduleCardGrid">${a.map(c=>{let r=rec(c),n=note(c),ac=accuracy(r);return `<article class="moduleSong taikoSong ${crownCls(r)} ${r?.badge?'badge-'+r.badge:''}" data-tkey="${esc(c.key)}"><div class="moduleSongTop"><div class="moduleLevel">★${c.star}</div><div class="moduleDiff">${courseNames[c.diff]}</div></div><div class="moduleTitle"><a href="${yt(c)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(c.title)} ▶</a></div><div class="moduleArtist">${esc(c.artists)}</div><div class="moduleScore">${r?r.score.toLocaleString():'—'}</div><div class="moduleBadges">${r?.crown?`<span class="mBadge">${crownLabel[r.crown]||r.crown}</span>`:''}${r?.badge?`<span class="mBadge">${r.badge}</span>`:''}${ac!=null?`<span class="mBadge">정확도 ${ac.toFixed(2)}%</span>`:''}${n.goal?'<span class="mBadge">⭐ 목표</span>':''}</div>${tags106('taiko',data106('taiko',c),-1,match107('taiko',c))}<button type="button" class="detail49">곡 상세</button><div class="moduleMinor">BPM ${c.bpmMin||'—'}${c.bpmMax&&c.bpmMax!==c.bpmMin?'~'+c.bpmMax:''}${n.memo?' · 📝 '+esc(n.memo):''}</div></article>`}).join('')}</div>`:'<div class="empty"><b>조건에 맞는 채보가 없습니다.</b></div>';document.querySelectorAll('[data-tkey]').forEach(e=>e.onclick=()=>openEdit(e.dataset.tkey))}
 function highRecs(limit=8){let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score);return p.map(c=>{let r=rec(c),peers=p.filter(x=>x.key!==c.key&&x.star===c.star&&rec(x)?.score),avg=peers.length?peers.reduce((s,x)=>s+rec(x).score,0)/peers.length:r.score,recover=Math.max(0,avg-r.score),lamp=r.crown==='gold'?'전량':r.crown==='silver'?'풀콤보':r.crown==='donderfull'?'고점 회수':'클리어',priority=(recover/5000)+(r.crown==='played'?3:r.crown==='silver'?2:r.crown==='gold'?1:0)+c.star*.03;return{c,r,recover,lamp,priority}}).filter(x=>x.recover>1000||x.r.crown!=='donderfull').sort((a,b)=>b.priority-a.priority).slice(0,limit)}
@@ -12435,7 +12508,7 @@ function practiceRecs(limit=8){let p=charts.filter(c=>['oni','ura'].includes(c.d
 function recBox(title,sub,a,kind){if(!a.length)return'';return `<div class="recommendBox"><h2>${title}</h2><div class="recommendSub">${sub}</div><div class="recommendGrid">${a.map((x,i)=>`<a class="recommendItem" href="${yt(x.c)}" target="_blank" rel="noopener"><div class="recommendTop"><div class="recommendTitle">${i+1}. ${esc(x.c.title)}</div><div class="recommendValue">${kind==='high'?x.lamp:'연습'}</div></div><div class="recommendReason">${kind==='high'?(x.recover>1000?`같은 ★${x.c.star} 평균보다 약 ${Math.round(x.recover).toLocaleString()}점 낮아 회수 여지 · 현재 ${crownLabel[x.r.crown]||'플레이'}`:`현재 ${crownLabel[x.r.crown]||'플레이'} → ${x.lamp} 목표`):x.reason}</div><div class="recommendBadges"><span class="recommendBadge gain">★${x.c.star}</span>${traits(x.c).map(t=>`<span class="recommendBadge">${t}</span>`).join('')}</div></a>`).join('')}</div></div>`}
 function summary(){let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score),fc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).length,df=p.filter(c=>rec(c).crown==='donderfull').length,hfc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).sort((a,b)=>b.star-a.star)[0],hdf=p.filter(c=>rec(c).crown==='donderfull').sort((a,b)=>b.star-a.star)[0];$('taikoSummary').innerHTML=`<div class="moduleSummaryGrid"><div class="moduleBox"><h2>플레이 채보</h2><div class="moduleMetric">${p.length}</div><div class="moduleMetricSmall">오니/우라 최고기록</div></div><div class="moduleBox"><h2>풀콤 / 전량</h2><div class="moduleMetric">${fc} / ${df}</div><div class="moduleMetricSmall">금왕관 / 전량</div></div><div class="moduleBox"><h2>최고 풀콤</h2><div class="moduleMetric">${hfc?'★'+hfc.star:'—'}</div><div class="moduleMetricSmall">${esc(hfc?.title||'기록 없음')}</div></div><div class="moduleBox"><h2>최고 전량</h2><div class="moduleMetric">${hdf?'★'+hdf.star:'—'}</div><div class="moduleMetricSmall">${esc(hdf?.title||'기록 없음')}</div></div></div>${recBox('고점 올리기 좋은 보면','같은 ★난도에서 네 평균보다 낮거나 다음 왕관 갱신이 가까운 채보.',highRecs(),'high')}`}
 function recommend(){$('taikoRecommend').innerHTML=recBox('고점 올리기 좋은 보면','다음 왕관·개인 최고점 회수에 적합한 오니/우라.',highRecs(),'high')+recBox('연습 추천곡','현재 기록에서 상대적으로 약하게 나온 보면을 우선 추천합니다.',practiceRecs(),'practice')||'<div class="empty"><b>기록이 더 필요합니다.</b></div>'}
-function analysis(){let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score);if(p.length<5){$('taikoAnalysis').innerHTML='<div class="empty"><b>오니/우라 기록 5개 이상이 필요합니다.</b></div>';return}const defs=[['고속',c=>(c.bpmMax||c.bpmMin)>=220],['저속',c=>(c.bpmMax||c.bpmMin)>0&&(c.bpmMax||c.bpmMin)<=130],['고밀도',c=>c.maxDensity>=8],['장체력',c=>c.maxCombo>=900],['보면분기',c=>c.branched],['우라',c=>c.diff==='ura']],base=p.map(c=>accuracy(rec(c))).filter(x=>x!=null),baseAvg=base.length?base.reduce((s,x)=>s+x,0)/base.length:null,out=[];for(const [name,fn] of defs){let a=p.filter(fn),vals=a.map(c=>accuracy(rec(c))).filter(x=>x!=null);if(a.length<2)continue;if(vals.length&&baseAvg!=null)out.push({name,n:a.length,res:vals.reduce((s,x)=>s+x,0)/vals.length-baseAvg});else{let av=a.reduce((s,c)=>s+rec(c).score,0)/a.length,all=p.reduce((s,c)=>s+rec(c).score,0)/p.length;out.push({name,n:a.length,res:(av-all)/10000})}}out.sort((a,b)=>b.res-a.res);$('taikoAnalysis').innerHTML=recBox('연습 추천곡','약점 경향과 개인 기록 회수 여지를 함께 보는 추천.',practiceRecs(),'practice')+`<div class="panel notice"><b>성향 분석:</b> 상세 판정(良/可/不可)이 있으면 정확도, 없으면 같은 기록군의 점수 편차를 사용합니다.</div><div class="moduleAnalysisGrid"><div class="moduleBox"><h2>상대적 강점</h2>${out.filter(x=>x.res>0).slice(0,4).map(x=>`<div class="traitRow"><span>${x.name} <span class="genrePill">${x.n}곡</span></span><b class="pos">+${x.res.toFixed(2)}</b></div>`).join('')||'—'}</div><div class="moduleBox"><h2>상대적 약점</h2>${[...out].reverse().filter(x=>x.res<0).slice(0,4).map(x=>`<div class="traitRow"><span>${x.name} <span class="genrePill">${x.n}곡</span></span><b class="neg">${x.res.toFixed(2)}</b></div>`).join('')||'—'}</div></div>`}
+function analysis(){let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score);if(p.length<5){$('taikoAnalysis').innerHTML='<div class="empty"><b>오니/우라 기록 5개 이상이 필요합니다.</b></div>';return}const defs=[['고속',c=>(c.bpmMax||c.bpmMin)>=220],['저속',c=>(c.bpmMax||c.bpmMin)>0&&(c.bpmMax||c.bpmMin)<=130],['고밀도',c=>avg126(c)>=8],['장체력',c=>c.maxCombo>=900],['보면분기',c=>c.branched],['우라',c=>c.diff==='ura']],base=p.map(c=>accuracy(rec(c))).filter(x=>x!=null),baseAvg=base.length?base.reduce((s,x)=>s+x,0)/base.length:null,out=[];for(const [name,fn] of defs){let a=p.filter(fn),vals=a.map(c=>accuracy(rec(c))).filter(x=>x!=null);if(a.length<2)continue;if(vals.length&&baseAvg!=null)out.push({name,n:a.length,res:vals.reduce((s,x)=>s+x,0)/vals.length-baseAvg});else{let av=a.reduce((s,c)=>s+rec(c).score,0)/a.length,all=p.reduce((s,c)=>s+rec(c).score,0)/p.length;out.push({name,n:a.length,res:(av-all)/10000})}}out.sort((a,b)=>b.res-a.res);$('taikoAnalysis').innerHTML=recBox('연습 추천곡','약점 경향과 개인 기록 회수 여지를 함께 보는 추천.',practiceRecs(),'practice')+`<div class="panel notice"><b>성향 분석:</b> 상세 판정(良/可/不可)이 있으면 정확도, 없으면 같은 기록군의 점수 편차를 사용합니다.</div><div class="moduleAnalysisGrid"><div class="moduleBox"><h2>상대적 강점</h2>${out.filter(x=>x.res>0).slice(0,4).map(x=>`<div class="traitRow"><span>${x.name} <span class="genrePill">${x.n}곡</span></span><b class="pos">+${x.res.toFixed(2)}</b></div>`).join('')||'—'}</div><div class="moduleBox"><h2>상대적 약점</h2>${[...out].reverse().filter(x=>x.res<0).slice(0,4).map(x=>`<div class="traitRow"><span>${x.name} <span class="genrePill">${x.n}곡</span></span><b class="neg">${x.res.toFixed(2)}</b></div>`).join('')||'—'}</div></div>`}
 function render(){cards();summary();recommend();analysis();refreshHub();window.archiveProviders.taiko?.updated?.()}
 function openEdit(k){let c=charts.find(x=>x.key===k);if(!c)return;editing=k;window.archiveProviders.taiko.editStar?.(k);let r=rec(c),n=note(c);$('taikoEditTitle').textContent=c.title;$('taikoEditMeta').textContent=`${courseNames[c.diff]} · ★${c.star}${c.artists?' · '+c.artists:''}`;$('taikoEditScore').value=r?.score||'';$('taikoEditCrown').value=r?.crown||'';$('taikoEditGoal').value=n.goal?'1':'0';$('taikoEditGood').value=r?.good??'';$('taikoEditOk').value=r?.ok??'';$('taikoEditBad').value=r?.bad??'';$('taikoEditMemo').value=n.memo||'';$('taikoEditFeatures').innerHTML=featureHTML(c);$('taikoEditDialog').showModal()}
 function importText(t){let ok=0;for(const ln of String(t||'').split(/\r?\n/)){if(!ln.trim()||ln.startsWith('#'))continue;const p=ln.split('\t');if(p.length<3)continue;let title=norm(p[0]),diff=String(p[1]||'').toLowerCase(),score=Number(String(p[2]||0).replace(/,/g,''));if(!['easy','normal','hard','oni','ura'].includes(diff)||!score)continue;let c=charts.find(x=>x.key===key(title,diff)||norm(x.titleKo).toLowerCase()===title.toLowerCase()&&x.diff===diff);let crown=String(p[3]||'').toLowerCase(),badge=String(p[4]||'').toLowerCase();if(!['played','silver','gold','donderfull'].includes(crown))crown='played';let r={title:c?.title||title,diff,score,crown,badge,good:Number(p[5])||0,ok:Number(p[6])||0,bad:Number(p[7])||0,maxCombo:Number(p[8])||0,roll:Number(p[9])||0,playCount:Number(p[10])||0};let k=c?.key||key(r.title,diff),prev=records.get(k);if(!prev||score>=prev.score)records.set(k,{...prev,...r});else records.set(k,{...prev,crown:rankCrown(crown)>rankCrown(prev.crown)?crown:prev.crown});ok++}save();render();return ok}
@@ -12449,7 +12522,7 @@ window.archiveProviders.taiko={
  external:()=>({records:records,key:KR,refresh:render}),
  eligible32:c=>!c.removed&&c.nac&&c.asia&&c.kr,url32:yt,tags32:c=>traits(c).filter(t=>t!=='우라'),
  diffs:Object.keys(courseNames),catalog:()=>charts,edit:openEdit,
- explain:'태고위키 클리어 ★6~10, 풀콤보·전량 ★10 등급을 우선해요. i/p 접두사는 같은 등급으로 묶어요. 클리어는 평균 밀도, 풀콤보는 순간 밀도, 전량은 콤보 길이와 BPM 변화도 반영해요. 등급 없는 채보는 코스·별점·삭제 여부가 같은 채보 안에서 비교하며 신뢰도가 낮아요. 국제판은 NAC 아시아 제한, 한국은 아시아·한국 제한을 적용한 추정 범위예요.',
+ explain:'태고위키 클리어 ★6~10, 풀콤보·전량 ★10 등급을 우선해요. i/p 접두사는 같은 등급으로 묶어요. 평균 밀도와 DB 밀도를 사용하고 전량에는 BPM 변화도 반영해요. DB 밀도는 1초 최대 타수로 검증되지 않았어요. 등급 없는 채보는 코스·별점·삭제 여부가 같은 채보 안에서 비교하며 신뢰도가 낮아요. 국제판은 NAC 아시아 제한, 한국은 아시아·한국 제한을 적용한 추정 범위예요.',
  rows:(mode='clear')=>{
   const tiers=mode==='clear'?archive23.tiers:ra27[mode];
   const label={clear:'클리어',fc:'풀콤보',dfc:'전량'}[mode];
@@ -12460,11 +12533,11 @@ window.archiveProviders.taiko={
    return c.star+'|'+(tier?.[0]===c.star?tier[1]:'-'+c.diff+(c.removed?'|삭제':''))
   };
   for(const c of list){
-   const avg=c.maxCombo/c.playTime,peak=c.maxDensity||avg,length=Math.log1p(c.maxCombo);
+   const avg=c.maxCombo/c.playTime,dbDensity=c.maxDensity||avg,length=Math.log1p(c.maxCombo);
    const w=c.maxCombo&&c.playTime?
-    mode==='fc'?peak*.55+avg*.25+length*.42+(c.branched?.25:0):
-    mode==='dfc'?avg*.45+peak*.25+length*.68+Math.min(2,Math.max(0,c.bpmMax-c.bpmMin)/100):
-    avg*.68+peak*.22+Math.log1p(c.maxCombo)*.18+(c.branched?.2:0):null;
+    mode==='fc'?dbDensity*.55+avg*.25+length*.42+(c.branched?.25:0):
+    mode==='dfc'?avg*.45+dbDensity*.25+length*.68+Math.min(2,Math.max(0,c.bpmMax-c.bpmMin)/100):
+    avg*.68+dbDensity*.22+Math.log1p(c.maxCombo)*.18+(c.branched?.2:0):null;
    weights.set(c,w);
    if(!stats.has(group(c)))stats.set(group(c),[]);
    if(w!=null)stats.get(group(c)).push(w);
@@ -12491,7 +12564,7 @@ window.archiveProviders.taiko={
    korean:c.titleKo,artist:c.artists,checked:archive23.checked[c.songNo],removed:!!c.removed,nac:c.nac,asia:c.asia,kr:c.kr,version:c.nac?'NAC':'기타·미확인',
    gap90:match&&valid?{d:Math.abs(t[2]-center),from:history35.split(' · ')[0]+' / 태고위키 '+t[1]}:null,
    flag90:!c.removed&&((mode==='clear'&&({'235ura':9,'405ura':9,'1271ura':9,'869oni':10,'84ura':10,'811ura':10,'831ura':10,'1450ura':10})[c.songNo+c.diff]===c.star)||(mode!=='clear'&&valid&&t[1].startsWith('p')))?'태고위키 '+label+' 개인차':'',
-   peak97:c.maxDensity||null,dna91:[c.maxCombo||null,c.playTime||null,c.playTime&&c.maxCombo?c.maxCombo/c.playTime:null,c.bpmMax&&c.bpmMin?c.bpmMax-c.bpmMin:null,c.bpmMax||null],
+   dbDensity126:c.maxDensity||null,dna91:[c.maxCombo||null,c.playTime||null,c.playTime&&c.maxCombo?c.maxCombo/c.playTime:null,c.bpmMax&&c.bpmMin?c.bpmMax-c.bpmMin:null,c.bpmMax||null],
    grade88:valid?t[1]:null,gap:!!conflict,history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
    confidence:conflict?'낮음':valid?'보통':match||p!=null?'낮음':'매우 낮음',signal:weights.get(c),
    support:!!(match||check||verified||wikiOnly),verified,reason:label+(valid?' · 태고위키 '+t[1]:match?'':' · 외부 등급 없음')+(match?' · '+history35:'')+' · '+(p!=null?'밀도·콤보 추정':valid||match?'등급 추정':'별점 중앙 추정')+(check?' · '+check:'')+(specs?' · '+specs:''),
@@ -15227,9 +15300,9 @@ function mountConstants(game,nav,first,table){
     review:sdChecked?(r.gap?'conflict':'model'):undefined,
     sample:mai&&r.sample88?{n:r.sample88.cnt,via:r.sample88.direct125?'Diving Fish':'SaltMeta'}:undefined,
     gap:!!(r.gap||r.conflict97||r.origin==='disputed'),axes,guide,refs:[...refs],target:scope113(game,r)>0,
-    count:r.dna91?.[0]??null}
+    count:r.dna91?.[0]??null,structure:structure126(game,r)}
   });
-  return {version:125,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+  return {version:126,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
  }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
@@ -15264,7 +15337,7 @@ function mountConstants(game,nav,first,table){
   export124.type='button';export124.className='export124';
   export124.onclick=()=>{
    const data=audit124(region.value),a=el('a');
-   a.download=game+'-'+data.area+'-audit-v125.json';
+   a.download=game+'-'+data.area+'-audit-v126.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -17164,9 +17237,9 @@ function mountConstants(game,nav,first,table){
  function tie96(r){
   if(sd&&r.original)return [-r.original];
   const d=r.dna91||[];
-  return [r.signal,d[taiko?2:0],d.at(-1),...(taiko?[r.peak97,d[0],d[3]]:sd?[]:[d[3],d[mai?5:4]])]
+  return [r.signal,d[taiko?2:0],d.at(-1),...(taiko?[r.dbDensity126,d[0],d[3]]:sd?[]:[d[3],d[mai?5:4]])]
  }
- const axes97=[mai?'보정 체감':'구성 지표',taiko?'평균 밀도':sd?'체인 수':'노트 수','BPM',...(taiko?['최대 밀도','최대 콤보','BPM 폭']:['슬라이드 비율',mai?'브레이크 비율':'에어 비율'])];
+ const axes97=[mai?'보정 체감':'구성 지표',taiko?'평균 밀도':sd?'체인 수':'노트 수','BPM',...(taiko?['DB 밀도','최대 콤보','BPM 폭']:['슬라이드 비율',mai?'브레이크 비율':'에어 비율'])];
  function compare96(a,b,reason=false){
   const x=tie96(a),y=tie96(b);
   for(let i=0;i<Math.max(x.length,y.length);i++){
@@ -18089,6 +18162,21 @@ function mountConstants(game,nav,first,table){
    body.replaceChildren(el('small','',meta),facts,el('small','rankNote96',notice96),actions);
    const review107=review106(r.dna91,r.removed?null:r.guideCard125||c,r.level,list);
    actions.after(review107);
+   if(taiko&&!r.removed){
+    const metrics=structure126(game,r);
+    if(metrics.sections.length){
+     const block=el('div','audit99');block.translate=false;
+     block.append(el('b','',tr106('구간별 타격 속도','区間別の打速')));
+     for(const part of metrics.sections){
+      const label=part.kind==='burst'?tr106('연타 환산','連打換算'):tr106('구간 평균','区間平均');
+      const ratio=part.ratio?tr106(' · 전체 평균의 ',' · 全体平均の')+part.ratio.toFixed(2)+tr106('배','倍'):'';
+      block.append(el('p','',part.bars+tr106('마디 · ','小節 · ')+label+' '+part.rate.toFixed(2)+tr106('타/초','打/秒')+ratio))
+     }
+     const link=el('a','raWiki',tr106('마디별 출처 ↗','小節別の出典 ↗'));
+     link.href=metrics.sections[0].source;link.target='_blank';link.rel='noopener noreferrer';
+     block.append(link);review107.before(block)
+    }
+   }
    const checked=sd&&!r.removed&&r.level==='15'&&levelAudit125[r.sid+r.diff]===r.dna91?.[0]&&r.dna91?.[0]>0;
    if(r.evidence125||checked){
     const url=el('a','raWiki',checked?tr106('SDVX Info · Lv.15 수록 확인용 ↗','SDVX Info · Lv.15 収録確認用 ↗'):'DeepChuni · EXP ↗');
@@ -18916,7 +19004,7 @@ externalScores();schedule49();
  "베스트 스코어": "ベストスコア",
  "왕관": "王冠",
  "최대 콤보": "最大コンボ数",
- "최대 밀도": "最大密度",
+ "DB 밀도": "DB密度",
  "보면 분기": "譜面分岐",
  "풍선 구간": "風船区間",
  "불렙": "詐称",
@@ -19130,7 +19218,7 @@ externalScores();schedule49();
  });
  const keys=Object.keys(terms).filter(k=>/^[가-힣 ]+$/.test(k)).sort((a,b)=>b.length-a.length);
  const token=new RegExp('(?<![가-힣])('+keys.join('|')+')(?![가-힣])','g');
- const reviews104={"빠른 BPM과 높은 물량이 겹쳐 후반까지 처리력을 유지하는 체력과 안정성이 중요한 편입니다.": "高速かつ物量が多く、終盤まで体力を残すことが大切です。", "템포가 빠른 편이라 순간적인 손 이동과 입력 안정성이 중요합니다.": "テンポが速く、素早い手の移動と正確な入力が求められます。", "속도 자체보다는 느린 템포에서 박을 정확히 잡는 능력이 더 크게 작용하는 구성입니다.": "ゆっくりしたテンポで拍を正確に取るのがポイントです。", "속도보다는 노트 구성과 복합 처리에서 난도가 형성되는 타입에 가깝습니다.": "ノーツの構成と複合処理が難しさの中心です。", "슬라이드와 터치 비중이 함께 높아 화면 전체를 넓게 보면서 손의 이동 순서를 정리하는 것이 핵심입니다.": "SLIDEとTOUCHが多く、画面全体を使う運手が大切です。", "슬라이드 비중이 높아 시작점·종점 관리와 다음 탭으로 이어지는 손 배치가 점수에 큰 영향을 줍니다.": "SLIDEが多く、始点と終点を意識して手を動かしましょう。", "터치 사용량이 높아 버튼 처리만으로는 안정화하기 어렵고 센서 위치를 빠르게 인식하는 능력이 요구됩니다.": "TOUCHが多いため、ボタンと画面の使い分けが重要です。", "탭 비중이 높은 정공형에 가까워 기본 처리력과 판정 정확도가 그대로 성적에 반영되기 쉽습니다.": "TAP主体の地力譜面で、基礎力と精度がスコアに表れます。", "BREAK 비중도 높은 편이라 처리 성공뿐 아니라 판정까지 챙겨야 Achievement 손실을 줄일 수 있습니다.": "BREAKが多く、達成率を伸ばすには判定の精度も重要です。", "BREAK가 적지 않아 후반 점수 관리에서 판정 흔들림을 조심할 필요가 있습니다.": "BREAKがやや多いので、終盤の判定の乱れに注意しましょう。", "HOLD가 자주 섞이므로 손이 묶인 상태에서 다음 입력을 처리하는 동선 관리도 중요합니다.": "HOLDで片手が塞がっている間の運手も考えておきましょう。", "Re:MASTER 특성상 일반 MASTER보다 변칙적인 구성일 가능성이 있어 초견보다는 패턴 숙지 효율이 높은 편입니다.": "Re:MASTER特有の変則配置に備えて、譜面を覚えておくと効果的です。", "총 노트 수도 많은 편이라 후반 집중력 저하가 점수 하락으로 이어지기 쉽습니다.": "総ノーツ数も多く、終盤の集中力低下が失点につながりやすいです。", "빠른 BPM과 높은 물량이 동시에 걸려 있어 체력과 연속 처리 안정성이 핵심인 채보입니다.": "高速かつ物量が多く、体力と連続処理の安定性が鍵です。", "고속 구간에서 손 이동과 판정 안정성을 유지하는 능력이 중요합니다.": "高速地帯での手の移動と判定の安定が重要です。", "저속 계열이라 순수 속도보다 박자 인식과 리듬 정확도가 점수에 더 크게 작용하는 편입니다.": "低速譜面で、拍の把握とリズムの正確さがスコアを左右します。", "속도보다는 노트 종류의 조합과 손 배치 전환에서 난도가 형성되는 타입에 가깝습니다.": "ノーツの組み合わせと手の配置の切り替えが難所です。", "AIR와 SLIDE가 함께 많이 나와 지상 입력과 공중 동작을 끊김 없이 연결하는 능력이 중요합니다.": "AIRとSLIDEが多く、地上と空中の動作を滑らかにつなぐのがポイントです。", "AIR 비중이 높아 손을 들어 올리고 다시 키보드 면으로 복귀하는 타이밍 관리가 핵심입니다.": "AIRが多く、手を上げてからスライダーに戻すタイミングが重要です。", "SLIDE 비중이 높아 손가락을 고정하기보다 넓게 이동시키는 동선 설계가 중요합니다.": "SLIDEが多いので、指を広く動かす運手を考えましょう。", "TAP 중심의 정공형에 가까워 기본 처리력과 세밀한 판정력이 그대로 성적에 반영되기 쉽습니다.": "TAP主体の地力譜面で、基礎力と細かな判定精度が結果に表れます。", "FLICK 비중도 높아 순간적인 방향 전환에서 MISS나 판정 손실이 나기 쉽습니다.": "FLICKが多く、方向転換時にミスや判定のずれが出やすいです。", "FLICK가 적지 않아 복합 구간에서 손가락 전환이 꼬이지 않게 주의할 필요가 있습니다.": "FLICKもあるので、複合配置での指の切り替えに注意しましょう。", "HOLD 비중이 높아 한쪽 손이 묶인 상태에서 다른 입력을 처리하는 독립성이 요구됩니다.": "HOLDが多く、片手を固定したまま反対の手で処理する力が必要です。", "ULTIMA답게 일반 MASTER보다 변칙적인 해석이나 특수 패턴 적응이 중요할 가능성이 큽니다.": "ULTIMA特有の変則的な配置や特殊なパターンへの対応が鍵になりそうです。", "총 노트 수가 매우 많아 후반 집중력과 체력 유지가 성적 안정에 직접 연결됩니다.": "総ノーツ数が非常に多く、終盤の集中力と体力がスコアの安定につながります。", "아날로그 디바이스 비중이 높아 노브 추적과 버튼 동시처리가 핵심입니다.": "つまみが多く、レーザーを追いながらの鍵盤処理が鍵です。", "원핸드 처리 비중이 높아 한 손으로 버튼·FX를 안정적으로 묶는 능력이 중요합니다.": "片手処理が多く、片手でボタンとFXを安定して押す力が必要です。", "반대편 입력을 잡는 출장/교차 동작이 자주 요구되는 타입입니다.": "反対側の入力を取る出張や交差が多い譜面です。", "변속·시점·낚시성 패턴 등 트릭 대응력이 점수 차이를 만들기 쉽습니다.": "速度変化や視点移動、引っかけ配置への対応で差がつきやすいです。", "밀도와 순간 피크가 높아 후반까지 손을 유지하는 체력과 정확도가 중요합니다.": "密度が高く瞬間的な難所もあるため、終盤まで体力と精度が必要です。", "빠른 BPM에서 복합을 끊지 않고 처리하는 속도 적응이 중요합니다.": "高速の複合を途切れずに叩く力が重要です。", "최대 밀도가 높아 순간 복합 처리와 체력 유지가 점수에 크게 영향을 줍니다.": "最大密度が高く、瞬間的な複合処理と体力がスコアを左右します。", "노트 수가 많아 후반까지 팔 힘과 판정 안정성을 유지하는 것이 핵심입니다.": "音符数が多く、終盤まで腕の持久力と精度が求められます。", "보면 분기가 있어 조건에 따라 체감 패턴이 달라질 수 있습니다.": "譜面分岐があり、条件によって体感難易度が変わります。"};
+ const reviews104={"빠른 BPM과 높은 물량이 겹쳐 후반까지 처리력을 유지하는 체력과 안정성이 중요한 편입니다.": "高速かつ物量が多く、終盤まで体力を残すことが大切です。", "템포가 빠른 편이라 순간적인 손 이동과 입력 안정성이 중요합니다.": "テンポが速く、素早い手の移動と正確な入力が求められます。", "속도 자체보다는 느린 템포에서 박을 정확히 잡는 능력이 더 크게 작용하는 구성입니다.": "ゆっくりしたテンポで拍を正確に取るのがポイントです。", "속도보다는 노트 구성과 복합 처리에서 난도가 형성되는 타입에 가깝습니다.": "ノーツの構成と複合処理が難しさの中心です。", "슬라이드와 터치 비중이 함께 높아 화면 전체를 넓게 보면서 손의 이동 순서를 정리하는 것이 핵심입니다.": "SLIDEとTOUCHが多く、画面全体を使う運手が大切です。", "슬라이드 비중이 높아 시작점·종점 관리와 다음 탭으로 이어지는 손 배치가 점수에 큰 영향을 줍니다.": "SLIDEが多く、始点と終点を意識して手を動かしましょう。", "터치 사용량이 높아 버튼 처리만으로는 안정화하기 어렵고 센서 위치를 빠르게 인식하는 능력이 요구됩니다.": "TOUCHが多いため、ボタンと画面の使い分けが重要です。", "탭 비중이 높은 정공형에 가까워 기본 처리력과 판정 정확도가 그대로 성적에 반영되기 쉽습니다.": "TAP主体の地力譜面で、基礎力と精度がスコアに表れます。", "BREAK 비중도 높은 편이라 처리 성공뿐 아니라 판정까지 챙겨야 Achievement 손실을 줄일 수 있습니다.": "BREAKが多く、達成率を伸ばすには判定の精度も重要です。", "BREAK가 적지 않아 후반 점수 관리에서 판정 흔들림을 조심할 필요가 있습니다.": "BREAKがやや多いので、終盤の判定の乱れに注意しましょう。", "HOLD가 자주 섞이므로 손이 묶인 상태에서 다음 입력을 처리하는 동선 관리도 중요합니다.": "HOLDで片手が塞がっている間の運手も考えておきましょう。", "Re:MASTER 특성상 일반 MASTER보다 변칙적인 구성일 가능성이 있어 초견보다는 패턴 숙지 효율이 높은 편입니다.": "Re:MASTER特有の変則配置に備えて、譜面を覚えておくと効果的です。", "총 노트 수도 많은 편이라 후반 집중력 저하가 점수 하락으로 이어지기 쉽습니다.": "総ノーツ数も多く、終盤の集中力低下が失点につながりやすいです。", "빠른 BPM과 높은 물량이 동시에 걸려 있어 체력과 연속 처리 안정성이 핵심인 채보입니다.": "高速かつ物量が多く、体力と連続処理の安定性が鍵です。", "고속 구간에서 손 이동과 판정 안정성을 유지하는 능력이 중요합니다.": "高速地帯での手の移動と判定の安定が重要です。", "저속 계열이라 순수 속도보다 박자 인식과 리듬 정확도가 점수에 더 크게 작용하는 편입니다.": "低速譜面で、拍の把握とリズムの正確さがスコアを左右します。", "속도보다는 노트 종류의 조합과 손 배치 전환에서 난도가 형성되는 타입에 가깝습니다.": "ノーツの組み合わせと手の配置の切り替えが難所です。", "AIR와 SLIDE가 함께 많이 나와 지상 입력과 공중 동작을 끊김 없이 연결하는 능력이 중요합니다.": "AIRとSLIDEが多く、地上と空中の動作を滑らかにつなぐのがポイントです。", "AIR 비중이 높아 손을 들어 올리고 다시 키보드 면으로 복귀하는 타이밍 관리가 핵심입니다.": "AIRが多く、手を上げてからスライダーに戻すタイミングが重要です。", "SLIDE 비중이 높아 손가락을 고정하기보다 넓게 이동시키는 동선 설계가 중요합니다.": "SLIDEが多いので、指を広く動かす運手を考えましょう。", "TAP 중심의 정공형에 가까워 기본 처리력과 세밀한 판정력이 그대로 성적에 반영되기 쉽습니다.": "TAP主体の地力譜面で、基礎力と細かな判定精度が結果に表れます。", "FLICK 비중도 높아 순간적인 방향 전환에서 MISS나 판정 손실이 나기 쉽습니다.": "FLICKが多く、方向転換時にミスや判定のずれが出やすいです。", "FLICK가 적지 않아 복합 구간에서 손가락 전환이 꼬이지 않게 주의할 필요가 있습니다.": "FLICKもあるので、複合配置での指の切り替えに注意しましょう。", "HOLD 비중이 높아 한쪽 손이 묶인 상태에서 다른 입력을 처리하는 독립성이 요구됩니다.": "HOLDが多く、片手を固定したまま反対の手で処理する力が必要です。", "ULTIMA답게 일반 MASTER보다 변칙적인 해석이나 특수 패턴 적응이 중요할 가능성이 큽니다.": "ULTIMA特有の変則的な配置や特殊なパターンへの対応が鍵になりそうです。", "총 노트 수가 매우 많아 후반 집중력과 체력 유지가 성적 안정에 직접 연결됩니다.": "総ノーツ数が非常に多く、終盤の集中力と体力がスコアの安定につながります。", "아날로그 디바이스 비중이 높아 노브 추적과 버튼 동시처리가 핵심입니다.": "つまみが多く、レーザーを追いながらの鍵盤処理が鍵です。", "원핸드 처리 비중이 높아 한 손으로 버튼·FX를 안정적으로 묶는 능력이 중요합니다.": "片手処理が多く、片手でボタンとFXを安定して押す力が必要です。", "반대편 입력을 잡는 출장/교차 동작이 자주 요구되는 타입입니다.": "反対側の入力を取る出張や交差が多い譜面です。", "변속·시점·낚시성 패턴 등 트릭 대응력이 점수 차이를 만들기 쉽습니다.": "速度変化や視点移動、引っかけ配置への対応で差がつきやすいです。", "밀도와 순간 피크가 높아 후반까지 손을 유지하는 체력과 정확도가 중요합니다.": "密度が高く瞬間的な難所もあるため、終盤まで体力と精度が必要です。", "빠른 BPM에서 복합을 끊지 않고 처리하는 속도 적응이 중요합니다.": "高速の複合を途切れずに叩く力が重要です。", "평균 타수가 많아 긴 구간에서 체력과 타격 간격을 유지하는 연습이 중요합니다.": "平均打数が多いので、長い区間で体力と打鍵間隔を保つ練習が大切です。", "노트 수가 많아 후반까지 팔 힘과 판정 안정성을 유지하는 것이 핵심입니다.": "音符数が多く、終盤まで腕の持久力と精度が求められます。", "보면 분기가 있어 조건에 따라 체감 패턴이 달라질 수 있습니다.": "譜面分岐があり、条件によって体感難易度が変わります。"};
  function translate(s){
   if(!/[가-힣]/.test(s)||s.includes('📝'))return s;
   const t=s.trim();
