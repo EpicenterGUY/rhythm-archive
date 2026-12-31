@@ -131,6 +131,18 @@
   body.light .regionTag.intl{color:#13755d;background:rgba(30,170,120,.10)}
   body.light .regionTag.jp{color:#a23d5b;background:rgba(220,70,110,.09)}
   body.light .regionTag.upcoming{color:#8b680f;background:rgba(220,165,35,.10)}
+
+.ranks134.panel50{width:min(97vw,920px);max-height:92dvh;padding:14px;box-sizing:border-box}
+.fields134{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:12px 0}
+.fields134 label{display:grid;gap:4px;min-width:0;font-size:12px;color:var(--muted)}
+.fields134 select,.fields134 input,.pager134 input{width:100%;min-width:0;box-sizing:border-box;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.pager134{display:flex;align-items:center;gap:8px;margin:10px 0}.pager134 input{width:70px}.pager134 button{width:auto!important;flex:1}
+.row134{display:grid;grid-template-columns:minmax(80px,110px) minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rankNum134{font-variant-numeric:tabular-nums}.rankNum134 b{font-size:1.1em;color:var(--text)}
+.rankText134 b{overflow-wrap:anywhere}.row134 small{margin:3px 0;font-size:11px}
+.row134 button{width:auto!important;padding:7px}.group134{margin:8px 0}.group134 summary{padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+@media(max-width:420px){.ranks134.panel50{padding:10px}.row134{grid-template-columns:75px minmax(0,1fr) auto;gap:6px}.rankNum134 b{font-size:1em}}
+
 </style>
 <style>
 #sxGroups{max-height:54dvh;overflow:auto;overscroll-behavior:contain}
@@ -13207,6 +13219,174 @@ function launch93(game){
  b.classList.add('launch93');b.onclick=()=>open93(game);return b
 }
 tools50.prepend(launch93(''));
+// V134 rank engine — exact rational ordering; UI filters never rebuild population.
+const Rank134=(()=>{
+ const cmp=(a,b)=>a.num*b.den-b.num*a.den;
+ const stable=(a,b)=>a.g.localeCompare(b.g)||String(a.r.key).localeCompare(String(b.r.key));
+ const value=(x)=>x.ticks==null?'—':(x.ticks/10000).toFixed(4);
+ const valid=x=>Number.isInteger(x.v)&&x.v>0&&x.grade!=='U';
+ function build(sources,goal=0,status='live',quality='all'){
+  const ranked=[],unranked=[],coverage=[];
+  for(const [g,rows] of sources){
+   const eligible=[];
+   for(const r of rows){
+    if(status==='live'&&r.removed||status==='removed'&&!r.removed)continue;
+    const axis=r.rankAxes134?.[goal],x={r,g,v:axis?.v,grade:axis?.grade||'U',source:axis?.source||'absent'};
+    if(!valid(x)||quality==='trusted'&&!['A','B','S'].includes(x.grade)){unranked.push(x);continue}
+    eligible.push(x)
+   }
+   eligible.sort((a,b)=>b.v-a.v||stable(a,b));
+   const n=eligible.length,levels=new Map();
+   for(let i=0;i<n;){
+    let j=i+1;while(j<n&&eligible[j].v===eligible[i].v)j++;
+    // Midrank over the closed [0,100] scale. A singleton/all tied is 50.
+    const num=n===1?1:2*n-i-j-1,den=n===1?2:2*(n-1);
+    for(let k=i;k<j;k++){
+     const x=eligible[k];Object.assign(x,{num,den,ticks:Math.round(num*1000000/den),gameRank:i+1,gameEnd:j,n});
+     const level=String(x.r.level);if(!levels.has(level))levels.set(level,[]);levels.get(level).push(x);ranked.push(x)
+    }
+    i=j
+   }
+   for(const list of levels.values())for(let i=0;i<list.length;){
+    let j=i+1;while(j<list.length&&list[j].v===list[i].v)j++;
+    for(let k=i;k<j;k++){list[k].levelRank=i+1;list[k].levelEnd=j}i=j
+   }
+   coverage.push({g,ranked:n,unranked:unranked.filter(x=>x.g===g).length})
+  }
+  ranked.sort((a,b)=>cmp(b,a)||stable(a,b));
+  for(let i=0;i<ranked.length;){
+   let j=i+1;while(j<ranked.length&&cmp(ranked[i],ranked[j])===0)j++;
+   for(let k=i;k<j;k++)Object.assign(ranked[k],{rank:i+1,end:j,order:k+1});i=j
+  }
+  unranked.sort(stable);
+  return {ranked,unranked,coverage}
+ }
+ function view(data,{game='',query='',min=0,max=100,sort='desc',unrated=false,level='',diff=''}={}){
+  const q=String(query).normalize('NFKC').toLowerCase().trim(),lo=Math.round(min*10000),hi=Math.round(max*10000);
+  const rows=(unrated?data.unranked:data.ranked).filter(x=>(!game||x.g===game)&&(!level||String(x.r.level)===level)&&(!diff||x.r.diff===diff)&&
+   (!q||[x.r.title,x.r.artist133,x.r.search,x.r.diff,x.r.key].some(v=>String(v||'').normalize('NFKC').toLowerCase().includes(q)))&&
+   (unrated||x.ticks>=lo&&x.ticks<=hi));
+  if(sort==='asc'&&!unrated)rows.sort((a,b)=>cmp(a,b)||stable(a,b));
+  if(sort==='title')rows.sort((a,b)=>a.r.title.localeCompare(b.r.title)||stable(a,b));
+  if(sort==='game')rows.sort((a,b)=>a.g.localeCompare(b.g)||(a.gameRank??Infinity)-(b.gameRank??Infinity)||stable(a,b));
+  return rows
+ }
+ const group=(x,digits)=>x.ticks==null?'미평가':(Math.floor(x.ticks/10**(4-digits))/10**digits).toFixed(digits);
+ const span=(a,b)=>a==null?'—':a===b?String(a):a+'–'+b;
+ return {build,view,cmp,value,group,span}
+})();
+const rankSources134=new Map();
+function launch134(){
+ const d=panel50('전체 순위표 · V134'),fields=el('div','fields134'),summary=el('small'),out=el('div','out134'),pager=el('div','pager134'),rules=fold('난이도 지수 산정 기준');
+ d.classList.add('ranks134');
+ const pick=(label,options)=>{
+  const l=el('label'),s=el('select');s.setAttribute('aria-label',label);for(const [v,t] of options)s.add(new Option(t,v));l.append(el('span','',label),s);fields.append(l);return s
+ };
+ const game=pick('게임',[['','네 게임'],...ids50.map(g=>[g,names50[g]])]);
+ const edition=pick('판본',[['','통합 목록'],['jp','일본판'],['intl','국제판'],['kr','한국판 (태고)']]);
+ const status=pick('수록 상태',[['live','현행'],['all','현행 + 삭제'],['removed','삭제곡']]);
+ const goal=pick('목표',[['0','종합'],['1','클리어'],['2','고득점'],['3','FC'],['4','최고 달성']]);
+ const quality=pick('근거 범위',[['all','A/B/C 평가 포함'],['trusted','A/B 이상만']]);
+ const sort=pick('정렬',[['desc','지수 높은 순'],['asc','지수 낮은 순'],['title','곡명 순'],['game','게임별 순위']]);
+ const grouping=pick('지수 묶음',[['','묶음 없음'],['0','정수 단위'],['1','소수 1자리'],['2','소수 2자리'],['3','소수 3자리'],['4','소수 4자리']]);
+ const mode=pick('평가 상태',[['ranked','순위 있음'],['unrated','미평가 / 제외']]);
+ const level=pick('공식 레벨',[['','전체']]),diff=pick('채보 종류',[['','전체']]);
+ function number(label,v){
+  const l=el('label'),s=el('input');s.type='number';s.min=0;s.max=100;s.step='0.0001';s.value=v;s.setAttribute('aria-label',label);l.append(el('span','',label),s);fields.append(l);return s
+ }
+ const min=number('최소 지수',0),max=number('최대 지수',100),query=el('input');
+ query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
+ const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
+ bar.append(reset,reload,csv);
+ rules.append(el('small','','각 게임의 선택 판본·수록 상태·목표·근거 범위에서 평가 가능한 N개 채보를 기준으로 계산합니다. 지수 = 100 × (더 쉬운 채보 수 + (동점 수 − 1)/2) / (N − 1). N=1이면 50.0000. 높은 값이 상대적으로 어려운 위치입니다.'),
+ el('small','','게임 간 동일 지수는 상대적 위치가 같다는 뜻입니다. 절대적인 체감 난이도나 플레이어 백분위는 아닙니다. 소수 넷째 자리 표시는 정밀한 측정 근거를 뜻하지 않습니다. 순위는 반올림 전 정확한 분수의 동점에 공동 순위(1, 1, 3)를 적용합니다. 표시값만 같아도 순위가 다를 수 있습니다.'),
+ el('small','','검색·게임·레벨·종류·지수 범위·정렬은 기존 순위를 유지합니다. 지수 구간은 표시값 기준으로 양끝 포함, 묶음은 표시값의 소수 자릿수 내림. U 또는 원상수 미제공, 해당 목표 자료 없음은 미평가에 표시합니다. 종합/목표 값은 V133 공통 산식, 개인 평가는 제외합니다.'),
+ el('small','','통합 판본은 기존 통합 카탈로그입니다. 사볼은 판본별 자료가 없어 일본/국제/한국 선택에서 제외합니다. 한국판은 태고만 지원합니다. 목표별 기초 자료의 정의와 신뢰도는 게임마다 다르며, 삭제곡도 별도 모집단으로 선택할 수 있습니다.'));
+ d.append(fields,query,bar,rules,summary,pager,out);summary.setAttribute('aria-live','polite');
+ let population={ranked:[],unranked:[],coverage:[]},sources=new Map(),unavailable=[],page=0,rows=[],token=0,pending=false;
+ const size=80;
+ function updateChoices(){
+  const list=[...population.ranked,...population.unranked].filter(x=>!game.value||x.g===game.value),set=(s,values)=>{
+   const v=s.value;s.replaceChildren(new Option('전체',''),...values.map(x=>new Option(x,x)));if(values.includes(v))s.value=v
+  };
+  set(level,[...new Set(list.map(x=>String(x.r.level)))].sort((a,b)=>parseFloat(a)-parseFloat(b)||a.localeCompare(b)));
+  set(diff,[...new Set(list.map(x=>x.r.diff).filter(Boolean))].sort())
+ }
+ function build(){
+  if(pending)return;
+  population=Rank134.build([...sources].map(([g,s])=>[g,s.rows]),Number(goal.value),status.value,quality.value);
+  updateChoices();page=0;paint()
+ }
+ function load(){
+  const id=++token;pending=true;rows=[];summary.textContent='채보 목록 불러오는 중…';out.replaceChildren();pager.replaceChildren();csv.disabled=true;
+  requestAnimationFrame(()=>setTimeout(()=>{
+   if(!d.open||id!==token)return;
+   sources=new Map();unavailable=[];
+   for(const g of ids50){
+    try{
+     const src=rankSources134.get(g)?.(edition.value);
+     if(!src){unavailable.push(names50[g]);continue}sources.set(g,src)
+    }catch(e){console.warn('V134 rank source',g,e);unavailable.push(names50[g])}
+   }
+   pending=false;build()
+  },0))
+ }
+ function current(){
+  const unrated=mode.value==='unrated';min.disabled=max.disabled=unrated;grouping.disabled=unrated||!['asc','desc'].includes(sort.value);
+  const lo=Number(min.value),hi=Number(max.value);
+  if(!unrated&&(!min.value||!max.value||!min.validity.valid||!max.validity.valid||lo>hi))return null;
+  return Rank134.view(population,{game:game.value,query:query.value,min:lo,max:hi,sort:sort.value,unrated,level:level.value,diff:diff.value})
+ }
+ const label=x=>Rank134.span(x.rank,x.end);
+ function renderRow(x){
+  const r=x.r,card=el('div','row134'),left=el('div','rankNum134'),main=el('div','rankText134');
+  left.append(el('b','',Rank134.value(x)),el('small','',x.rank==null?'순위 제외':'#'+label(x)));
+  const title=el('b','',r.title);
+  main.append(title,el('small','',[names50[x.g],r.type,r.diff,'Lv.'+r.level,r.removed?'삭제':r.region==='upcoming'?'국제 예정':'',r.artist133].filter(Boolean).join(' · ')),
+   el('small','',[x.v>0?'목표 상수 '+(x.v/1000).toFixed(3):'목표 상수 없음','근거 '+x.grade+' · '+(evidenceText127?.[x.source]?.[0]||x.source),x.gameRank?'게임 #'+Rank134.span(x.gameRank,x.gameEnd)+' / '+x.n:'',x.levelRank?'레벨 #'+Rank134.span(x.levelRank,x.levelEnd):''].filter(Boolean).join(' · ')));
+  card.append(left,main);
+  if(!r.noDetail134){const go=button('상세');go.onclick=()=>sources.get(x.g)?.open(r);card.append(go)}
+  return card
+ }
+ function paint(){
+  if(pending)return;
+  rows=current();out.replaceChildren();pager.replaceChildren();
+  if(!rows){summary.textContent='지수 범위를 0~100 사이에서 최소 ≤ 최대로 입력하세요.';csv.disabled=true;return}
+  const n=rows.length,last=Math.max(0,Math.ceil(n/size)-1);page=Math.min(page,last);csv.disabled=!n;
+  summary.textContent='표시 '+n.toLocaleString()+'채보 · 평가 '+population.ranked.length.toLocaleString()+' / 제외 '+population.unranked.length.toLocaleString()+
+   ' · '+population.coverage.map(x=>names50[x.g]+' '+x.ranked+'/'+(x.ranked+x.unranked)).join(' · ')+(unavailable.length?' · 판본 미지원 또는 자료 대기: '+unavailable.join(', '):'');
+  const prev=button('이전'),next=button('다음');prev.disabled=page===0;next.disabled=page===last;
+  prev.onclick=()=>{page--;paint();out.scrollIntoView({block:'nearest'})};next.onclick=()=>{page++;paint();out.scrollIntoView({block:'nearest'})};
+  const jump=el('input');jump.type='number';jump.min=1;jump.max=last+1;jump.value=page+1;jump.setAttribute('aria-label','페이지');jump.onchange=()=>{if(jump.value&&jump.validity.valid){page=Number(jump.value)-1;paint()}};
+  pager.append(prev,jump,el('span','','/ '+(last+1)),next);
+  const chunk=rows.slice(page*size,(page+1)*size);
+  if(!n){out.append(el('small','','조건에 맞는 채보가 없습니다.'));return}
+  if(!grouping.disabled&&grouping.value!==''){
+   const digits=Number(grouping.value),counts=new Map(),groups=new Map();
+   for(const x of rows){const key=Rank134.group(x,digits);counts.set(key,(counts.get(key)||0)+1)}
+   for(const x of chunk){const key=Rank134.group(x,digits);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(x)}
+   for(const [key,list] of groups){const section=el('details','group134');section.open=true;section.append(el('summary','',key+' 구간 · '+counts.get(key)+'채보'),...list.map(renderRow));out.append(section)}
+  }else out.append(...chunk.map(renderRow))
+ }
+ const change=()=>{page=0;paint()};
+ for(const s of [sort,grouping,mode,level,diff])s.onchange=change;
+ game.onchange=()=>{updateChoices();change()};edition.onchange=load;for(const s of [goal,status,quality])s.onchange=build;
+ min.oninput=max.oninput=query.oninput=change;
+ reset.onclick=()=>{for(const s of [game,edition,status,goal,quality,sort,grouping,mode,level,diff])s.selectedIndex=0;min.value=0;max.value=100;query.value='';load()};
+ reload.onclick=load;
+ csv.onclick=()=>{
+  if(!rows?.length)return;
+  const esc=x=>{const s=String(x??'');return '"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'};
+  const header=['공동 통합 순위','동점 끝','난이도 지수','게임','채보 키','곡명','종류','난이도','레벨','목표 상수','게임 순위','게임 동점 끝','레벨 순위','레벨 동점 끝','근거','출처','삭제','판본','목표','수록 범위','근거 범위','지수 분자','지수 분모'];
+  const lines=[header.map(esc).join(',')];
+  for(const x of rows)lines.push([x.rank,x.end,x.ticks==null?'':Rank134.value(x),names50[x.g],x.r.key,x.r.title,x.r.type,x.r.diff,x.r.level,x.v>0?(x.v/1000).toFixed(3):'',x.gameRank,x.gameEnd,x.levelRank,x.levelEnd,x.grade,x.source,!!x.r.removed,edition.value||'all',goal.value,status.value,quality.value,x.num,x.den].map(esc).join(','));
+  send50(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'rhythm-ranks-v134.csv')
+ };
+ d.showModal();load()
+}
+const launchRank134=button('전체 순위표');launchRank134.onclick=launch134;tools50.prepend(launchRank134);
+// END V134 rank engine
+
 function launch94(game){
  const b=button('월드컵 · 탐험 · 순위');b.classList.add('launch94');b.onclick=()=>open94(game||'maimai');return b
 }
@@ -13488,16 +13668,8 @@ function open93(start){
  state.onchange=()=>{filter=state.value;reset()};lv.onchange=()=>{level=lv.value;reset()};search.oninput=()=>{query=norm56(search.value);reset()};
  back.onclick=()=>choose('',-1);
  tools.append(lv,state,search);
- const export96=button('통합 순위 CSV'),explain96=small('통합 상대 상수는 게임 내 난이도 백분위를 소수 셋째 자리까지 내림한 값이에요. 같은 값 안에서도 순번은 달라요. 게임 간 실제 체감은 다를 수 있어요.');
- export96.onclick=()=>{
-  const cols=['통합 순위','통합 상대 상수','게임','곡명','종류','난이도','레벨','세부 상수','게임 순위','레벨 순위','동점 범위','동점 근거','신뢰도','안내'];
-  const clean=x=>{let s=String(x??'');return '"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'};
-  const lines=[cols.join(',')];
-  for(const {r,g,pct,rank,global96} of items){
-   lines.push([global96,(Math.floor(pct*1000)/1000).toFixed(3),names50[g],r.title,r.type,r.diff,r.level,(r.fine/1000).toFixed(3),rank,r.local,r.tieRange,r.tieReason,r.confidence,'주관적 순위 · 현행 전체 · 게임별 상수 백분위 기준'].map(clean).join(','))
-  }
-  send50(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'rhythm-ranks.csv')
- };
+ const export96=button('전체 순위표 열기'),explain96=small('정복 지도는 기존 진행률 구간을 유지합니다. 새 전체 순위표에서 V134 난이도 지수·공동 순위·CSV를 확인할 수 있어요.');
+ export96.onclick=launch134;
  export96.classList.add('export96');
  detail.append(heading,back,export96,explain96,tools,summary,rows);
  targets.forEach((t,i)=>{const b=button(t);b.onclick=()=>{mode=i;filter='left';limit=20;paint()};tabs.append(b)});
@@ -13527,8 +13699,7 @@ function open93(start){
   }
   items.sort((a,b)=>b.pct-a.pct||a.g.localeCompare(b.g)||a.rank-b.rank);
   items.forEach((x,i)=>x.global96=i+1);
-  export96.disabled=!items.length;
-  export96.textContent='통합 순위 CSV · '+fmt(items.length)+'개';
+  export96.disabled=false;
   status.replaceChildren();
   if(missing.length)status.append(small(missing.join(' · ')+' 자료 대기 중 · 집계에서 제외'),refresh);
   else rules.append(refresh);
@@ -18429,6 +18600,21 @@ function mountConstants(game,nav,first,table){
    host.append(log);say('이 기기에서 확인한 순서 · 한국 시간 · 최근 60건. 점수를 삭제하면 해당 이력도 지워져요.')
   }catch{say('기록 이력을 불러올 수 없어요.')}
  }
+ rankSources134.set(game,area=>{
+  if(area&&(sd||area==='kr'&&!taiko||!taiko&&!api.editions))return null;
+  if(!api.catalog().length)return null;
+  const rows=rows23(area,true,false,true);
+  common49(rows);calculate109(rows,false,false);
+  for(const r of rows)r.rankAxes134=r.six88.slice(0,5).map((x,i)=>({v:x?.v,...evidence127(game,r,i,x)}));
+  const keys=new Set(rows.map(r=>r.key));
+  if(mai)for(const x of api.missing133||[]){
+   if(area&&!x[area]||keys.has(x.key))continue;
+   const snapshot=area?x[area]:x.intl||x.jp;
+   rows.push({key:x.key,title:x.title,type:x.type,diff:x.diff,level:snapshot?.level||'—',artist133:x.artist,
+    noDetail134:true,rankAxes134:Array.from({length:5},()=>({grade:'U',source:'absent'}))});keys.add(x.key)
+  }
+  return {rows,open:r=>detail49(r,rows.filter(x=>!x.noDetail134),true)}
+ });
  library56.set(game,()=>{
   const rows=rows23('',false,true);
   common49(rows);
