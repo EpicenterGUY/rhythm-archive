@@ -1,13 +1,13 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),html=fs.readFileSync('index.html','utf8');
 const R=vm.runInNewContext(html.slice(html.indexOf('const Rank134='),html.indexOf('const rankSources134='))+';Rank134');
 const src=Object.keys(R.anchors).map(g=>[g,JSON.parse(fs.readFileSync(g+'.out')).rows.map(r=>({...r,rankAxes134:r.axes.map((v,i)=>({v,...r.evidence127[i]}))}))]);
-const rows=R.build(src).ranked,top=rows.slice(0,100),mai=rows.filter(x=>x.g==='maimai'&&['14+','15'].includes(x.r.level));
+const rows=R.build(src,0,'live','all',false).ranked,top=rows.slice(0,100),mai=rows.filter(x=>x.g==='maimai'&&['14+','15'].includes(x.r.level));
 for(const [g,pts] of Object.entries(R.reference)){
  const a=rows.filter(x=>x.g===g);assert.equal([100,50,10,2,1].map(i=>a[i-1].v).join(),pts.join());
  console.log(g,top.filter(x=>x.g===g).length,a[0].r.title,R.value(a[0]))
 }
 assert.equal(mai.length,92);
-const reverse=R.build(src.slice().reverse().map(([g,a])=>[g,a.slice().reverse()])).ranked;
+const reverse=R.build(src.slice().reverse().map(([g,a])=>[g,a.slice().reverse()]),0,'live','all',false).ranked;
 assert(rows.every((x,i)=>x.r.key===reverse[i].r.key&&x.g===reverse[i].g&&x.ticks===reverse[i].ticks));
 for(const x of [...top,...mai]){assert(x.grade!=='U'&&x.v>0);assert.equal(x.index,R.estimate(x.g,x.v));assert(x.rank===1||x.ticks<rows[x.rank-2].ticks)}
 console.log('max ticks',Math.max(...rows.map(x=>Math.abs(x.offset))),'top adjusted',top.filter(x=>x.offset).length);
