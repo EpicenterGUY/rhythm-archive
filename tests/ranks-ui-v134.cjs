@@ -22,7 +22,7 @@ const result=await p.evaluate(()=>{
   for(let goal=0;goal<5;goal++){
    const z=R.build(sources,goal,'live'),a=z.ranked;
    for(let i=0;i<a.length;i++){
-    const x=a[i];if(x.ticks<0||x.ticks>=1e6||i&&R.cmp(a[i-1],x)<0||x.rank!==i+1)throw Error('rank invariant');
+    const x=a[i];if(x.ticks<0||x.ticks>=1e6||i&&R.cmp(a[i-1],x)<0||i&&a[i-1].ticks<=x.ticks||x.rank!==i+1)throw Error('rank invariant');
    }
    out[area||'all'][goal]={ranked:a.length,excluded:z.unranked.length,coverage:z.coverage};
   }
@@ -38,7 +38,7 @@ for(const t of await dlg.locator('.rankNum134 b').allTextContents())assert(+t>=9
 await dlg.getByLabel('정렬',{exact:true}).selectOption('asc');
 const vals=(await dlg.locator('.rankNum134 b').allTextContents()).map(Number);assert(vals.every((v,i)=>!i||v>=vals[i-1]));
 await dlg.getByLabel('지수 묶음',{exact:true}).selectOption('2');assert(await dlg.locator('.group134').count()>0);
-const wait=p.waitForEvent('download');await dlg.getByRole('button',{name:'현재 결과 CSV'}).click();const dl=await wait;assert.equal(dl.suggestedFilename(),'rhythm-ranks-v134.2.csv');
+const wait=p.waitForEvent('download');await dlg.getByRole('button',{name:'현재 결과 CSV'}).click();const dl=await wait;assert.equal(dl.suggestedFilename(),'rhythm-ranks-v134.3.csv');
 assert.match(fs.readFileSync(await dl.path(),'utf8'),/난이도 지수/);
 await dlg.getByLabel('최소 지수',{exact:true}).fill('99');assert.match(await dlg.locator('[aria-live]').innerText(),/최소/);
 await dlg.getByRole('button',{name:'필터 초기화'}).click();await dlg.locator('.row134').first().waitFor({timeout:60000});

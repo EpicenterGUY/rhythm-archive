@@ -13232,7 +13232,7 @@ const Rank134=(()=>{
  // Rows correspond to the shared index scale below. No catalog counts enter this mapping.
  const scale=[0,35,45,52,60,65,72,80,88,97,99.5];
  const anchors={
-  maimai:[0,10,11,12,12.6,13,13.6,14,14.6,15,15.3],
+  maimai:[0,10,11,12,12.6,13,13.6,14,14.6,14.9,15.05],
   chuni: [0,10,11,12,13,13.5,14,14.5,15,15.8,16],
   sdvx:  [0,12,14,15,16,16.5,17,18,19,20.5,20.9],
   taiko: [0,6,7,8,8.5,9,9.5,10,10.5,11,11.135]
@@ -13248,6 +13248,66 @@ const Rank134=(()=>{
   const lo=Math.round(knots[i-1]*1000),hi=Math.round(knots[i]*1000);
   return scale[i-1]+(scale[i]-scale[i-1])*(v-lo)/(hi-lo)
  }
+ // Frozen live overall constants at positions 100, 50, 10, 2 and 1 in the V129 audit.
+ const reference={
+  maimai:[14500,14700,14900,15000,15000],chuni:[15191,15394,15605,15800,16000],
+  sdvx:[19596,19795,20640,20880,20900],taiko:[10635,10787,11073,11124,11135]
+ };
+ function estimate(g,v){
+  const base=index134(g,v);
+  if(base<=80)return base;
+  const [hundred,fifty,ten,second,first]=reference[g];
+  const peak=99+0.8*(first-second)/(first-hundred);
+  const xs=[Math.round(anchors[g][7]*1000),hundred,fifty,ten,first],ys=[80,92,95,98,peak];
+  let tail;
+  if(v>first)tail=100-(100-peak)/(1+(v-first)/(first-ten));
+  else{
+   const i=xs.findIndex(t=>v<=t);
+   tail=ys[i-1]+(ys[i]-ys[i-1])*(v-xs[i-1])/(xs[i]-xs[i-1])
+  }
+  return (35*base+20*tail)/55
+ }
+ // Strictly descending display ticks. Pool adjacent violations of ticks + position,
+ // minimizing squared displacement from the unrounded estimates.
+ function allocate(rows){
+  const blocks=[];
+  for(let i=0;i<rows.length;i++){
+   blocks.push({sum:rows[i].index*10000+i,n:1});
+   while(blocks.length>1){
+    const b=blocks.at(-1),a=blocks.at(-2);
+    if(a.sum/a.n>=b.sum/b.n)break;
+    a.sum+=b.sum;a.n+=b.n;blocks.pop()
+   }
+  }
+  let i=0;
+  for(const b of blocks){
+   const t=Math.max(rows.length-1,Math.min(999999,Math.round(b.sum/b.n)));
+   for(let j=0;j<b.n;j++,i++){
+    const x=rows[i];x.rank=i+1;x.ticks=t-i;x.offset=x.ticks-Math.round(x.index*10000)
+   }
+  }
+ }
+ function evidenceOrder(x){
+  const r=x.r;
+  return [({S:4,A:3,B:2,C:1})[x.grade]||0,r.fine||r.rankAxes134[0]?.v||0]
+ }
+ function refineTies(group,goal){
+  // Only compare secondary measurements available for every chart in this tie.
+  const shared=[1,2,3,4].filter(i=>i!==goal&&group.every(x=>{
+   const a=x.r.rankAxes134[i];return a&&valid(a)&&['A','B'].includes(a.grade)
+  }));
+  if(shared.length)for(const x of group)x.criteria.push(shared.reduce((sum,i)=>sum+x.r.rankAxes134[i].v,0));
+  for(const read of [x=>x.g==='taiko'?(x.r.dna91?.[2]??x.r.structure?.meanPerSec):null,x=>x.r.dna91?.[0]??x.r.count]){
+   if(group.every(x=>Number.isFinite(read(x))&&read(x)>0))for(const x of group)x.criteria.push(read(x))
+  }
+  return group.sort(tie)
+ }
+ function tie(a,b){
+  const x=a.criteria,y=b.criteria;
+  // Cross-game chart counts and raw constants have incompatible units.
+  if(a.g===b.g)for(let i=0;i<x.length;i++){if(x[i]!==y[i])return y[i]-x[i]}
+  return compareKey(String(a.r.key),String(b.r.key))
+ }
  const cmp=(a,b)=>a.index-b.index;
  const compareKey=(a,b)=>a<b?-1:a>b?1:0;
  const stable=(a,b)=>compareKey(a.g,b.g)||compareKey(String(a.r.key),String(b.r.key));
@@ -13261,27 +13321,30 @@ const Rank134=(()=>{
     if(status==='live'&&r.removed||status==='removed'&&!r.removed)continue;
     const axis=r.rankAxes134?.[goal],x={r,g,v:axis?.v,grade:axis?.grade||'U',source:axis?.source||'absent'};
     if(!valid(x)||quality==='trusted'&&!['A','B','S'].includes(x.grade)){unranked.push(x);continue}
-    eligible.push(x)
+    x.criteria=evidenceOrder(x);eligible.push(x)
    }
-   eligible.sort((a,b)=>b.v-a.v||(b.r.fine||0)-(a.r.fine||0)||stable(a,b));
+   eligible.sort((a,b)=>b.v-a.v);
    const n=eligible.length,levels=new Map();
    for(let i=0;i<n;){
     let j=i+1;while(j<n&&eligible[j].v===eligible[i].v)j++;
+    if(j-i>1)eligible.splice(i,j-i,...refineTies(eligible.slice(i,j),goal));
     // Mid-distribution percentile keeps 100 reserved even for a unique leader.
-    const num=2*n-i-j,den=2*n,index=index134(g,eligible[i].v);
+    const num=2*n-i-j,den=2*n,index=estimate(g,eligible[i].v);
     const percentile=(100*num/den).toFixed(4);
     for(let k=i;k<j;k++){
      const x=eligible[k],level=String(x.r.level),levelRank=(levels.get(level)||0)+1;
      levels.set(level,levelRank);
-     Object.assign(x,{num,den,index,percentile,ticks:Math.min(999999,Math.round(index*10000)),gameRank:k+1,n,levelRank});
+     Object.assign(x,{num,den,index,percentile,gameRank:k+1,n,levelRank});
      ranked.push(x)
     }
     i=j
    }
    coverage.push({g,ranked:n,unranked:unranked.filter(x=>x.g===g).length})
   }
-  ranked.sort((a,b)=>cmp(b,a)||compareKey(a.g,b.g)||a.gameRank-b.gameRank);
-  ranked.forEach((x,i)=>x.rank=i+1);
+  // Interleave equally rated game cohorts without sorting on game codes.
+  ranked.sort((a,b)=>cmp(b,a)||b.criteria[0]-a.criteria[0]||a.gameRank-b.gameRank||
+   compareKey(String(a.r.key),String(b.r.key))||compareKey(a.r.title,b.r.title));
+  allocate(ranked);
   unranked.sort(stable);
   return {ranked,unranked,coverage}
  }
@@ -13296,7 +13359,7 @@ const Rank134=(()=>{
   return rows
  }
  const group=(x,digits)=>x.ticks==null?'미평가':(Math.floor(x.ticks/10**(4-digits))/10**digits).toFixed(digits);
- return {build,view,cmp,value,group,index134,anchors,scale}
+ return {build,view,cmp,value,group,index134,anchors,scale,estimate,reference}
 })();
 const rankSources134=new Map();
 function launch134(){
@@ -13322,9 +13385,10 @@ function launch134(){
  query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
  const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
  bar.append(reset,reload,csv);
- rules.append(el('small','','V134.2 · 목표 상수를 게임별 기준점 사이에서 선형 환산합니다. 게임 간 대응은 추정치이며, 100은 이론상 상한입니다. 마지막 기준점 위에서는 증가 폭을 줄이고 최대 99.9999로 표시합니다.'),
- el('small','','게임 내 백분위는 선택한 모집단에서 더 쉬운 채보 수에 같은 상수 채보 수의 절반을 더해 계산합니다. 높은 값일수록 어려운 쪽입니다. 순위는 반올림 전 지수 순이며 같으면 게임 코드, 종합 상수 내림차순, 채보 키로 구분합니다.'),
- ...ids50.map(g=>el('small','',names50[g]+' · 상수 → 지수 '+Rank134.anchors[g].slice(1).map((v,i)=>v+' → '+Rank134.scale[i+1]).join(' / '))),
+ rules.append(el('small','','V134.3 · 상수 환산값 80 초과부터 기본 환산과 게임별 상위권 보정을 35 대 20으로 합칩니다. 보관 대장(V129)의 종합 100·50·10위 상수와 최고권 간격을 기준으로 한 추정치입니다. 게임 간 실측 등가성은 미확인입니다.'),
+ el('small','','게임 내 백분위는 선택한 목록에서 더 쉬운 채보와 동일 상수의 절반이 차지하는 비중입니다. 같은 지수에서는 근거 등급과 게임 내 순위, 채보 키를 사용합니다. 게임 내 같은 상수에서는 근거 등급·종합 상수·공통 목표 자료·태고 밀도·노트 수·키 순으로 구분합니다.'),
+ el('small','','표시 중복을 피하기 위해 0.0001 단위로 순번을 조정합니다. 조정된 행에는 조정 전 추정값을 표시합니다. 이 차이는 실력 차이를 의미하지 않습니다. 100은 이론상 상한입니다.'),
+ ...ids50.map(g=>el('small','',names50[g]+' · 기본 상수 → 지수 '+Rank134.anchors[g].slice(1).map((v,i)=>v+' → '+Rank134.scale[i+1]).join(' / '))),
  el('small','','검색·게임·레벨·종류·지수 범위·정렬은 기존 순위를 유지합니다. 지수 구간은 표시값 기준으로 양끝 포함, 묶음은 표시값의 소수 자릿수 내림. U 또는 원상수 미제공, 해당 목표 자료 없음은 미평가에 표시합니다. 종합/목표 값은 V133 공통 산식, 개인 평가는 제외합니다.'),
  el('small','','통합 판본은 기존 통합 카탈로그입니다. 사볼은 판본별 자료가 없어 일본/국제/한국 선택에서 제외합니다. 한국판은 태고만 지원합니다. 목표별 기초 자료의 정의와 신뢰도는 게임마다 다르며, 삭제곡도 별도 모집단으로 선택할 수 있습니다.'));
  d.append(el('h1','','전체 순위표'),query,filters,bar,rules,summary,pager,out);summary.setAttribute('aria-live','polite');
@@ -13369,6 +13433,7 @@ function launch134(){
   const title=el('b','',r.title);
   main.append(title,el('small','',[names50[x.g],r.type,r.diff,'Lv.'+r.level,r.removed?'삭제':r.region==='upcoming'?'국제 예정':'',r.artist133].filter(Boolean).join(' · ')),
    el('small','',[x.v>0?'목표 상수 '+(x.v/1000).toFixed(3):'목표 상수 없음','근거 '+x.grade+' · '+(evidenceText127?.[x.source]?.[0]||x.source),x.gameRank?'게임 내 백분위 '+x.percentile+'%':'',x.gameRank?'게임 #'+x.gameRank+' / '+x.n:'',x.levelRank?'레벨 #'+x.levelRank:''].filter(Boolean).join(' · ')));
+  if(x.offset)main.append(el('small','','순번 조정 전 추정 '+x.index.toFixed(4)));
   card.append(left,main);
   if(!r.noDetail134){const go=button('상세');go.onclick=()=>sources.get(x.g)?.open(r);card.append(go)}
   return card
@@ -13402,10 +13467,10 @@ function launch134(){
  csv.onclick=()=>{
   if(!rows?.length)return;
   const esc=x=>{const s=String(x??'');return '"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'};
-  const header=['통합 순위','난이도 지수','게임 내 백분위(%)','게임','채보 키','곡명','종류','난이도','레벨','목표 상수','게임 순위','레벨 순위','근거','출처','삭제','판본','목표','수록 범위','근거 범위','백분위 비율 분자','백분위 비율 분모'];
+  const header=['통합 순위','난이도 지수','조정 전 추정','순번 조정 단위','게임 내 백분위(%)','게임','채보 키','곡명','종류','난이도','레벨','목표 상수','게임 순위','레벨 순위','근거','출처','삭제','판본','목표','수록 범위','근거 범위','백분위 비율 분자','백분위 비율 분모'];
   const lines=[header.map(esc).join(',')];
-  for(const x of rows)lines.push([x.rank,x.ticks==null?'':Rank134.value(x),x.percentile,names50[x.g],x.r.key,x.r.title,x.r.type,x.r.diff,x.r.level,x.v>0?(x.v/1000).toFixed(3):'',x.gameRank,x.levelRank,x.grade,x.source,!!x.r.removed,edition.value||'all',goal.value,status.value,quality.value,x.num,x.den].map(esc).join(','));
-  send50(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'rhythm-ranks-v134.2.csv')
+  for(const x of rows)lines.push([x.rank,x.ticks==null?'':Rank134.value(x),x.index?.toFixed(6),x.offset,x.percentile,names50[x.g],x.r.key,x.r.title,x.r.type,x.r.diff,x.r.level,x.v>0?(x.v/1000).toFixed(3):'',x.gameRank,x.levelRank,x.grade,x.source,!!x.r.removed,edition.value||'all',goal.value,status.value,quality.value,x.num,x.den].map(esc).join(','));
+  send50(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'rhythm-ranks-v134.3.csv')
  };
  document.getElementById('ranksApp').replaceChildren(d);load()
 }
