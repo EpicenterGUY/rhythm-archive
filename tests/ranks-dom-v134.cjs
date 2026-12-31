@@ -35,7 +35,7 @@ const group=control('지수 묶음');group.value='2';group.onchange();assert.equ
 hi.value='36';hi.oninput();assert.equal(rows().length,4);lo.value='80';lo.oninput();assert.equal(rows().length,0);
 find('textContent','필터 초기화').onclick();assert.equal(rows().length,8);
 const mode=control('평가 상태');mode.value='unrated';mode.onchange();assert.equal(rows().length,4);assert(values().every(x=>x==='—'));
-find('textContent','현재 결과 CSV').onclick();assert.equal(calls[0][1],'rhythm-ranks-v134.4.csv');
+find('textContent','현재 결과 CSV').onclick();assert.equal(calls[0][1],'rhythm-ranks-v134.5.csv');
 mode.value='ranked';mode.onchange();control('판본').value='intl';control('판본').onchange();assert.equal(rows().length,6);
 rows()[0].children[2].onclick();assert.equal(typeof calls[1],'string');assert.equal(JSON.stringify([...data]),before);
 calls[0][0].text().then(csv=>{assert(csv.includes('게임 내 백분위'));assert(!csv.includes('동점'));assert(csv.includes('missing'));console.log('V134 simulated DOM controls, CSV, detailed link, edition exclusion and read-only inputs PASS')});
