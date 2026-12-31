@@ -9924,6 +9924,25 @@ sd114['01128EXH']={title:'魔理沙は大変なものを盗んでいきました
  '동시치기 A · 한 버튼에서 두 개, 세 개로 늘어날 때 먼저 누른 손가락도 매번 떼고 다시 쳐. 오른쪽에서 시작할 때도 같은 방식으로 연습해;16분 건반 A · 트릴에서 계단으로 넘어갈 때 다음 손가락이 옆 버튼으로 이동하는 첫 타를 눈으로 찾아;엇박 직각 S · 직각을 놓쳤다면 뒤따르는 짧은 건반의 박을 먼저 되찾고 노브가 이어지는 위치에서 다시 잡아',
  '同時押し A · 単押しから二つ、三つに増えるたびに最初の指も離して打ち直す。右始動も同じ手順で練習する;16分鍵盤 A · トリルから階段に切り替わる所で隣のボタンに指を移す最初の一打を探す;裏拍の直角 S · 直角を外したら次のショートで拍を取り戻し、つまみの続きから復帰しよう'
 ],tip:['직각 직후의 건반이 자꾸 빠지면 노브를 돌린 손과 다음 버튼을 담당할 손을 따로 정해 둬.','直角直後のショートが抜けるなら、つまみを回す手と次のボタンを取る手を先に決めておこう。']};
+// Expand existing notes without replacing the identity and source guards.
+for(const [key,axes,ko,ja,tipKo,tipJa] of [
+ ['System “Z”|STD4',[4,3,4,4,4,3,4,4],
+ '초반 A · 브레이크 다섯 개 중 처음 세 개의 판정을 따로 확인해. 탭은 맞는데 브레이크만 빠르면 그 직전 동작을 조금 더 작게 해;종반 S · 4번과 8번이 16분 엇박에 함께 들어오는 순간에 쓸기 방향을 바꿔. 두 손이 되돌아가는 첫 버튼을 미리 봐',
+ '前半 A · ブレイク5個のうち最初の3個の判定を確認。そこだけ早ければ直前の動きを小さくする;終盤 S · 16分裏で4番と8番を同時に押す所が流しの折り返し。両手が戻る最初のボタンを先に見よう',
+ 'Z자 동시 슬라이드에서 한쪽만 빠지면 출발점보다 각 손의 꺾이는 위치를 먼저 확인해.','Z形の同時スライドが片側だけ抜ける時は、左右それぞれの曲がり角を確認しよう。'],
+ ["Outlaw's Lullaby|STD3",[4,4,4,4,4,4,3,3],
+ '종반 진입 A · 연속 쓸기를 읽을 때 각 묶음의 마지막 버튼을 먼저 짚어. 다음 시작점과 겹치는 곳이 양손을 나눌 자리야;종반 브레이크 S · 한 손이 앞 쓸기를 끝내는 순간 반대 손으로 다음 쓸기를 시작해. 두 브레이크가 한 번에 들리도록 맞춰',
+ '終盤入口 A · 連続する流しは各まとまりの終点を先に探す。次の始点と重なる所で両手に分けよう;終盤のブレイク S · 片手が流しを終える瞬間に逆手で次を始める。二つのブレイク音が一つに重なるよう合わせる',
+ '동시치기 뒤에만 밀리면 두 손을 모두 멈추고 있는지 확인해. 다음 묶음을 시작한 손은 계속 움직여야 해.','同時押しの後だけ遅れるなら両手が止まっていないか確認。次の流しに入った側の手を動かし続けよう。'],
+ ['おべんきょうたいむ|DX3',[4,4,4,5,4,4,4,3],
+ '슬라이드 A · 별을 누른 뒤 따라오는 탭에 맞춰 슬라이드까지 일찍 출발하지 않도록 탭과 미는 손의 박을 따로 세어;후렴 뒤 S · 7번에서 4번까지의 32분을 화면으로 쓸어 본 뒤 5번에서 8번까지는 버튼으로 돌아와. 5번부터 16분으로 간격을 넓혀',
+ 'スライド A · 星の後のタップにつられて早く滑らせないよう、タップとスライドを始める拍を別々に数える;サビ後 S · 7番から4番の32分を画面で流し、5番から8番はボタンに戻す運指を試す。5番から16分の間隔に広げよう',
+ '화면에서 버튼으로 옮길 때 첫 타만 자꾸 놓치면 4번에서 손을 크게 들어 올리지 말고 5번까지 짧게 이동해.','ボタンへ戻る一打目だけ抜ける時は4番で手を高く浮かせず、5番までの移動距離を縮めよう。']
+]){
+ const entry=mai115[key];
+ delete entry.brief;
+ Object.assign(entry,{axes,sections:[ko,ja],tip:[tipKo,tipJa]})
+}
 function taikoKey129(r){
  return JSON.stringify([r.songNo129||r.songNo||r.key,r.diff])
 }
@@ -10128,19 +10147,23 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   function titleSig(s){return normTitle(s).replace(/[\s・･·\.。!！?？'’"“”`´~〜～:：;；,，、()（）\[\]【】{}「」『』〈〉《》<>_\-—–]/g,'')}
   const GENRE_LABELS={'POPS＆アニメ':'POPS & 애니메','niconico＆ボーカロイド':'niconico & 보컬로이드','東方Project':'동방 Project','ゲーム＆バラエティ':'게임 & 버라이어티','maimai':'maimai','オンゲキ＆CHUNITHM':'온게키 & CHUNITHM'};
   function genreLabel(g){const x=String(g||'').trim();return GENRE_LABELS[x]||x||'기타'}
-  function intlDateState(date,listed=false){const d=String(date||'').slice(0,10);if(listed){if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>new Date().toISOString().slice(0,10))return'upcoming';return'intl'}return'jp-only'}
+  function intlDateState(date,listed=false){const d=String(date||'').slice(0,10).replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3');if(listed){if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>new Date().toISOString().slice(0,10))return'upcoming';return'intl'}return'jp-only'}
   function regionTagHTML(c){const st=c&&c.regionStatus?c.regionStatus:'unknown',label=st==='intl'?'INTL':st==='jp-only'?'JP ONLY':st==='upcoming'?'INTL 예정':'지역 미확인',cls=st==='jp-only'?'jp':st,title=(st==='upcoming'&&c.dateIntl)?('국제판 예정: '+String(c.dateIntl).slice(0,10)):(st==='intl'&&c.dateIntl)?('국제판 수록: '+String(c.dateIntl).slice(0,10)):label;return '<span class="regionTag '+cls+'" title="'+esc(title)+'">'+label+'</span>'}
   function youtubeUrl(c){const q=['maimai',c.title,DIFF[c.idx],c.type==='DX'?'DX':'STANDARD'].filter(Boolean).join(' ');return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)}
   function adjustedFit(c,st){
-    if(!(c.ds>0&&st?.cnt>=30&&st.fitDiff>0&&Number.isFinite(st.fitDiff)&&st.cn===c.ds&&st.total>0&&c.note?.total===st.total))return null;
+    if(!(c.ds>0&&Number.isSafeInteger(st?.cnt)&&st.cnt>=30&&st.fitDiff>0&&Number.isFinite(st.fitDiff)&&st.cn===c.ds&&Number.isSafeInteger(st.total)&&st.total>0&&(c.chartNote106||c.note)?.total===st.total))return null;
     return c.ds+Math.max(-.5,Math.min(.5,st.fitDiff-c.ds))*st.cnt/(st.cnt+100);
   }
   function communityFor(c){
     const st=communityStats.get(keyOf(c.title,c.type,c.idx));
-    if(st?.direct125&&(c.regionStatus==='jp-only'||c.regionStatus==='upcoming'||adjustedFit(c,st)==null))return null;
+    if(c.regionStatus==='jp-only'||c.regionStatus==='upcoming'||adjustedFit(c,st)==null)return null;
     return st||null
   }
-  function communityRate(st,kind){if(!st||!Number.isFinite(st.cnt)||st.cnt<=0)return null;const d=Array.isArray(st.dist)?st.dist:[],f=Array.isArray(st.fcDist)?st.fcDist:[];if(kind==='sssp')return 100*(Number(d[13])||0)/st.cnt;if(kind==='sss')return 100*((Number(d[12])||0)+(Number(d[13])||0))/st.cnt;if(kind==='fc')return 100*f.slice(1).reduce((a,b)=>a+(Number(b)||0),0)/st.cnt;if(kind==='ap')return 100*((Number(f[3])||0)+(Number(f[4])||0))/st.cnt;return null}
+  function fit133(c){return adjustedFit(c,communityFor(c))??-Infinity}
+  function communityRate(st,kind){
+    const dist=kind==='fc'||kind==='ap'?st?.fcDist:st?.dist;
+    if(!Number.isSafeInteger(st?.cnt)||st.cnt<=0||!Array.isArray(dist)||dist.length!==(kind==='fc'||kind==='ap'?5:14)||!dist.every(x=>Number.isSafeInteger(x)&&x>=0)||dist.reduce((a,b)=>a+b,0)!==st.cnt)return null;
+    const d=Array.isArray(st.dist)?st.dist:[],f=Array.isArray(st.fcDist)?st.fcDist:[];if(kind==='sssp')return 100*(Number(d[13])||0)/st.cnt;if(kind==='sss')return 100*((Number(d[12])||0)+(Number(d[13])||0))/st.cnt;if(kind==='fc')return 100*f.slice(1).reduce((a,b)=>a+(Number(b)||0),0)/st.cnt;if(kind==='ap')return 100*((Number(f[3])||0)+(Number(f[4])||0))/st.cnt;return null}
   function communityDeltaLabel(c,st){if(!st||!Number.isFinite(st.fitDiff))return '통계 없음';const d=st.fitDiff-c.ds;let label='평균권';if(d>=.30)label='매우 어려움';else if(d>=.15)label='어려움';else if(d>=.05)label='약간 어려움';else if(d<=-.30)label='매우 쉬움';else if(d<=-.15)label='쉬움';else if(d<=-.05)label='약간 쉬움';return `${label} (${d>=0?'+':''}${d.toFixed(2)})`}
   function refreshDynamicFilters(){
     if(!charts.length)return;
@@ -10169,7 +10192,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   function percentileFor(rating){const r=Number(rating);if(!Number.isFinite(r))return null;if(r<PERCENTILE_POINTS[0][0]||r>16686)return null;for(let i=1;i<PERCENTILE_POINTS.length;i++){const [x2,p2]=PERCENTILE_POINTS[i],[x1,p1]=PERCENTILE_POINTS[i-1];if(r<=x2){const t=(r-x1)/(x2-x1);return p1+(p2-p1)*t}}return 0}
   function fmtPercentile(p){if(p==null)return '—';if(p<0.1)return '상위 0.1% 미만';if(p<1)return `상위 약 ${p.toFixed(2)}%`;if(p<10)return `상위 약 ${p.toFixed(1)}%`;return `상위 약 ${Math.round(p)}%`}
 
-  function normalizeOtoge(rows){
+  function normalizeOtoge(rows,missing=[]){
     if(!Array.isArray(rows))throw new Error('상수 데이터 형식이 올바르지 않습니다.');
     const out=[];
     for(const r of rows){
@@ -10180,8 +10203,11 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
           const code=CODES[idx];
           const rawDs=r[`${pre}lev_${code}_i`];
           const ds=Number(rawDs);
-          if(!Number.isFinite(ds)||ds<=0)continue;
           const level=String(r[`${pre}lev_${code}`]??'');
+          if(!Number.isFinite(ds)||ds<=0){
+            if(/^\d+\+?$/.test(level))missing.push({title:r.title,artist:r.artist,type,idx,version:r.version,diff:DIFF[idx],level,notes:Number(r[`${pre}lev_${code}_notes`])||null});
+            continue
+          }
           const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
           const total=num(r[`${pre}lev_${code}_notes`]);
           const note={total,tap:num(r[`${pre}lev_${code}_notes_tap`]),hold:num(r[`${pre}lev_${code}_notes_hold`]),slide:num(r[`${pre}lev_${code}_notes_slide`]),touch:num(r[`${pre}lev_${code}_notes_touch`]),break:num(r[`${pre}lev_${code}_notes_break`])};
@@ -10192,10 +10218,55 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
     return out;
   }
 
+  // The old merged Link rows both showed the 14000 song. Keep that score key and
+  // give the newly visible 11004 charts a distinct key. Re:MASTER was unique.
+  function chartKey133(c){
+    const key=keyOf(c.title,c.type,c.idx);
+    return /^link\|STD\|[0-3]$/.test(key)&&String(c.version)==='11004'?key+'|11004':key
+  }
+  function missing133(jp,intl){
+    const byKey=new Map();
+    for(const [area,items] of [['jp',jp],['intl',intl]])for(const c of items){
+      const key=chartKey133(c);
+      if(!byKey.has(key))byKey.set(key,{key,title:c.title,type:c.type,diff:c.diff,artist:c.artist});
+      byKey.get(key)[area]={level:c.level,notes:c.notes}
+    }
+    return [...byKey.values()]
+  }
+  function join133(jp,intl){
+    const grouped=new Map();
+    for(const [area,list] of [['jp',jp],['intl',intl]]){
+      for(const c of list){
+        const key=chartKey133(c);
+        if(!grouped.has(key))grouped.set(key,{});
+        const pair=grouped.get(key);
+        if(pair[area])throw Error('판본 내 채보 중복 · '+key);
+        pair[area]=c
+      }
+    }
+    const merged=[];
+    for(const {jp:j,intl:i} of grouped.values()){
+      const snap=c=>c?{level:c.level,ds:c.ds,notes:c.note.total}:null;
+      const shared=!!(j&&i),date=i?.dateIntl||j?.dateIntl||'';
+      const editions133={jp:snap(j),intl:snap(i),dsDiff:shared&&j.ds!==i.ds,levelDiff:shared&&j.level!==i.level,
+        notesDiff:shared&&j.note.total!==i.note.total};
+      const regionStatus=intlDateState(date,!!i);
+      for(const c of [j,i])if(c)Object.assign(c,{editions133,regionStatus,dateIntl:date});
+      merged.push({...j,...i})
+    }
+    return merged
+  }
+  function resolveImport133(candidates,r){
+    if(!candidates?.length)return null;
+    if(candidates.length===1)return candidates[0];
+    const hits=candidates.filter(c=>r.version?String(r.version)===c.version:r.artist?r.artist===c.artist:
+      r.genre&&(r.genre===c.genre||r.genre===genreLabel(c.genre)));
+    return hits.length===1?hits[0]:null
+  }
   function normalizeStoredScore(r){
     const title=r?.title??r?.songName;const idx=diffIndex(r?.idx??r?.level_index??r?.difficulty??r?.difficulty_label);if(!title||idx==null)return null;
     const ach=parseAch(r?.achievements??r?.achievement??r?.score);if(ach==null)return null;
-    const bucket=['B15','B35'].includes(String(r?.best50Bucket||'').toUpperCase())?String(r.best50Bucket).toUpperCase():'';const order=Number(r?.best50Order);return {title:String(title),type:normType(r?.type??r?.chartType??r?.chart_type),idx,achievements:ach,fc:String(r?.fc||'').toLowerCase(),fs:String(r?.fs||'').toLowerCase(),best50Bucket:bucket,best50Order:Number.isFinite(order)?order:null,source:r?.source||'import',updatedAt:r?.updatedAt||Date.now()};
+    const bucket=['B15','B35'].includes(String(r?.best50Bucket||'').toUpperCase())?String(r.best50Bucket).toUpperCase():'';const order=Number(r?.best50Order);return {title:String(title),version:r.version,type:normType(r?.type??r?.chartType??r?.chart_type),idx,achievements:ach,fc:String(r?.fc||'').toLowerCase(),fs:String(r?.fs||'').toLowerCase(),best50Bucket:bucket,best50Order:Number.isFinite(order)?order:null,source:r?.source||'import',updatedAt:r?.updatedAt||Date.now()};
   }
   function saveScores(){localStorage.setItem(STORAGE_SCORES,JSON.stringify([...scores.values()]))}
   function saveNotes(){localStorage.setItem(STORAGE_NOTES,JSON.stringify([...notes.entries()].map(([key,v])=>({key,...v}))))}
@@ -10203,7 +10274,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   function saveSettings(){localStorage.setItem(STORAGE_SETTINGS,JSON.stringify(settings))}
   function loadCache(){
     try{const x=JSON.parse(localStorage.getItem(STORAGE_MUSIC)||'[]');if(Array.isArray(x)&&x.length)charts=x}catch{}
-    try{const x=JSON.parse(localStorage.getItem(STORAGE_SCORES)||'[]');if(Array.isArray(x))for(const r of x){const n=normalizeStoredScore(r);if(n)scores.set(keyOf(n.title,n.type,n.idx),n)}}catch{}
+    try{const x=JSON.parse(localStorage.getItem(STORAGE_SCORES)||'[]');if(Array.isArray(x))for(const r of x){const n=normalizeStoredScore(r);if(n)scores.set(chartKey133(n),n)}}catch{}
     try{const x=JSON.parse(localStorage.getItem(STORAGE_NOTES)||'[]');if(Array.isArray(x))for(const n of x){if(n?.key)notes.set(n.key,{goal:!!n.goal,memo:String(n.memo||'')})}}catch{}
     try{const x=JSON.parse(localStorage.getItem(STORAGE_HISTORY)||'[]');if(Array.isArray(x))history=x.slice(-80)}catch{}
     try{const x=JSON.parse(localStorage.getItem(STORAGE_SETTINGS)||'{}');if(x&&typeof x==='object')settings={...settings,...x}}catch{}
@@ -10250,19 +10321,23 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   async function loadCommunity(force=false){
     if(!force&&communityStats.size){renderRanking();renderTable()}
     try{
-      const data=await fetchCommunity125(force),map=new Map();
+      const data=await fetchCommunity125(force),map=new Map(),ambiguous=new Set();
       for(const m of (data?.musics||[])){
         if(!m?.title||!Array.isArray(m.charts))continue;
         for(const ch of m.charts){
           const idx=Number(ch?.difficulty);if(!Number.isInteger(idx)||idx<0||idx>4)continue;
           if(!ch?.dxSource&&!ch?.regions?.intl)continue;
           const fd=ch.fitDiffDF;if(!fd)continue;
-          const cnt=Number(fd.cnt)||0,fitDiff=Number(fd.fitDiff),avg=Number(fd.avg),avgDx=Number(fd.avgDx),stdDev=Number(fd.stdDev);
-          if(!cnt||!Number.isFinite(fitDiff))continue;
-          const type=String(ch.type).toLowerCase()==='sd'?'STD':'DX';
-          map.set(keyOf(m.title,type,idx),{cnt,fitDiff,total:Number(ch.noteCounts?.total)||null,direct125:!!ch.dxSource,cn:Number(ch.dxSource?ch.cn:ch.regions.cn?.internalLevel)||null,avg:Number.isFinite(avg)?avg:null,avgDx:Number.isFinite(avgDx)?avgDx:null,stdDev:Number.isFinite(stdDev)?stdDev:null,dist:Array.isArray(fd.dist)?fd.dist.map(Number):[],fcDist:Array.isArray(fd.fcDist)?fd.fcDist.map(Number):[]});
+          const cnt=Number(fd.cnt)||0,fitDiff=Number(fd.fitDiff),avg=Number(fd.avg??NaN),avgDx=Number(fd.avgDx??NaN),stdDev=Number(fd.stdDev??NaN);
+          if(!Number.isSafeInteger(cnt)||cnt<30||!Number.isFinite(fitDiff)||fitDiff<=0)continue;
+          if(!['sd','std','dx'].includes(String(ch.type).toLowerCase()))continue;
+          const type=normType(ch.type);
+          const key=keyOf(m.title,type,idx);
+          if(map.has(key))ambiguous.add(key);
+          map.set(key,{cnt,fitDiff,total:Number(ch.noteCounts?.total)||null,direct125:!!ch.dxSource,cn:Number(ch.dxSource?ch.cn:ch.regions.cn?.internalLevel)||null,avg:Number.isFinite(avg)?avg:null,avgDx:Number.isFinite(avgDx)?avgDx:null,stdDev:Number.isFinite(stdDev)?stdDev:null,dist:Array.isArray(fd.dist)?fd.dist.map(Number):[],fcDist:Array.isArray(fd.fcDist)?fd.fcDist.map(Number):[]});
         }
       }
+      for(const k of ambiguous)map.delete(k);
       if(!map.size)throw new Error('집계 통계가 비어 있습니다.');
       communityStats=map;communityLoadedAt=Date.now();try{localStorage.setItem(STORAGE_COMMUNITY,JSON.stringify({loadedAt:communityLoadedAt,entries:[...map.entries()]}))}catch(e){console.warn(e)}
       renderRanking();renderTable();window.archiveProviders.maimai?.updated?.();if(force)toast(`커뮤니티 체감 통계 ${map.size.toLocaleString()}채보를 갱신했습니다.`);
@@ -10278,9 +10353,8 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
         fetch(MUSIC_URL,{cache:force?'no-store':'default'})
       ]),jpRes=pair[0],intlRes=pair[1];
       if(!jpRes.ok||!intlRes.ok)throw new Error('HTTP JP '+jpRes.status+' / INTL '+intlRes.status);
-      const jp=normalizeOtoge(await jpRes.json()),intl=normalizeOtoge(await intlRes.json()),im=new Map(intl.map(c=>[keyOf(c.title,c.type,c.idx),c])),seen=new Set(),merged=[];
-      for(const j of jp){const k=keyOf(j.title,j.type,j.idx),i=im.get(k),base=i?Object.assign({},j,i):j,date=(i&&i.dateIntl)||j.dateIntl||'';merged.push(Object.assign({},base,{dateIntl:date,regionStatus:intlDateState(date,!!i)}));seen.add(k)}
-      for(const i of intl){const k=keyOf(i.title,i.type,i.idx);if(!seen.has(k))merged.push(Object.assign({},i,{regionStatus:intlDateState(i.dateIntl,true)}))}
+      const mj=[],mi=[],jp=normalizeOtoge(await jpRes.json(),mj),intl=normalizeOtoge(await intlRes.json(),mi),merged=join133(jp,intl);
+      window.archiveProviders.maimai.missing133=missing133(mj,mi);
       window.archiveProviders.maimai.editions={jp,intl};
       charts=merged;try{localStorage.setItem(STORAGE_MUSIC,JSON.stringify(charts))}catch{}refreshDynamicFilters();
       const intlCount=charts.filter(c=>c.regionStatus==='intl').length,jpCount=charts.filter(c=>c.regionStatus==='jp-only').length,up=charts.filter(c=>c.regionStatus==='upcoming').length;
@@ -10292,15 +10366,15 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
     }
   }
 
-  function scoreFor(c){return scores.get(keyOf(c.title,c.type,c.idx))}
-  function noteFor(c){return notes.get(keyOf(c.title,c.type,c.idx))||{goal:false,memo:''}}
+  function scoreFor(c){return scores.get(chartKey133(c))}
+  function noteFor(c){return notes.get(chartKey133(c))||{goal:false,memo:''}}
   function rankOf(a){if(a==null||!Number.isFinite(a))return{name:'—',cls:'none'};if(a>=100.5)return{name:'SSS+',cls:'sssp'};if(a>=100)return{name:'SSS',cls:'sss'};if(a>=99.5)return{name:'SS+',cls:'ss'};if(a>=99)return{name:'SS',cls:'ss'};if(a>=98)return{name:'S+',cls:'s'};if(a>=97)return{name:'S',cls:'s'};if(a>=94)return{name:'AAA',cls:'a'};if(a>=90)return{name:'AA',cls:'a'};if(a>=80)return{name:'A',cls:'a'};if(a>=75)return{name:'BBB',cls:'a'};if(a>=70)return{name:'BB',cls:'a'};if(a>=60)return{name:'B',cls:'a'};if(a>=50)return{name:'C',cls:'a'};return{name:'D',cls:'a'}}
   function isFC(fc){return['fc','fcp','ap','app'].includes(String(fc))}function isAP(fc){return['ap','app'].includes(String(fc))}function fcLabel(fc){return({fc:'FC',fcp:'FC+',ap:'AP',app:'AP+'})[fc]||''}function fsLabel(fs){return({fs:'FS',fsp:'FS+',fsd:'FDX',fsdp:'FDX+'})[fs]||''}
   function passesStatus(rec,st){const a=rec?.achievements;if(st==='all')return true;if(st==='played')return a!=null;if(st==='unplayed')return a==null;if(st==='clear')return a!=null&&a>=80;if(st==='s')return a!=null&&a>=97;if(st==='ss')return a!=null&&a>=99;if(st==='sss')return a!=null&&a>=100;if(st==='sssp')return a!=null&&a>=100.5;if(st==='fc')return isFC(rec?.fc);if(st==='ap')return isAP(rec?.fc);return true}
   function filteredCharts(){
     const q=els.search.value.trim().toLowerCase(),g=els.genre?.value||'all',d=els.difficulty.value,st=els.status.value,rg=els.region?.value||'all',min=Number(els.minDs.value)||0,max=Number(els.maxDs.value)||99;
     let arr=charts.map(c=>({...c,chartNote106:c.note,rec:scoreFor(c),note:noteFor(c)})).filter(c=>{if(rg!=='all'&&(c.regionStatus||'unknown')!==rg)return false;if(c.ds<min-1e-9||c.ds>max+1e-9)return false;if(g!=='all'&&c.genre!==g)return false;if(q&&!c.title.toLowerCase().includes(q)&&!c.artist.toLowerCase().includes(q))return false;if(d==='master'&&c.idx!==3)return false;if(d==='remaster'&&c.idx!==4)return false;if(d==='master+remaster'&&![3,4].includes(c.idx))return false;if(st==='goal')return !!c.note.goal;return passesStatus(c.rec,st)});
-    const mode=els.sort.value;arr.sort((a,b)=>{if(mode==='ds-asc')return a.ds-b.ds||a.title.localeCompare(b.title,'ja');if(mode==='ach-desc')return(b.rec?.achievements??-1)-(a.rec?.achievements??-1)||b.ds-a.ds;if(mode==='title')return a.title.localeCompare(b.title,'ja')||b.ds-a.ds;if(mode==='same-ds-rank'){const sa=communityFor(a),sb=communityFor(b),fa=Number.isFinite(sa?.fitDiff)?sa.fitDiff:-Infinity,fb=Number.isFinite(sb?.fitDiff)?sb.fitDiff:-Infinity;return b.ds-a.ds||fb-fa||a.title.localeCompare(b.title,'ja')}return b.ds-a.ds||a.title.localeCompare(b.title,'ja')});return arr;
+    const mode=els.sort.value;arr.sort((a,b)=>{if(mode==='ds-asc')return a.ds-b.ds||a.title.localeCompare(b.title,'ja');if(mode==='ach-desc')return(b.rec?.achievements??-1)-(a.rec?.achievements??-1)||b.ds-a.ds;if(mode==='title')return a.title.localeCompare(b.title,'ja')||b.ds-a.ds;if(mode==='same-ds-rank'){const fa=fit133(a),fb=fit133(b);return b.ds-a.ds||fb-fa||a.title.localeCompare(b.title,'ja')}return b.ds-a.ds||a.title.localeCompare(b.title,'ja')});return arr;
   }
   function traitChipHTML(t){return `<span class="traitChip ${t.kind||''}" title="${esc(t.detail||t.label)}">${esc(t.label)}</span>`}
   function maiChartTraits(c){
@@ -10345,20 +10419,20 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   }
   function maiRankColorClass(a){if(a==null||!Number.isFinite(Number(a)))return'';a=Number(a);if(a>=100.5)return'rk-sssp';if(a>=100)return'rk-sss';if(a>=99.5)return'rk-ssp';if(a>=99)return'rk-ss';if(a>=98)return'rk-sp';if(a>=97)return'rk-s';if(a>=80)return'rk-a';return'rk-low'}
   function cardClass(c){const a=c.rec?.achievements;let cls='card';if(a==null)return cls;cls+=' played '+maiRankColorClass(a);if(a>=80)cls+=' clear';if(a>=97)cls+=' s';if(a>=99)cls+=' ss';if(a>=100)cls+=' sss';if(a>=100.5)cls+=' sssp';if(isAP(c.rec?.fc))cls+=' ap';return cls}
-  function cardHTML(c,groupRank=null){const r=rankOf(c.rec?.achievements),ach=c.rec?.achievements,marks=[],meta=c.note||noteFor(c);if(fcLabel(c.rec?.fc))marks.push(`<span class="mark ${isAP(c.rec?.fc)?'ap':'fc'}">${fcLabel(c.rec.fc)}</span>`);if(fsLabel(c.rec?.fs))marks.push(`<span class="mark fs">${fsLabel(c.rec.fs)}</span>`);if(groupRank!=null)marks.unshift(`<span class="mark">#${groupRank}</span>`);return `<article class="${cardClass(c)}" data-key="${esc(keyOf(c.title,c.type,c.idx))}"><div class="cardTop"><div class="tags"><span class="tag ${c.idx===4?'remaster':c.idx===3?'master':''}">${esc(DIFF[c.idx])}</span><span class="tag ${c.type==='DX'?'dx':'sd'}">${esc(c.type)}</span>${regionTagHTML(c)}</div><div class="rank ${r.cls}">${r.name}</div></div><div class="title"><a class="ytLink" href="${youtubeUrl(c)}" target="_blank" rel="noopener" title="YouTube에서 이 곡 검색">${esc(c.title)}<span class="ytIcon">▶</span></a></div><div class="meta"><div><div class="ach">${ach==null?'미플레이':`${ach.toFixed(4)}%`}</div><div class="sub">${esc(genreLabel(c.genre))} · 표기 ${esc(c.level||'—')} · 상수 ${c.ds.toFixed(3)}</div>${ach!=null?`<div class="ratingMini">단곡 Rt ${chartRating(c,ach,c.rec?.fc)}</div>`:''}</div><div class="marks">${marks.join('')}</div></div><button type="button" class="detail49">곡 상세</button>${tags106('maimai',data106('maimai',c),-1,match107('maimai',c))}${meta.goal?'<span class="goalStar" title="목표곡">★</span>':''}${meta.memo?'<span class="memoDot" title="메모 있음"></span>':''}</article>`}
+  function cardHTML(c,groupRank=null){const r=rankOf(c.rec?.achievements),ach=c.rec?.achievements,marks=[],meta=c.note||noteFor(c);if(fcLabel(c.rec?.fc))marks.push(`<span class="mark ${isAP(c.rec?.fc)?'ap':'fc'}">${fcLabel(c.rec.fc)}</span>`);if(fsLabel(c.rec?.fs))marks.push(`<span class="mark fs">${fsLabel(c.rec.fs)}</span>`);if(groupRank!=null)marks.unshift(`<span class="mark">#${groupRank}</span>`);return `<article class="${cardClass(c)}" data-key="${esc(chartKey133(c))}"><div class="cardTop"><div class="tags"><span class="tag ${c.idx===4?'remaster':c.idx===3?'master':''}">${esc(DIFF[c.idx])}</span><span class="tag ${c.type==='DX'?'dx':'sd'}">${esc(c.type)}</span>${regionTagHTML(c)}</div><div class="rank ${r.cls}">${r.name}</div></div><div class="title"><a class="ytLink" href="${youtubeUrl(c)}" target="_blank" rel="noopener" title="YouTube에서 이 곡 검색">${esc(c.title)}<span class="ytIcon">▶</span></a></div><div class="meta"><div><div class="ach">${ach==null?'미플레이':`${ach.toFixed(4)}%`}</div><div class="sub">${esc(genreLabel(c.genre))} · 표기 ${esc(c.level||'—')} · 상수 ${c.ds.toFixed(3)}${c.title==='Link'?' · '+esc(c.artist):''}</div>${ach!=null?`<div class="ratingMini">단곡 Rt ${chartRating(c,ach,c.rec?.fc)}</div>`:''}</div><div class="marks">${marks.join('')}</div></div><button type="button" class="detail49">곡 상세</button>${tags106('maimai',data106('maimai',c),-1,match107('maimai',c))}${meta.goal?'<span class="goalStar" title="목표곡">★</span>':''}${meta.memo?'<span class="memoDot" title="메모 있음"></span>':''}</article>`}
   function renderTable(){
     window.archiveProviders.maimai?.updated?.();
     document.body.classList.toggle('compact',els.compact.value==='compact');if(!charts.length)return;const arr=filteredCharts();updateStats(arr);if(!arr.length){els.content.innerHTML='<div class="empty"><b>조건에 맞는 채보가 없습니다.</b>필터 범위나 기록 상태를 바꿔 보세요.</div>';return}
     const groups=new Map();for(const c of arr){const k=c.ds.toFixed(3);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(c)}const groupKeys=[...groups.keys()];
     if(els.sort.value==='ds-asc')groupKeys.sort((a,b)=>Number(a)-Number(b));else if(els.sort.value==='ds-desc'||els.sort.value==='same-ds-rank')groupKeys.sort((a,b)=>Number(b)-Number(a));else{els.content.innerHTML=`<section class="section"><div class="sectionHead"><div class="dsTitle">검색 결과</div><div class="count">${arr.length} charts</div></div><div class="grid">${arr.map(cardHTML).join('')}</div></section>`;bindCards();return}
-    els.content.innerHTML=groupKeys.map(k=>{const a=groups.get(k);let rankMap=null;if(els.sort.value==='same-ds-rank'){rankMap=new Map();a.filter(c=>Number.isFinite(communityFor(c)?.fitDiff)).sort((x,y)=>communityFor(y).fitDiff-communityFor(x).fitDiff||x.title.localeCompare(y.title,'ja')).forEach((c,i)=>rankMap.set(keyOf(c.title,c.type,c.idx),i+1))}return `<section class="section"><div class="sectionHead"><div class="dsTitle">${k}</div><div class="count">${a.length} charts${els.sort.value==='same-ds-rank'?' · 커뮤니티 체감순':''}</div></div><div class="grid">${a.map(c=>cardHTML(c,rankMap?.get(keyOf(c.title,c.type,c.idx))??null)).join('')}</div></section>`}).join('');bindCards();
+    els.content.innerHTML=groupKeys.map(k=>{const a=groups.get(k);let rankMap=null;if(els.sort.value==='same-ds-rank'){rankMap=new Map();a.filter(c=>Number.isFinite(communityFor(c)?.fitDiff)).sort((x,y)=>fit133(y)-fit133(x)||x.title.localeCompare(y.title,'ja')).forEach((c,i)=>rankMap.set(chartKey133(c),i+1))}return `<section class="section"><div class="sectionHead"><div class="dsTitle">${k}</div><div class="count">${a.length} charts${els.sort.value==='same-ds-rank'?' · 커뮤니티 체감순':''}</div></div><div class="grid">${a.map(c=>cardHTML(c,rankMap?.get(chartKey133(c))??null)).join('')}</div></section>`}).join('');bindCards();
   }
   function updateStats(arr){const played=arr.filter(c=>c.rec?.achievements!=null),clear=played.filter(c=>c.rec.achievements>=80),sssp=played.filter(c=>c.rec.achievements>=100.5),fc=arr.filter(c=>isFC(c.rec?.fc)),ap=arr.filter(c=>isAP(c.rec?.fc));$('statTotal').textContent=arr.length.toLocaleString();$('statPlayed').textContent=played.length.toLocaleString();$('statPlayedS').textContent=arr.length?`${(played.length/arr.length*100).toFixed(1)}% 플레이`:'0%';$('statClear').textContent=clear.length.toLocaleString();$('statClearS').textContent=played.length?`${(clear.length/played.length*100).toFixed(1)}% of played`:'80% 이상';$('statSSSP').textContent=sssp.length.toLocaleString();$('statFcAp').textContent=`${fc.length} / ${ap.length}`;$('statAvg').textContent=played.length?`${(played.reduce((s,c)=>s+c.rec.achievements,0)/played.length).toFixed(4)}%`:'—'}
   function render(){renderTable();renderSummary();renderRating();renderRanking();renderAnalysis()}
   function bindCards(){document.querySelectorAll('.card[data-key]').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openEdit(el.dataset.key)}))}
-  function findChart(key){return charts.find(c=>keyOf(c.title,c.type,c.idx)===key)}
+  function findChart(key){return charts.find(c=>chartKey133(c)===key)}
   function openEdit(key){const c=findChart(key);if(!c)return;editingKey=key;window.archiveProviders.maimai.editStar?.(key);const rec=scores.get(key),n=notes.get(key)||{};$('editTitle').textContent=c.title;$('editMeta').textContent=`${c.type} · ${DIFF[c.idx]} · 상수 ${c.ds.toFixed(3)}`;$('editAch').value=rec?.achievements??'';$('editFc').value=rec?.fc??'';$('editFs').value=rec?.fs??'';$('editGoal').value=n.goal?'1':'0';$('editMemo').value=n.memo||'';$('editChartFeatures').innerHTML=maiFeatureHTML(c);els.editDialog.showModal()}
-  function saveEdit(){const c=findChart(editingKey);if(!c)return;const rec=scores.get(editingKey),raw=$('editAch').value.trim(),goal=$('editGoal').value==='1',memo=$('editMemo').value.trim();if(goal||memo)notes.set(editingKey,{goal,memo});else notes.delete(editingKey);saveNotes();if(raw===''){scores.delete(editingKey);saveScores();render();toast('곡 설정을 저장했습니다.');return}const ach=Number(raw);if(!Number.isFinite(ach)||ach<0||ach>101){toast('Achievement는 0~101 사이로 입력하세요.');return}scores.set(editingKey,{title:c.title,type:c.type,idx:c.idx,achievements:ach,fc:$('editFc').value,fs:$('editFs').value,best50Bucket:rec?.best50Bucket||'',best50Order:rec?.best50Order??null,source:'manual',updatedAt:Date.now()});saveScores();render();toast('기록을 저장했습니다.')}
+  function saveEdit(){const c=findChart(editingKey);if(!c)return;const rec=scores.get(editingKey),raw=$('editAch').value.trim(),goal=$('editGoal').value==='1',memo=$('editMemo').value.trim();if(goal||memo)notes.set(editingKey,{goal,memo});else notes.delete(editingKey);saveNotes();if(raw===''){scores.delete(editingKey);saveScores();render();toast('곡 설정을 저장했습니다.');return}const ach=Number(raw);if(!Number.isFinite(ach)||ach<0||ach>101){toast('Achievement는 0~101 사이로 입력하세요.');return}scores.set(editingKey,{title:c.title,version:c.version,type:c.type,idx:c.idx,achievements:ach,fc:$('editFc').value,fs:$('editFs').value,best50Bucket:rec?.best50Bucket||'',best50Order:rec?.best50Order??null,source:'manual',updatedAt:Date.now()});saveScores();render();toast('기록을 저장했습니다.')}
 
   function splitCsvLine(line){const out=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===','&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out}
   function parseTextRecords(text){
@@ -10371,21 +10445,21 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
     }
     return rows;
   }
-  function recordsFromJson(obj){let arr=[];if(Array.isArray(obj))arr=obj;else if(Array.isArray(obj?.records))arr=obj.records;else if(Array.isArray(obj?.scores))arr=obj.scores;else if(obj?.charts)arr=[...(obj.charts.sd||[]),...(obj.charts.dx||[])];return arr.map(r=>({title:r.title??r.songName,type:r.type??r.chartType??r.chart_type,difficulty:r.idx??r.level_index??r.difficulty??r.difficulty_label,achievement:r.achievements??r.achievement??r.score,fc:r.fc,fs:r.fs,best50Bucket:r.best50Bucket,best50Order:r.best50Order}));}
+  function recordsFromJson(obj){let arr=[];if(Array.isArray(obj))arr=obj;else if(Array.isArray(obj?.records))arr=obj.records;else if(Array.isArray(obj?.scores))arr=obj.scores;else if(obj?.charts)arr=[...(obj.charts.sd||[]),...(obj.charts.dx||[])];return arr.map(r=>({title:r.title??r.songName,genre:r.genre,artist:r.artist,version:r.version,type:r.type??r.chartType??r.chart_type,difficulty:r.idx??r.level_index??r.difficulty??r.difficulty_label,achievement:r.achievements??r.achievement??r.score,fc:r.fc,fs:r.fs,best50Bucket:r.best50Bucket,best50Order:r.best50Order}));}
   function parseImportEnvelope(text){const raw=String(text||''),meta={officialRating:null,hasOfficialB50:false,b15Count:null,b35Count:null};for(const line of raw.split(/\r?\n/)){const c=line.split('\t');if(c[0]==='#DXRATING'){const n=Number(c[1]);if(Number.isFinite(n)&&n>0)meta.officialRating=n}else if(c[0]==='#B50'){meta.hasOfficialB50=true;for(const x of c.slice(1)){const m=String(x).match(/^(B15|B35)=(\d+)$/i);if(m)meta[m[1].toLowerCase()+'Count']=Number(m[2])}}}return{rows:parseTextRecords(raw),meta}}
   function importRecords(rows,opts={}){
     const before=snapshotMetrics();
     if(opts.clearOfficialB50){for(const [k,v] of scores){if(v.best50Bucket)scores.set(k,{...v,best50Bucket:'',best50Order:null})}}
-    const exact=new Map(),fuzzy=new Map();for(const c of charts){exact.set(keyOf(c.title,c.type,c.idx),c);const fk=fuzzyKey(c.title,c.type,c.idx);if(!fuzzy.has(fk))fuzzy.set(fk,[]);fuzzy.get(fk).push(c)}
+    const exact=new Map(),fuzzy=new Map();for(const c of charts){const ek=keyOf(c.title,c.type,c.idx);if(!exact.has(ek))exact.set(ek,[]);exact.get(ek).push(c);const fk=fuzzyKey(c.title,c.type,c.idx);if(!fuzzy.has(fk))fuzzy.set(fk,[]);fuzzy.get(fk).push(c)}
     let matched=0,unmatched=0,invalid=0,newPlayed=0,improved=0,newSSS=0,newSSSP=0,newFC=0,newAP=0;const misses=[];
-    for(const r of rows){const title=r.title??r.songName,idx=diffIndex(r.difficulty??r.idx),type=normType(r.type??r.chartType),ach=parseAch(r.achievement??r.achievements);if(!title||idx==null||ach==null||ach<=0){invalid++;continue}let c=exact.get(keyOf(title,type,idx));if(!c){const cand=fuzzy.get(fuzzyKey(title,type,idx));if(cand?.length===1)c=cand[0]}if(!c){unmatched++;if(misses.length<12)misses.push(`${title} / ${DIFF[idx]} / ${type}`);continue}
-      const k=keyOf(c.title,c.type,c.idx),old=scores.get(k),fc=r.fc?String(r.fc).toLowerCase():(old?.fc||''),fs=r.fs?String(r.fs).toLowerCase():(old?.fs||''),rawBucket=String(r.best50Bucket||'').toUpperCase(),best50Bucket=['B15','B35'].includes(rawBucket)?rawBucket:(old?.best50Bucket||''),ord=Number(r.best50Order),best50Order=Number.isFinite(ord)&&ord>0?ord:(old?.best50Order??null);
+    for(const r of rows){const title=r.title??r.songName,idx=diffIndex(r.difficulty??r.idx),type=normType(r.type??r.chartType),ach=parseAch(r.achievement??r.achievements);if(!title||idx==null||ach==null||ach<=0){invalid++;continue}let c=resolveImport133(exact.get(keyOf(title,type,idx)),r);if(!c){const cand=fuzzy.get(fuzzyKey(title,type,idx));if(cand?.length===1)c=cand[0]}if(!c){unmatched++;if(misses.length<12)misses.push(`${title} / ${DIFF[idx]} / ${type}`);continue}
+      const k=chartKey133(c),old=scores.get(k),fc=r.fc?String(r.fc).toLowerCase():(old?.fc||''),fs=r.fs?String(r.fs).toLowerCase():(old?.fs||''),rawBucket=String(r.best50Bucket||'').toUpperCase(),best50Bucket=['B15','B35'].includes(rawBucket)?rawBucket:(old?.best50Bucket||''),ord=Number(r.best50Order),best50Order=Number.isFinite(ord)&&ord>0?ord:(old?.best50Order??null);
       if(!old)newPlayed++;else if(ach>old.achievements+0.00005)improved++;
       if((old?.achievements??0)<100&&ach>=100)newSSS++;
       if((old?.achievements??0)<100.5&&ach>=100.5)newSSSP++;
       if(!isFC(old?.fc)&&isFC(fc))newFC++;
       if(!isAP(old?.fc)&&isAP(fc))newAP++;
-      scores.set(k,{title:c.title,type:c.type,idx:c.idx,achievements:ach,fc,fs,best50Bucket,best50Order,source:'dxnet',updatedAt:Date.now()});matched++}
+      scores.set(k,{title:c.title,version:c.version,type:c.type,idx:c.idx,achievements:ach,fc,fs,best50Bucket,best50Order,source:'dxnet',updatedAt:Date.now()});matched++}
     if(Number.isFinite(Number(opts.officialRating))&&Number(opts.officialRating)>0){settings.dxnetRating=Number(opts.officialRating);settings.dxnetRatingAt=Date.now();saveSettings()}
     saveScores();
     const after=snapshotMetrics();
@@ -10397,7 +10471,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
 
 
 
-  function releasedChart(c){if(c.regionStatus)return c.regionStatus==='intl';if(!c.dateIntl)return true;const d=String(c.dateIntl).slice(0,10);return !/^\d{4}-\d{2}-\d{2}$/.test(d)||d<=new Date().toISOString().slice(0,10)}
+  function releasedChart(c){return (c.regionStatus||intlDateState(c.dateIntl,true))==='intl'}
   function versionMajor(v){const n=Number(v);return Number.isFinite(n)&&n>0?Math.floor(n/100):null}
   const VERSION_NAMES={230:'FESTiVAL',235:'FESTiVAL PLUS',240:'BUDDiES',245:'BUDDiES PLUS',250:'PRiSM',255:'PRiSM PLUS',260:'CiRCLE',265:'CiRCLE PLUS'};
   function versionName(v){return VERSION_NAMES[v]||String(v||'—')}
@@ -10465,7 +10539,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   }
 
   function ratingTable(entries,label){if(!entries.length)return '<div class="emptySmall">해당 그룹 기록이 없습니다.</div>';return `<div class="scrollTable"><table class="simpleTable"><thead><tr><th>#</th><th>곡</th><th class="num">상수</th><th class="num">Achievement</th><th class="num">Rt</th></tr></thead><tbody>${entries.map((e,i)=>`<tr><td>${i+1}</td><td class="song">${esc(e.title)} <span class="pill">${e.type}</span></td><td class="num">${e.ds.toFixed(3)}</td><td class="num">${e.rec.achievements.toFixed(4)}%</td><td class="num"><b>${e.rt}</b></td></tr>`).join('')}</tbody></table></div>`}
-  function ratingCandidates(rd){const b15Keys=new Set(rd.b15.map(e=>keyOf(e.title,e.type,e.idx))),b35Keys=new Set(rd.b35.map(e=>keyOf(e.title,e.type,e.idx))),targets=[97,98,99,99.5,100,100.5],byKey=new Map();for(const e of rd.entries){const cur=e.rec.achievements,group=e.isNew?'new':'old',selected=e.isNew?b15Keys.has(keyOf(e.title,e.type,e.idx)):b35Keys.has(keyOf(e.title,e.type,e.idx)),cut=e.isNew?rd.b15Cut:rd.b35Cut,cap=e.isNew?15:35,listLen=e.isNew?rd.b15.length:rd.b35.length;for(const t of targets){if(t<=cur+0.00005)continue;const targetRt=chartRating(e,t,e.rec.fc);let gain=selected?targetRt-e.rt:(listLen<cap?targetRt:Math.max(0,targetRt-cut));if(gain<=0)continue;const delta=t-cur,eff=gain/(delta+.08),cand={...e,target:t,targetRt,gain,delta,eff,group};const k=keyOf(e.title,e.type,e.idx),prev=byKey.get(k);if(!prev||cand.eff>prev.eff||(cand.eff===prev.eff&&cand.gain>prev.gain))byKey.set(k,cand)}}return [...byKey.values()].sort((a,b)=>b.eff-a.eff||b.gain-a.gain||a.delta-b.delta).slice(0,12)}
+  function ratingCandidates(rd){const b15Keys=new Set(rd.b15.map(e=>chartKey133(e))),b35Keys=new Set(rd.b35.map(e=>chartKey133(e))),targets=[97,98,99,99.5,100,100.5],byKey=new Map();for(const e of rd.entries){const cur=e.rec.achievements,group=e.isNew?'new':'old',selected=e.isNew?b15Keys.has(chartKey133(e)):b35Keys.has(chartKey133(e)),cut=e.isNew?rd.b15Cut:rd.b35Cut,cap=e.isNew?15:35,listLen=e.isNew?rd.b15.length:rd.b35.length;for(const t of targets){if(t<=cur+0.00005)continue;const targetRt=chartRating(e,t,e.rec.fc);let gain=selected?targetRt-e.rt:(listLen<cap?targetRt:Math.max(0,targetRt-cut));if(gain<=0)continue;const delta=t-cur,eff=gain/(delta+.08),cand={...e,target:t,targetRt,gain,delta,eff,group};const k=chartKey133(e),prev=byKey.get(k);if(!prev||cand.eff>prev.eff||(cand.eff===prev.eff&&cand.gain>prev.gain))byKey.set(k,cand)}}return [...byKey.values()].sort((a,b)=>b.eff-a.eff||b.gain-a.gain||a.delta-b.delta).slice(0,12)}
   function renderRating(){if(!els.rating||!charts.length)return;const rd=computeRating(),displayRating=Number(settings.dxnetRating)||Number(settings.actualRating)||rd.total,pct=percentileFor(displayRating),cands=ratingCandidates(rd),vers=[rd.current,rd.previous].filter(Boolean).map(versionName).join(' / '),diff=rd.officialRating?rd.total-rd.officialRating:0,mainLabel=rd.officialRating?'DX NET 공식 Rating':'추정 B50',mainSub=rd.officialRating?`공식 대상곡 ${rd.b35.length}/35 + ${rd.b15.length}/15 · 로컬 단곡합 ${rd.total.toLocaleString()}${diff?` (${diff>0?'+':''}${diff})`:''}`:`B35 ${rd.b35Sum} + B15 ${rd.b15Sum} · ${rd.b35.length}/35 + ${rd.b15.length}/15`;
     els.rating.innerHTML=`<div class="ratingHero"><div class="dashCard ratingMain"><div class="k">${mainLabel}</div><div class="v gold">${displayRating.toLocaleString()}</div><div class="s">${mainSub}</div></div><div class="dashCard"><div class="k">B35 CUT</div><div class="v">${rd.b35Cut||'—'}</div><div class="s">${rd.hasOfficial?'DX NET 공식 B35 대상 중 최저':'35번째 단곡 레이팅'}</div></div><div class="dashCard"><div class="k">B15 CUT</div><div class="v">${rd.b15Cut||'—'}</div><div class="s">${rd.hasOfficial?'DX NET 공식 B15 대상 중 최저':'15번째 단곡 레이팅'}</div></div><div class="dashCard"><div class="k">백분위 참고</div><div class="v">${fmtPercentile(pct).replace('상위 약 ','').replace('상위 ','')}</div><div class="s">${settings.dxnetRating?'DX NET '+displayRating:settings.actualRating?'수동 '+displayRating:'추정 '+rd.total} 기준</div></div><div class="dashCard"><div class="k">B50 출처</div><div class="v" style="font-size:18px">${rd.hasOfficial?'DX NET 공식':'로컬 추정'}</div><div class="s">${rd.hasOfficial?'Rating Target Music 페이지 직접 수집':`${vers||'—'} 버전 분류`}</div></div></div>
       <div class="callout ${rd.hasOfficial?'good':'warn'}">${rd.hasOfficial?`<b>B15/B35 멤버십은 DX NET 공식값.</b> 북마클릿이 Rating Target Music 페이지의 실제 B15/B35 대상곡을 직접 가져옵니다. 화면의 총 Rating도 DX NET 프로필 값을 우선 사용합니다. 단, 각 곡의 <b>단곡 Rt와 B15/B35 합계</b>는 OTOGE DB 내부상수로 다시 계산하므로 공식 총 Rating과 몇 점 차이날 수 있습니다.`:`<b>현재는 B50 추정 모드.</b> 새 북마클릿으로 다시 기록을 가져오면 DX NET 공식 B15/B35 대상곡과 공식 Rating을 함께 저장합니다.`}</div>
@@ -10486,14 +10560,15 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
     return charts.filter(c=>Math.abs(c.ds-ds)<1e-9).filter(c=>{if(d==='master')return c.idx===3;if(d==='remaster')return c.idx===4;if(d==='master+remaster')return [3,4].includes(c.idx);return true}).map(c=>({...c,rec:scoreFor(c),community:communityFor(c)})).filter(c=>minCnt<=0||(c.community&&c.community.cnt>=minCnt));
   }
   function renderRanking(){
-    if(!els.ranking||!charts.length)return;const pool=rankingPool(),mode=$('rankingMode')?.value||'fit',withStats=pool.filter(c=>mode==='fit'?adjustedFit(c,c.community)!=null:c.community&&Number.isFinite(c.community.fitDiff)),allCount=pool.length,played=pool.filter(c=>c.rec?.achievements!=null);
+    if(!els.ranking||!charts.length)return;const pool=rankingPool(),mode=$('rankingMode')?.value||'fit',allCount=pool.length,played=pool.filter(c=>c.rec?.achievements!=null);
     if(!communityStats.size){els.ranking.innerHTML='<div class="empty"><b>커뮤니티 체감 통계를 불러오는 중…</b>공개 집계 데이터를 받아오지 못하면 저장된 캐시를 사용합니다. 계정 연결이나 토큰은 필요하지 않습니다.</div>';return}
     const metric=c=>{const st=c.community;if(!st)return null;if(mode==='avg')return Number.isFinite(st.avg)?st.avg:null;if(mode==='sssp')return communityRate(st,'sssp');if(mode==='fc')return communityRate(st,'fc');return adjustedFit(c,st)};
+    const withStats=pool.filter(c=>Number.isFinite(metric(c)));
     let arr=[...pool];arr.sort((a,b)=>{const ma=metric(a),mb=metric(b),ha=ma!=null&&Number.isFinite(ma),hb=mb!=null&&Number.isFinite(mb);if(ha!==hb)return hb-ha;if(!ha)return a.title.localeCompare(b.title,'ja');if(mode==='fit')return mb-ma||a.title.localeCompare(b.title,'ja');return ma-mb||a.title.localeCompare(b.title,'ja')});
     let pos=0;const rows=arr.map(c=>{const st=c.community,has=Number.isFinite(metric(c));if(has)pos++;const cls=pos===1?'top1':pos===2?'top2':pos===3?'top3':'',sssp=communityRate(st,'sssp'),fc=communityRate(st,'fc'),my=c.rec?.achievements;return `<tr><td class="num"><span class="rankNum ${has?cls:''}">${has?'#'+pos:'—'}</span></td><td class="rankSong"><a href="${youtubeUrl(c)}" target="_blank" rel="noopener">${esc(c.title)} <span class="ytIcon">▶</span></a><div class="miniMeta">${esc(genreLabel(c.genre))} · ${esc(c.artist||'')}</div></td><td>${esc(DIFF[c.idx])}</td><td>${esc(c.type)}</td><td><b>${has?esc(communityDeltaLabel(c,mode==='fit'?{...st,fitDiff:metric(c)}:st)):'비교 제외'}</b></td><td class="num">${mode==='fit'?(has?metric(c).toFixed(3):'—'):st?.fitDiff?.toFixed(3)??'—'}</td><td class="num">${Number.isFinite(st?.avg)?st.avg.toFixed(3)+'%':'—'}</td><td class="num">${sssp!=null?sssp.toFixed(1)+'%':'—'}</td><td class="num">${fc!=null?fc.toFixed(1)+'%':'—'}</td><td class="num">${st?.cnt?st.cnt.toLocaleString():'—'}</td><td class="num"><b>${my!=null?my.toFixed(4)+'%':'—'}</b></td></tr>`}).join('');
-    const avgCnt=withStats.length?Math.round(withStats.reduce((s,c)=>s+c.community.cnt,0)/withStats.length):0,avgDelta=withStats.length?withStats.reduce((s,c)=>s+(c.community.fitDiff-c.ds),0)/withStats.length:0;
+    const avgCnt=withStats.length?Math.round(withStats.reduce((s,c)=>s+c.community.cnt,0)/withStats.length):0,avgDelta=withStats.length?withStats.reduce((s,c)=>s+(adjustedFit(c,c.community)-c.ds),0)/withStats.length:0;
     const metricLabel=mode==='avg'?'평균 Achievement가 낮을수록 위':mode==='sssp'?'SSS+ 달성률이 낮을수록 위':mode==='fc'?'FC 달성률이 낮을수록 위':'표본 수로 보정한 체감 상수 순 · 30건 미만 또는 판본 상수·노트 수가 맞지 않으면 제외';
-    els.ranking.innerHTML=`<div class="rankSummary"><div class="dashCard"><div class="k">상수</div><div class="v">${Number($('rankingDs').value).toFixed(3)}</div><div class="s">같은 내부상수 비교</div></div><div class="dashCard"><div class="k">통계 확보</div><div class="v">${withStats.length} / ${allCount}</div><div class="s">현재 필터 기준</div></div><div class="dashCard"><div class="k">평균 표본</div><div class="v">${avgCnt?avgCnt.toLocaleString():'—'}</div><div class="s">채보당 집계 기록</div></div><div class="dashCard"><div class="k">내 플레이</div><div class="v">${played.length} / ${allCount}</div><div class="s">비교용 개인 기록</div></div></div><div class="box"><h2>커뮤니티 체감 난이도 순위</h2><div class="boxSub">${metricLabel}. 개인 기록 순위가 아니라 대규모 사용자 성적 표본의 평균 Achievement·랭크·FC 분포 등을 이용한 통계 기반 참고치입니다. 개인차가 크며, 표본이 적은 곡은 변동성이 큽니다. 네 기록은 마지막 열에 비교용으로만 표시됩니다.</div>${arr.length?`<div class="scrollTable"><table class="simpleTable"><thead><tr><th class="num">순위</th><th>곡</th><th>난이도</th><th>타입</th><th>상수 대비 체감</th><th class="num">fit 난도</th><th class="num">평균 Ach.</th><th class="num">SSS+율</th><th class="num">FC율</th><th class="num">표본</th><th class="num">내 기록</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="rankingEmpty">조건에 맞는 채보가 없습니다.</div>'}<div class="rankHint">통계 소스: SaltMeta fitDiffDF (Diving-Fish 공개 집계 통계 기반) · 계정 로그인/토큰 불필요${communityLoadedAt?' · 갱신 '+new Date(communityLoadedAt).toLocaleDateString('ko-KR'):''}</div></div>`
+    els.ranking.innerHTML=`<div class="rankSummary"><div class="dashCard"><div class="k">상수</div><div class="v">${Number($('rankingDs').value).toFixed(3)}</div><div class="s">같은 내부상수 비교</div></div><div class="dashCard"><div class="k">통계 확보</div><div class="v">${withStats.length} / ${allCount}</div><div class="s">현재 필터 기준</div></div><div class="dashCard"><div class="k">평균 표본</div><div class="v">${avgCnt?avgCnt.toLocaleString():'—'}</div><div class="s">채보당 집계 기록</div></div><div class="dashCard"><div class="k">내 플레이</div><div class="v">${played.length} / ${allCount}</div><div class="s">비교용 개인 기록</div></div></div><div class="box"><h2>커뮤니티 체감 난이도 순위</h2><div class="boxSub">${metricLabel}. 개인 기록 순위가 아니라 대규모 사용자 성적 표본의 평균 Achievement·랭크·FC 분포 등을 이용한 통계 기반 참고치입니다. 개인차가 크며, 표본이 적은 곡은 변동성이 큽니다. 네 기록은 마지막 열에 비교용으로만 표시됩니다.</div>${arr.length?`<div class="scrollTable"><table class="simpleTable"><thead><tr><th class="num">순위</th><th>곡</th><th>난이도</th><th>타입</th><th>상수 대비 체감</th><th class="num">fit 난도</th><th class="num">평균 Ach.</th><th class="num">SSS+율</th><th class="num">FC율</th><th class="num">표본</th><th class="num">내 기록</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="rankingEmpty">조건에 맞는 채보가 없습니다.</div>'}<div class="rankHint">공개 집계 · ${[...communityStats.values()][0]?.direct125?'Diving Fish':'SaltMeta (Diving Fish)'} · 계정 로그인/토큰 불필요${communityLoadedAt?' · 갱신 '+new Date(communityLoadedAt).toLocaleDateString('ko-KR'):''}</div></div>`
   }
 
   function renderAnalysis(){if(!els.analysis||!charts.length)return;const {pool,traits}=traitAnalysis();if(pool.length<8){els.analysis.innerHTML='<div class="empty"><b>분석할 기록이 조금 더 필요합니다.</b>MASTER / Re:MASTER 12.0 이상 기록이 8개 이상이면 상수 보정 강점·약점을 계산합니다.</div>';return}const strong=traits.filter(t=>t.residual>0).slice(0,3),weak=[...traits].sort((a,b)=>a.residual-b.residual).filter(t=>t.residual<0).slice(0,3),groups=difficultyGroups(pool);let wall=null;for(let i=1;i<groups.length;i++){if(groups[i].ds-groups[i-1].ds>.11)continue;const drop=groups[i].avg-groups[i-1].avg;if(!wall||drop<wall.drop)wall={from:groups[i-1],to:groups[i],drop}}const traitBox=(t,kind)=>`<div class="trait"><div class="traitTop"><div class="traitName">${esc(t.name)}</div><div class="traitScore ${kind==='good'?'positive':'negative'}">${formatDelta(t.residual,3)}%p</div></div><div class="traitMeta">같은 상수대 내 성적 대비 · 표본 ${t.n}곡${t.fcDelta!=null?` · FC율 차이 ${formatDelta(t.fcDelta*100,1)}%p`:''}</div></div>`;const allTraitRows=[...traits].sort((a,b)=>b.residual-a.residual).map(t=>`<tr><td>${esc(t.name)}</td><td class="num">${t.n}</td><td class="num ${t.residual>=0?'positive':'negative'}">${formatDelta(t.residual,3)}%p</td><td class="num">${t.fcRate==null?'—':(t.fcRate*100).toFixed(1)+'%'}</td></tr>`).join('');els.analysis.innerHTML=maiPracticeHTML()+`<div class="callout"><b>분석 방식:</b> 각 곡의 Achievement를 네가 비슷한 내부상수(±0.2~0.4)에서 낸 평균과 비교한 뒤, BPM과 노트 구성으로 묶어 편차를 봅니다. 그래서 단순히 “고상수라서 점수가 낮다”는 효과를 어느 정도 제거합니다. 채보 성향 판정은 노트 수 기반 휴리스틱이라 참고용입니다.</div><div class="analysisGrid"><div class="box"><h2>상대적 강점</h2><div class="boxSub">같은 상수대 평균보다 잘 나온 경향</div><div class="miniList">${strong.length?strong.map(t=>traitBox(t,'good')).join(''):'<div class="emptySmall">뚜렷한 양의 경향이 아직 없습니다.</div>'}</div></div><div class="box"><h2>상대적 약점</h2><div class="boxSub">같은 상수대 평균보다 낮게 나온 경향</div><div class="miniList">${weak.length?weak.map(t=>traitBox(t,'bad')).join(''):'<div class="emptySmall">뚜렷한 음의 경향이 아직 없습니다.</div>'}</div></div></div>${wall?`<div class="callout warn"><b>난이도 벽 후보:</b> ${wall.from.ds.toFixed(3)} 평균 ${wall.from.avg.toFixed(3)}% → ${wall.to.ds.toFixed(3)} 평균 ${wall.to.avg.toFixed(3)}% (${formatDelta(wall.drop,3)}%p). 표본 수가 적은 상수대는 변동이 클 수 있습니다.</div>`:''}<div class="twoCol"><div class="box"><h2>성향 상세</h2><div class="scrollTable" style="max-height:400px"><table class="simpleTable"><thead><tr><th>성향</th><th class="num">곡 수</th><th class="num">상수보정 편차</th><th class="num">FC율</th></tr></thead><tbody>${allTraitRows||'<tr><td colspan="4">노트 구성 데이터가 부족합니다.</td></tr>'}</tbody></table></div></div><div class="box"><h2>상수별 성적</h2><div class="scrollTable" style="max-height:400px"><table class="simpleTable"><thead><tr><th>상수</th><th class="num">곡 수</th><th class="num">평균</th><th class="num">SSS율</th></tr></thead><tbody>${groups.slice().reverse().map(g=>`<tr><td><b>${g.ds.toFixed(3)}</b></td><td class="num">${g.n}</td><td class="num">${g.avg.toFixed(3)}%</td><td class="num">${(g.sss*100).toFixed(0)}%</td></tr>`).join('')}</tbody></table></div></div></div><div class="box"><h2>성장 기록</h2><div class="boxSub">DX NET 동기화 시점의 추정 B50을 로컬에 저장합니다.</div>${historySvg()}</div>`}
@@ -10627,7 +10702,7 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
   $('selectMobileBookmarklet').addEventListener('click',()=>{selectMobileBookmarklet();toast('모바일용 URL 전체를 선택했습니다.')});
   $('openDxNet').addEventListener('click',()=>window.open('https://maimaidx-eng.com/maimai-mobile/','_blank','noopener'));
   $('exportScores').addEventListener('click',exportScores);
-  $('randomPick').addEventListener('click',()=>{const arr=filteredCharts();if(!arr.length){toast('현재 조건에 맞는 채보가 없습니다.');return}const c=arr[Math.floor(Math.random()*arr.length)],k=keyOf(c.title,c.type,c.idx);switchView('table');setTimeout(()=>{const el=document.querySelector(`.card[data-key="${CSS.escape(k)}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{outline:'3px solid #ffd66b'},{outline:'0 solid transparent'}],{duration:1800,easing:'ease-out'})}toast(`🎲 ${c.title} · ${c.ds.toFixed(3)} ${DIFF[c.idx]}`,4200)},80)});
+  $('randomPick').addEventListener('click',()=>{const arr=filteredCharts();if(!arr.length){toast('현재 조건에 맞는 채보가 없습니다.');return}const c=arr[Math.floor(Math.random()*arr.length)],k=chartKey133(c);switchView('table');setTimeout(()=>{const el=document.querySelector(`.card[data-key="${CSS.escape(k)}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{outline:'3px solid #ffd66b'},{outline:'0 solid transparent'}],{duration:1800,easing:'ease-out'})}toast(`🎲 ${c.title} · ${c.ds.toFixed(3)} ${DIFF[c.idx]}`,4200)},80)});
   $('openSettings').addEventListener('click',()=>{$('actualRating').value=settings.actualRating??'';els.settingsDialog.showModal()});
   $('saveSettings').addEventListener('click',e=>{e.preventDefault();const raw=$('actualRating').value.trim(),n=raw===''?null:Number(raw);if(n!=null&&(!Number.isFinite(n)||n<0||n>20000)){toast('레이팅 값을 확인해 주세요.');return}settings.actualRating=n;saveSettings();els.settingsDialog.close();render();toast('설정을 저장했습니다.')});
   $('clearScores').addEventListener('click',()=>{if(confirm('저장된 플레이 기록과 성장 히스토리를 모두 지울까요? 목표곡/메모는 유지됩니다.')){scores.clear();history=[];lastImport=null;localStorage.removeItem(STORAGE_SCORES);localStorage.removeItem(STORAGE_HISTORY);localStorage.removeItem(STORAGE_LAST_IMPORT);settings.dxnetRating=null;settings.dxnetRatingAt=null;saveSettings();render();toast('플레이 기록을 초기화했습니다.')}});
@@ -10642,10 +10717,10 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
       const rd=computeRating(),actual=Number(settings.dxnetRating)||Number(settings.actualRating);
       return {value:actual||rd.total,ready:!!actual||rd.b15.length>=15&&rd.b35.length>=35,origin:settings.dxnetRating?'DX NET':actual?'입력 레이팅':'B50 추정',need:'B15·B35를 채우거나 레이팅을 입력하세요.'}
     },
-    key:c=>keyOf(c.title,c.type,c.idx),rating:()=>{
+    key:c=>chartKey133(c),rating:()=>{
       const n=Number(settings.dxnetRating)||Number(settings.actualRating)||computeRating().total;
       return '레이팅 '+(n||'—')+' · '+((n>=4000&&(Number(settings.dxnetRating)||Number(settings.actualRating)||computeRating().b15.length+computeRating().b35.length>=50))?fmtPercentile(percentileFor(n))+' (maishift '+PERCENTILE_DATE+' · '+PERCENTILE_SAMPLE+'명)':'백분위 산출 불가')},
-    pool45:computeRating,sim40:(c,d=computeRating())=>{const key=x=>keyOf(x.title,x.type,x.idx),k=key(c);
+    pool45:computeRating,sim40:(c,d=computeRating())=>{const key=x=>chartKey133(x),k=key(c);
      const fresh=d.b15.some(x=>key(x)===k)||(!d.b35.some(x=>key(x)===k)&&d.newSet.has(versionMajor(c.version)));
      const group=fresh?d.b15:d.b35,cap=fresh?15:35;
      return {group:fresh?'B15':'B35',filled:group.length,cap,full:d.b15.length>=15&&d.b35.length>=35,base:d.total,
@@ -10660,9 +10735,12 @@ window.archiveProviders={};window.archive23={"maimai":[["True Love Song","Kai/�
      return list.map(c=>{
      const r=scoreFor(c),st=communityFor(c),signal=adjustedFit(c,st);
      const ref=ra28.mai[[c.title,c.type,c.idx,c.note?.total].join('|')];
+     const prior133=ref?{cn:ref[0],fitDiff:ref[1],cnt:ref[2],total:c.note?.total}:null;
+     const history133=ref&&c.editions133?.jp?.ds===ref[3]&&c.editions133?.intl?.ds===ref[0]&&c.regionStatus==='intl'&&!c.editions133.notesDiff?
+      {...prior133,adjusted:adjustedFit(c,prior133)}:undefined;
      const cross=ref&&c.ds===ref[3]&&(!st?.cn||st.cn===ref[0]);
      const compareJP=ref&&c.ds===ref[0]&&window.archiveProviders.maimai.editions?.jp&&jpRefs.get([c.title,c.type,c.idx,c.note?.total].join('|'))===ref[3];
-     return {cover104:c.cover104,key:keyOf(c.title,c.type,c.idx),title:c.title,type:c.type,diff:DIFF[c.idx],genre:c.genre,version:c.version,region:c.regionStatus,level:c.level||String(Math.floor(c.ds)),ds:c.ds,signal,
+     return {history133,edition133:c.editions133,artist133:c.artist,cover104:c.cover104,key:chartKey133(c),title:c.title,type:c.type,diff:DIFF[c.idx],genre:c.genre,version:c.version,region:c.regionStatus,level:c.level||String(Math.floor(c.ds)),ds:c.ds,signal,
       dna91:noteDNA91(c.note?.total,c.bpm,[c.note?.tap,c.note?.hold,c.note?.slide,c.note?.touch,c.note?.break]),
       sample88:signal!=null?st:null,confidence:signal==null||st.cnt<300?'낮음':'보통',
       gap:!!((cross||compareJP)&&ref[0]!==ref[3]),support:!!(cross||compareJP),reason:(compareJP?'일본판 '+ref[3].toFixed(1)+' · 중국판 '+ref[0].toFixed(1)+' · ':'')+(cross?'중국판 '+ref[0].toFixed(1)+' · 체감 '+ref[1].toFixed(3)+' ('+ref[2]+'건) · 판본 차이로 순위 미반영':signal==null?'원상수 · '+(st?.cnt>=30?'판본 상수·노트 일치 미확인':'체감 표본 부족'):'체감 '+st.fitDiff.toFixed(3)+' → 보정 '+signal.toFixed(3)+' · '+st.cnt.toLocaleString()+'건'),
@@ -15502,6 +15580,8 @@ function mountConstants(game,nav,first,table){
   for(const [i,name] of classes87.entries())sort.add(new Option(name+' 메달 보유율 낮은 순','vf87'+i));
   sort.add(new Option('Lv.16~20 평균 점수 낮은 순','avg87'))
  }
+ if(mai)trust.add(new Option('과거 통계 · 過去の統計','history133'));
+ if(mai)trust.add(new Option('JP ≠ INTL · 상수 / 定数','edition133'));
  if(sd)trust.add(new Option('Lv.15 · V–VII · 검증 표본 밖','unseen132'));
  if(sd)trust.add(new Option('Lv.16 PUC · maya2','puc131'));
  if(sd)trust.add(new Option('Lv.16 clear · 0.050','step131'));
@@ -15536,14 +15616,16 @@ function mountConstants(game,nav,first,table){
     pucCheck:r.puc131,clearModel:r.median132?{n:183,clearFallback:15.25,maeMedian:0.14317,overallStep:0.05,overallMaeSong:0.14590,overallMaeSeries:0.15109,unseenSeries:r.unseen132}:r.step131?{step:0.05,maeSong:0.12311,maeSeries:0.12592,n:517}:undefined,
     levelOnly:sdChecked?'https://sdvx.info/const/15':undefined,
     review:sdChecked?(r.gap?'conflict':'model'):undefined,
-    sample:mai&&r.sample88?{n:r.sample88.cnt,via:r.sample88.direct125?'Diving Fish':'SaltMeta'}:undefined,
+    editionCompare:r.edition133,artist:r.artist133,archivedFit:r.history133,
+    sample:mai&&r.sample88?{n:r.sample88.cnt,cn:r.sample88.cn,raw:r.sample88.fitDiff,adjusted:r.signal,via:r.sample88.direct125?'Diving Fish':'SaltMeta'}:undefined,
     guideReview:guideStatus128(info)||undefined,
     gap:!!(r.gap||r.conflict97||r.origin==='disputed'),axes,guide,refs:[...refs],target:scope113(game,r)>0,
     count:r.dna91?.[0]??null,structure:structure126(game,r),
     evidence127:r.six88.slice(0,5).map((x,i)=>evidence127(game,r,i,x)),
     vfBasis:sd&&!r.removed?r.rawLevel:null,dbBasis:!sd&&!taiko&&!r.removed&&!r.missing&&(!r.origin||r.origin==='db')?r.ds:null}
   });
-  return {version:132,integrity:integrity129(rows),game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+  const unrated=mai?api.missing133?.filter(c=>!area||c[area]):undefined;
+  return {version:133,integrity:integrity129(rows),unrated,game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
  }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
@@ -15570,9 +15652,9 @@ function mountConstants(game,nav,first,table){
   download.type='button';download.onclick=()=>{
    // Resolve collisions in the same catalog as the audit before excluding removed charts.
    const catalog128=rows23(region.value,true,false,true);
-   const output={version:132,game,region:region.value||'all',items:queue113(game,catalog128),
+   const output={version:133,game,region:region.value||'all',items:queue113(game,catalog128),
     expand:catalog128.filter(r=>target111(r)&&guideStatus128(r.guide107)?.scope==='focus').map(r=>({key:r.key,title:r.title,level:r.level,difficulty:r.diff,refs:r.guide107.deep.refs.map(k=>sources107[k][1])}))};
-   const a=el('a');a.download=game+'-guides-132.json';
+   const a=el('a');a.download=game+'-guides-133.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15582,7 +15664,7 @@ function mountConstants(game,nav,first,table){
   export124.type='button';export124.className='export124';
   export124.onclick=()=>{
    const data=audit124(region.value),a=el('a');
-   a.download=game+'-'+data.area+'-audit-v132.json';
+   a.download=game+'-'+data.area+'-audit-v133.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15591,15 +15673,26 @@ function mountConstants(game,nav,first,table){
   check.type='button';check.className='check129';result.setAttribute('aria-live','polite');
   check.onclick=()=>{
    const data=audit124(region.value),s=data.integrity;
+   const pairs=data.rows.filter(r=>!r.removed&&r.editionCompare?.jp&&r.editionCompare.intl);
    const recovered=data.rows.filter(r=>!r.removed&&r.recovery);
    const fixed=recovered.filter(r=>r.recovery.kind==='fixed').length;
-   result.textContent=tr('현행 ','現行 ')+s.live+tr(' · 원상수 누락 ','・元定数なし ')+s.missingBase+
+   result.textContent=tr('현행 ','現行 ')+s.live+tr(' · 원상수 누락 ','・元定数なし ')+(mai?(data.unrated?.length??'—'):s.missingBase)+
+    (game==='maimai'?tr(' · 양 판본 공통 ','・両版共通 ')+pairs.length+tr(' · 상수 차이 ','・定数差 ')+pairs.filter(r=>r.editionCompare.dsDiff).length+tr(' · 레벨 차이 ','・レベル差 ')+pairs.filter(r=>r.editionCompare.levelDiff).length+tr(' · 통계 반영 ','・統計反映 ')+data.rows.filter(r=>r.sample).length+tr(' · 과거 참고 ','・過去参考 ')+data.rows.filter(r=>r.archivedFit?.adjusted!=null).length:'')+
     (game==='chuni'?tr(' (고정 규칙 ',' (固定 ')+fixed+tr(' · 자료 참고 ','・参考 ')+(recovered.length-fixed)+tr(' · 그중 복수 근거 ','・うち複数資料 ')+recovered.filter(r=>r.recovery.paired).length+tr(' · 미해결 ','・未解決 ')+(s.missingBase-recovered.length)+')':'')+
     tr(' · 종합값 없음 ','・総合値なし ')+s.missingOverall+
     tr(' · 근거 C/U ','・根拠 C/U ')+s.weak+tr(' · 자료 차이 ','・資料差 ')+s.conflict+
     tr(' · 동명 후보 ','・同名候補 ')+s.sameNames.length+tr('쌍/그룹 · 전체 키 중복 ','組・全キー重複 ')+s.duplicateKeys.length+
     tr(' · 항목 간 중복 가능. 동명곡은 별도 유지해요.','・各項目は重複あり。同名曲は別々に保持します。');
   };
+  if(mai)check.addEventListener('click',()=>{
+   if(!api.missing133)return;
+   const items=api.missing133.filter(x=>!region.value||x[region.value]);
+   if(!items.length)return;
+   const more=el('details');
+   more.append(el('summary','',tr('상수 미제공 · 순위 제외 ','定数未提供・順位対象外 ')+items.length));
+   for(const x of items)more.append(el('div','',[x.title,x.type,x.diff,x.jp?'JP '+x.jp.level:'',x.intl?'INTL '+x.intl.level:''].filter(Boolean).join(' · ')));
+   result.append(more)
+  });
   coverage111.append(split,summary,download,export124,check,result,el('small','',tr('대장은 선택 지역의 삭제곡도 포함해요. 개인 평가를 제외하며 상수는 1000분의 1 단위예요.','台帳は選択地域の削除曲も含みます。個人評価を除き、定数は千分の一単位です。')));
   return total
  }
@@ -18535,6 +18628,15 @@ function mountConstants(game,nav,first,table){
   }
   middle.append(strip88(r),indexDetail90(r));
   if(r.medals87||r.avg87)middle.append(stats87(r,sort.value.startsWith('vf87')));
+  if(mai&&r.edition133?.dsDiff){
+   const {jp,intl}=r.edition133;
+   middle.append(el('small','', 'JP Lv.'+jp.level+' · '+jp.ds.toFixed(3)+' / INTL Lv.'+intl.level+' · '+intl.ds.toFixed(3)))
+  }
+  if(mai&&r.history133?.adjusted!=null&&!r.sample88){
+   const h=r.history133,jp=document.documentElement.lang==='ja';
+   middle.append(el('small','',(jp?'過去の統計・順位対象外 ':'과거 통계 · 순위 제외 ')+h.fitDiff.toFixed(3)+' → '+h.adjusted.toFixed(3)+' (n='+h.cnt+')'))
+  }
+  if(mai&&r.title==='Link'&&r.artist133)middle.append(el('small','',r.artist133));
   if(r.median132){
    const jp=document.documentElement.lang==='ja';
    middle.append(el('small','', (jp?'初クリア未評価・中央値 15.250':'첫 클리어 미평가 · 중앙값 15.250')+(r.unseen132?(jp?'・検証対象外のシリーズ':' · 검증 표본에 없는 시리즈'):'')))
@@ -18607,7 +18709,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
