@@ -22,18 +22,18 @@ const result=await p.evaluate(()=>{
   for(let goal=0;goal<5;goal++){
    const z=R.build(sources,goal,'live'),a=z.ranked;
    for(let i=0;i<a.length;i++){
-    const x=a[i];if(x.ticks<0||x.ticks>1e6||i&&R.cmp(a[i-1],x)<0||i&&R.cmp(a[i-1],x)===0&&a[i-1].rank!==x.rank||i&&R.cmp(a[i-1],x)>0&&x.rank!==i+1)throw Error('rank invariant');
+    const x=a[i];if(x.ticks<0||x.ticks>=1e6||i&&R.cmp(a[i-1],x)<0||x.rank!==i+1)throw Error('rank invariant');
    }
    out[area||'all'][goal]={ranked:a.length,excluded:z.unranked.length,coverage:z.coverage};
   }
  }return out
 });console.log(JSON.stringify(result));
-const snap=()=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+const snap=()=>p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k!=='rhythm-hub:last-game').sort().map(k=>[k,localStorage.getItem(k)])));
 const before=await snap();
-await p.getByRole('button',{name:'전체 순위표',exact:true}).click();
+await p.locator('.games48').selectOption('ranks');
 const dlg=p.locator('.ranks134');await dlg.locator('.row134').first().waitFor({timeout:60000});
 assert.match(await dlg.locator('.rankNum134 b').first().innerText(),/^\d+\.\d{4}$/);
-await dlg.getByLabel('최소 지수',{exact:true}).fill('90');await dlg.getByLabel('최대 지수',{exact:true}).fill('95');
+assert.equal(await p.locator('dialog[open]').count(),0);await dlg.getByText('필터 · 정렬',{exact:true}).click();await dlg.getByLabel('최소 지수',{exact:true}).fill('90');await dlg.getByLabel('최대 지수',{exact:true}).fill('95');
 for(const t of await dlg.locator('.rankNum134 b').allTextContents())assert(+t>=90&&+t<=95);
 await dlg.getByLabel('정렬',{exact:true}).selectOption('asc');
 const vals=(await dlg.locator('.rankNum134 b').allTextContents()).map(Number);assert(vals.every((v,i)=>!i||v>=vals[i-1]));
@@ -43,7 +43,7 @@ assert.match(fs.readFileSync(await dl.path(),'utf8'),/난이도 지수/);
 await dlg.getByLabel('최소 지수',{exact:true}).fill('99');assert.match(await dlg.locator('[aria-live]').innerText(),/최소/);
 await dlg.getByRole('button',{name:'필터 초기화'}).click();await dlg.locator('.row134').first().waitFor({timeout:60000});
 await dlg.getByLabel('평가 상태',{exact:true}).selectOption('unrated');assert.match(await dlg.locator('.rankNum134 b').first().innerText(),/—/);
-await dlg.getByRole('button',{name:'닫기',exact:true}).click();
+await p.locator('.games48').selectOption('home');
 assert.deepEqual(await snap(),before,'localStorage must not change by rank browsing');
 assert.deepEqual(errors,[]);
 console.log('V134 browser: four games, editions, five axes, filter, reverse, grouping, download and localStorage unchanged PASS');
