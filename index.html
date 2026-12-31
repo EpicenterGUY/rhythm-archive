@@ -10695,6 +10695,7 @@ function normalizeChuni(rows,missing=[]){const out=[];for(const s of rows||[]){f
  if(absent&&!/^\d+\+?$/.test(lv))continue;
  const notes=num(s['lev_'+p+'_notes'])||0;(absent?missing:out).push({cover104:s.image,missing:absent,key:chKey(s.title,diff),id:String(s.id||''),title:String(s.title||''),artist:String(s.artist||''),genre:String(s.catname||''),bpm:num(s.bpm),version:String(s.version||''),dateIntl:String(s.date_intl_added||''),diff,label,level:lv,ds,notes,tap:num(s['lev_'+p+'_notes_tap'])||0,hold:num(s['lev_'+p+'_notes_hold'])||0,slide:num(s['lev_'+p+'_notes_slide'])||0,air:num(s['lev_'+p+'_notes_air'])||0,flick:num(s['lev_'+p+'_notes_flick'])||0,designer:String(s['lev_'+p+'_designer']||'')})}}return out}
 async function loadChMusic(force=false){$('chuniApiStatus').textContent='일본판·국제판 상수표 불러오는 중';$('chuniApiDot').className='dot';try{if(!force&&chCharts.length){refreshChFilters();chRender();$('chuniApiStatus').textContent=chCharts.length.toLocaleString()+' 저장본 표시 · 최신 판본 확인 중'}const pair=await Promise.all([fetch(CHUNI_MUSIC_JP_URL,{cache:force?'reload':'default'}),fetch(CHUNI_MUSIC_URL,{cache:force?'reload':'default'})]),jr=pair[0],ir=pair[1];if(!jr.ok||!ir.ok)throw Error('HTTP JP '+jr.status+' / INTL '+ir.status);const mj=[],mi=[],jp=normalizeChuni(await jr.json(),mj),intl=normalizeChuni(await ir.json(),mi),im=new Map(intl.map(c=>[c.key,c])),seen=new Set(),d=[];for(const j of jp){const i=im.get(j.key),date=(i&&i.dateIntl)||j.dateIntl||'';d.push(Object.assign({},j,i||{},{dateIntl:date,regionStatus:chIntlState(date,!!i)}));seen.add(j.key)}for(const i of intl)if(!seen.has(i.key))d.push(Object.assign({},i,{regionStatus:chIntlState(i.dateIntl,true)}));if(!d.length)throw Error('데이터 비어 있음');chCharts=d;
+ for(const c of mj)c.edition130='jp';for(const c of mi)c.edition130='intl';
  window.archiveProviders.chuni.editions={jp:jp.concat(mj),intl:intl.concat(mi)};
  const allKeys=new Set(d.map(c=>c.key)),missingMap=new Map();
  for(const c of mj)if(!allKeys.has(c.key))missingMap.set(c.key,{...c,regionStatus:'jp-only'});
@@ -10760,6 +10761,18 @@ const chEvidence={"30842-1714":[10.8,1,"2026-12-11"],"30822-1031":[10.1,1,"2026-
 const chEvidenceNames=['일본판','국제판','2025 일본판','2025 국제판','LXNS','Diving Fish','일본 공략 위키'];
 const exp125=new Map([["368",["おこちゃま戦争",1077,10]],["2033",["ホイホイ☆幻想ホロイズム",1538,10.1]],["2308",["Advance（CHUNITHM edit）",1281,10]],["2071",["Utopithm",1235,10]],["2073",["Glory Days",1176,10]],["2679",["特者生存ワンダラダー!!",1238,10]],["3000",["Linked Tune",1439,10.7]]]);
 const source125='https://github.com/QiMuSiiii/DeepChuni/blob/main/docs/constant-archives/sheet-values-25000.json';
+// Japanese wiki snapshot. Require agreement with the existing reference, never override the edition DB.
+const exp130=new Map([["2028",["ナイト・オブ・ナイツ (かめりあ’s“ワンス・アポン・ア・ナイト”Remix)",1500,10.9]],["669",["ouroboros -twin stroke of the end-",1453,10.9]],["246",["なるとなぎのパーフェクトロックンロール教室",1882,10.9]],["828",["ハジマリノピアノ",1600,10.9]],["2273",["インパアフェクシオン・ホワイトガアル",1731,10.9]],["899",["conflict(斉唱)",1748,10.9]],["1065",["Athlete Killer \"Meteor\"",1465,10.9]],["2285",["Revived",1519,10.9]],["786",["Black Swan Lake",1400,10.9]],["2238",["GODLINESS",1721,10.9]],["2366",["Resolution",1563,10.9]],["829",["レーイレーイ",1439,10.9]],["2326",["U&iVERSE -銀河鸞翔-",1493,10.9]],["2689",["メズマライザー",1556,10.9]],["323",["Dreadnought",1476,10.9]],["2958",["僕達のギャグマンガ日和",1516,10.9]],["568",["CHOCOLATE BOMB!!!!",1335,10.9]],["2769",["We Are Us(IOSYS TRAX Remix)",1538,10.9]],["2459",["《散華》 ～ EMBARK",1256,10.9]],["2275",["Ignition",1242,10.9]],["750",["Axium Crisis",1380,10.9]],["2716",["アイデンティティ（104期NEW Ver.）",1240,10.9]],["2694",["Tie me down gently",1201,10.9]],["932",["ARROW RAIN feat. Ayame",1252,10.9]],["2522",["ヒアソビ",1130,10.9]],["929",["Energy Booster ～ 上海紅茶館",1174,10.9]],["327",["JULIAN",932,10.9]],["413",["The wheel to the Night ～インド人が夢に!?～",1234,10.9]],["979",["Sweet Requiem",1247,10.9]],["385",["Evans",962,10.9]],["2720",["イガク",976,10.9]],["1042",["SKYSCRAPER",920,10.9]],["910",["Auxesia",1000,10.9]],["487",["-OutsideR:RequieM-",1025,10.9]],["753",["Pure Ruby",1087,10.9]],["2168",["J219",741,10.9]],["2344",["フューチャー・イヴ",1686,10.8]],["2147",["花と、雪と、ドラムンベース。",1711,10.8]],["1076",["月詠に鳴る",1401,10.8]],["992",["Hey Yeah!!",1271,10.8]],["2855",["内臓♡マニピ",1257,10.8]],["2124",["88D",1185,10.8]],["2817",["Unwelcome School",1119,10.8]],["293",["インビジブル",1089,10.8]],["852",["《逃避》 ～ The Deserter",1126,10.8]],["2792",["Help me, ERINNNNNN!!",1488,10.8]],["262",["Tidal Wave",1138,10.8]],["167",["脳漿炸裂ガール",1224,10.8]],["2545",["Rush B",1224,10.8]],["991",["Yume no hajimari",1290,10.8]],["615",["Dual Fractal",950,10.8]],["2629",["壱雫空",860,10.8]],["289",["ウソラセラ",1461,10.7]],["2837",["Flap&Clap",1509,10.7]],["249",["ドライヴ・オン・ザ・レインボー",1647,10.7]],["2048",["召しませ！Rock'n Roll Party",1443,10.7]],["803",["Vibrant Verve",1622,10.7]],["590",["NYAN-NYA, More! ラブシャイン、Chu♥",1366,10.7]],["496",["Hyper Active",1251,10.7]],["976",["P！P！P！P！がおー!!",1291,10.7]],["268",["Bang Babang Bang!!!",1417,10.7]],["2881",["Hardsync",1477,10.7]],["2237",["最っ高のエンタメだ!!",1451,10.7]],["948",["ドルオタ忍道！楠子ノ巻",1220,10.7]],["490",["bubble attack",1111,10.7]],["205",["SNIPE WHOLE",1280,10.7]],["1014",["Just You",1346,10.7]],["2624",["Make Up Your World feat. キョンシーのCiちゃん & らっぷびと",1333,10.7]],["2743",["ひつぎとふたご",1384,10.7]],["692",["足立オウフwwww",1220,10.7]],["1064",["つっぱれ！にゃんきー魂",1221,10.7]],["173",["Halcyon",1400,10.7]],["798",["デンパラダイム",1508,10.7]],["966",["Jade Star",1103,10.7]],["88",["The Concept of Love",916,10.7]],["138",["conflict",1076,10.7]],["2548",["XING",1122,10.7]],["388",["GOODTEK",1356,10.7]],["969",["U ARE",1200,10.7]],["2686",["ビビデバ",1055,10.7]],["405",["分からない",1000,10.7]],["678",["Parousia",1036,10.7]],["2757",["殺屋中毒",1250,10.7]],["2575",["Sunlight Starlight",1181,10.7]],["566",["Pastel Party",1056,10.7]],["2862",["スパイダーダンス",1088,10.7]],["2798",["VOLT",1151,10.7]],["468",["奏者はただ背中と提琴で語るのみ",1655,10.6]],["342",["オススメ☆♂♀☆でぃすとぴあ",1505,10.6]],["2636",["コメクエスト",1650,10.6]],["707",["中学2年生のアンドロイド",1350,10.6]],["939",["バイオレンストリガー",1397,10.6]],["934",["紅き魔汁、闇より降りて天啓の響きを導く",1356,10.6]],["2252",["BlackFlagBreaker!!",1487,10.6]],["2834",["luminoid love PART2",1345,10.6]],["914",["Secret Sleuth",894,10.6]],["2870",["ソウルのピース",836,10.6]],["2203",["エバ",1630,10.5]],["2269",["アンビバレンス",1596,10.5]],["2037",["二次元ドリームフィーバー",1477,10.5]],["2090",["《自戒》 ～ Paganelope",1549,10.5]],["819",["最終鬼畜妹フランドール・S",1452,10.5]],["2092",["《種子》 ～ Set You Free",1542,10.5]],["990",["絶対トキメキデリバリー",1156,10.5]],["1105",["再生不能",1431,10.5]],["2126",["Tuk Tuk Boshi",1279,10.5]],["2047",["花たちに希望を",1532,10.5]],["2596",["The Greatest Night",1533,10.5]],["2280",["Crawler / Flyer",1367,10.5]],["733",["アイリちゃんは暗黒魔導士!",1556,10.5]],["2282",["Cheat Sheet",1421,10.5]],["2196",["愛のシンギュラリティ",1258,10.5]],["2163",["トリドリ⇒モリモリ! Lovely fruits☆",1384,10.5]],["2046",["BLUE ZONE",1173,10.5]],["2277",["ガチ恋ラビリンス",1387,10.5]],["2368",["Ruler Count, Zero",1108,10.5]],["2111",["Radiance",1169,10.5]],["1063",["萌豚♥功夫♥大乱舞",1201,10.5]],["2195",["Komplexe",1386,10.5]],["2354",["月の光",1046,10.5]],["2065",["創世のコンツェルティーナ",1402,10.5]],["2307",["GRÄNDIR",1283,10.5]],["764",["Outlaw's Lullaby",846,10.5]],["2707",["ラブリージャッジメント",1082,10.5]],["2811",["ノンブレス・オブリージュ",1043,10.5]],["2748",["黒塗り世界宛て書簡",892,10.5]],["1033",["《本能》 ～ ReCoda",1183,10.5]],["2127",["プナイプナイたいそう",871,10.5]],["2512",["ロウワー",796,10.5]],["2120",["Inpaqq",1516,10.4]],["2205",["舞高最強ドリームセッション!!!!! ～180秒一曲勝負～",1862,10.4]],["2690",["絶対敵対メチャキライヤー",1416,10.4]],["1012",["Jack the GAME",1190,10.4]],["493",["Rendezvous",1363,10.4]],["1074",["ケ・セラ・セラ奇想曲",1194,10.4]],["936",["迷える薔薇に終わらぬ夜を",1459,10.4]],["73",["MUSIC PЯAYER",1235,10.4]],["467",["Twice up Scenery",1213,10.4]],["2310",["任せてJC陰陽師☆八雲ちゃん",1355,10.4]],["2746",["オーバーライド",1229,10.4]],["2183",["無間嫉妬劇場『666』",1414,10.4]],["2735",["あいのうた",1193,10.4]],["447",["パーフェクト生命",1245,10.4]],["860",["とーきょー全域★アキハバラ？ (ver.にこる)",1358,10.4]],["1004",["ドラマツルギー",1194,10.4]],["2197",["アナタニナルノ",1371,10.4]],["949",["エキセントリックコンコン",1225,10.4]],["2871",["Idoratrize World",1063,10.4]],["2824",["モ　ミ　ア　ゲ　ヲ　シ　ャ　カ　ア　ゲ　ヲ",1160,10.4]],["2717",["シリウスの輝きのように",1054,10.4]],["1082",["ここからはじまるプロローグ。",1171,10.4]],["2574",["lucky omen",1018,10.4]],["1090",["What color...",1132,10.4]],["913",["エンドマークに希望と涙を添えて ～イロドリミドリアレンジ～",1581,10.3]],["2503",["INTERNET YAMERO",1541,10.3]],["2158",["宵闇の月に抱かれて",1563,10.3]],["2309",["Let's Starry Party！",1489,10.3]],["2895",["夢と希望",1489,10.3]],["695",["ハートアタック",1342,10.3]],["961",["SUPER RESULT BEAT vol.1",1252,10.3]],["901",["Be A Shooter！～NORMAL BIG BONUS～",1331,10.3]],["1087",["GAME IS LIFE",1220,10.3]],["294",["人生リセットボタン",1161,10.3]],["840",["幾望の月",1244,10.3]],["189",["ひれ伏せ愚民どもっ！",1319,10.3]],["2207",["I'll make you Super Rock Star",1231,10.3]],["511",["サイバーサンダーサイダー",1235,10.3]],["230",["Hyperion",1081,10.3]],["2709",["Crystallize",1207,10.3]],["1083",["福宿音屋魂音泉",1147,10.3]],["877",["ヴンダーカンマー",1165,10.3]],["2661",["まにまに",1329,10.3]],["2350",["迷える音色は恋の唄",1211,10.3]],["701",["StufeStern",1170,10.3]],["886",["Memory of Beach",939,10.3]],["2573",["liberate",1158,10.3]],["2857",["Challenger!!",1076,10.3]],["318",["DataErr0r",1050,10.3]],["2631",["スコーピオンガールの貴重な捕食シーン",1111,10.3]],["2841",["少女A",1136,10.3]],["2578",["First Light",1071,10.3]],["2737",["ジェヘナ",962,10.3]],["2068",["Super Kitsch Mode",1610,10.2]],["705",["男装女形表裏一体発狂小娘の詐称疑惑と苦悩と情熱。",1422,10.2]],["1072",["はたてのバッコイ殺人事件",1279,10.2]],["2654",["Here the Our MIRAI!",1601,10.2]],["449",["害虫",1295,10.2]],["2708",["房総★ミラクル☆てんたくる!?",1309,10.2]],["2499",["Stellar Stellar",1730,10.2]],["256",["札付きのワル　～マイケルのうた～",1298,10.2]],["92",["最終鬼畜妹・一部声",1200,10.2]],["131",["チルドレンレコード",1114,10.2]],["2816",["RE Aoharu",1038,10.2]],["827",["【冒険】イングリット葛西降臨！【実況】",1242,10.2]],["2848",["アージェントシンメトリー",1186,10.2]],["1091",["クロートーと星の観測者",1200,10.2]],["257",["BOKUTO",1421,10.2]],["2842",["え？あぁ、そう。- 10th Anniversary Edition -",1121,10.2]],["104",["とーきょー全域★アキハバラ？",1215,10.2]],["2505",["ラブカ？",1090,10.2]],["1030",["《投影》 ～ Oh My Baby Doll",1035,10.2]],["2693",["inkar-usi",1268,10.2]],["2024",["骸骨楽団とリリア",930,10.2]],["2623",["Poppin' Dream",962,10.2]],["2745",["人マニア",1099,10.2]],["2807",["Fighting My Way",850,10.2]],["2450",["セガサターン起動音[H.][Remix]",900,10.2]],["968",["We Are Us",1094,10.2]],["284",["幸せになれる隠しコマンドがあるらしい",935,10.2]],["2059",["STAR IN THE WORLD",1728,10.1]],["2847",["単位がない！",1472,10.1]],["436",["PinqPiq",1706,10.1]],["317",["Air",1279,10.1]],["2681",["群青シグナル",1358,10.1]],["2466",["Λlteration",1408,10.1]],["534",["BlazinG AIR",1216,10.1]],["190",["エテルニタス・ルドロジー",1331,10.1]],["240",["夜咄ディセイブ",970,10.1]],["2146",["Baqeela",1176,10.1]],["2066",["Fantasm",1264,10.1]],["307",["Paqqin",1444,10.1]],["791",["Doll Judgment",1282,10.1]],["2604",["わたしはオッセルヴァトリーチェ！",1326,10.1]],["253",["Warcry",1331,10.1]],["2454",["snooze",1121,10.1]],["2030",["No Life Queen [DJ Command Remix]",1144,10.1]],["2823",["テトリス",1206,10.1]],["2754",["BRAND NEW STARS!! (ALKALOID ver.)",1285,10.1]],["2559",["Catch Me If You Can",1050,10.1]],["517",["高気圧ねこロック",1024,10.1]],["2793",["Not On The Sidelines - Street Fighter 6 Main Theme",1074,10.1]],["2395",["酔いどれ知らず",1157,10.1]],["434",["眠れぬ夜君を想フ",1098,10.1]],["2633",["Rhythmic Ride",1206,10.1]],["958",["インドア系ならトラックメイカー",883,10.1]],["33",["Blue Noise",1044,10.1]],["135",["Vallista",1015,10.1]],["2569",["colorful",1282,10.1]],["2437",["ド屑",1059,10.1]],["431",["Session High⤴",1626,10]],["783",["Shout Our Evidence!",1612,10]],["2362",["超常マイマイン",1424,10]],["2219",["僕らのFreedom DiVE↓",2010,10]],["2150",["ボッカデラベリタ",1586,10]],["2191",["とびだせ！TO THE COSMIC!!",1578,10]],["2156",["Cinderella Story [BlackY Remix]",1347,10]],["2299",["Breaking Dawn (feat. 棗いつき)",1543,10]],["547",["拝啓ドッペルゲンガー",1139,10]],["2317",["きゅうくらりん",1463,10]],["960",["アイジャストロック",1495,10]],["947",["ちゅんちゅちゅチューン",1361,10]],["2517",["バグ",1406,10]],["2637",["乙女戦士☆あーし。",1393,10]],["2328",["アイ情劣等生",1507,10]],["1067",["アンドロイドガール",1271,10]],["2198",["コトバウタ",1198,10]],["1037",["Everything For A Reason",1352,10]],["744",["ゴールドビジョン",1298,10]],["2224",["ハッピーエンドをはじめから",1425,10]],["2820",["モエチャッカファイア",1202,10]],["2250",["寡黙なるフォール",1388,10]],["2106",["Kattobi舞高Riders",1260,10]],["2268",["超Rock The Party",1315,10]],["708",["Life",1175,10]],["894",["7 colors*",1180,10]],["254",["その群青が愛しかったようだった",1175,10]],["2153",["クーネル・エンゲイザー",1289,10]],["374",["チュルリラ・チュルリラ・ダッダッダ！",1109,10]],["2518",["ミラクルペイント",1373,10]],["2812",["ももいろの鍵",1284,10]],["946",["Jörqer",1246,10]],["2567",["君と夏色っ！～わんダフルバケーション～",1113,10]],["595",["頓珍漢の宴",1196,10]],["2659",["アプリコット",1373,10]],["287",["ロミオとシンデレラ",1032,10]],["324",["STAGER",1057,10]],["2455",["ONE SAME GOAL",1363,10]],["2087",["神々が恋した幻想郷",1159,10]],["2313",["恋するみたいに☆かませレッドヘルズ",1301,10]],["2144",["天火明命",1094,10]],["2109",["Rule the World!!",1201,10]],["199",["ハート・ビート",1275,10]],["2170",["ヤミツキ",1520,10]],["629",["Candyland Symphony",1051,10]],["1096",["ベースラインやってる？笑",1147,10]],["271",["鬼KYOKAN",1014,10]],["146",["夕暮れワンルーム",1071,10]],["943",["クレイジー・ビート",1078,10]],["667",["ナイト・オブ・ナイツ (Cranky Remix)",1241,10]],["2036",["CHAOS",1336,10]],["2854",["カルチャ",1299,10]],["731",["エンジェデビ",1103,10]],["437",["トリスメギストス",1254,10]],["2235",["ポケットからぬりつぶせ！",1005,10]],["384",["キュアリアス光吉古牌　－祭－",1137,10]],["150",["brilliant better",1157,10]],["2749",["本能的 Survivor",1123,10]],["871",["Pump!n",1164,10]],["51",["My First Phone",1311,10]],["875",["神楽",1144,10]],["2281",["Re:Credits",1131,10]],["2267",["Random",1075,10]],["53",["Teriqma",908,10]],["157",["ギガンティックO.T.N",1064,10]],["1028",["MELtin' 17",1168,10]],["3",["B.B.K.K.B.K.K.",1051,10]],["169",["elegante",858,10]],["149",["緋色のDance",905,10]],["2406",["ASH",1042,10]],["2333",["痛快リズムアクション「B.B.K.K.B.K.K.」",1074,10]],["2803",["Running to the straight ver1.01",1010,10]],["2784",["デスパレイト",1119,10]],["2851",["幽霊船戦",1126,10]],["2261",["いただきバベル (Prod. ケンモチヒデフミ)",1042,10]],["2130",["崩壊歌姫 -disruptive diva-",1413,10]],["2115",["#FairyJoke",1048,10]],["178",["stella=steLLa",1160,10]],["2486",["ワンダーシャッフェンの法則",1000,10]],["334",["FLOATED CALM",1013,10]],["2019",["電脳少女は歌姫の夢を見るか？",903,10]],["940",["KILLER B",888,10]],["208",["SAMBISTA",847,10]],["2524",["ユックリ feat.餅千歳",1052,10]],["2492",["トウキョウ・シャンディ・ランデヴ feat. 花譜, ツミキ",812,10]],["72",["Genesis",1045,10]],["2189",["Be4Step",1123,10]],["2585",["カオスが極まる",923,10]]]);
+const wiki130={
+ '2755':['One with One (Eden ver.)','MAS',2023,13.5],
+ '2793':['Not On The Sidelines - Street Fighter 6 Main Theme','MAS',2053,13.1],
+ '2753':['ONLY YOUR STARS!（Trickstar Ver.）','MAS',1618,13],
+ '2754':['BRAND NEW STARS!! (ALKALOID ver.)','MAS',1701,12.6],
+ '2776':['Paradoxes','MAS',1297,12],
+ '3046':['[IMPERIALDISORDER]','EXP',1828,12.8,'［IMPERIALDISORDER］'],
+ '3062':['コンクエスト・チャレンジ','EXP',1741,11.3],
+ '2886':['トレジャーガーデン','EXP',1159,11.1]
+};
 function chArchiveValue(c){
  const ref125=c.diff==="EXP"&&c.missing&&exp125.get(String(c.id));
  const level=parseInt(c.level),plus=c.level.endsWith('+'),floor=level+(plus?.5:0);
@@ -10791,8 +10804,24 @@ function chArchiveValue(c){
   if(!Number.isFinite(signal))signal=null;
  }
  const detail=signal==null?'세부 자료 없음':'구성 추정 · '+t.toLocaleString()+'노트';
- const supported=origin==='reference'&&ra28.ch[(Number(c.id)*10+DIFFS.findIndex(d=>d[0]===c.diff))+'-'+t]===ds;
- return {ds,origin,signal,evidence125:basis.startsWith('DeepChuni')?source125:null,gap:origin==='disputed',support:supported,confidence:origin==='disputed'||signal==null?'낮음':supported?'보통':null,reason:basis+' · '+detail+(supported?' · LXNS·Diving Fish 상수 일치 / 노트 수 대조':'')};
+ const entry=wiki130[c.id],wiki='https://wikiwiki.jp/chunithmwiki/';
+ const matched=c.missing&&c.edition130==='jp'&&origin==='reference'&&entry&&entry[0]===c.title&&entry[1]===c.diff&&entry[2]===c.notes&&entry[3]===ds&&fits(ds);
+ const snapshot=c.diff==='EXP'&&c.missing&&exp130.get(String(c.id));
+ const aligned=!!(snapshot&&origin==='reference'&&snapshot[0]===c.title&&snapshot[1]===t&&snapshot[2]===ds&&fits(ds));
+ const url130=aligned?source125:matched?wiki+encodeURIComponent(entry[4]||c.title):origin==='rule'?wiki+'レーティング・OVER%20POWER':null;
+ const paired=!!matched&&evidence?.[1]===4;
+ const linked=origin==='reference'&&ra28.ch[(Number(c.id)*10+DIFFS.findIndex(d=>d[0]===c.diff))+'-'+t]===ds;
+ const supported=!!(paired||linked||aligned);
+ const recovery130=c.missing&&['rule','reference'].includes(origin)?{
+  kind:origin==='rule'?'fixed':paired?'jpWiki':matched?'wiki':aligned?'deepMatch':basis.startsWith('DeepChuni')?'deepChuni':'reference',
+  base:ds,edition:c.edition130,chartId:c.id,paired:supported,
+  sources:origin==='rule'?['level rule']:matched?(paired?['2025 JP','Wiki']:['Wiki']):basis.startsWith('DeepChuni')?['DeepChuni']:chEvidenceNames.filter((_,i)=>evidence?.[1]&(1<<i)),
+  history:evidence?.[2]||undefined
+ }:undefined;
+ if(recovery130&&recovery130.history&&!recovery130.sources.length)recovery130.sources.push('JP archive');
+ if(recovery130&&aligned)recovery130.sources.push('DeepChuni');
+ if(recovery130&&linked)recovery130.sources=[...new Set([...recovery130.sources,'LXNS','Diving Fish'])];
+ return {ds,origin,signal,url130,recovery130,evidence125:basis.startsWith('DeepChuni')?source125:null,gap:origin==='disputed',support:supported,confidence:origin==='disputed'||signal==null?'낮음':supported?'보통':null,reason:basis+(recovery130?' · 세부 보정 제외':' · '+detail)+(aligned?' · DeepChuni 일치':'')+(paired?' · 일본 공략 위키 대조':linked?' · LXNS·Diving Fish 상수 일치 / 노트 수 대조':'')};
 }
 window.archiveProviders.chuni={
  collector:CHUNI_BOOKMARKLET,
@@ -10806,7 +10835,7 @@ window.archiveProviders.chuni={
  eligible32:c=>chPlayable(c)&&!c.missing&&c.ds>0,url32:yt,
  tags32:c=>[c.bpm>=190?'고속':c.bpm&&c.bpm<=130?'저속':'',c.notes&&c.tap/c.notes>=.48?'탭 중심':'',c.notes&&c.slide/c.notes>=.3?'슬라이드 중심':'',c.notes&&c.air/c.notes>=.12?'에어 중심':'',c.notes&&c.hold/c.notes>=.16?'홀드 중심':'',c.notes&&c.flick/c.notes>=.055?'플릭 중심':''].filter(Boolean),
  diffs:DIFFS.map(d=>d[0]),catalog:()=>chCharts,edit:openChEdit,
- explain:'Lv.1~9는 정수, 7+·8+·9+는 각각 7.5·8.5·9.5로 복원해요. Lv.10 이상은 곡·난이도·표기 레벨을 대조한 타 판본과 과거 자료를 참고해요. 참고값은 현재 판본과 다를 수 있어요. 같은 상수 안에서만 노트 구성과 BPM으로 최대 ±0.049를 조정해요. 세 자리 값과 순위는 비공식 추정이며 특히 저레벨은 검증 표본이 부족해요. 복원된 채보는 보관함 점수만 저장하며 레이팅은 그대로예요.',
+ explain:'Lv.1~9는 정수, 7+·8+·9+는 각각 7.5·8.5·9.5로 복원해요. Lv.10 이상은 곡·난이도·표기 레벨을 대조한 타 판본과 과거 자료를 참고해요. 참고값은 현재 판본과 다를 수 있어요. 원상수가 비어 있는 채보는 복원값 그대로 표시해요. DB 상수의 세부 보정은 최대 ±0.049이며 순위는 비공식이에요. 복원된 채보는 보관함 점수만 저장하며 레이팅은 그대로예요.',
  rows:(list=chCharts.concat(chMissing))=>list.map(c=>{
   const r=chRec(c);
   return {cover104:c.cover104,key:c.key,title:c.title,type:'',diff:c.diff,genre:c.genre,version:c.version,region:c.regionStatus,level:c.level,missing:c.missing,...chArchiveValue(c),dna91:noteDNA91(c.notes,c.bpm,[c.tap,c.hold,c.slide,c.air,c.flick]),
@@ -15466,7 +15495,7 @@ function mountConstants(game,nav,first,table){
    const axes=r.six88.slice(0,5).map(x=>x&&!x.mine?x.v:null);
    return {key:r.key,songNo:r.songNo129,title:r.title,type:r.type,diff:r.diff,level:r.level,place:r.place,region:r.region,
     removed:!!r.removed,missing:!!r.missing,approx:!!r.approx||!!(taiko&&r.reason?.includes('별점 중앙 추정')),origin:r.origin,confidence:r.confidence,
-    evidence:r.evidence125||undefined,
+    evidence:r.evidence125||r.url130||undefined,recovery:r.recovery130,
     levelOnly:sdChecked?'https://sdvx.info/const/15':undefined,
     review:sdChecked?(r.gap?'conflict':'model'):undefined,
     sample:mai&&r.sample88?{n:r.sample88.cnt,via:r.sample88.direct125?'Diving Fish':'SaltMeta'}:undefined,
@@ -15476,7 +15505,7 @@ function mountConstants(game,nav,first,table){
     evidence127:r.six88.slice(0,5).map((x,i)=>evidence127(game,r,i,x)),
     vfBasis:sd&&!r.removed?r.rawLevel:null,dbBasis:!sd&&!taiko&&!r.removed&&!r.missing&&(!r.origin||r.origin==='db')?r.ds:null}
   });
-  return {version:129,integrity:integrity129(rows),game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
+  return {version:130,integrity:integrity129(rows),game,area:area||'all',unit:0.001,columns:['overall','clear','score','fc','perfect'],rows}
  }
  function report111(jp){
   const population=all.filter(target111),groups=new Map(),tr=(ko,ja)=>jp?ja:ko;
@@ -15503,9 +15532,9 @@ function mountConstants(game,nav,first,table){
   download.type='button';download.onclick=()=>{
    // Resolve collisions in the same catalog as the audit before excluding removed charts.
    const catalog128=rows23(region.value,true,false,true);
-   const output={version:129,game,region:region.value||'all',items:queue113(game,catalog128),
+   const output={version:130,game,region:region.value||'all',items:queue113(game,catalog128),
     expand:catalog128.filter(r=>target111(r)&&guideStatus128(r.guide107)?.scope==='focus').map(r=>({key:r.key,title:r.title,level:r.level,difficulty:r.diff,refs:r.guide107.deep.refs.map(k=>sources107[k][1])}))};
-   const a=el('a');a.download=game+'-guides-129.json';
+   const a=el('a');a.download=game+'-guides-130.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15515,7 +15544,7 @@ function mountConstants(game,nav,first,table){
   export124.type='button';export124.className='export124';
   export124.onclick=()=>{
    const data=audit124(region.value),a=el('a');
-   a.download=game+'-'+data.area+'-audit-v129.json';
+   a.download=game+'-'+data.area+'-audit-v130.json';
    a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   };
@@ -15524,7 +15553,11 @@ function mountConstants(game,nav,first,table){
   check.type='button';check.className='check129';result.setAttribute('aria-live','polite');
   check.onclick=()=>{
    const data=audit124(region.value),s=data.integrity;
-   result.textContent=tr('현행 ','現行 ')+s.live+tr(' · 원상수 누락 ','・元定数なし ')+s.missingBase+tr(' · 종합값 없음 ','・総合値なし ')+s.missingOverall+
+   const recovered=data.rows.filter(r=>!r.removed&&r.recovery);
+   const fixed=recovered.filter(r=>r.recovery.kind==='fixed').length;
+   result.textContent=tr('현행 ','現行 ')+s.live+tr(' · 원상수 누락 ','・元定数なし ')+s.missingBase+
+    (game==='chuni'?tr(' (고정 규칙 ',' (固定 ')+fixed+tr(' · 자료 참고 ','・参考 ')+(recovered.length-fixed)+tr(' · 그중 복수 근거 ','・うち複数資料 ')+recovered.filter(r=>r.recovery.paired).length+tr(' · 미해결 ','・未解決 ')+(s.missingBase-recovered.length)+')':'')+
+    tr(' · 종합값 없음 ','・総合値なし ')+s.missingOverall+
     tr(' · 근거 C/U ','・根拠 C/U ')+s.weak+tr(' · 자료 차이 ','・資料差 ')+s.conflict+
     tr(' · 동명 후보 ','・同名候補 ')+s.sameNames.length+tr('쌍/그룹 · 전체 키 중복 ','組・全キー重複 ')+s.duplicateKeys.length+
     tr(' · 항목 간 중복 가능. 동명곡은 별도 유지해요.','・各項目は重複あり。同名曲は別々に保持します。');
@@ -17591,7 +17624,7 @@ function mountConstants(game,nav,first,table){
      const limit=Math.min(49,Math.floor((x-(bases[i-1]??0))*500-.001),Math.floor(((bases[i+1]??99)-x)*500-.001));
      delta=Math.max(-limit,Math.min(limit,Math.round((r.signal-x)*100)))
     }
-    r.fine=Math.round(1000*x)+delta
+    r.fine=Math.round(1000*x)+(r.recovery130?0:delta)
    }
   });
   all.sort((a,b)=>(b.fine||0)-(a.fine||0)||(!a.fine?parseInt(b.level)-parseInt(a.level):0)||compare96(a,b));
@@ -18407,9 +18440,9 @@ function mountConstants(game,nav,first,table){
     }
    }
    const checked=sd&&!r.removed&&r.level==='15'&&levelAudit125[r.sid+r.diff]===r.dna91?.[0]&&r.dna91?.[0]>0;
-   if(r.evidence125||checked){
-    const url=el('a','raWiki',checked?tr106('SDVX Info · Lv.15 수록 확인용 ↗','SDVX Info · Lv.15 収録確認用 ↗'):'DeepChuni · EXP ↗');
-    url.href=r.evidence125||'https://sdvx.info/const/15';url.target='_blank';url.rel='noopener noreferrer';
+   if(r.evidence125||r.url130||checked){
+    const url=el('a','raWiki',checked?tr106('SDVX Info · Lv.15 수록 확인용 ↗','SDVX Info · Lv.15 収録確認用 ↗'):r.url130&&r.recovery130?.kind!=='deepMatch'?(r.origin==='rule'?tr106('고정 상수 규칙 ↗','固定定数の規則 ↗'):'Wiki · '+r.diff+' ↗'):'DeepChuni · EXP ↗');
+    url.href=r.evidence125||r.url130||'https://sdvx.info/const/15';url.target='_blank';url.rel='noopener noreferrer';
     why.append(url)
    }
    const check=audit99(r);if(check)body.append(check);
