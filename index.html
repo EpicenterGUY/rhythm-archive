@@ -13228,7 +13228,27 @@ function launch93(game){
 tools50.prepend(launch93(''));
 // V134 rank engine — exact rational ordering; UI filters never rebuild population.
 const Rank134=(()=>{
- const cmp=(a,b)=>a.num*b.den-b.num*a.den;
+ // V134.2 editorial anchors. Input is the public goal constant in thousandths.
+ // Rows correspond to the shared index scale below. No catalog counts enter this mapping.
+ const scale=[0,35,45,52,60,65,72,80,88,97,99.5];
+ const anchors={
+  maimai:[0,10,11,12,12.6,13,13.6,14,14.6,15,15.3],
+  chuni: [0,10,11,12,13,13.5,14,14.5,15,15.8,16],
+  sdvx:  [0,12,14,15,16,16.5,17,18,19,20.5,20.9],
+  taiko: [0,6,7,8,8.5,9,9.5,10,10.5,11,11.135]
+ };
+ function index134(g,v){
+  const knots=anchors[g];
+  if(!knots||!Number.isSafeInteger(v)||v<=0)throw RangeError('Invalid chart constant');
+  const i=knots.findIndex(k=>Math.round(k*1000)>=v);
+  if(i<0){
+   const excess=v-Math.round(knots.at(-1)*1000);
+   return 100-0.5/(1+excess/500)
+  }
+  const lo=Math.round(knots[i-1]*1000),hi=Math.round(knots[i]*1000);
+  return scale[i-1]+(scale[i]-scale[i-1])*(v-lo)/(hi-lo)
+ }
+ const cmp=(a,b)=>a.index-b.index;
  const compareKey=(a,b)=>a<b?-1:a>b?1:0;
  const stable=(a,b)=>compareKey(a.g,b.g)||compareKey(String(a.r.key),String(b.r.key));
  const value=(x)=>x.ticks==null?'—':(x.ticks/10000).toFixed(4);
@@ -13248,11 +13268,12 @@ const Rank134=(()=>{
    for(let i=0;i<n;){
     let j=i+1;while(j<n&&eligible[j].v===eligible[i].v)j++;
     // Mid-distribution percentile keeps 100 reserved even for a unique leader.
-    const num=2*n-i-j,den=2*n;
+    const num=2*n-i-j,den=2*n,index=index134(g,eligible[i].v);
+    const percentile=(100*num/den).toFixed(4);
     for(let k=i;k<j;k++){
      const x=eligible[k],level=String(x.r.level),levelRank=(levels.get(level)||0)+1;
      levels.set(level,levelRank);
-     Object.assign(x,{num,den,ticks:Math.min(999999,Math.round(num*1000000/den)),gameRank:k+1,n,levelRank});
+     Object.assign(x,{num,den,index,percentile,ticks:Math.min(999999,Math.round(index*10000)),gameRank:k+1,n,levelRank});
      ranked.push(x)
     }
     i=j
@@ -13275,7 +13296,7 @@ const Rank134=(()=>{
   return rows
  }
  const group=(x,digits)=>x.ticks==null?'미평가':(Math.floor(x.ticks/10**(4-digits))/10**digits).toFixed(digits);
- return {build,view,cmp,value,group}
+ return {build,view,cmp,value,group,index134,anchors,scale}
 })();
 const rankSources134=new Map();
 function launch134(){
@@ -13301,8 +13322,9 @@ function launch134(){
  query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
  const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
  bar.append(reset,reload,csv);
- rules.append(el('small','','각 게임의 선택 판본·수록 상태·목표·근거 범위에서 평가 가능한 N개 채보를 기준으로 계산합니다. 지수 = 100 × (더 쉬운 채보 수 + 같은 상수 채보 수 ÷ 2) ÷ N. 100은 이론상 상한이며 표시 최댓값은 99.9999입니다. 높은 값이 상대적으로 어려운 위치입니다.'),
- el('small','','게임 간 동일 지수는 상대적 위치가 같다는 뜻입니다. 절대적인 체감 난이도나 플레이어 백분위는 아닙니다. 소수 넷째 자리 표시는 정밀한 측정 근거를 뜻하지 않습니다. 반올림 전 지수가 같으면 게임 코드 순으로, 같은 게임 안에서는 종합 상수가 높은 순, 채보 키 순으로 고유 순위를 매깁니다. 같은 지수에서 순번 차이는 난이도 차이를 보장하지 않습니다.'),
+ rules.append(el('small','','V134.2 · 목표 상수를 게임별 기준점 사이에서 선형 환산합니다. 게임 간 대응은 추정치이며, 100은 이론상 상한입니다. 마지막 기준점 위에서는 증가 폭을 줄이고 최대 99.9999로 표시합니다.'),
+ el('small','','게임 내 백분위는 선택한 모집단에서 더 쉬운 채보 수에 같은 상수 채보 수의 절반을 더해 계산합니다. 높은 값일수록 어려운 쪽입니다. 순위는 반올림 전 지수 순이며 같으면 게임 코드, 종합 상수 내림차순, 채보 키로 구분합니다.'),
+ ...ids50.map(g=>el('small','',names50[g]+' · 상수 → 지수 '+Rank134.anchors[g].slice(1).map((v,i)=>v+' → '+Rank134.scale[i+1]).join(' / '))),
  el('small','','검색·게임·레벨·종류·지수 범위·정렬은 기존 순위를 유지합니다. 지수 구간은 표시값 기준으로 양끝 포함, 묶음은 표시값의 소수 자릿수 내림. U 또는 원상수 미제공, 해당 목표 자료 없음은 미평가에 표시합니다. 종합/목표 값은 V133 공통 산식, 개인 평가는 제외합니다.'),
  el('small','','통합 판본은 기존 통합 카탈로그입니다. 사볼은 판본별 자료가 없어 일본/국제/한국 선택에서 제외합니다. 한국판은 태고만 지원합니다. 목표별 기초 자료의 정의와 신뢰도는 게임마다 다르며, 삭제곡도 별도 모집단으로 선택할 수 있습니다.'));
  d.append(el('h1','','전체 순위표'),query,filters,bar,rules,summary,pager,out);summary.setAttribute('aria-live','polite');
@@ -13346,7 +13368,7 @@ function launch134(){
   left.append(el('b','',Rank134.value(x)),el('small','',x.rank==null?'순위 제외':'#'+label(x)));
   const title=el('b','',r.title);
   main.append(title,el('small','',[names50[x.g],r.type,r.diff,'Lv.'+r.level,r.removed?'삭제':r.region==='upcoming'?'국제 예정':'',r.artist133].filter(Boolean).join(' · ')),
-   el('small','',[x.v>0?'목표 상수 '+(x.v/1000).toFixed(3):'목표 상수 없음','근거 '+x.grade+' · '+(evidenceText127?.[x.source]?.[0]||x.source),x.gameRank?'게임 #'+x.gameRank+' / '+x.n:'',x.levelRank?'레벨 #'+x.levelRank:''].filter(Boolean).join(' · ')));
+   el('small','',[x.v>0?'목표 상수 '+(x.v/1000).toFixed(3):'목표 상수 없음','근거 '+x.grade+' · '+(evidenceText127?.[x.source]?.[0]||x.source),x.gameRank?'게임 내 백분위 '+x.percentile+'%':'',x.gameRank?'게임 #'+x.gameRank+' / '+x.n:'',x.levelRank?'레벨 #'+x.levelRank:''].filter(Boolean).join(' · ')));
   card.append(left,main);
   if(!r.noDetail134){const go=button('상세');go.onclick=()=>sources.get(x.g)?.open(r);card.append(go)}
   return card
@@ -13380,10 +13402,10 @@ function launch134(){
  csv.onclick=()=>{
   if(!rows?.length)return;
   const esc=x=>{const s=String(x??'');return '"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'};
-  const header=['통합 순위','난이도 지수','게임','채보 키','곡명','종류','난이도','레벨','목표 상수','게임 순위','레벨 순위','근거','출처','삭제','판본','목표','수록 범위','근거 범위','지수 분자','지수 분모'];
+  const header=['통합 순위','난이도 지수','게임 내 백분위(%)','게임','채보 키','곡명','종류','난이도','레벨','목표 상수','게임 순위','레벨 순위','근거','출처','삭제','판본','목표','수록 범위','근거 범위','백분위 비율 분자','백분위 비율 분모'];
   const lines=[header.map(esc).join(',')];
-  for(const x of rows)lines.push([x.rank,x.ticks==null?'':Rank134.value(x),names50[x.g],x.r.key,x.r.title,x.r.type,x.r.diff,x.r.level,x.v>0?(x.v/1000).toFixed(3):'',x.gameRank,x.levelRank,x.grade,x.source,!!x.r.removed,edition.value||'all',goal.value,status.value,quality.value,x.num,x.den].map(esc).join(','));
-  send50(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'rhythm-ranks-v134.csv')
+  for(const x of rows)lines.push([x.rank,x.ticks==null?'':Rank134.value(x),x.percentile,names50[x.g],x.r.key,x.r.title,x.r.type,x.r.diff,x.r.level,x.v>0?(x.v/1000).toFixed(3):'',x.gameRank,x.levelRank,x.grade,x.source,!!x.r.removed,edition.value||'all',goal.value,status.value,quality.value,x.num,x.den].map(esc).join(','));
+  send50(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),'rhythm-ranks-v134.2.csv')
  };
  document.getElementById('ranksApp').replaceChildren(d);load()
 }
