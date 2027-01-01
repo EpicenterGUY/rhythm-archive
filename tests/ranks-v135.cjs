@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync('index.html','utf8');
+const html=fs.readFileSync('index.html','utf8').replace(/  \/\/ V138 MAIMAI[\s\S]*?(?=  \/\/ V135 CHUNITHM)/,'');
 const core=html.slice(html.indexOf('const Rank134='),html.indexOf('const rankSources134='));
 const engine=s=>vm.runInNewContext(s+';Rank134');
 const R=engine(core),prev=engine(core.replace(/  \/\/ V135 CHUNITHM[\s\S]*?  \/\/ V134.5 references/,''));

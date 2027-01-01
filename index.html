@@ -392,6 +392,14 @@ body.light .sdvxAccent,body.light .sxBand,body.light #sxState{color:#006c87}
 .raList{font-variant-numeric:tabular-nums}
 .raList summary{font-size:14px;padding:14px 2px;border-top:1px solid var(--line)}
 .raList summary span{float:right}
+.quick138[hidden]{display:none!important}
+.quick138 small{color:var(--muted)}
+.tools138{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tools138 .btn{min-height:36px;padding:6px 10px;font-size:13px;flex:1 1 auto}
+.tools138 .btn[aria-pressed=true]{background:var(--accent)!important;color:var(--bg)!important}
+.raList summary .range138{display:block;float:none;margin:4px 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.raList summary .count138{font-variant-numeric:tabular-nums;padding-left:6px;color:var(--accent)}
+.brief98 .source138{display:block;color:var(--accent);font-size:12px;overflow-wrap:anywhere}
 .raList details[open] summary{color:var(--accent)}
 .raSong{background:var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;padding:12px;border-radius:12px}
 .raSong strong{font-size:15px;color:var(--accent)}
@@ -1490,7 +1498,7 @@ body .traits106 em.guide107{background:color-mix(in srgb,#a377ff 15%,var(--panel
 <p>자료 기반은 원표·공략·∇ 표기, 모델 추정은 통계 모델을 쓴 값이에요. 잠정은 비교 자료가 부족해 레벨 중앙에 임시로 놓은 값이에요. Lv.15~16 잠정은 칩 수에 따라 최대 ±0.05만 조정하며 실제 난이도 차이는 검증되지 않았어요.</p>
 <p>한·일 추가 공략은 기록 → 채보 분석에서 확인하세요. 기존 원표와 BEMANIWiki 난이도 방향을 우선하고, 둘 다 없으면 추가 공략을 적용해요. S와 PUC는 별도 자료가 있어야 순위를 매겨요.</p>
 <p>개인 예상은 같은 레벨의 유사곡에 내 상수를 3곡 이상 입력하면 표시돼요. 잠정 채보는 제외해요. 내 상수 순위는 이 기기에 저장한 체감 상수만 비교해요. 잠정 채보도 포함하며 검색해도 순위는 유지돼요. 실질 대비 +는 더 어렵게, −는 더 쉽게 느꼈다는 뜻이에요.</p>
-<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 종합 순위에 잠정 채보를 포함하며 필터를 바꿔도 순위는 유지돼요. 종합 상수 동점은 Lv.1~6과 15는 채보 구성 모델, Lv.7~14는 세 모델의 종합값, Lv.16~20 S·PUC 등급과 Lv.16~19의 채보 구성으로 구분해요. 보조 자료가 없으면 중앙에 놓아요. 남은 동점은 곡 ID와 채보 종류로 표시 순서만 정해요. 다른 순위의 동점은 기존 ID순이에요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
+<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 종합 순위에 잠정 채보를 포함하며 필터를 바꿔도 순위는 유지돼요. 종합 상수 동점은 Lv.1~6과 15는 채보 구성 모델, Lv.7~14는 세 모델의 종합값, Lv.16~20 S·PUC 등급과 Lv.16~19의 채보 구성으로 구분해요. 같은 회귀 모델에서 나온 Lv.15·16 추정 묶음은 반올림 전 모델값으로 먼저 비교해요. 보조 자료가 없으면 중앙에 놓아요. 남은 동점은 곡 ID와 채보 종류로 표시 순서만 정해요. 다른 순위의 동점은 기존 ID순이에요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
 <p>Lv.17 이상은 ∇ 수치를 기준으로 첫 클리어 등급이 있으면 60 대 40으로 합산합니다. Lv.15~16은 첫 클리어 등급 구간의 중앙값과 공략 평가를 참고합니다. 서로 일치하는 두 자료가 있을 때만 보통 신뢰도로 표시합니다. 별도의 레벨 비교가 있으면 위 보정 규칙을 우선합니다.</p>
 <p>Lv.1~14는 <a href="https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87" target="_blank" rel="noopener">BEMANIWiki</a> 평가와 칩·롱·레이저 구성 및 BPM을 활용합니다. 불렙과 물렙 344건의 곡별 5분할 검증에서 방향 판별 균형 정확도는 80.4%였어요. 모델 출력 0.30 이하 / 0.70 이상만 하위(.25) / 상위(.75) 대표값으로 표시합니다. 소수점 단위의 정확도는 검증되지 않았어요. 모델이 애매한 경우 레벨 중앙 부근으로 좁혀 잠정 표시합니다.</p>
 <p>패턴 순위는 곡 상세 → 채보 분석 → 내 KSH 패턴 분석에서 직접 읽은 파일만 비교합니다. 건반은 1초 최대 입력 수, 지속 밀도는 가장 바쁜 10초의 초당 평균입니다. 노브는 직각과 반전, 복합은 노브 중 버튼 입력 행, 시각 변화는 일부 속도·화면 명령의 분당 횟수입니다. 실제 체력이나 손 교차, 인식 난도를 확정할 수는 없어요. 분석값은 이 브라우저에 저장하며 전적 백업에는 포함되지 않아요.</p>
@@ -11772,7 +11780,7 @@ const clearFit={
  15:[-0.7359253219069053,0.09747191012455836,0.05040734424179606,0.02416117545266116,-0.22147015122653724,-0.018987061466644528,0.00035863658403700486],
  16:[-1.3724724349801174,0.013306314439035601,0.0759216981843446,0.1703794207793158,0.48332703971048774,-0.1998734257350967,0.0001405869284029579]
 };
-function provisionalFit(c){
+function provisionalFit(c,continuous=false){
  const w=clearFit[c.level],a=countsFor(c);
  if(!matchingSnapshot||!w||a.length!==3||source(c).conflict)return null;
  const [x,h,l]=a,n=x+h+l;
@@ -11780,7 +11788,7 @@ function provisionalFit(c){
  const bpm=Math.min(300,Math.max(...(String(c.bpm).match(/[0-9]+/g)||['160']).map(Number)));
  const f=[1,...a.map(Math.log1p),x/n,h/n,bpm];
  const raw=Math.min(.8,Math.max(.2,f.reduce((sum,v,i)=>sum+v*w[i],0)));
- return c.level===15?Math.round((raw+.25)*10)/20:raw
+ return c.level===15?(continuous?(raw+.25)/2:Math.round((raw+.25)*10)/20):raw
 }
 // Only fill remaining gaps in the combined table. Source grades and VF stay intact.
 for(const c of bridgePool){
@@ -12052,6 +12060,28 @@ function detailPanel(c){
  return '<details class="fine20"><summary>'+esc(detailText(c))+'</summary>'+rows.join('')+'<small>같은 기준 상수 안에서 비교한 순서예요. ID는 나열 순서에만 사용해요. 0.001 차이는 체감 측정값이 아니에요.</small></details>';
 }
 const ranking=new Map();
+// Only break ties between estimates from the same model. No change to VF,
+ // the displayed 0.050 steps, clear grades, or mixed-source groups.
+const models138=new Map();
+for(const c of bridgePool){
+ const b=overview.get(c.key);
+ if(!b||c.removed)continue;
+ const k=Math.round(b.lo*1000);
+ if(!models138.has(k))models138.set(k,[]);
+ models138.get(k).push(c)
+}
+for(const group of models138.values()){
+ if(group.length<2)continue;
+ const model=c=>{
+  const b=overview.get(c.key);
+  return b.fit&&c.level===15?'fit15':b.step131?'step16':''
+ };
+ const kind=model(group[0]);
+ if(!kind||!group.every(c=>model(c)===kind))continue;
+ const values=group.map(c=>kind==='fit15'?provisionalFit(c,true):estimate16(c,'continuous'));
+ if(!values.every((v,i)=>Number.isFinite(v)&&Math.round(v*20)===Math.round((overview.get(group[i].key).lo-group[i].level)*20)))continue;
+ group.forEach((c,i)=>tie14.set(c.key,{weight:values[i],secondary:tie14.get(c.key)?.weight??0,label:'반올림 전 모델값 · 순서 참고',model138:true}))
+}
 function rankBy(id,items,metric){
  const sorted=items.map(c=>({c,x:metric(c),aux:id==='overall'?tie14.get(c.key):null}))
   .filter(t=>Number.isFinite(t.x)).sort((a,b)=>b.x-a.x||compareAux(a.aux,b.aux)||stable(a.c,b.c));
@@ -12065,7 +12095,7 @@ function rankBy(id,items,metric){
   const span=spans.get(x);span.last=i+1;
   const residual=[sorted[i-1],sorted[i+1]].some(t=>t?.x===x&&!compareAux(t.aux,aux));
   const reason=(aux?.label||'자료 없음 · 중앙')+(residual?' → ID순':'');
-  map.set(c.key,{x,span,reason,aux97:[aux?.weight??0,aux?.secondary??0],all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
+  map.set(c.key,{x,span,reason,model138:!!aux?.model138,aux97:[aux?.weight??0,aux?.secondary??0],all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
  });
  ranking.set(id,map);
 }
@@ -12376,6 +12406,7 @@ function estimate16(c,step=false){
  const data=[+a.pt-16,x,h,l,x/total,l/total,Math.min(260,bpm.length?Math.max(...bpm):170),Number(bpm.length>1)];
  const w=[1.648085003013603,.00240124757726569,.0006899823477606072,.0006976179425953809,-.8343419452773778,.44933730058153803,-.0003976327478379419,-.04597018470047566];
  const y=data.reduce((v,n,i)=>v+n*w[i],-.8067231386559313);
+ if(step==='continuous')return Math.min(.8,Math.max(.2,.05+.2*y));
  if(step)return Math.round(Math.min(.8,Math.max(.2,.05+.2*y))*20)/20;
  return y<1.5?'하위':y<2.5?'중위':'상위';
 }
@@ -13285,6 +13316,68 @@ const Rank134=(()=>{
  const valid=x=>Number.isInteger(x.v)&&x.v>0&&x.grade!=='U';
  // CRITLOG 2026-12-31. Only the published perceived offset enters the estimate.
  const reviewed=new Map([
+  // V138 MAIMAI
+  ["amabie|DX|3",{"g":"maimai","id":730,"count":932,"offset":0.2,"sss":98,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["åntinomiε|DX|3",{"g":"maimai","id":1229,"count":1039,"offset":-0.2,"sss":100,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["black swan|DX|3",{"g":"maimai","id":783,"count":966,"offset":-0.1,"sss":100,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["break! break! break!|DX|3",{"g":"maimai","id":715,"count":1106,"offset":0.1,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["credits|STD|3",{"g":"maimai","id":419,"count":733,"offset":0,"sss":97,"base":14.6,"level":"14+","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["cryptarithm|DX|3",{"g":"maimai","id":1164,"count":995,"offset":-0.1,"sss":100,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["fragrance|STD|4",{"g":"maimai","id":79,"count":655,"offset":0.4,"sss":91,"base":14.6,"level":"14+","diff":"Re:MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["get u ♭ack|DX|3",{"g":"maimai","id":1306,"count":999,"offset":0,"sss":98,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["if:u|DX|3",{"g":"maimai","id":1102,"count":949,"offset":0.2,"sss":97,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["mystique as iris|DX|3",{"g":"maimai","id":902,"count":1167,"offset":0,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["prophesy one|STD|3",{"g":"maimai","id":319,"count":1068,"offset":0.2,"sss":96,"base":14.6,"level":"14+","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["tiamat:f minor|STD|3",{"g":"maimai","id":533,"count":1122,"offset":0.2,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["titania|DX|3",{"g":"maimai","id":571,"count":1031,"offset":0,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["vertex (rintaro soma deconstructed remix)|DX|3",{"g":"maimai","id":981,"count":936,"offset":-0.1,"sss":100,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["virtus|DX|3",{"g":"maimai","id":961,"count":1063,"offset":-0.3,"sss":100,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["yorugao|DX|3",{"g":"maimai","id":788,"count":954,"offset":0.2,"sss":97,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["ガラテアの螺旋|STD|3",{"g":"maimai","id":223,"count":859,"offset":0,"sss":98,"base":14.6,"level":"14+","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["ジングルベル|DX|3",{"g":"maimai","id":31,"count":929,"offset":0.6,"sss":82,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["ラストピースに祝福と栄光を|DX|3",{"g":"maimai","id":1318,"count":1399,"offset":0.1,"sss":95,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["雨露霜雪|DX|3",{"g":"maimai","id":1175,"count":1211,"offset":-0.2,"sss":100,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["渦状銀河のシンフォニエッタ|DX|3",{"g":"maimai","id":540,"count":1214,"offset":0,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["源平大戦絵巻テーマソング|STD|4",{"g":"maimai","id":18,"count":722,"offset":0,"sss":96,"base":14.6,"level":"14+","diff":"Re:MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["神威|DX|3",{"g":"maimai","id":1076,"count":1263,"offset":0.1,"sss":98,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["超熊猫的周遊記(ワンダーパンダートラベラー)|DX|3",{"g":"maimai","id":985,"count":1041,"offset":-0.1,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["脳天直撃|DX|3",{"g":"maimai","id":777,"count":1296,"offset":-0.1,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["雷切-raikiri-|STD|3",{"g":"maimai","id":515,"count":1190,"offset":0.3,"sss":97,"base":14.6,"level":"14+","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["λzure vixen|DX|3",{"g":"maimai","id":1115,"count":1289,"offset":-0.1,"sss":99,"base":14.6,"level":"14+","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["abstruse dilemma|DX|3",{"g":"maimai","id":1210,"count":1048,"offset":0.1,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["aegleseeker|DX|3",{"g":"maimai","id":955,"count":1084,"offset":0,"sss":98,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["amazing mightyyyy!!!!|STD|4",{"g":"maimai","id":300,"count":1139,"offset":0.2,"sss":92,"base":14.5,"level":"14","diff":"Re:MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["axeria|STD|3",{"g":"maimai","id":213,"count":888,"offset":0.1,"sss":95,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["battle no.1|DX|3",{"g":"maimai","id":701,"count":1200,"offset":-0.2,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["beat of getting entangled|STD|4",{"g":"maimai","id":137,"count":857,"offset":0.2,"sss":87,"base":14.5,"level":"14","diff":"Re:MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["birth|DX|3",{"g":"maimai","id":671,"count":888,"offset":-0.1,"sss":96,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["bloody trail|DX|3",{"g":"maimai","id":1106,"count":1156,"offset":-0.2,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["citrus monster|STD|3",{"g":"maimai","id":298,"count":1032,"offset":0,"sss":96,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["dragoon|STD|4",{"g":"maimai","id":225,"count":818,"offset":0,"sss":93,"base":14.5,"level":"14","diff":"Re:MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["falsum atlantis.|DX|3",{"g":"maimai","id":796,"count":977,"offset":-0.4,"sss":99,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["fft|STD|4",{"g":"maimai","id":511,"count":947,"offset":0.2,"sss":93,"base":14.5,"level":"14","diff":"Re:MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["fujin rumble|STD|3",{"g":"maimai","id":238,"count":1000,"offset":0.1,"sss":96,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["ignis danse|STD|3",{"g":"maimai","id":236,"count":999,"offset":0.1,"sss":90,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["marbleblue.|DX|3",{"g":"maimai","id":1116,"count":1062,"offset":-0.3,"sss":99,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["myosotis|DX|3",{"g":"maimai","id":1474,"count":999,"offset":0,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["myth re:lease|DX|3",{"g":"maimai","id":1279,"count":1111,"offset":-0.4,"sss":98,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["oshama scramble!|STD|3",{"g":"maimai","id":221,"count":1111,"offset":0,"sss":99,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["otorii innovated -[i]3-|DX|3",{"g":"maimai","id":892,"count":1075,"offset":-0.1,"sss":94,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["ouroboros -twin stroke of the end-|DX|3",{"g":"maimai","id":1135,"count":1257,"offset":-0.2,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["quattuorux|DX|3",{"g":"maimai","id":1139,"count":1122,"offset":-0.2,"sss":99,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["raven emperor|DX|3",{"g":"maimai","id":787,"count":888,"offset":-0.4,"sss":99,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["rondeaux of ragnaroq|DX|3",{"g":"maimai","id":1113,"count":1116,"offset":0,"sss":98,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["rondø|DX|3",{"g":"maimai","id":1488,"count":998,"offset":0.1,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["sage|DX|3",{"g":"maimai","id":851,"count":1012,"offset":0.1,"sss":96,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["sqlupp (camellia's \"sqleipd*hiytex\" remix)|DX|3",{"g":"maimai","id":710,"count":1201,"offset":-0.2,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["strive against fate|DX|3",{"g":"maimai","id":840,"count":1071,"offset":0,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["viiibit explorer|STD|3",{"g":"maimai","id":542,"count":1111,"offset":-0.3,"sss":98,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["アポカリプスに反逆の焔を焚べろ|DX|3",{"g":"maimai","id":569,"count":1086,"offset":-0.2,"sss":98,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["ねぇ、壊れタ人形ハ何処へ棄テらレるノ?|STD|3",{"g":"maimai","id":355,"count":1043,"offset":0.2,"sss":94,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["ヤミナベ!!!!|DX|3",{"g":"maimai","id":1358,"count":1006,"offset":-0.1,"sss":92,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["最強stronger|DX|3",{"g":"maimai","id":956,"count":1069,"offset":-0.1,"sss":97,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
+  ["初音ミクの激唱|STD|3",{"g":"maimai","id":463,"count":834,"offset":0.3,"sss":95,"base":14.5,"level":"14","diff":"MASTER","type":"STD","date":"2027-01-01","batch138":true}],
+  ["初音ミクの消失|DX|3",{"g":"maimai","id":247,"count":1039,"offset":0.3,"sss":90,"base":14.5,"level":"14","diff":"MASTER","type":"DX","date":"2027-01-01","batch138":true}],
   // V135 CHUNITHM
   ["Melodiniq|MAS",{"g":"chuni","id":2999,"count":4040,"offset":0,"sss":75,"base":15.6,"level":"15+","diff":"MAS","type":"","date":"2027-01-01"}],
   ["YOUNITHM|MAS",{"g":"chuni","id":2967,"count":3045,"offset":0,"sss":91,"base":15.5,"level":"15+","diff":"MAS","type":"","date":"2027-01-01"}],
@@ -13363,6 +13456,83 @@ const Rank134=(()=>{
   ['masterstroke|EXH',['sdvx',2213,17.5,25]],
   ['all clear!!|MXM',['sdvx',2061,17.5,1212]]
  ]);
+ // Equivalent rating at SSS is a different statistic from the published
+ // difficulty offset. Keep it out of both constants and rating calculations.
+ const benchmarks138=new Map([
+  ["amabie|DX|2",[730,"DX","EXPERT",12.4,612,"12",15540]],
+  ["åntinomiε|DX|2",[1229,"DX","EXPERT",12.8,688,"12+",14880]],
+  ["black swan|DX|2",[783,"DX","EXPERT",12.7,639,"12+",14890]],
+  ["break! break! break!|DX|2",[715,"DX","EXPERT",12.8,732,"12+",15880]],
+  ["credits|STD|2",[419,"STD","EXPERT",13.3,346,"13",16300]],
+  ["cryptarithm|DX|2",[1164,"DX","EXPERT",13,703,"13",15200]],
+  ["fragrance|STD|2",[79,"STD","EXPERT",12.7,294,"12+",16650]],
+  ["get u ♭ack|DX|2",[1306,"DX","EXPERT",12.9,588,"12+",14820]],
+  ["if:u|DX|2",[1102,"DX","EXPERT",12.8,606,"12+",15490]],
+  ["mystique as iris|DX|2",[902,"DX","EXPERT",12.8,742,"12+",15300]],
+  ["prophesy one|STD|2",[319,"STD","EXPERT",12.4,686,"12",15880]],
+  ["tiamat:f minor|STD|2",[533,"STD","EXPERT",13.1,800,"13",16250]],
+  ["titania|DX|2",[571,"DX","EXPERT",12.5,710,"12",16300]],
+  ["vertex (rintaro soma deconstructed remix)|DX|2",[981,"DX","EXPERT",12.8,618,"12+",15000]],
+  ["virtus|DX|2",[961,"DX","EXPERT",13.2,713,"13",15830]],
+  ["yorugao|DX|2",[788,"DX","EXPERT",12.2,608,"12",15640]],
+  ["ガラテアの螺旋|STD|2",[223,"STD","EXPERT",13.3,561,"13",15600]],
+  ["ラストピースに祝福と栄光を|DX|2",[1318,"DX","EXPERT",12.9,771,"12+",15110]],
+  ["雨露霜雪|DX|2",[1175,"DX","EXPERT",13.5,915,"13",15330]],
+  ["渦状銀河のシンフォニエッタ|STD|2",[540,"STD","EXPERT",12.7,624,"12+",14710]],
+  ["源平大戦絵巻テーマソング|STD|3",[18,"STD","MASTER",12.8,428,"12+",14880]],
+  ["神威|DX|2",[1076,"DX","EXPERT",12.8,842,"12+",16230]],
+  ["超熊猫的周遊記(ワンダーパンダートラベラー)|DX|2",[985,"DX","EXPERT",12.7,623,"12+",15020]],
+  ["脳天直撃|DX|2",[777,"DX","EXPERT",12.9,790,"12+",15650]],
+  ["雷切-raikiri-|STD|2",[515,"STD","EXPERT",12.8,670,"12+",15680]],
+  ["零號車輛|DX|2",[1362,"DX","EXPERT",12.8,656,"12+",13750]],
+  ["λzure vixen|DX|2",[1115,"DX","EXPERT",13.2,739,"13",14820]],
+  ["abstruse dilemma|DX|2",[1210,"DX","EXPERT",12.4,649,"12",14110]],
+  ["aegleseeker|DX|2",[955,"DX","EXPERT",12.8,665,"12+",15750]],
+  ["amazing mightyyyy!!!!|STD|2",[300,"STD","EXPERT",13.6,900,"13+",16010]],
+  ["axeria|STD|2",[213,"STD","EXPERT",12.9,575,"12+",15780]],
+  ["battle no.1|DX|2",[701,"DX","EXPERT",12.2,746,"12",16250]],
+  ["beat of getting entangled|STD|2",[137,"STD","EXPERT",12.8,490,"12+",15960]],
+  ["beat of getting entangled|STD|3",[137,"STD","MASTER",13.8,586,"13+",15200]],
+  ["birth|DX|2",[671,"DX","EXPERT",12.8,601,"12+",15760]],
+  ["bloody trail|DX|2",[1106,"DX","EXPERT",12.8,775,"12+",15230]],
+  ["citrus monster|STD|2",[298,"STD","EXPERT",12.9,648,"12+",15530]],
+  ["dragoon|DX|3",[225,"DX","MASTER",13.7,707,"13+",15030]],
+  ["dragoon|STD|3",[225,"STD","MASTER",13.4,650,"13",15060]],
+  ["falsum atlantis.|DX|2",[796,"DX","EXPERT",12.6,672,"12+",15910]],
+  ["fft|STD|2",[511,"STD","EXPERT",12.7,407,"12+",16440]],
+  ["hurtling boys|DX|2",[1336,"DX","EXPERT",12.8,609,"12+",14720]],
+  ["ignis danse|STD|2",[236,"STD","EXPERT",13,643,"13",15700]],
+  ["marbleblue.|DX|2",[1116,"DX","EXPERT",12.9,683,"12+",15260]],
+  ["myosotis|DX|2",[1474,"DX","EXPERT",12,577,"12",13660]],
+  ["myth re:lease|DX|2",[1279,"DX","EXPERT",12.9,762,"12+",14530]],
+  ["oshama scramble!|DX|3",[221,"DX","MASTER",13.6,1000,"13+",15390]],
+  ["otorii innovated -[i]3-|DX|2",[892,"DX","EXPERT",13,717,"13",15630]],
+  ["ouroboros -twin stroke of the end-|DX|2",[1135,"DX","EXPERT",12.5,717,"12",14680]],
+  ["quattuorux|DX|2",[1139,"DX","EXPERT",13,800,"13",15120]],
+  ["raven emperor|DX|2",[787,"DX","EXPERT",12,615,"12",15850]],
+  ["rondeaux of ragnaroq|DX|2",[1113,"DX","EXPERT",12.5,681,"12",14730]],
+  ["rondø|DX|2",[1488,"DX","EXPERT",12.8,709,"12+",14770]],
+  ["sage|DX|2",[851,"DX","EXPERT",12.9,641,"12+",15570]],
+  ["sqlupp (camellia's \"sqleipd*hiytex\" remix)|DX|2",[710,"DX","EXPERT",12.2,798,"12",15570]],
+  ["strive against fate|DX|2",[840,"DX","EXPERT",13.2,758,"13",15510]],
+  ["viiibit explorer|DX|2",[542,"DX","EXPERT",13,825,"13",15600]],
+  ["viiibit explorer|STD|2",[542,"STD","EXPERT",12.9,656,"12+",15430]],
+  ["アポカリプスに反逆の焔を焚べろ|DX|2",[569,"DX","EXPERT",12.5,756,"12",15900]],
+  ["ねぇ、壊れタ人形ハ何処へ棄テらレるノ?|STD|2",[355,"STD","EXPERT",13,748,"13",15940]],
+  ["ヤミナベ!!!!|DX|2",[1358,"DX","EXPERT",12.6,652,"12+",14450]],
+  ["最強stronger|DX|2",[956,"DX","EXPERT",12.8,789,"12+",14790]],
+  ["初音ミクの激唱|STD|2",[463,"STD","EXPERT",12.4,563,"12",15510]],
+  ["初音ミクの消失|DX|2",[247,"DX","EXPERT",12,640,"12",14030]],
+  ["初音ミクの消失|STD|3",[247,"STD","MASTER",13.9,961,"13+",15960]],
+ ]);
+ function benchmark138(g,r){
+  if(g!=='maimai'||r.removed||r.gap||r.approx||r.missing)return;
+  const ref=benchmarks138.get(r.key);
+  if(!ref)return;
+  const [id,type,diff,base,notes,level,rating]=ref;
+  if(r.type===type&&r.diff===diff&&r.ds===base&&r.dna91?.[0]===notes&&String(r.level)===level)
+   return {rating,url:'https://critlog.me/maimai/songs/'+id}
+ }
  function external137(g,r){
   const check=checks137.get(r.key);
   if(!check||check[0]!==g||r.removed||r.dna91?.[0]!==check[1])return;
@@ -13448,7 +13618,7 @@ const Rank134=(()=>{
   return rows
  }
  const group=(x,digits)=>x.ticks==null?'미평가':(Math.floor(x.ticks/10**(4-digits))/10**digits).toFixed(digits);
- return {build,view,cmp,value,group,index134,anchors,scale,estimate,reference,missingAxes,review,editionNote,external137}
+ return {build,view,cmp,value,group,index134,anchors,scale,estimate,reference,missingAxes,review,editionNote,external137,benchmark138}
 })();
 const rankSources134=new Map();
 function launch134(){
@@ -13475,7 +13645,7 @@ function launch134(){
  query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
  const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
  bar.append(reset,reload,csv);
- rules.append(el('small','','V137 · 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하는 채보은 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
+ rules.append(el('small','','V138 · 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.5·14.6·14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하고 근거 충돌이 없는 검토 채보는 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
  el('small','','상수 환산값 80 초과부터 기본 환산과 게임별 상위권 보정을 35 대 20으로 합칩니다. 보관 대장(V129)의 종합 100·50·10위 상수와 최고권 간격을 기준으로 한 추정치입니다. 게임 간 실측 등가성은 미확인입니다.'),
  el('small','','게임 내 백분위는 선택한 목록에서 더 쉬운 채보와 동일 상수의 절반이 차지하는 비중입니다. 게임 내 같은 상수는 서열표의 종합 순번으로 구분합니다. 노트·체인 수만으로 순서를 정하지 않습니다. 지수가 같으면 게임 내 순위, 근거 등급, 채보 키 순입니다. 소수점 표시 차이가 실측 난이도 차이를 뜻하지 않습니다.'),
  el('small','','표시 중복을 피하기 위해 0.0001 단위로 순번을 조정합니다. 조정된 행에는 조정 전 추정값을 표시합니다. 이 차이는 실력 차이를 의미하지 않습니다. 100은 이론상 상한입니다.'),
@@ -13537,6 +13707,10 @@ function launch134(){
   }
   if(x.tieSize137>1)main.append(el('small','','게임 내 같은 상수 '+x.tieSize137+'개 · 표시 순번 구분'));
   const audit=fold('채보별 근거');
+  if(r.sss138){
+   const ref=el('a','','CRITLOG · SSS 추정 환산 레이팅 ≈ '+r.sss138.rating.toLocaleString()+' ↗');
+   ref.href=r.sss138.url;ref.target='_blank';ref.rel='noopener noreferrer';audit.append(ref)
+  }
   const external=Rank134.external137(x.g,r);
   if(external){
    const link=el('a','',external.label+' ↗');
@@ -15955,7 +16129,7 @@ function mountConstants(game,nav,first,table){
  };
 
  const status=select('상태',[['','전체'],['new','미플레이'],['played','플레이'],['goal','목표곡'],['sss',sd?'S 이상':taiko?'풀콤보 이상':'SSS 이상']]);
- const sort=select('보기',[['rank','전체 순위'],['group','세 자리 묶음'],['compact96','두 자리 접기'],['personal39','개인 상수 순위'],['low','낮은 순'],['base',game==='chuni'?'기준 상수별':'원상수별']]);
+ const sort=select('보기',[['rank','전체 순위'],['group','세 자리 묶음'],['compact96','두 자리 접기'],['large138','큰 묶음순 · 件数順'],['personal39','개인 상수 순위'],['low','낮은 순'],['base',game==='chuni'?'기준 상수별':'원상수별']]);
  const genre=select('장르',[['','전체']]);
  const basis=game==='chuni'?select('상수 근거',[['','전체'],['db','수록 DB'],['rule','고정 규칙'],['reference','타 자료 참고'],['cohort','동일 레벨 중앙값 추정'],['disputed','표기 불일치'],['archive','삭제곡 레벨 추정'],['unknown','미평가']]):null;
  const type=mai?select('채보 종류',[['','전체'],['DX','DX'],['STD','STANDARD']]):null;
@@ -15968,6 +16142,9 @@ function mountConstants(game,nav,first,table){
   for(const [i,name] of classes87.entries())sort.add(new Option(name+' 메달 보유율 낮은 순','vf87'+i));
   sort.add(new Option('Lv.16~20 평균 점수 낮은 순','avg87'))
  }
+ if(mai||game==='chuni')trust.add(new Option('SSS 보정 · SSS補正','review138'));
+ if(mai)trust.add(new Option('SSS 환산 참고 · SSS参考','sss138'));
+ if(sd)trust.add(new Option('모델 내 순서 · 推定順','model138'));
  if(mai)trust.add(new Option('과거 통계 · 過去の統計','history133'));
  if(mai)trust.add(new Option('JP ≠ INTL · 상수 / 定数','edition133'));
  if(sd)trust.add(new Option('Lv.15 · V–VII · 검증 표본 밖','unseen132'));
@@ -16134,6 +16311,7 @@ function mountConstants(game,nav,first,table){
  if(basis)about.append(el('p','','EXP 10·10+에서 개별 상수가 없으면 선택한 판본 범위의 같은 레벨·난이도에서 DB 또는 참고 상수와 구성이 있는 현행곡 100곡 이상을 모아 중앙값으로 임시 배치해요. 신뢰도는 매우 낮음이며 레이팅에는 사용하지 않아요.'));
  if(basis)links.push(['레벨 규칙','https://wikiwiki.jp/chunithmwiki/レーティング・OVER%20POWER'],['2025 DB','https://github.com/zvuc/otoge-db/tree/207f90f178dd9d86a22c0ce06563a60e11feb272/chunithm/data'],['LXNS','https://maimai.lxns.net/api/v0/chunithm/song/list'],['Diving Fish','https://www.diving-fish.com/api/chunithmprober/music_data']);
  if(basis)for(const [day,sha] of Object.entries({"2026-12-11":"591412a590145ff9268275368038c72a83c9e485","2024-05-24": "34b890e6f7f8b45c4f0b88c0dcf40499ae27567a", "2026-06-12": "6c3f5a902ba6122bb85558303c0838d299896db4", "2026-11-25": "257be6bc631b09e2d89cd51a1445af95ccd756d8"}))links.push([day,'https://github.com/zvuc/otoge-db/blob/'+sha+'/chunithm/data/music-ex.json']);
+ if(mai)about.append(el('p','','CRITLOG SSS 환산은 구곡 베스트 35곡을 50곡으로 환산한 레이팅 기준의 표본 추정입니다. 개인 목표나 달성 보장선이 아니며 상수에는 더하지 않습니다. 별도의 SSS 체감 편차는 보정 대상에서만 10%를 반영합니다.'));
  if(mai)links.push(['Diving Fish','https://www.diving-fish.com/api/maimaidxprober/chart_stats'],['체감 표본','https://meta.salt.realtvop.top/meta.next.json'],['maishift','https://maimai.shiftpsh.com/ko/stats']);
  if(sd)about.append(el('p','','Lv.15 미평가 채보의 종합값은 체인 구성·BPM 회귀값과 표본 중앙값을 절반씩 반영해 0.050 단위로 표시해요. 첫 클리어는 표본 중앙값 15.250으로 대체해요. Lv.15의 검증 표본은 I~IV 183개로 V 이후는 포함되지 않아요. Lv.16 구성 회귀는 533개로 검증했어요.'));
  if(sd)links.push(['33514 · Lv.16','https://note.com/mysteriousacco5/n/n06c6db6cf410'],['VF Tool','https://github.com/yuuya1202/sdvx-vf-tool']);
@@ -17984,7 +18162,8 @@ function mountConstants(game,nav,first,table){
   panel.addEventListener('toggle',sync);sync();return btn
  }
  const filterBtn=opener98(filter,tools98,'filterBtn98'),toolsBtn=opener98(tools98,filter,'toolsBtn98');
- box.append(line,filterBtn,favorite,toolsBtn,filter,tools98,status98,rank98,profile,box88,lab90);
+ const quick138=el('div','quick138');
+ box.append(line,filterBtn,favorite,toolsBtn,filter,tools98,status98,rank98,quick138,profile,box88,lab90);
  for(const node of [box88,lab90])node.addEventListener('toggle',()=>{
   const key=node===box88?1:0;
   root.querySelector('.quick92').children[key].setAttribute('aria-pressed',String(node.open))
@@ -18031,6 +18210,7 @@ function mountConstants(game,nav,first,table){
      if(u.aux97.every((n,k)=>n===v.aux97[k])){
       return 'ID순 · 표시 순서만 구분'
      }
+     if(u.model138&&v.model138&&u.aux97[0]!==v.aux97[0])return '반올림 전 모델값 · 추정 순서';
      return (u.aux97[0]!==v.aux97[0]?'사볼 모델 보정':'사볼 추가 보정')+' 기준'
     }
     return axes97[i]+' 기준'
@@ -18147,6 +18327,7 @@ function mountConstants(game,nav,first,table){
      const entry={r,g:game,v:r.fine,grade:evidence127(game,r,0,{v:r.fine}).grade};
      Rank134.review(entry,0,true);
      r.review136=entry.review;
+     if(mai)r.sss138=Rank134.benchmark138(game,r);
      r.fine=entry.v
     }
    }
@@ -18443,6 +18624,46 @@ function mountConstants(game,nav,first,table){
  }
  const value104=r=>mine120?cache120?.get(r)?.v??r.fine:axis104?r.six88?.[axis104]?.v:r.fine;
  const rank104=r=>mine120?cache120?.get(r)?.rank??r.local:axis104?r.six88?.[axis104]?.local:r.local;
+ // Repair only empty regular tiers. Optimize six ordered boundaries in O(7n).
+ // First avoid splitting equal constants, then minimize displacement.
+ function bands138(rows,value,rank,baseGrade){
+  const ordinary=[],mapped=new Map(),split=new Set(),counts=Array(10).fill(0);
+  for(const r of rows){
+   const g=baseGrade(r);counts[g]++;mapped.set(r,g);
+   if(g>0&&g<8)ordinary.push(r)
+  }
+  const n=ordinary.length,empty=counts.slice(1,8).filter(v=>!v).length;
+  const result={grade:r=>mapped.get(r)??baseGrade(r),split,n,empty,changed:0};
+  if(n<7||!empty)return result;
+  ordinary.sort((a,b)=>value(b)-value(a)||(rank(a)??Infinity)-(rank(b)??Infinity)||String(a.key).localeCompare(String(b.key)));
+  const values=ordinary.map(value),few=new Set(values).size<7;
+  let prev=Array(n).fill(null),end=0;
+  prev[0]={cost:0};
+  for(let g=1;g<=6;g++){
+   end+=counts[g];
+   const target=few?g*n/7:end,next=Array(n).fill(null);
+   let best=null;
+   for(let i=g;i<=n-7+g;i++){
+    const p=prev[i-1];
+    if(p&&(!best||p.cost<best.cost))best=p;
+    if(best)next[i]={cost:best.cost+Math.abs(i-target)+(values[i-1]===values[i]?7*n:0),i,p:best}
+   }
+   prev=next
+  }
+  let best=prev.reduce((a,b)=>b&&(!a||b.cost<a.cost)?b:a,null);
+  const cuts=new Set();
+  for(;best.p;best=best.p){
+   cuts.add(best.i);
+   if(values[best.i-1]===values[best.i])split.add(values[best.i])
+  }
+  let g=1;
+  ordinary.forEach((r,i)=>{
+   if(cuts.has(i))g++;
+   if(mapped.get(r)!==g)result.changed++;
+   mapped.set(r,g)
+  });
+  return result
+ }
  function scale104(){
   if(axis104)prepare88();
   const seq=[];
@@ -18483,7 +18704,8 @@ function mountConstants(game,nav,first,table){
    const z=span>=50?Math.sign(v-center)*Math.max(Math.abs(v-center)/width,1.8*(Math.abs(v-center)/span)):(v-center)/width;
    return z>=1.8?1:z>=1?2:z>=.35?3:z>-.35?4:z>-1?5:z>-1.8?6:7
   }
-  return {grade,exception,center,width,low,high,n:own.length}
+  const bands=bands138(all.filter(r=>String(r.level)===lv),value104,rank104,grade);
+  return {grade:bands.grade,exception,center,width,low,high,n:own.length,bands}
  }
  function cover104(r){
   const key=r.cover104||'';
@@ -18560,6 +18782,11 @@ function mountConstants(game,nav,first,table){
   about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 졸업(표기보다 훨씬 어려움), 아래쪽은 입문(표기보다 훨씬 쉬움)으로 분류해요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は卒業（表記よりかなり難しい）、下は入門（表記よりかなり易しい）です。各5譜面以上で中央値が順当な場合のみ比較します。')),
    el('p','',tr('종합에서 두 레벨이 각각 20개 이상이면 추가로 비교해요. %는 두 중앙값 사이를 이동한 비율, ×는 같은 레벨 중앙값에서 벗어난 보정 편차 배수예요. 80%와 3.5배를 모두 넘거나 같으면 통계 이상치예요. 사볼 공략의 불렙·물렙 또는 인접 레벨 평가와 태고위키 S·F는 방향이 일치하면 60%와 1.8배부터 인정해요. 상수 산출에 쓰인 자료와 겹칠 수 있어요. 자료 충돌·삭제곡은 추가 판정에서 제외해요. 검색해도 기준은 그대로예요.','総合で各20譜面以上なら追加判定。%は隣の中央値までの距離に対する割合、×は補正した偏差の倍率です。80%以上かつ3.5倍以上は統計的外れ値。SDVX攻略の詐称・逆詐称や隣接レベル評価、太鼓WikiのS・Fと方向が一致すれば60%以上かつ1.8倍以上。定数と出典が重なる場合があります。資料の矛盾や削除曲は追加判定の対象外。検索で基準は変わりません。')),
    el('p','',tr('개인차는 공략 표기나 30건 이상 점수 표본의 표준편차 5%p 이상을 뜻해요. 실력 차이도 영향을 줄 수 있어요.','個人差は攻略資料の表記、または30件以上のスコアで標準偏差5ポイント以上が目安です。実力差の影響も含みます。')));
+  if(scale.bands.changed){
+   note.append(el('small','',tr('일반 7단계의 빈 구간을 레벨 내 순서로 보완했어요.','通常7段階の空きをレベル内の順で補いました。')+
+    (scale.bands.split.size?tr(' 같은 상수를 나눈 곳은 표시 순서일 뿐이에요.',' 同一定数内の区分は表示順のみです。'):'')))
+  }else if(scale.bands.n<7)note.append(el('small','',tr('일반 평가 채보가 7개 미만이라 일부 단계가 비어 있어요.','通常評価が7譜面未満のため空きがあります。')));
+  about.append(el('p','',tr('검색·필터와 무관하게 레벨 전체에서 먼저 분류합니다. 일반 채보가 7개 이상이면 같은 상수를 최대한 유지하며 최상~최하에 최소 1개씩 배치합니다.','検索前のレベル全体で分類します。通常評価が7譜面以上なら同一定数をなるべくまとめ、最上位から最下位まで各1譜面以上配分します。')));
   const goal=axis104===0?'':axis104===1?(mai?tr('A 이상','A以上'):tr('클리어','クリア')):(sd?'S':mai||game==='chuni'?'SSS':tr('고득점','高スコア'));
   function display(){
    groups.replaceChildren();
@@ -18600,6 +18827,9 @@ function mountConstants(game,nav,first,table){
       }
       const v=value104(r),rank=rank104(r);
       const tag=t=>caption.append(el('em','tag104',t));
+      if(!axis104&&!mine120&&r.review136)tag(tr('SSS 보정','SSS補正'));
+      if(!axis104&&!mine120&&r.sdOrder97?.model138)tag(tr('모델 추정','モデル推定'));
+      if(i>=1&&i<=7&&scale.bands.split.has(v))tag(tr('같은 상수 · 순번 구분','同一定数・表示順'));
       if(r.flag90||r.i90?.[2]>=50)tag(tr('개인차','個人差'));
       if(r.gap)tag(tr('자료 차이','資料差'));
       if(axis104&&r.six88[axis104]?.mine)tag(tr('내 평가','自己評価'));
@@ -18945,6 +19175,7 @@ function mountConstants(game,nav,first,table){
    fact(mai?'달성률':'저장 점수',score==null?'미기록':format40(score));
    const editionNote=Rank134.editionNote(game,r);
    if(editionNote)fact('판본 확인',editionNote);
+   if(r.sss138)fact(tr106('SSS 환산 (참고)','SSS換算（参考）'),'≈ '+r.sss138.rating.toLocaleString()+' · CRITLOG');
    const verified137=Rank134.external137(game,r);
    if(verified137)fact('외부 대조',verified137.label);
    if(r.review136)fact('종합 보정 전 → 후',(r.review136.original/1000).toFixed(3)+' → '+(r.fine/1000).toFixed(3)+' · SSS 추정');
@@ -19100,6 +19331,14 @@ function mountConstants(game,nav,first,table){
   }
   brief.append(title98,el('small','',meta98));
   brief.insertAdjacentHTML('beforeend',tags106(game,r.dna91,(dim106(sort.value)>=0?dim106(sort.value):r.main110??-1),r.guide107,pattern107.value||q.value.trim()));
+  if(r.sss138)brief.append(el('small','source138',tr106('SSS 추정 환산 레이팅 ≈ ','SSS推定換算レート ≈ ')+r.sss138.rating.toLocaleString()));
+  if(r.review136)brief.append(el('small','source138',tr106('SSS 보정 ','SSS補正 ')+format103(r.review136.original)+' → '+format103(r.fine)));
+  if(r.sdOrder97?.model138)brief.append(el('small','source138',tr106('0.050 단위 추정 · 모델 내 순서','0.050単位の推定・モデル内順')));
+  if(sd&&r.gap&&r.rawLevel)brief.append(el('small','warning98','VF '+r.rawLevel+' · '+tr106('평가 차이','評価差')));
+  if(r.sss138||r.review136){
+   const ref=el('a','',tr106('CRITLOG 통계 ↗','CRITLOG 統計 ↗'));
+   ref.href=(r.sss138||r.review136).url;ref.target='_blank';ref.rel='noopener noreferrer';middle.append(ref)
+  }
   if(r.fallback97)brief.append(el('small','warning98','동점 · 표시 순서만 구분'));
   const rowHead=el('summary','',r.tie?'동점 근거 · 도구':'근거 · 도구'),extra=el('div','controls98');
   const inline=el('div','inline98');inline.append(star,edit);
@@ -19118,11 +19357,34 @@ function mountConstants(game,nav,first,table){
   }
   append();
  }
+ function groupInfo138(items){
+  let min=Infinity,max=0,played=0,review=0,model=0,conflict=0;
+  for(const r of items){
+   if(r.local>0){min=Math.min(min,r.local);max=Math.max(max,r.local)}
+   if(r.score!=null)played++;
+   if(r.review136)review++;
+   if(r.sdOrder97?.model138)model++;
+   if(r.gap||r.conflict97)conflict++
+  }
+  return {min,max,played,review,model,conflict}
+ }
+ function toolbar138(){
+  const tr=tr106,bar=el('div','tools138');
+  for(const [value,ko,ja] of [['rank','순위','順位'],['group','0.001 묶음','0.001別'],['compact96','0.01 묶음','0.01別'],['large138','큰 묶음순','件数順']]){
+   const b=button(tr(ko,ja));
+   b.setAttribute('aria-pressed',String(sort.value===value));
+   b.onclick=()=>{sort.value=value;sort.onchange()};bar.append(b)
+  }
+  quick138.replaceChildren(bar);
+  if(sort.value==='large138'||sort.value==='compact96')quick138.append(el('small','',sort.value==='large138'?
+   tr('같은 레벨·세 자리 상수의 채보가 많은 순입니다.','同じレベル・小数3桁の定数ごとに件数順で表示します。'):
+   tr('소수 셋째 자리를 버려 묶습니다. 원래 상수는 유지됩니다.','小数第3位を切り捨ててまとめます。元の定数は変わりません。')))
+ }
  function draw(force=false){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
@@ -19136,6 +19398,8 @@ function mountConstants(game,nav,first,table){
   const played=shown.filter(r=>r.score!=null).length,missing=shown.filter(r=>!r.fine).length;
   hint.textContent=shown.length.toLocaleString()+'채보 · 플레이 '+played.toLocaleString()+' · 미평가 '+missing.toLocaleString();
   for(const t of [lab90,box88])t.querySelector('.level92').value=level.value;
+  quick138.hidden=mode103;
+  if(!mode103)toolbar138();
   const same96=shown.filter(r=>r.tie);
   const fallback96=same96.filter(r=>r.fallback97).length;
   hint.append(el('div','rankNote96',notice96+' 현재 목록 중 동일 상수 '+same96.length.toLocaleString()+'개 · 표시 순서만 구분한 이웃이 있는 채보 '+fallback96.toLocaleString()+'개'));
@@ -19183,6 +19447,7 @@ function mountConstants(game,nav,first,table){
   }
   const fragment=document.createDocumentFragment();
   const ordered=[...groups];
+  if(sort.value==='large138')ordered.sort((a,b)=>Number(!a[1][0].fine)-Number(!b[1][0].fine)||b[1].length-a[1].length);
   if(['group','compact96','base'].includes(sort.value)){
    for(const entry of ordered.filter(([,items])=>!items[0].fine)){
     const i=ordered.findLastIndex(([,items])=>items[0].fine&&items[0].level===entry[1][0].level);
@@ -19192,7 +19457,11 @@ function mountConstants(game,nav,first,table){
   }
   for(const [k,items] of ordered){
    const d=el('details'),h=el('summary','',k);
-   h.append(el('span','',items.filter(r=>r.score!=null).length+' / '+items.length));d.append(h);
+   const {min,max,played,review,model,conflict}=groupInfo138(items),tr=tr106;
+   const range=max?tr('레벨 내 ','Lv内 ')+min+(min===max?'':'~'+max)+tr('위','位'):'';
+   const line=[range,tr('플레이 ','プレイ ')+played+' / '+items.length,review?'SSS '+tr('보정 ','補正 ')+review:'',
+    model?tr('모델 순서 ','推定順 ')+model:'',conflict?tr('자료 차이 ','資料差 ')+conflict:''].filter(Boolean);
+   h.append(el('span','count138',items.length+tr('채보','譜面')),el('span','range138',line.join(' · ')));d.append(h);
    const show=()=>{if(d.children.length===1){const body=el('div');d.append(body);fill(body,items)}};
    d.ontoggle=()=>{if(!d.isConnected)return;if(d.open){expanded.add(k);show()}else expanded.delete(k)};
    if(expanded.has(k)||groups.size===1){d.open=true;show()}
@@ -19239,7 +19508,9 @@ function mountConstants(game,nav,first,table){
     data[i+1].push(x?fmt88(x):'',x?.why||'미확인',x?.rank,x?.local)
    })
   }
-  data[0].push('레벨 공동 순위','레벨 동점 끝','레벨 평가 수','레벨 상위 비율','0.050 상승 시 공동 순위','0.050 하락 시 공동 순위');
+  data[0].push('SSS 보정 전 상수','SSS 체감 편차','SSS 추정 환산 레이팅','CRITLOG 출처','반올림 전 모델 순서 적용');
+  shown.forEach((r,i)=>data[i+1].push(r.review136?format103(r.review136.original):'',r.review136?.offset,r.sss138?.rating,(r.review136||r.sss138)?.url,r.sdOrder97?.model138?'Y':''));
+  data[0].push('동일 상수 레벨 순번 시작','동일 상수 레벨 순번 끝','레벨 평가 수','레벨 상위 비율','0.050 상승 시 공동 순위','0.050 하락 시 공동 순위');
   shown.forEach((r,i)=>{
    const b=r.levelBand;data[i+1].push(...(b?[b.first,b.last,b.n,b.top,b.up,b.down]:Array(6).fill('')))
   });

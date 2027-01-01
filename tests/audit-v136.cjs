@@ -22,7 +22,8 @@ async function audit(){
  const snapshot=()=>crypto.createHash('sha256').update(JSON.stringify(sources)).digest('hex');
  const before=snapshot(),{ranked,unranked,coverage}=R.build(sources);
  assert.deepEqual(Array.from(coverage,x=>[x.ranked,x.unranked]),[[6552,12],[7074,0],[8741,0],[5589,19]]);
- assert.equal(count(ranked,x=>x.review),64);
+ assert.equal(count(ranked,x=>x.review&&!x.review.batch138),64);
+ assert.equal(count(ranked,x=>x.review?.batch138),61);
  const boundaries=[],ties=[],levels=[],bands=[],flags=[],axes=[];
  for(let i=0;i<5;i++){
   const {ranked:a,unranked:u}=R.build(sources,i);
@@ -89,11 +90,11 @@ async function audit(){
  const grid=(h,a)=>table([h,h.map(()=> '---'),...a]);
  const row=x=>[names[x.g],x.r.level,x.r.title,x.r.type+' '+x.r.diff,x.gameRank,x.levelRank,fmt(x.v),x.grade,x.source,x.cross||'—',x.same,R.editionNote(x.g,x.r)||(edition(x)?['jp','intl'].map(k=>k+' '+x.r.edition133[k].level+' ('+x.r.edition133[k].ds+')').join(' / '):'—'),x.r.reason||''];
  console.log('flags',flags.length,'excluded',unranked.length);
- if(unified&&process.argv.includes('--write')){
+ if(unified&&process.argv.includes('--write')&&!ranked.some(x=>x.review?.batch138)){
   fs.writeFileSync('docs/V137-order.md','# V137 동일 상수 비교\n\n[검사 기준](V137.md)\n\n'+grid(['레벨','최대 묶음 상수','크기','순위 구간','순번 차이 수','최대 이동'],ties)+'\n');
   return
  }
- if(process.argv.includes('--write')){
+ if(!unified&&process.argv.includes('--write')){
   const out=['# V136 전 레벨 감사 결과','[검사 기준과 해석](V136.md)','## 구간별 결과',grid(header,bands),'## 목표별 평가 수',grid(['목표',...Object.values(names)],axes),'## 레벨별 결과',grid([...header,'미평가','중앙값'],levels),'## 인접 레벨 비교',grid(['경계','앞선 채보','역전 쌍','전체 쌍','비율','아래 레벨 최고','위 레벨 최저'],boundaries),'## 동일 상수 안에서의 순번 비교',grid(['레벨','최대 묶음 상수','크기','순위 구간','순번 차이 수','최대 이동'],ties),'## 미평가 목록',grid(['게임','Lv','곡','채보','사유'],unranked.map(x=>[names[x.g],x.r.level,x.r.title,x.r.type+' '+x.r.diff,x.source]))];
   fs.writeFileSync('docs/V136-levels.md',out.join('\n\n')+'\n');
   const h=['게임','Lv','곡','채보','게임 순위','레벨 순위','상수','등급','근거','경계','같은 값','판본','상세'];
