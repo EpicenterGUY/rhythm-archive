@@ -1490,7 +1490,7 @@ body .traits106 em.guide107{background:color-mix(in srgb,#a377ff 15%,var(--panel
 <p>자료 기반은 원표·공략·∇ 표기, 모델 추정은 통계 모델을 쓴 값이에요. 잠정은 비교 자료가 부족해 레벨 중앙에 임시로 놓은 값이에요. Lv.15~16 잠정은 칩 수에 따라 최대 ±0.05만 조정하며 실제 난이도 차이는 검증되지 않았어요.</p>
 <p>한·일 추가 공략은 기록 → 채보 분석에서 확인하세요. 기존 원표와 BEMANIWiki 난이도 방향을 우선하고, 둘 다 없으면 추가 공략을 적용해요. S와 PUC는 별도 자료가 있어야 순위를 매겨요.</p>
 <p>개인 예상은 같은 레벨의 유사곡에 내 상수를 3곡 이상 입력하면 표시돼요. 잠정 채보는 제외해요. 내 상수 순위는 이 기기에 저장한 체감 상수만 비교해요. 잠정 채보도 포함하며 검색해도 순위는 유지돼요. 실질 대비 +는 더 어렵게, −는 더 쉽게 느꼈다는 뜻이에요.</p>
-<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 종합 순위에 잠정 채보를 포함하며 필터를 바꿔도 순위는 유지돼요. 종합 상수 동점은 Lv.1~6과 15는 채보 구성 모델, Lv.7~14는 세 모델의 종합값, Lv.16~20 S·PUC 등급과 Lv.16~19의 채보 구성으로 구분해요. 보조 자료가 없으면 중앙에 놓아요. 남은 동점은 그룹 전부에 충돌 없는 체인 자료가 있으면 체인 수 내림차순으로, 그래도 같으면 곡 ID와 채보 종류로 구분해요. 다른 순위의 동점은 기존 ID순이에요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
+<p>Lv.1~20의 표기 레벨로 묶고 실질 상수로 순위를 계산해요. 종합 순위에 잠정 채보를 포함하며 필터를 바꿔도 순위는 유지돼요. 종합 상수 동점은 Lv.1~6과 15는 채보 구성 모델, Lv.7~14는 세 모델의 종합값, Lv.16~20 S·PUC 등급과 Lv.16~19의 채보 구성으로 구분해요. 보조 자료가 없으면 중앙에 놓아요. 남은 동점은 곡 ID와 채보 종류로 표시 순서만 정해요. 다른 순위의 동점은 기존 ID순이에요. 실질 상수와 내 상수는 VF에 영향을 주지 않아요.</p>
 <p>Lv.17 이상은 ∇ 수치를 기준으로 첫 클리어 등급이 있으면 60 대 40으로 합산합니다. Lv.15~16은 첫 클리어 등급 구간의 중앙값과 공략 평가를 참고합니다. 서로 일치하는 두 자료가 있을 때만 보통 신뢰도로 표시합니다. 별도의 레벨 비교가 있으면 위 보정 규칙을 우선합니다.</p>
 <p>Lv.1~14는 <a href="https://bemaniwiki.com/?SOUND+VOLTEX+%E2%88%87" target="_blank" rel="noopener">BEMANIWiki</a> 평가와 칩·롱·레이저 구성 및 BPM을 활용합니다. 불렙과 물렙 344건의 곡별 5분할 검증에서 방향 판별 균형 정확도는 80.4%였어요. 모델 출력 0.30 이하 / 0.70 이상만 하위(.25) / 상위(.75) 대표값으로 표시합니다. 소수점 단위의 정확도는 검증되지 않았어요. 모델이 애매한 경우 레벨 중앙 부근으로 좁혀 잠정 표시합니다.</p>
 <p>패턴 순위는 곡 상세 → 채보 분석 → 내 KSH 패턴 분석에서 직접 읽은 파일만 비교합니다. 건반은 1초 최대 입력 수, 지속 밀도는 가장 바쁜 10초의 초당 평균입니다. 노브는 직각과 반전, 복합은 노브 중 버튼 입력 행, 시각 변화는 일부 속도·화면 명령의 분당 횟수입니다. 실제 체력이나 손 교차, 인식 난도를 확정할 수는 없어요. 분석값은 이 브라우저에 저장하며 전적 백업에는 포함되지 않아요.</p>
@@ -12040,7 +12040,7 @@ function detailText(c){
  if(!d)return '';
  const span=d.first===d.last?d.first:d.first+'~'+d.last;
  const reason=tie14.get(c.key)?.label||'보조 자료 없음';
- return '기준 '+formatDS(b.base)+' · 그룹 '+span+'위 / '+d.group.length+' · '+reason+(d.first!==d.last?' · 동일 근거는 체인 수 비교 가능 시 많은 순, 그 밖에는 ID순':'');
+ return '기준 '+formatDS(b.base)+' · 그룹 '+span+'위 / '+d.group.length+' · '+reason+(d.first!==d.last?' · 동일 근거는 ID순':'');
 }
 function detailPanel(c){
  const b=overview.get(c.key),d=b?.detail;
@@ -12052,29 +12052,9 @@ function detailPanel(c){
  return '<details class="fine20"><summary>'+esc(detailText(c))+'</summary>'+rows.join('')+'<small>같은 기준 상수 안에서 비교한 순서예요. ID는 나열 순서에만 사용해요. 0.001 차이는 체감 측정값이 아니에요.</small></details>';
 }
 const ranking=new Map();
-// Final chart-based comparison inside an exact SDVX model tie only.
-function chain97(c){
- if(source(c)?.conflict)return null;
- const value=quantity(c,3);
- return Number.isFinite(value)&&value>0?value:null
-}
 function rankBy(id,items,metric){
  const sorted=items.map(c=>({c,x:metric(c),aux:id==='overall'?tie14.get(c.key):null}))
   .filter(t=>Number.isFinite(t.x)).sort((a,b)=>b.x-a.x||compareAux(a.aux,b.aux)||stable(a.c,b.c));
- if(id==='overall'){
-  for(let i=0;i<sorted.length;){
-   let j=i+1;
-   while(j<sorted.length&&sorted[i].x===sorted[j].x&&!compareAux(sorted[i].aux,sorted[j].aux))j++;
-   if(j-i>1){
-    const run=sorted.slice(i,j);
-    if(run.every(t=>chain97(t.c)!=null)){
-     run.sort((a,b)=>chain97(b.c)-chain97(a.c)||stable(a.c,b.c));
-     run.forEach((t,k)=>{t.byChain=true;sorted[i+k]=t})
-    }
-   }
-   i=j
-  }
- }
  const counts={},levels={},map=new Map(),spans=new Map();
  for(const {c} of sorted){const l=Math.floor(c.level);counts[l]=(counts[l]||0)+1}
  sorted.forEach(({c,x},i)=>{
@@ -12083,9 +12063,9 @@ function rankBy(id,items,metric){
   const aux=sorted[i].aux;
   if(!spans.has(x))spans.set(x,{first:i+1});
   const span=spans.get(x);span.last=i+1;
-  const residual=[sorted[i-1],sorted[i+1]].some(t=>t?.x===x&&!compareAux(t.aux,aux)&&(!sorted[i].byChain||chain97(c)===chain97(t.c)));
-  const reason=(aux?.label||'자료 없음 · 중앙')+(sorted[i].byChain?' → 체인 수':'')+(residual?' → ID순':'');
-  map.set(c.key,{x,span,reason,aux97:[aux?.weight??0,aux?.secondary??0],chain97:!!sorted[i].byChain,all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
+  const residual=[sorted[i-1],sorted[i+1]].some(t=>t?.x===x&&!compareAux(t.aux,aux));
+  const reason=(aux?.label||'자료 없음 · 중앙')+(residual?' → ID순':'');
+  map.set(c.key,{x,span,reason,aux97:[aux?.weight??0,aux?.secondary??0],all:i+1,lv:levels[l],total:sorted.length,size:counts[l],tie:sorted[i-1]?.x===x||sorted[i+1]?.x===x});
  });
  ranking.set(id,map);
 }
@@ -13291,22 +13271,12 @@ const Rank134=(()=>{
   const r=x.r;
   return [({S:4,A:3,B:2,C:1})[x.grade]||0,r.fine||r.rankAxes134[0]?.v||0]
  }
- function refineTies(group,goal){
-  // Only compare secondary measurements available for every chart in this tie.
-  const shared=[1,2,3,4].filter(i=>i!==goal&&group.every(x=>{
-   const a=x.r.rankAxes134[i];return a&&valid(a)&&['A','B'].includes(a.grade)
-  }));
-  if(shared.length)for(const x of group)x.criteria.push(shared.reduce((sum,i)=>sum+x.r.rankAxes134[i].v,0));
-  for(const read of [x=>x.g==='taiko'?(x.r.dna91?.[2]??x.r.structure?.meanPerSec):null,x=>x.r.dna91?.[0]??x.r.count]){
-   if(group.every(x=>Number.isFinite(read(x))&&read(x)>0))for(const x of group)x.criteria.push(read(x))
-  }
-  return group.sort(tie)
- }
- function tie(a,b){
-  const x=a.criteria,y=b.criteria;
-  // Cross-game chart counts and raw constants have incompatible units.
-  if(a.g===b.g)for(let i=0;i<x.length;i++){if(x[i]!==y[i])return y[i]-x[i]}
-  return compareKey(String(a.r.key),String(b.r.key))
+ // common49 already establishes the game order. Use its ordinal for equal
+ // values only, including goal axes, just like calculate109. Rows without
+ // local ranks (e.g. reference-only charts) follow ranked rows.
+ function refineTies(group){
+  const ordinal=x=>Number.isInteger(x.r.rank)&&x.r.rank>0?x.r.rank:Infinity;
+  return group.sort((a,b)=>ordinal(a)-ordinal(b)||compareKey(String(a.r.key),String(b.r.key)))
  }
  const cmp=(a,b)=>a.index-b.index;
  const compareKey=(a,b)=>a<b?-1:a>b?1:0;
@@ -13385,6 +13355,25 @@ const Rank134=(()=>{
   ["祈 -我ら神祖と共に歩む者なり-|MAS",{"g":"chuni","id":1086,"count":4444,"offset":0.1,"sss":58,"base":15.7,"level":"15+","diff":"MAS","type":""}],
   ["創 -汝ら新世界へ歩む者なり-|MAS",{"g":"chuni","id":2891,"count":5000,"offset":-0.1,"sss":68,"base":15.7,"level":"15+","diff":"MAS","type":""}]
  ]);
+ // External checks describe the evidence, never change the scoring input.
+ const checks137=new Map([
+  ['cyber sparks|STD|4',['maimai',945,13.8,466,'국제판 13.8 · SSS 체감 편차 +0.5 (참고)']],
+  ['キュリオシティ|EXH',['sdvx',1724,15,1367]],
+  ['victim|EXH',['sdvx',1923,16,30667]],
+  ['masterstroke|EXH',['sdvx',2213,17.5,25]],
+  ['all clear!!|MXM',['sdvx',2061,17.5,1212]]
+ ]);
+ function external137(g,r){
+  const check=checks137.get(r.key);
+  if(!check||check[0]!==g||r.removed||r.dna91?.[0]!==check[1])return;
+  const [,count,base,id,label]=check;
+  if(g==='maimai'){
+   if(r.ds!==base||r.type!=='STD'||r.diff!=='Re:MASTER')return;
+   return {url:'https://critlog.me/maimai/songs/'+id,label:'CRITLOG · '+label}
+  }
+  if(r.rawLevel!==base||!r.key.endsWith('|'+r.diff))return;
+  return {url:'https://sdvx.info/songs/'+id+'/'+r.diff,label:'SDVX Info · VF 기준 '+base+' · '+count+'체인 (체감 상수와 별도)'}
+ }
  function missingAxes(r,snapshot){
   const axes=Array.from({length:5},()=>({grade:'U',source:'absent'}));
   if(r.key==='xaleid◆scopix|DX|0'&&r.type==='DX'&&r.diff==='BASIC'&&snapshot?.level==='7+'&&snapshot.notes===600)
@@ -13427,14 +13416,14 @@ const Rank134=(()=>{
    const n=eligible.length,levels=new Map();
    for(let i=0;i<n;){
     let j=i+1;while(j<n&&eligible[j].v===eligible[i].v)j++;
-    if(j-i>1)eligible.splice(i,j-i,...refineTies(eligible.slice(i,j),goal));
+    if(j-i>1)eligible.splice(i,j-i,...refineTies(eligible.slice(i,j)));
     // Mid-distribution percentile keeps 100 reserved even for a unique leader.
     const num=2*n-i-j,den=2*n,index=estimate(g,eligible[i].v);
     const percentile=(100*num/den).toFixed(4);
     for(let k=i;k<j;k++){
      const x=eligible[k],level=String(x.r.level),levelRank=(levels.get(level)||0)+1;
      levels.set(level,levelRank);
-     Object.assign(x,{num,den,index,percentile,gameRank:k+1,n,levelRank});
+     Object.assign(x,{num,den,index,percentile,tieSize137:j-i,gameRank:k+1,n,levelRank});
      ranked.push(x)
     }
     i=j
@@ -13442,7 +13431,7 @@ const Rank134=(()=>{
    coverage.push({g,ranked:n,unranked:unranked.filter(x=>x.g===g).length})
   }
   // Interleave equally rated game cohorts without sorting on game codes.
-  ranked.sort((a,b)=>cmp(b,a)||b.criteria[0]-a.criteria[0]||a.gameRank-b.gameRank||
+  ranked.sort((a,b)=>cmp(b,a)||a.gameRank-b.gameRank||b.criteria[0]-a.criteria[0]||
    compareKey(String(a.r.key),String(b.r.key))||compareKey(a.r.title,b.r.title));
   allocate(ranked);
   unranked.sort(stable);
@@ -13459,7 +13448,7 @@ const Rank134=(()=>{
   return rows
  }
  const group=(x,digits)=>x.ticks==null?'미평가':(Math.floor(x.ticks/10**(4-digits))/10**digits).toFixed(digits);
- return {build,view,cmp,value,group,index134,anchors,scale,estimate,reference,missingAxes,review,editionNote}
+ return {build,view,cmp,value,group,index134,anchors,scale,estimate,reference,missingAxes,review,editionNote,external137}
 })();
 const rankSources134=new Map();
 function launch134(){
@@ -13486,9 +13475,9 @@ function launch134(){
  query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
  const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
  bar.append(reset,reload,csv);
- rules.append(el('small','','V135 · 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하는 채보은 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
+ rules.append(el('small','','V137 · 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하는 채보은 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
  el('small','','상수 환산값 80 초과부터 기본 환산과 게임별 상위권 보정을 35 대 20으로 합칩니다. 보관 대장(V129)의 종합 100·50·10위 상수와 최고권 간격을 기준으로 한 추정치입니다. 게임 간 실측 등가성은 미확인입니다.'),
- el('small','','게임 내 백분위는 선택한 목록에서 더 쉬운 채보와 동일 상수의 절반이 차지하는 비중입니다. 같은 지수에서는 근거 등급과 게임 내 순위, 채보 키를 사용합니다. 게임 내 같은 상수에서는 근거 등급·종합 상수·공통 목표 자료·태고 밀도·노트 수·키 순으로 구분합니다.'),
+ el('small','','게임 내 백분위는 선택한 목록에서 더 쉬운 채보와 동일 상수의 절반이 차지하는 비중입니다. 게임 내 같은 상수는 서열표의 종합 순번으로 구분합니다. 노트·체인 수만으로 순서를 정하지 않습니다. 지수가 같으면 게임 내 순위, 근거 등급, 채보 키 순입니다. 소수점 표시 차이가 실측 난이도 차이를 뜻하지 않습니다.'),
  el('small','','표시 중복을 피하기 위해 0.0001 단위로 순번을 조정합니다. 조정된 행에는 조정 전 추정값을 표시합니다. 이 차이는 실력 차이를 의미하지 않습니다. 100은 이론상 상한입니다.'),
  ...ids50.map(g=>el('small','',names50[g]+' · 기본 상수 → 지수 '+Rank134.anchors[g].slice(1).map((v,i)=>v+' → '+Rank134.scale[i+1]).join(' / '))),
  el('small','','검색·게임·레벨·종류·지수 범위·정렬은 기존 순위를 유지합니다. 지수 구간은 표시값 기준으로 양끝 포함, 묶음은 표시값의 소수 자릿수 내림. U 또는 해당 목표 자료가 없는 채보는 미평가에 표시합니다. 종합/목표 값은 V133 공통 산식, 개인 평가는 제외합니다.'),
@@ -13546,7 +13535,13 @@ function launch134(){
    const link=el('a','','원상수 누락 · 7.9 참고값 확인 ↗');
    link.href='https://critlog.me/maimai/songs/1239';link.target='_blank';link.rel='noopener noreferrer';main.append(link)
   }
+  if(x.tieSize137>1)main.append(el('small','','게임 내 같은 상수 '+x.tieSize137+'개 · 표시 순번 구분'));
   const audit=fold('채보별 근거');
+  const external=Rank134.external137(x.g,r);
+  if(external){
+   const link=el('a','',external.label+' ↗');
+   link.href=external.url;link.target='_blank';link.rel='noopener noreferrer';audit.append(link)
+  }
   const axes=['기본 종합','클리어','고득점','FC','최고 달성'];
   audit.append(el('small','',axes.map((name,i)=>{
    const a=r.rankAxes134?.[i];return name+' '+(a?.v&&a.grade!=='U'?(a.v/1000).toFixed(3)+' ('+a.grade+')':'자료 없음')
@@ -18021,10 +18016,9 @@ function mountConstants(game,nav,first,table){
  const notice96='주관적 순위 · 동일 상수도 개별 순번을 부여해요. 세 자리 표시는 원자료의 정밀도를 뜻하지 않아요.';
  function tie96(r){
   if(sd&&r.original)return [-r.original];
-  const d=r.dna91||[];
-  return [r.signal,d[taiko?2:0],d.at(-1),...(taiko?[r.dbDensity126,d[0],d[3]]:sd?[]:[d[3],d[mai?5:4]])]
+  return taiko?[r.signal,r.dna91?.[2],r.dbDensity126]:[r.signal]
  }
- const axes97=[mai?'보정 체감':'구성 지표',taiko?'평균 밀도':sd?'체인 수':'노트 수','BPM',...(taiko?['DB 밀도','최대 콤보','BPM 폭']:['슬라이드 비율',mai?'브레이크 비율':'에어 비율'])];
+ const axes97=taiko?['구성 지표','평균 밀도','DB 밀도']:[mai?'보정 체감':'구성 지표'];
  function compare96(a,b,reason=false){
   const x=tie96(a),y=tie96(b);
   for(let i=0;i<Math.max(x.length,y.length);i++){
@@ -18035,7 +18029,6 @@ function mountConstants(game,nav,first,table){
     if(sd&&a.original&&b.original){
      const u=a.sdOrder97,v=b.sdOrder97;
      if(u.aux97.every((n,k)=>n===v.aux97[k])){
-      if(u.chain97&&v.chain97&&a.dna91[0]!==b.dna91[0])return '체인 수 기준';
       return 'ID순 · 표시 순서만 구분'
      }
      return (u.aux97[0]!==v.aux97[0]?'사볼 모델 보정':'사볼 추가 보정')+' 기준'
@@ -18074,18 +18067,18 @@ function mountConstants(game,nav,first,table){
       const x=r.sdOrder97.aux97[i],y=peer.sdOrder97.aux97[i];
       metric(n,x,y,!p.fallback&&x!==y&&(i===0||r.sdOrder97.aux97[0]===peer.sdOrder97.aux97[0]))
      }
-     metric('체인 수',r.dna91[0],peer.dna91[0],p.why==='체인 수 기준');
-     box.append(el('small','','선택 근거 · '+(r.orderInfo||'자료 없음').split(' → 체인 수')[0].split(' → ID순')[0]+' / 이웃 근거 · '+(peer.orderInfo||'자료 없음').split(' → 체인 수')[0].split(' → ID순')[0]))
+     metric('체인 수 (참고)',r.dna91[0],peer.dna91[0],false);
+     box.append(el('small','','선택 근거 · '+(r.orderInfo||'자료 없음')+' / 이웃 근거 · '+(peer.orderInfo||'자료 없음')))
     }else{
      const a=tie96(r),b=tie96(peer);
      axes97.forEach((n,i)=>metric(n,a[i],b[i],p.why===n+' 기준'))
     }
     box.append(values);
-    if(p.fallback)box.append(el('small','',sd&&(r.conflict97||peer.conflict97)?'레벨 자료가 충돌해 이 그룹은 체인 수를 순위에 사용하지 않았어요.':'난이도 차이를 판단할 근거가 부족해요.'));
+    if(p.fallback)box.append(el('small','','난이도 차이를 판단할 근거가 부족해요.'));
     const vs=button('채보 DNA 비교');vs.onclick=()=>open91(r,list,false,peer);box.append(vs);d.append(box)
    }
    const why=fold('정렬 방식');
-   why.append(el('p','raHint',sd?'같은 상수와 모델 보정값 안에서 모든 채보의 체인 수가 확인된 경우에만 체인 수가 많은 쪽을 앞에 둬요. 모델 보정에서 미제공 값은 정렬용 중립값 0을 써요.':axes97.join(' → ')+' 순으로 값이 큰 쪽을 앞에 둬요. 비율은 % 단위예요.'),
+   why.append(el('p','raHint',sd?'같은 상수와 모델 보정값에서는 ID로 순서만 구분해요. 모델 보정에서 미제공 값은 정렬용 중립값 0을 써요.':axes97.join(' → ')+' 순으로 값이 큰 쪽을 앞에 둬요. 비율은 % 단위예요.'),
     el('p','raHint','비교값이 없거나 같으면 자료 유무·곡명·난이도·ID로 순서만 나눠요. 표는 최대 소수 여섯 자리까지 표시하고 순번은 반올림 전 값으로 계산해요.'));
    d.append(why);d.showModal()
   };
@@ -18952,6 +18945,8 @@ function mountConstants(game,nav,first,table){
    fact(mai?'달성률':'저장 점수',score==null?'미기록':format40(score));
    const editionNote=Rank134.editionNote(game,r);
    if(editionNote)fact('판본 확인',editionNote);
+   const verified137=Rank134.external137(game,r);
+   if(verified137)fact('외부 대조',verified137.label);
    if(r.review136)fact('종합 보정 전 → 후',(r.review136.original/1000).toFixed(3)+' → '+(r.fine/1000).toFixed(3)+' · SSS 추정');
    fact('공통 상수',r.fine?(r.fine/1000).toFixed(3):'미평가');
    fact('전체 순위',r.rank?r.rank.toLocaleString()+'위':'—');

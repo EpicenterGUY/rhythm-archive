@@ -34,5 +34,5 @@ vm.runInContext(path?fs.readFileSync(path,'utf8'):s,ctx,{filename:'s'+(++i)})}
 module.exports=async function catalog(){
  // Drain fetch/Response.json promise chains without triggering UI timers.
  await new Promise(resolve=>setImmediate(resolve));
- return {R:ctx.R,sources:['maimai','chuni','sdvx','taiko'].map(g=>[g,ctx.S.get(g)('').rows])}
+ return {R:ctx.R,byArea:area=>[...ctx.S].flatMap(([g,f])=>{const s=f(area);return s?[[g,s.rows]]:[]}),sources:['maimai','chuni','sdvx','taiko'].map(g=>[g,ctx.S.get(g)('').rows])}
 }

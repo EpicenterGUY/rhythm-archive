@@ -81,12 +81,18 @@ async function audit(){
  assert.equal(count(ranked,conflict),410);
  assert.equal(count(ranked,x=>x.cross),1);
  assert.equal(ranked.find(x=>x.cross).r.key,'HECATONCHEIR|EXP');
- assert.deepEqual(ties.find(r=>r[0]==='마이 13+').slice(1),['13.700',151,'242~392',392,142]);
- assert.deepEqual(ties.find(r=>r[0]==='사볼 15').slice(1),['15.300',214,'90~303',360,209]);
+ const unified=typeof R.external137==='function';
+ if(unified)assert(ties.every(t=>t[4]===0&&t[5]===0),'game and overall tie order must agree');
+ assert.deepEqual(ties.find(r=>r[0]==='마이 13+').slice(1),['13.700',151,'242~392',...(unified?[0,0]:[392,142])]);
+ assert.deepEqual(ties.find(r=>r[0]==='사볼 15').slice(1),['15.300',214,'90~303',...(unified?[0,0]:[360,209])]);
  const header=['범위','평가','C','충돌','판본차','같은 값','최대 묶음','경계'];
  const grid=(h,a)=>table([h,h.map(()=> '---'),...a]);
  const row=x=>[names[x.g],x.r.level,x.r.title,x.r.type+' '+x.r.diff,x.gameRank,x.levelRank,fmt(x.v),x.grade,x.source,x.cross||'—',x.same,R.editionNote(x.g,x.r)||(edition(x)?['jp','intl'].map(k=>k+' '+x.r.edition133[k].level+' ('+x.r.edition133[k].ds+')').join(' / '):'—'),x.r.reason||''];
  console.log('flags',flags.length,'excluded',unranked.length);
+ if(unified&&process.argv.includes('--write')){
+  fs.writeFileSync('docs/V137-order.md','# V137 동일 상수 비교\n\n[검사 기준](V137.md)\n\n'+grid(['레벨','최대 묶음 상수','크기','순위 구간','순번 차이 수','최대 이동'],ties)+'\n');
+  return
+ }
  if(process.argv.includes('--write')){
   const out=['# V136 전 레벨 감사 결과','[검사 기준과 해석](V136.md)','## 구간별 결과',grid(header,bands),'## 목표별 평가 수',grid(['목표',...Object.values(names)],axes),'## 레벨별 결과',grid([...header,'미평가','중앙값'],levels),'## 인접 레벨 비교',grid(['경계','앞선 채보','역전 쌍','전체 쌍','비율','아래 레벨 최고','위 레벨 최저'],boundaries),'## 동일 상수 안에서의 순번 비교',grid(['레벨','최대 묶음 상수','크기','순위 구간','순번 차이 수','최대 이동'],ties),'## 미평가 목록',grid(['게임','Lv','곡','채보','사유'],unranked.map(x=>[names[x.g],x.r.level,x.r.title,x.r.type+' '+x.r.diff,x.source]))];
   fs.writeFileSync('docs/V136-levels.md',out.join('\n\n')+'\n');
