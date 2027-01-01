@@ -1,8 +1,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('index.html','utf8');
 const part=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j)};
-const ctx={basis:true,mai:false,sd:false,taiko:false,signed39:String,window:{}};
-const src=part('window.ra28=','\n')+'\nconst ra28=window.ra28;'+
+const ctx={game:'chuni',basis:true,mai:false,sd:false,taiko:false,signed39:String,window:{}};
+const src=part('const Rank134=','const rankSources134=')+part('function evidence127(','function eligible127(')+part('window.ra28=','\n')+'\nconst ra28=window.ra28;'+
  part('const DIFFS=[[\'BAS\'','let chCharts=')+part('const normTitle=s=>','function chIntlState')+
  part('function num(v)','function chRank(')+part('function normalizeChuni(','async function loadChMusic')+
  part('const chEvidence=','window.archiveProviders.chuni={')+
@@ -42,8 +42,8 @@ if(process.argv.length>3){
  const merged=new Map();
  for(const s of sets)for(const c of s.missing)merged.set(c.key,c);
  for(const s of sets)for(const c of s.db)merged.set(c.key,c);
- for(const list of [...sets.map(s=>s.db.concat(s.missing)),[...merged.values()]]){
-  const rows=list.map(c=>({...c,...calc(c)}));
+ for(const [edition,list] of [...sets.map(s=>s.db.concat(s.missing)),[...merged.values()]].entries()){
+  const rows=list.map(c=>({...c,type:'',dna91:[c.notes],...calc(c)}));
   ctx.common49(rows);
   const stats={};
   for(const r of rows.filter(x=>x.missing)){
@@ -53,6 +53,28 @@ if(process.argv.length>3){
    stats[x.kind]=(stats[x.kind]||0)+1
   }
   console.log(rows.length,stats);
-  if(list.length===merged.size&&process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify(rows))
+  const R=vm.runInNewContext('Rank134',ctx);
+  const checked=rows.filter(r=>r.review136),newRefs=checked.filter(r=>r.ds<15.7);
+  assert.equal(checked.length,[51,47,48][edition]);
+  assert.equal(rows.filter(r=>R.editionNote('chuni',r)).length,[1,3,3][edition]);
+  assert(rows.filter(r=>r.ds>=15.4).every(r=>!!r.review136!==!!R.editionNote('chuni',r)));
+  for(const r of checked){
+   const t=r.review136;
+   assert.equal(t.count,r.notes);assert.equal(t.base,r.ds);
+   assert.equal(r.fine,Math.max(r.ds*1000-49,Math.min(r.ds*1000+49,Math.round(.9*t.original+.1*(r.ds*1000)+100*t.offset))));
+   for(const patch of [{ds:r.ds+.1},{dna91:[r.notes+1]},{removed:true},{gap:true},{diff:'ADV'}]){
+    const x={g:'chuni',r:{...r,...patch},v:t.original,grade:'B'};
+    R.review(x,0,true);assert(!x.review)
+   }
+  }
+  for(const r of rows){
+   const axis={v:r.review136?.original??r.fine};
+   r.rankAxes134=[{...axis,...ctx.evidence127('chuni',r,0,axis)}]
+  }
+  const ranked=R.build([['chuni',rows]]).ranked;
+  assert.equal(ranked.filter(x=>x.review).length,checked.length);
+  for(const x of ranked)assert.equal(x.v,x.r.fine,x.r.key);
+  console.log('reviewed, added, changed, ranked',checked.length,newRefs.length,newRefs.filter(r=>r.fine!==r.review136.original).length,ranked.length);
+  if(edition===2&&process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify(rows))
  }
 }

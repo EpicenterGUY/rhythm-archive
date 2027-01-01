@@ -1,4 +1,6 @@
-const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),html=fs.readFileSync('index.html','utf8');
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),html=fs.readFileSync('index.html','utf8')
+ // Freeze the original 23 references for the historical report.
+ .replace(/  \/\/ V135 CHUNITHM[\s\S]*?  \/\/ V134.5 references/,'');
 const R=vm.runInNewContext(html.slice(html.indexOf('const Rank134='),html.indexOf('const rankSources134='))+';Rank134');
 const missing={key:'xaleid◆scopix|DX|0',type:'DX',diff:'BASIC'},snapshot={level:'7+',notes:600};
 assert.equal(R.missingAxes(missing,snapshot)[0].v,7900);
