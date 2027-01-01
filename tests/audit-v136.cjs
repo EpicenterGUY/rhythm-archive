@@ -22,7 +22,7 @@ async function audit(){
  const snapshot=()=>crypto.createHash('sha256').update(JSON.stringify(sources)).digest('hex');
  const before=snapshot(),{ranked,unranked,coverage}=R.build(sources);
  assert.deepEqual(Array.from(coverage,x=>[x.ranked,x.unranked]),[[6552,12],[7074,0],[8741,0],[5589,19]]);
- assert.equal(count(ranked,x=>x.review&&!x.review.batch138),64);
+ assert.equal(count(ranked,x=>x.review&&!x.review.batch138&&!x.review.batch139),64);
  assert.equal(count(ranked,x=>x.review?.batch138),61);
  const boundaries=[],ties=[],levels=[],bands=[],flags=[],axes=[];
  for(let i=0;i<5;i++){
@@ -78,13 +78,13 @@ async function audit(){
   console.log(g,summarize(a,'전체'),Object.fromEntries([...group(a,x=>x.source)].map(([k,b])=>[k,b.length])))
  }
  assert.equal(levels.length,78);assert.equal(boundaries.length,74);assert.equal(snapshot(),before);
- assert.equal(flags.length,990);
- assert.equal(count(ranked,conflict),410);
+ assert.equal(flags.length,855);
+ assert.equal(count(ranked,conflict),275);
  assert.equal(count(ranked,x=>x.cross),1);
  assert.equal(ranked.find(x=>x.cross).r.key,'HECATONCHEIR|EXP');
  const unified=typeof R.external137==='function';
  if(unified)assert(ties.every(t=>t[4]===0&&t[5]===0),'game and overall tie order must agree');
- assert.deepEqual(ties.find(r=>r[0]==='마이 13+').slice(1),['13.700',151,'242~392',...(unified?[0,0]:[392,142])]);
+ assert.deepEqual(ties.find(r=>r[0]==='마이 13+').slice(1),['13.700',120,'258~377',0,0]);
  assert.deepEqual(ties.find(r=>r[0]==='사볼 15').slice(1),['15.300',214,'90~303',...(unified?[0,0]:[360,209])]);
  const header=['범위','평가','C','충돌','판본차','같은 값','최대 묶음','경계'];
  const grid=(h,a)=>table([h,h.map(()=> '---'),...a]);

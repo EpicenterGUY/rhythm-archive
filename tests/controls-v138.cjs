@@ -8,10 +8,10 @@ class Node{
  setAttribute(k,v){this[k]=v}
 }
 const sort={value:'rank'},out=new Node(),quick138=new Node(),tr106=(ko,ja)=>ko;
-const ctx={sort,out,quick138,tr106,el:(...a)=>new Node(...a),button:t=>new Node('button','',t),
+const ctx={mai:false,sort,out,quick138,tr106,el:(...a)=>new Node(...a),button:t=>new Node('button','',t),
  document:{createDocumentFragment:()=>new Node()},basis:false,expanded:new Set(),fill:(body,rows)=>body.append(...rows)};
 vm.createContext(ctx);
-vm.runInContext(part(' function groupInfo138(',' function draw(force=false)')+'function render(shown){'+
+vm.runInContext(part(' function pending139(',' function draw(force=false)')+'function render(shown){'+
  part("  const groups=new Map();\n  for(const r of shown){\n   const key=r.fine?",'  out.append(fragment);')+'  out.replaceChildren(...fragment.children)}',ctx);
 const row=(fine,local)=>({fine,local,level:'15',key:String(local),score:local===1?0:null});
 const rows=[row(15304,1),row(15300,2),row(15300,3),row(15300,4),row(null,0)];

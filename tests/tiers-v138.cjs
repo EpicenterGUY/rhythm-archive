@@ -6,7 +6,7 @@ function part(a,b){
 }
 const ctx={level:{},mine120:false,prepare88(){},axis104:0};
 vm.runInNewContext(part('function evidence127(','function match107(')+
- part(' const value104=r=>',' function cover104(')+part(' function groupInfo138(',' function toolbar138('),ctx);
+ part(' const value104=r=>',' function cover104(')+part(' function pending139(',' function toolbar138('),ctx);
 const assign=rows=>ctx.bands138(rows,r=>r.v,r=>r.n,r=>r.g);
 for(let n=0;n<=150;n++){
  for(const distinct of [1,2,6,7,10,50]){
@@ -58,7 +58,7 @@ async function run(){
  assert.equal(benchmarks.length,65);
  for(const x of benchmarks){
   assert.equal(x.v,x.r.fine);
-  assert.equal(x.review,undefined);
+  if(x.review)assert(x.review.batch139); // Independent SSS table, never derived from the benchmark.
   assert(x.r.sss138.rating>0);
   for(const patch of [{gap:true},{removed:true},{ds:0},{dna91:[0]},{diff:'BASIC'}])
    assert(!R.benchmark138(x.g,{...x.r,...patch}))
