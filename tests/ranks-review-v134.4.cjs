@@ -6,7 +6,7 @@ assert.equal(read().v,15020);
 assert.equal(read({},0,false).v,15000);
 for(const patch of [{removed:true},{dna91:[2221]},{ds:14.9},{type:'STD'},{diff:'MASTER'},{key:'other'},{gap:true},{level:'14+'}])assert(!read(patch).review);
 for(let i=1;i<=4;i++)assert(!read({},i).review);
-assert.equal(read({rankAxes134:[{v:15040,grade:'B'}]}).v,15049);
+assert.equal(read({rankAxes134:[{v:15040,grade:'B'}]},0,'legacy').v,15049);
 if(process.argv.includes('--catalog')){
  const v133=fs.readFileSync('tests/maimai-v133.cjs','utf8');
  const run=v133.replace(' const both=rows.filter',` const checked=R.build([['maimai',rows.map(r=>({...r,rankAxes134:[{v:Math.round(r.ds*1000),grade:'B'}]}))]],0,'live','all','legacy').ranked;
