@@ -22,7 +22,7 @@ async function audit(){
  const snapshot=()=>crypto.createHash('sha256').update(JSON.stringify(sources)).digest('hex');
  const before=snapshot(),{ranked,unranked,coverage}=R.build(sources);
  assert.deepEqual(Array.from(coverage,x=>[x.ranked,x.unranked]),[[6552,12],[7074,0],[8741,0],[5589,19]]);
- assert.equal(count(ranked,x=>x.review&&!x.review.batch138&&!x.review.batch139),64);
+ assert.equal(count(ranked,x=>x.review&&!x.review.batch138&&!x.review.batch139&&!x.review.batch140),64);
  assert.equal(count(ranked,x=>x.review?.batch138),61);
  const boundaries=[],ties=[],levels=[],bands=[],flags=[],axes=[];
  for(let i=0;i<5;i++){
@@ -78,7 +78,7 @@ async function audit(){
   console.log(g,summarize(a,'전체'),Object.fromEntries([...group(a,x=>x.source)].map(([k,b])=>[k,b.length])))
  }
  assert.equal(levels.length,78);assert.equal(boundaries.length,74);assert.equal(snapshot(),before);
- assert.equal(flags.length,855);
+ assert.equal(flags.length,865);
  assert.equal(count(ranked,conflict),275);
  assert.equal(count(ranked,x=>x.cross),1);
  assert.equal(ranked.find(x=>x.cross).r.key,'HECATONCHEIR|EXP');

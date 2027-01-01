@@ -54,9 +54,9 @@ if(process.argv.length>3){
   }
   console.log(rows.length,stats);
   const R=vm.runInNewContext('Rank134',ctx);
-  const checked=rows.filter(r=>r.review136),newRefs=checked.filter(r=>r.ds<15.7);
+  const checked=rows.filter(r=>r.review136&&!r.review136.batch140),newRefs=checked.filter(r=>r.ds<15.7);
   assert.equal(checked.length,[51,47,48][edition]);
-  assert.equal(rows.filter(r=>R.editionNote('chuni',r)).length,[1,3,3][edition]);
+  assert.equal(rows.filter(r=>r.ds>=15.3&&R.editionNote('chuni',r)).length,[1,3,3][edition]);
   assert(rows.filter(r=>r.ds>=15.4).every(r=>!!r.review136!==!!R.editionNote('chuni',r)));
   for(const r of checked){
    const t=r.review136;
@@ -72,7 +72,7 @@ if(process.argv.length>3){
    r.rankAxes134=[{...axis,...ctx.evidence127('chuni',r,0,axis)}]
   }
   const ranked=R.build([['chuni',rows]]).ranked;
-  assert.equal(ranked.filter(x=>x.review).length,checked.length);
+  assert.equal(ranked.filter(x=>x.review&&!x.review.batch140).length,checked.length);
   for(const x of ranked)assert.equal(x.v,x.r.fine,x.r.key);
   console.log('reviewed, added, changed, ranked',checked.length,newRefs.length,newRefs.filter(r=>r.fine!==r.review136.original).length,ranked.length);
   if(edition===2&&process.argv[4])fs.writeFileSync(process.argv[4],JSON.stringify(rows))

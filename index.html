@@ -12911,6 +12911,159 @@ function backup(){let o={app:'Rhythm Archive',game:'TAIKO',records:[...records.v
 const BOOKMARK=`javascript:(async()=>{if(location.host!=='donderhiroba.jp'){alert('동더히로바에서 실행해주세요.');return}let B=document.getElementById('rh-taiko-box');B?.remove();B=document.createElement('div');B.id='rh-taiko-box';B.style='position:fixed;z-index:999999;left:10px;right:10px;top:10px;max-height:90vh;overflow:auto;background:#2a1714;color:white;border:2px solid #ff7866;border-radius:12px;padding:12px;font:14px sans-serif';B.innerHTML='<b>태고 기록 수집 중…</b><div id="rtm">최근 이력 1페이지</div>';document.body.appendChild(B);const O=[],seen=new Set(),D=c=>c==='5'?'ura':c==='4'?'oni':c==='3'?'hard':c==='2'?'normal':'easy',C=x=>({'01':'played','03':'silver','02':'gold','04':'donderfull'}[x]||'played'),BG=x=>({8:'rainbow',7:'purple',6:'pink',5:'gold',4:'silver',3:'bronze',2:'white'}[x]||'');try{for(let page=1;page<=100;page++){document.getElementById('rtm').textContent='최근 이력 '+page+'페이지 읽는 중…';const h=await(await fetch('/history_recent_score.php?page='+page,{credentials:'include',cache:'no-store'})).text(),d=new DOMParser().parseFromString(h,'text/html'),els=[...d.querySelectorAll('.scoreUser')];if(!els.length)break;let sig='';const start=O.length;for(const e of els){const n=(e.querySelector('.songNameTitleScore h2')?.textContent||'').trim(),ds=e.querySelector('.levelIcon')?.getAttribute('src')||'',dc=(/icon_course02_(\\d+)_640/.exec(ds)||[])[1]||'1',df=D(dc),cr=e.querySelectorAll('.crownIcon'),cc=(/crown_(\\d+)_640/.exec(cr[0]?.getAttribute('src')||'')||[])[1],bi=(/best_score_rank_(\\d+)_640/.exec(cr[1]?.getAttribute('src')||'')||[])[1],sc=Number((e.querySelector('.scoreScore')?.textContent||'').replace(/[^0-9]/g,''))||0,v=[...e.querySelectorAll('.scoreDataArea .playDataScore')].map(x=>Number((x.textContent||'').replace(/[^0-9]/g,''))||0);if(!n||!sc)continue;sig+=n+'|'+df+'|'+sc+'|'+cc+';';O.push([n,df,sc,C(cc),BG(Number(bi)),v[0]||0,v[2]||0,v[4]||0,v[1]||0,v[3]||0,v[5]||0].join('\\t'))}if(!sig||seen.has(sig)){O.length=start;break}seen.add(sig);await new Promise(r=>setTimeout(r,120))}const v=O.join('\\n');B.innerHTML='<b>수집 완료: '+O.length+'개 기록</b><textarea id="rtt" style="width:100%;height:220px;margin-top:8px"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button id="rtc">기록 복사</button><button id="rtx">닫기</button></div><div id="rts"></div>';document.getElementById('rtt').value=v;document.getElementById('rtc').onclick=async()=>{const t=document.getElementById('rtt');try{await navigator.clipboard.writeText(t.value)}catch{t.select();document.execCommand('copy')}document.getElementById('rts').textContent='복사 완료! Rhythm Archive에 붙여넣으세요.'};document.getElementById('rtx').onclick=()=>B.remove()}catch(e){document.getElementById('rtm').textContent='실패: '+e.message}})()`;
 function copy(id){let t=$(id);t.focus();t.select();t.setSelectionRange(0,t.value.length);if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t.value).catch(()=>document.execCommand('copy'));else document.execCommand('copy')}
 function refreshHub(){const e=$('hubTaikoRating'),m=$('hubTaikoMeta');if(!e||!m)return;let p=charts.filter(c=>['oni','ura'].includes(c.diff)&&rec(c)?.score),fc=p.filter(c=>['gold','donderfull'].includes(rec(c).crown)).length,df=p.filter(c=>rec(c).crown==='donderfull').length;e.textContent=p.length?`★10 ${p.filter(c=>c.star===10&&['silver','gold','donderfull'].includes(rec(c).crown)).length}`:'—';m.textContent=`저장 기록 ${records.size}채보 · FC ${fc} · 전량 ${df}`}
+// Japanese discussion table. Keyed by local song and course, then checked against snapshot.
+const wiki140={
+ "993ura":[10,1070,2,"◆","彁"],
+ "868ura":[10,1305,2,"◆※","モノクロボイス"],
+ "518oni":[10,987,2,"◆※","!!!カオスタイム!!!"],
+ "627oni":[10,999,2,"※","まださいたま2000"],
+ "393oni":[10,970,2,"※","双竜ノ乱"],
+ "503oni":[10,858,2,"※","チャーリー ダッシュ！"],
+ "120oni":[10,765,2,"◆※","ドンカマ2000"],
+ "856ura":[10,1217,1,"◆※","Calamity Fortune"],
+ "451ura":[10,904,2,"※","Xa"],
+ "1040oni":[10,1085,1,"◆◎","魑魅魍魎"],
+ "748oni":[10,999,1,"※","Behemoth"],
+ "816ura":[10,1044,1,"※","星屑ストラック"],
+ "819ura":[10,1121,1,"◆","カラフルボイス"],
+ "892oni":[10,1109,1,"※","幕末維新譚"],
+ "628oni":[10,976,1,"※","束ね糸"],
+ "700ura":[10,1044,1,"※","Taiko Drum Monster"],
+ "441oni":[10,951,1,"◎※","χ談"],
+ "958ura":[10,914,1,"※","儚姫は原初に舞う"],
+ "896oni":[10,940,1,"◆※","続・〆ドレー2000"],
+ "702oni":[10,827,1,"※","懐中庭園を持つ少女"],
+ "890oni":[10,818,1,"◆","わら得る2000"],
+ "716ura":[10,916,1,"※","彼は誰時の誘惑"],
+ "401oni":[10,668,1,"◆※","スーハー2000"],
+ "402ura":[10,943,1,"◆","Rotter Tarmination"],
+ "745oni":[10,877,1,"※","プチポチ"],
+ "265oni":[10,1414,1,"※","〆ドレー2000"],
+ "186oni":[10,903,1,"◎※","Hurtling Boys"],
+ "553ura":[10,1208,1,"◎※","BLAZING VORTEX"],
+ "999oni":[10,975,1,"◎","Central Dogma Pt.2"],
+ "972ura":[10,909,1,"※","ラパスの虹"],
+ "495oni":[10,993,1,"※","郢曲／暁闇"],
+ "777oni":[10,739,1,"◎","カラフル"],
+ "869oni":[10,984,1,"◎※","森羅万象"],
+ "778oni":[10,788,1,"◆※","λ7708"],
+ "760oni":[10,1000,1,"◎※","青天の黎明"],
+ "685oni":[10,885,1,"◎※","HARDCOREノ心得"],
+ "218ura":[10,873,1,"◎※","FLOWER"],
+ "365oni":[10,822,1,"◎","燎原ノ舞"],
+ "594oni":[10,888,1,"◎","Gloria"],
+ "442oni":[10,806,1,"◆※","VERTeX"],
+ "826oni":[10,833,1,"◎","アムピト♢リーテー"],
+ "905oni":[10,747,1,"※","memoria ficta"],
+ "110oni":[10,888,1,"◆※","DEBSTEP！"],
+ "1048oni":[10,833,1,"※","アンリミテッドゲームズ"],
+ "575oni":[10,620,1,"※","ココロボ"],
+ "735ura":[10,1000,1,"◎","D絶対！SAMURAIインザレイン"],
+ "699oni":[10,1000,1,"◎","Scarlet Lance"],
+ "264ura":[10,999,1,"◆※","メカデス。"],
+ "698oni":[10,1194,1,"※","怒槌"],
+ "73ura":[10,915,1,"※","Black Rose Apostle"],
+ "181ura":[10,1001,1,"◆◎","8OROCHI"],
+ "179oni":[10,876,1,"※","はたラク2000"],
+ "689ura":[10,940,0,"◆※","ゴーゴー・キッチン"],
+ "971oni":[10,858,1,"◎","星河一天"],
+ "720oni":[10,949,0,"※","哀 want U"],
+ "982oni":[10,852,1,"◎※","ひよこ鑑定士さん"],
+ "164ura":[10,824,1,"※","Got more raves？"],
+ "335oni":[10,876,0,"◎","Purple Rose Fusion"],
+ "737oni":[10,851,1,"※","トイマチック☆パレード!!"],
+ "1097ura":[10,621,1,"◎","ON SAY GO SAY"],
+ "148oni":[10,751,0,"※","FUJIN Rumble"],
+ "338oni":[10,802,0,"※","きたさいたま2000"],
+ "736ura":[10,829,0,"※","人のお金で焼肉を食したい！"],
+ "992oni":[10,757,0,"◎","LECIEL GLISSANDO"],
+ "834oni":[10,772,1,"※","疾風怒濤"],
+ "952oni":[10,717,0,"※","テトラリュトモスフォビア"],
+ "804ura":[10,820,1,"※","Altale"],
+ "843oni":[10,501,1,"◆※","もぺもぺ"],
+ "1035ura":[10,1089,0,"◆","マツヨイナイトバグ"],
+ "136oni":[10,814,0,"◎","Evidence of evil"],
+ "831ura":[10,390,-1,"※","ゲゲゲの鬼太郎"],
+ "538oni":[10,945,0,"◎※","最終鬼畜妹フランドール・S"],
+ "860oni":[10,859,0,"◎","にゃーにゃーにゃー"],
+ "266ura":[10,876,0,"◆※","ドドンガド～ン"],
+ "803oni":[10,1024,0,"※","FREEDOM DiVE↓"],
+ "906oni":[10,696,0,"※","ペットショップ大戦"],
+ "570oni":[10,899,0,"※","ゴーストマスク"],
+ "722oni":[10,832,0,"◆※","愛と浄罪の森"],
+ "171oni":[10,653,0,"※","重金属フューギティブ"],
+ "700oni":[10,850,0,"※","Taiko Drum Monster"],
+ "1050oni":[10,821,0,"※","Hello, Mr.JOKER"],
+ "154ura":[10,715,0,"◎※","Garakuta Doll Play"],
+ "993oni":[10,692,0,"※","彁"],
+ "194oni":[10,818,-1,"※","Ignis Danse"],
+ "220oni":[10,774,0,"※","カラ鞠の花"],
+ "759oni":[10,840,-1,"※","Surf Zapping"],
+ "222ura":[10,1000,-1,"◎","メタナイトの逆襲メドレー"],
+ "571oni":[10,899,-1,"◎","承認欲Q"],
+ "68oni":[10,777,0,"◎※","Calculator"],
+ "673oni":[10,674,0,"※","No Gravity"],
+ "878oni":[10,806,-1,"◆","Caribbean Knight"],
+ "943oni":[10,723,-1,"※","クラポルポルスカ"],
+ "272ura":[10,777,0,"※","ミュージック・リボルバー"],
+ "774oni":[10,611,0,"※","ハンロック"],
+ "935oni":[10,732,0,"※","MagiCatz"],
+ "456oni":[10,1052,-1,"※","INSPION"],
+ "361ura":[10,765,-1,"◆","Venomous"],
+ "879oni":[10,876,-1,"◎※","タイコロール"],
+ "448ura":[10,639,-1,"※","三瀬川乱舞"],
+ "719oni":[10,839,-1,"※","SORA‐Ⅶ シグナスウォール"],
+ "929oni":[10,762,-1,"◎","waitin' for u"],
+ "356oni":[9,570,1,"※","はやさいたま2000"],
+ "269oni":[10,765,-1,"◎※","メタルホーク BGM1"],
+ "419oni":[9,769,1,"※","ケロ⑨destiny"],
+ "588oni":[9,861,1,"◎","ガンスリンガーシンデレラ"],
+ "524oni":[9,725,1,"※","New World"],
+ "20oni":[9,765,1,"◎","IN THE ZONE"],
+ "10oni":[9,552,1,"※","3piece-JazzParty！"],
+ "55oni":[9,850,1,"※","Pastel Sealane"],
+ "405ura":[9,889,1,"※","やわらか戦車"],
+ "433ura":[9,906,1,"◆","エンジェル ドリーム"],
+ "558oni":[9,704,1,"◎","オール・イン・マイハート"],
+ "88oni":[9,558,0,"※","幻想即興曲"],
+ "615oni":[9,734,1,"※","天狗囃子"],
+ "239oni":[9,689,0,"◎","鳳凰天舞無限崩れ"],
+ "491oni":[9,932,0,"◎","華振舞"],
+ "898ura":[9,938,0,"◎","God knows..."],
+ "438oni":[9,818,1,"◎","ウルトラマンギンガの歌"],
+ "526oni":[9,714,0,"※","Heaven’s Rider"],
+ "103oni":[9,610,0,"◎","Sunset Runaway"],
+ "738oni":[9,529,0,"※","メヌエット"],
+ "160ura":[9,713,0,"◎","No Way Back"],
+ "670oni":[9,690,0,"◎※","ファミコンメドレー"],
+ "780oni":[9,726,0,"◎※","Comona"],
+ "1069oni":[9,766,-1,"◎","Solitude Star"],
+ "43oni":[9,546,0,"※","さよならワーリャ"],
+ "930oni":[9,830,-1,"","ALiVE"],
+ "76ura":[9,604,0,"◎","ソードバトラーズ"],
+ "368ura":[9,816,-1,"※","さんぽ"],
+ "972oni":[9,689,-1,"※","ラパスの虹"],
+ "180oni":[9,786,-1,"◆","隼"],
+ "742oni":[9,631,-1,"※","ヌムジカac.10"],
+ "406oni":[9,555,-1,"◎※","ツンデレCafeへようこそ☆"],
+ "567oni":[9,576,-1,"◆","オーディオ de カッ！"],
+ "447ura":[8,666,1,"◆※","White Rose Insanity"],
+ "422ura":[8,776,1,"◎","NeGa/PoSi*ラブ/コール"],
+ "230oni":[8,572,1,"◎※","The Windmill Song"],
+ "316oni":[8,615,1,"◎※","クルクルクロックル"],
+ "944oni":[8,629,1,"※","令・和太鼓"],
+ "86oni":[8,651,1,"※","クープランの墓"],
+ "191oni":[8,612,1,"※","ボクハシンセ"],
+ "478oni":[8,765,-1,"※","THE IDOLM＠STER"],
+ "484oni":[8,520,0,"◆","マジで…！？"],
+ "63oni":[8,575,0,"※","ブルちゃんのおや2"],
+ "383oni":[8,535,-1,"※","Dragon Night"],
+ "339oni":[8,410,-1,"※","Jump Up, Super Star！ Short Version"],
+ "804oni":[8,540,0,"※","Altale"],
+ "126oni":[7,420,1,"※","シンフォニック ドルアーガ"],
+ "125oni":[7,671,-1,"◎","ドラゴンスピリットメドレー"],
+ "204oni":[6,390,-1,"◎","M＠STERPIECE"],
+};
 window.archiveProviders.taiko={
  collector:BOOKMARK,
  external:()=>({records:records,key:KR,refresh:render}),
@@ -12944,24 +13097,28 @@ window.archiveProviders.taiko={
    const verified=same&&c.maxCombo===pair[1],wikiOnly=same&&!c.maxCombo;
    const count=c.maxCombo||(wikiOnly?pair[1]:null);
    const specs=[count?count+'콤보':'',c.playTime&&c.maxCombo?'평균 '+(c.maxCombo/c.playTime).toFixed(2)+'타/초':'',c.branched?'분기 있음':'',verified?'일본 위키 별점·콤보 일치':wikiOnly?'일본 위키 콤보 참고':same?'콤보 불일치':''].filter(Boolean).join(' · ');
-   const old=mode==='clear'&&!c.removed&&ra35.t[c.songNo+c.diff];
+   const key140=c.songNo+c.diff,entry=!c.removed&&wiki140[key140];
+   const jp=entry&&entry[0]===c.star&&entry[1]===c.maxCombo&&entry[4]===c.title?entry:null;
+   const marks=jp?.[3]||'',personal=marks.includes('※');
+   const wikiNote=[personal?'※ 개인차 큼':'',marks.includes('◆')?'◆ 초견 주의':'',marks.includes('◎')?'◎ 클리어 대비 풀콤보 어려움':''].filter(Boolean).join(' · ');
+   const old=mode==='clear'&&!c.removed&&(ra35.t[key140]||(valid&&jp));
    const match=old&&old[0]===c.star&&old[1]===c.maxCombo;
    const grade=match?old[2]:null,center=match?[.08,.25,.5,.68,.95][grade+2]:null;
    const conflict=match&&valid&&Math.abs(t[2]-center)>.4;
    const history35=match?'일본 난이도 토론 위키 '+['입문','하위','중위','상위','최상위'][grade+2]+(conflict?' · 평가 차이 큼, 기존값 유지':valid?' · 세부 보정':' · 구작 참고'):'';
    let ds=c.star+(valid?-.08+t[2]*1.16+((p??.5)-.5)*.11:.23+.54*(p??.5));
    if(match&&!conflict){
-    if(valid)ds+=Math.max(-.02,Math.min(.02,(center-t[2])*.08));
+    if(valid)ds+=Math.max(-.02,Math.min(.02,(center-t[2])*.08))*(personal ? 0.5 : 1);
     else ds=c.star+center+((p??.5)-.5)*.14
    }
    return {key:c.key,songNo129:c.songNo,title:c.title,type:'',diff:c.diff,level:String(c.star),genre:c.genres,ds,
    korean:c.titleKo,artist:c.artists,checked:archive23.checked[c.songNo],removed:!!c.removed,nac:c.nac,asia:c.asia,kr:c.kr,version:c.nac?'NAC':'기타·미확인',
-   gap90:match&&valid?{d:Math.abs(t[2]-center),from:history35.split(' · ')[0]+' / 태고위키 '+t[1]}:null,
-   flag90:!c.removed&&((mode==='clear'&&({'235ura':9,'405ura':9,'1271ura':9,'869oni':10,'84ura':10,'811ura':10,'831ura':10,'1450ura':10})[c.songNo+c.diff]===c.star)||(mode!=='clear'&&valid&&t[1].startsWith('p')))?'태고위키 '+label+' 개인차':'',
+   wiki140:wikiNote,gap90:match&&valid&&!personal?{d:Math.abs(t[2]-center),from:history35.split(' · ')[0]+' / 태고위키 '+t[1]}:null,
+   flag90:personal?'일본 위키 개인차':!c.removed&&((mode==='clear'&&({'235ura':9,'405ura':9,'1271ura':9,'869oni':10,'84ura':10,'811ura':10,'831ura':10,'1450ura':10})[c.songNo+c.diff]===c.star)||(mode!=='clear'&&valid&&t[1].startsWith('p')))?'태고위키 '+label+' 개인차':'',
    dbDensity126:c.maxDensity||null,dna91:[c.maxCombo||null,c.playTime||null,c.playTime&&c.maxCombo?c.maxCombo/c.playTime:null,c.bpmMax&&c.bpmMin?c.bpmMax-c.bpmMin:null,c.bpmMax||null],
    center127:!valid&&!match&&p==null,grade88:valid?t[1]:null,gap:!!conflict,history35,link35:match?'https://w.atwiki.jp/taikodifficulty/pages/12.html':'',
    confidence:conflict?'낮음':valid?'보통':match||p!=null?'낮음':'매우 낮음',signal:weights.get(c),
-   support:!!(match||check||verified||wikiOnly),verified,reason:label+(valid?' · 태고위키 '+t[1]:match?'':' · 외부 등급 없음')+(match?' · '+history35:'')+' · '+(p!=null?'밀도·콤보 추정':valid||match?'등급 추정':'별점 중앙 추정')+(check?' · '+check:'')+(specs?' · '+specs:''),
+   support:!!(match||check||verified||wikiOnly),verified,reason:label+(wikiNote?' · '+wikiNote:'')+(valid?' · 태고위키 '+t[1]:match?'':' · 외부 등급 없음')+(match?' · '+history35:'')+' · '+(p!=null?'밀도·콤보 추정':valid||match?'등급 추정':'별점 중앙 추정')+(check?' · '+check:'')+(specs?' · '+specs:''),
    url:'https://www.youtube.com/results?search_query='+encodeURIComponent('太鼓の達人 '+c.title+' '+({oni:'おに',ura:'裏',easy:'かんたん',normal:'ふつう',hard:'むずかしい'})[c.diff]),
    search:[c.title,c.titleKo,c.aliasKo,c.artists].join(' ').toLowerCase(),score:r?.score||null,label:r?.score?r.score.toLocaleString():'',sss:['gold','donderfull'].includes(r?.crown),goal:note(c).goal};
   })
@@ -13638,6 +13795,127 @@ const Rank134=(()=>{
    ["勝手に生きましょ|DX|3",1356,749,13,-0.5,"DX","MASTER","13"],
    ["オーバーライド|DX|3",1215,879,13.4,-0.5,"DX","MASTER","13"],
   ].map(([key,id,count,base,offset,type,diff,level])=>[key,{g:'maimai',id,count,base,offset,type,diff,level,batch139:true,date:'2026-12-31'}]),
+  // V140 CRITLOG SSS outliers, verified separately for each edition.
+  ...[
+   ["Alma|MAS",151,1423,14,1.1,"","MAS","14"],
+   ["チルノのパーフェクトさんすう教室 ⑨周年バージョン|MAS",528,1499,14,1.1,"","MAS","14"],
+   ["My First Phone|MAS",51,1106,14,0.9,"","MAS","14"],
+   ["Pastel Party|MAS",566,1581,14,0.9,"","MAS","14"],
+   ["Gate of Fate|MAS",63,1932,14.7,0.8,"","MAS","14+"],
+   ["ギガンティックO.T.N|MAS",157,1753,14.1,0.8,"","MAS","14"],
+   ["XL TECHNO -More Dance Remix-|MAS",2035,1230,14.5,0.8,"","MAS","14+"],
+   ["ベースラインやってる？笑|MAS",1096,1735,14.2,0.8,"","MAS","14"],
+   ["きゅうりバーにダイブ|MAS",637,1760,14.3,0.8,"","MAS","14"],
+   ["Gustav Battle|MAS",152,1953,14.1,0.7,"","MAS","14"],
+   ["Blue Noise|MAS",33,1481,14.5,0.7,"","MAS","14+"],
+   ["Genesis|MAS",72,1393,14.5,0.7,"","MAS","14+"],
+   ["L'épisode|MAS",90,1372,14.8,0.7,"","MAS","14+"],
+   ["チョウの標本|MAS",900,1364,14.3,0.7,"","MAS","14"],
+   ["Viyella's Scream|MAS",2295,2784,15.1,0.7,"","MAS","15"],
+   ["六兆年と一夜物語|ULT",47,2089,14.1,0.7,"","ULT","14"],
+   ["GEMINI -C-|MAS",202,1587,14.2,0.6,"","MAS","14"],
+   ["今ぞ♡崇め奉れ☆オマエらよ！！～姫の秘メタル渇望～|MAS",64,1603,14,0.6,"","MAS","14"],
+   ["The wheel to the right|MAS",69,2000,14.4,0.6,"","MAS","14"],
+   ["conflict|MAS",138,2087,14.3,0.6,"","MAS","14"],
+   ["Elemental Creation|MAS",232,1710,14.5,0.6,"","MAS","14+"],
+   ["Lips XTC -Sorist Remix-|MAS",2973,2135,15.1,0.6,"","MAS","15"],
+   ["Jack-the-Ripper◆|MAS",197,2000,14.2,0.6,"","MAS","14"],
+   ["DRAGONLADY|MAS",19,1274,14.2,0.6,"","MAS","14"],
+   ["the EmpErroR|MAS",1058,2000,14.9,0.6,"","MAS","14+"],
+   ["luna blu|MAS",76,1640,14.5,0.6,"","MAS","14+"],
+   ["閃鋼のブリューナク|MAS",141,1622,14.6,0.6,"","MAS","14+"],
+   ["88D|MAS",2124,1557,14.1,0.6,"","MAS","14"],
+   ["エンドマークに希望と涙を添えて|MAS",103,2277,15,0.5,"","MAS","15"],
+   ["もぺもぺ|MAS",2397,1136,14.2,0.5,"","MAS","14"],
+   ["MOMOCO68000|MAS",2916,1844,14.2,0.5,"","MAS","14"],
+   ["We Gonna Journey|MAS",107,1616,14.2,0.5,"","MAS","14"],
+   ["GOODTEK|MAS",388,1822,14.3,0.5,"","MAS","14"],
+   ["セガサターン起動音[H.][Remix]|MAS",2450,1643,14,0.5,"","MAS","14"],
+   ["ぼくらの16bit戦争|MAS",165,1616,14.1,0.5,"","MAS","14"],
+   ["Garakuta Doll Play|MAS",226,1800,15,0.5,"","MAS","15"],
+   ["Spasmodic|MAS",2532,2062,14.6,0.5,"","MAS","14+"],
+   ["人マニア|MAS",2745,1723,14.2,0.5,"","MAS","14"],
+   ["凛として咲く花の如く|ULT",306,1620,14.3,0.5,"","ULT","14"],
+   ["最終鬼畜妹・一部声|MAS",92,1733,14,0.5,"","MAS","14"],
+   ["Vallista|MAS",135,1462,14.8,0.5,"","MAS","14+"],
+   ["4月1日でございました|MAS",2358,1901,14.8,0.5,"","MAS","14+"],
+   ["Moon of Noon|MAS",2356,1950,14.4,0.5,"","MAS","14"],
+   ["Äventyr|MAS",136,1904,14,0.5,"","MAS","14"],
+   ["Gustav Battle|ULT",152,2716,14.9,0.5,"","ULT","14+"],
+   ["Xevel|MAS",469,2585,15.1,0.5,"","MAS","15"],
+   ["化けの花|ULT",2902,1525,14.9,0.5,"","ULT","14+"],
+   ["ヤババイナ|MAS",2924,2459,14.3,0.5,"","MAS","14"],
+   ["All Over Again|MAS",2984,3106,14.8,-1.2,"","MAS","14+"],
+   ["Burn!!!|MAS",2859,1815,14,-1.2,"","MAS","14"],
+   ["Starlight★Limited|MAS",2909,1928,14,-1,"","MAS","14"],
+   ["☆をつなぐシュトラール|MAS",2915,3067,14.4,-0.9,"","MAS","14"],
+   ["ナラク・オン・エア|MAS",2866,2078,14.2,-0.9,"","MAS","14"],
+   ["Cryogenic|MAS",3089,1676,14,-0.9,"","MAS","14"],
+   ["U&iVERSE -銀河鸞翔-|MAS",2326,2008,14.4,-0.9,"","MAS","14"],
+   ["Insane Gamemode|MAS",1015,1722,14.4,-0.9,"","MAS","14"],
+   ["glory MAX -to the MAXimum-|MAS",2975,2159,14.8,-0.9,"","MAS","14+"],
+   ["χρόνος|MAS",2831,2892,14.8,-0.9,"","MAS","14+"],
+   ["薄明のクオリア|MAS",2965,2074,14.3,-0.9,"","MAS","14"],
+   ["晴る|ULT",2684,1119,14.1,-0.8,"","ULT","14"],
+   ["ドーナツホール|ULT",24,1772,14,-0.8,"","ULT","14"],
+   ["Change Our MIRAI！|ULT",145,2250,14.5,-0.8,"","ULT","14+"],
+   ["Prominence|MAS",2562,3000,14.4,-0.8,"","MAS","14"],
+   ["アージェントシンメトリー|MAS",2848,1771,14.2,-0.7,"","MAS","14"],
+   ["Find Your One Way|MAS",3048,1642,14,-0.7,"","MAS","14"],
+   ["LAST PROPOZE|MAS",2934,1614,14.4,-0.7,"","MAS","14"],
+   ["トレジャーガーデン|MAS",2886,1885,14.1,-0.7,"","MAS","14"],
+   ["レータイスパークEx|MAS",980,2222,14.2,-0.7,"","MAS","14"],
+   ["Campus mode!!|ULT",2806,2209,14.1,-0.7,"","ULT","14"],
+   ["Parousia|ULT",678,1927,15.1,-0.7,"","ULT","15"],
+   ["ふぁんぶる！|MAS",2957,2496,14.2,-0.7,"","MAS","14"],
+   ["BIRTH|MAS",2910,2251,14.7,-0.7,"","MAS","14+"],
+   ["ラヴィ|ULT",2822,2004,14.4,-0.7,"","ULT","14"],
+   ["ソーシャルワンダーランド|MAS",2639,2114,14.5,-0.7,"","MAS","14+"],
+   ["Star Saveler|MAS",2845,2137,14.5,-0.6,"","MAS","14+"],
+   ["イーヴィルガール|MAS",2603,1862,14,-0.6,"","MAS","14"],
+   ["Stargazing Dreamer|MAS",2563,2097,14.9,-0.6,"","MAS","14+"],
+   ["サドマミホリック|MAS",628,1933,14.2,-0.6,"","MAS","14"],
+   ["hyperreality|MAS",2888,2940,15.2,-0.6,"","MAS","15"],
+   ["Energizing Flame|MAS",2828,2293,14.4,-0.6,"","MAS","14"],
+   ["Oracle|MAS",2710,2304,14.8,-0.6,"","MAS","14+"],
+   ["聖者の息吹|MAS",2971,1509,14.5,-0.6,"","MAS","14+"],
+   ["SOMA TONE|MAS",3024,1639,14.3,-0.6,"","MAS","14"],
+   ["Pastel Sprinkles|MAS",2998,1964,14.3,-0.6,"","MAS","14"],
+   ["ハートアタック|MAS",695,2286,14.4,-0.6,"","MAS","14"],
+   ["Dramatic…?|MAS",2634,2141,14.2,-0.6,"","MAS","14"],
+   ["ゼイタクするまで抱きしめて|MAS",2933,1738,14.3,-0.6,"","MAS","14"],
+   ["Ave Mujica|MAS",2897,1547,14.1,-0.6,"","MAS","14"],
+   ["Chronomia|MAS",2699,2080,14.9,-0.6,"","MAS","14+"],
+   ["I'll make you Super Rock Star|MAS",2207,1692,14,-0.6,"","MAS","14"],
+   ["[CRYSTAL_ACCESS]|MAS",1094,2088,14.6,-0.6,"","MAS","14+"],
+   ["スパイダーダンス|MAS",2862,1276,14.4,-0.6,"","MAS","14"],
+   ["モエチャッカファイア|ULT",2820,1937,14.3,-0.6,"","ULT","14"],
+   ["IMPACT|MAS",2135,3244,14.5,-0.6,"","MAS","14+"],
+   ["〚盲従〛 ～Fantasia Sonata Flower|MAS",2730,2406,14.7,-0.6,"","MAS","14+"],
+   ["Chasing destiny|MAS",2946,2118,14,-0.5,"","MAS","14"],
+   ["Rule the World!!|MAS",2109,1752,14,-0.5,"","MAS","14"],
+   ["RELOAD|MAS",2327,1781,14.4,-0.5,"","MAS","14"],
+   ["Jakarta PROGRESSION|MAS",2529,1244,14.2,-0.5,"","MAS","14"],
+   ["インパアフェクシオン・ホワイトガアル|MAS",2273,1959,14.1,-0.5,"","MAS","14"],
+   ["デンパラダイム|MAS",798,2242,14,-0.5,"","MAS","14"],
+   ["Steamed on the Beat|MAS",2856,1560,14,-0.5,"","MAS","14"],
+   ["え？あぁ、そう。- 10th Anniversary Edition -|MAS",2842,1811,14,-0.5,"","MAS","14"],
+   ["CITRUS MONSTER|MAS",722,2377,14.6,-0.5,"","MAS","14+"],
+   ["Amatsu|MAS",2985,2150,14.5,-0.5,"","MAS","14+"],
+   ["Galaxy Blaster|MAS",2805,2599,14.7,-0.5,"","MAS","14+"],
+   ["On And On!!|MAS",3038,1496,14.8,-0.5,"","MAS","14+"],
+   ["キャンディークッキーチョコレート|ULT",2903,2111,14.5,-0.5,"","ULT","14+"],
+   ["Theatore Creatore|MAS",2712,2097,14.4,-0.5,"","MAS","14"],
+   ["白昼熱演|MAS",3027,1520,14.2,-0.5,"","MAS","14"],
+   ["deadeye|MAS",2431,2190,14.7,-0.5,"","MAS","14+"],
+   ["MUSIC PЯAYER|ULT",73,2585,14.8,-0.5,"","ULT","14+"],
+   ["風仁雷仁|ULT",297,1737,14.9,-0.5,"","ULT","14+"],
+   ["渦状銀河のシンフォニエッタ|MAS",2876,2670,14.9,-0.5,"","MAS","14+"],
+   ["旅星に渇く|MAS",2764,1880,14.9,-0.5,"","MAS","14+"],
+   ["Malleus Maleficarum|MAS",2614,2619,14.8,-0.5,"","MAS","14+"],
+   ["ヒュブリスの頂に聳えるのは|MAS",2594,2252,14.9,-0.5,"","MAS","14+"],
+   ["Revived|MAS",2285,1954,14.2,-0.5,"","MAS","14"],
+  ].map(([key,id,count,base,offset,type,diff,level])=>[key,{g:'chuni',id,count,base,offset,type,diff,level,batch140:true,date:'2027-01-01'}]),
   // V135 CHUNITHM
   ["Melodiniq|MAS",{"g":"chuni","id":2999,"count":4040,"offset":0,"sss":75,"base":15.6,"level":"15+","diff":"MAS","type":"","date":"2027-01-01"}],
   ["YOUNITHM|MAS",{"g":"chuni","id":2967,"count":3045,"offset":0,"sss":91,"base":15.5,"level":"15+","diff":"MAS","type":"","date":"2027-01-01"}],
@@ -13821,9 +14099,9 @@ const Rank134=(()=>{
   const {r,g,v}=x,ref=reviewed.get(r.key);
   if(goal!==0||!ref||ref.g!==g||r.removed||r.diff!==ref.diff||String(r.level)!==ref.level||
     (r.ds??r.dbBasis)!==ref.base||r.conflict97||r.gap||r.gap90||r.approx||x.grade!=='B')return;
-  if(ref.count!==(r.dna91?.[0]??r.count)||ref.type!==r.type||mode==='legacy'&&ref.base!==15)return;
+  if(ref.count!==(r.dna91?.[0]??r.count)||ref.type!==r.type||mode==='legacy'&&(g!=='maimai'||ref.base!==15))return;
   const base=Math.round(ref.base*1000),proposed=base+Math.round(ref.offset*1000);
-  x.review={...ref,original:v,band:ref.batch139?'SSS 편차표':g==='maimai'?'16,500 이상':'B30 17.50 이상',
+  x.review={...ref,original:v,band:(ref.batch139||ref.batch140)?'SSS 편차표':g==='maimai'?'16,500 이상':'B30 17.50 이상',
    url:'https://critlog.me/'+(g==='maimai'?g:'chunithm')+'/songs/'+ref.id};
   // At the maimai ceiling the incoming fine value can already include a
   // +/-49 tick community estimate. Bound its influence when coverage differs.
@@ -13831,8 +14109,8 @@ const Rank134=(()=>{
   const prior=ceiling?base+0.15*(v-base):0.9*v+0.1*base;
   // The outlier table starts at ±0.5. A 10% coefficient would saturate
   // every offset. At 4%, only the -1.4 outlier hits the cap without live stats.
-  const weight=ref.batch139?0.04:0.1;
-  const start=ref.batch139?0.96*v+0.04*base:prior;
+  const weight=(ref.batch139||ref.batch140)?0.04:0.1;
+  const start=(ref.batch139||ref.batch140)?0.96*v+0.04*base:prior;
   x.v=Math.max(base-49,Math.min(base+49,Math.round(start+weight*(proposed-base))))
  }
  function build(sources,goal=0,status='live',quality='all',adjust=true){
@@ -13909,7 +14187,8 @@ function launch134(){
  query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
  const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
  bar.append(reset,reload,csv);
- rules.append(el('small','','V139 · 마이 13.0~14.4의 CRITLOG SSS 편차표 검증 대상은 편차를 4% 반영합니다. 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.5·14.6·14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하고 근거 충돌이 없는 검토 채보는 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
+ rules.append(el('small','','V140 · 마이 13.0~14.4와 츄니 14~15 일부의 CRITLOG SSS 편차표 검증 대상은 편차를 4% 반영합니다. 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.5·14.6·14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하고 근거 충돌이 없는 검토 채보는 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
+ el('small','','태고의 ※는 개인차, ◆는 초견, ◎는 풀콤보 주의 표시입니다. ※ 채보는 한일 클리어 등급 비교에 따른 보정폭을 절반으로 줄입니다.'),
  el('small','','상수 환산값 80 초과부터 기본 환산과 게임별 상위권 보정을 35 대 20으로 합칩니다. 보관 대장(V129)의 종합 100·50·10위 상수와 최고권 간격을 기준으로 한 추정치입니다. 게임 간 실측 등가성은 미확인입니다.'),
  el('small','','게임 내 백분위는 선택한 목록에서 더 쉬운 채보와 동일 상수의 절반이 차지하는 비중입니다. 게임 내 같은 상수는 서열표의 종합 순번으로 구분합니다. 노트·체인 수만으로 순서를 정하지 않습니다. 지수가 같으면 게임 내 순위, 근거 등급, 채보 키 순입니다. 소수점 표시 차이가 실측 난이도 차이를 뜻하지 않습니다.'),
  el('small','','표시 중복을 피하기 위해 0.0001 단위로 순번을 조정합니다. 조정된 행에는 조정 전 추정값을 표시합니다. 이 차이는 실력 차이를 의미하지 않습니다. 100은 이론상 상한입니다.'),
@@ -13962,7 +14241,7 @@ function launch134(){
   if(x.review){
    const t=x.review,link=el('a','','CRITLOG ↗');
    link.href=t.url;link.target='_blank';link.rel='noopener noreferrer';
-   const info=el('small','','종합 추정 '+(t.original/1000).toFixed(3)+' → '+(x.v/1000).toFixed(3)+' · '+(t.batch139?'SSS 편차표':t.band+' SSS '+t.sss+'%')+' · ');
+   const info=el('small','','종합 추정 '+(t.original/1000).toFixed(3)+' → '+(x.v/1000).toFixed(3)+' · '+((t.batch139||t.batch140)?'SSS 편차표':t.band+' SSS '+t.sss+'%')+' · ');
    info.append(link);main.append(info)
   }
   if(r.noDetail134&&r.key==='xaleid◆scopix|DX|0'&&x.v===7900){
@@ -13974,6 +14253,10 @@ function launch134(){
   if(r.sss138){
    const ref=el('a','','CRITLOG · SSS 추정 환산 레이팅 ≈ '+r.sss138.rating.toLocaleString()+' ↗');
    ref.href=r.sss138.url;ref.target='_blank';ref.rel='noopener noreferrer';audit.append(ref)
+  }
+  if(r.wiki140){
+   const link=el('a','',r.wiki140+' · 일본 위키 ↗');
+   link.href='https://w.atwiki.jp/taikodifficulty/pages/12.html';link.target='_blank';link.rel='noopener noreferrer';audit.append(link)
   }
   if(r.review139)audit.append(el('small','',r.reason));
   if(r.review139?.verified){
@@ -13989,7 +14272,11 @@ function launch134(){
   audit.append(el('small','',axes.map((name,i)=>{
    const a=r.rankAxes134?.[i];return name+' '+(a?.v&&a.grade!=='U'?(a.v/1000).toFixed(3)+' ('+a.grade+')':'자료 없음')
   }).join(' · ')));
-  if(x.review)audit.append(el('small','','SSS 체감 편차 '+(x.review.offset>0?'+':'')+x.review.offset.toFixed(1)+(x.review.batch139?' · 4% 반영 · ':' · 10% 반영 · ')+(x.review.date||'2026-12-31')));
+  if(x.rank){
+   const base=Rank134.index134(x.g,x.v),delta=x.index-base;
+   audit.append(el('small','','기준 지수 '+base.toFixed(4)+' · 상위권 보정 '+(delta>0?'+':'')+delta.toFixed(4)+' · 표시 조정 '+(x.offset/10000).toFixed(4)))
+  }
+  if(x.review)audit.append(el('small','','SSS 체감 편차 '+(x.review.offset>0?'+':'')+x.review.offset.toFixed(1)+((x.review.batch139||x.review.batch140)?' · 4% 반영 · ':' · 10% 반영 · ')+(x.review.date||'2026-12-31')));
   const note=Rank134.editionNote(x.g,r);
   if(note)audit.append(el('small','',note));
   if(r.avg87)audit.append(el('small','','등록자 평균 '+r.avg87[0].toLocaleString()+'점 · '+r.avg87[1]+'명 · '+r.date88));
@@ -16412,6 +16699,7 @@ function mountConstants(game,nav,first,table){
   sort.add(new Option('Lv.16~20 평균 점수 낮은 순','avg87'))
  }
  if(mai||game==='chuni')trust.add(new Option('SSS 보정 · SSS補正','review138'));
+ if(taiko)trust.add(new Option('일본 위키 주의 채보 · 要注意','wiki140'));
  if(mai)trust.add(new Option('Lv.12~14+ · 세부 보정 자료 없음','pending139'));
  if(mai)trust.add(new Option('SSS 환산 참고 · SSS参考','sss138'));
  if(sd){
@@ -19614,6 +19902,7 @@ function mountConstants(game,nav,first,table){
   brief.append(title98,el('small','',meta98));
   brief.insertAdjacentHTML('beforeend',tags106(game,r.dna91,(dim106(sort.value)>=0?dim106(sort.value):r.main110??-1),r.guide107,pattern107.value||q.value.trim()));
   if(r.sss138)brief.append(el('small','source138',tr106('SSS 추정 환산 레이팅 ≈ ','SSS推定換算レート ≈ ')+r.sss138.rating.toLocaleString()));
+  if(r.wiki140)brief.append(el('small','source138',r.wiki140));
   if(r.review136)brief.append(el('small','source138',tr106('SSS 보정 ','SSS補正 ')+format103(r.review136.original)+' → '+format103(r.fine)));
   if(r.sdOrder97?.model138)brief.append(el('small','source138',tr106('0.050 단위 추정 · 모델 내 순서','0.050単位の推定・モデル内順')));
   if(r.review139?.cause||r.review139?.spread>.3){
@@ -19677,7 +19966,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='pending139'?pending139(r):trust.value==='delta139'?Math.abs(r.review139?.delta)>.3:trust.value==='verified139'?r.review139?.verified:trust.value==='dispute139'?r.review139?.spread>.3:trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='wiki140'?!!r.wiki140:trust.value==='pending139'?pending139(r):trust.value==='delta139'?Math.abs(r.review139?.delta)>.3:trust.value==='verified139'?r.review139?.verified:trust.value==='dispute139'?r.review139?.spread>.3:trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
@@ -19807,7 +20096,7 @@ function mountConstants(game,nav,first,table){
   }
   if(mai){
    data[0].push('SSS 편차 반영률','SSS 자료 기준일','세부 보정 자료 없음');
-   shown.forEach((r,i)=>data[i+1].push(r.review136?(r.review136.batch139?'4%':'10%'):'',r.review136?(r.review136.date||'2026-12-31'):'',pending139(r)?'Y':''))
+   shown.forEach((r,i)=>data[i+1].push(r.review136?((r.review136.batch139||r.review136.batch140)?'4%':'10%'):'',r.review136?(r.review136.date||'2026-12-31'):'',pending139(r)?'Y':''))
   }
   data[0].push('SSS 보정 전 상수','SSS 체감 편차','SSS 추정 환산 레이팅','CRITLOG 출처','반올림 전 모델 순서 적용');
   shown.forEach((r,i)=>data[i+1].push(r.review136?format103(r.review136.original):'',r.review136?.offset,r.sss138?.rating,(r.review136||r.sss138)?.url,r.sdOrder97?.model138?'Y':''));
