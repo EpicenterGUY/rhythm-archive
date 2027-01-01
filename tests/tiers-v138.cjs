@@ -76,16 +76,21 @@ async function run(){
  }
  const sd=live.filter(x=>x.r.sdOrder97?.model138);
  for(const x of sd){
-  assert.equal(x.v%50,0);
+  assert.equal(Math.round(x.r.model141.base*1000)%50,0);
   assert.equal(x.grade,'C');
-  assert.equal(Math.round(x.r.sdOrder97.aux97[0]*20),x.v%1000/50)
+  assert.equal(Math.round(x.r.sdOrder97.aux97[0]*20),Math.round(x.r.model141.base*1000)%1000/50)
  }
  for(const v of [15300,16400]){
-  const group=sd.filter(x=>x.v===v);
+  const group=sd.filter(x=>Math.round(x.r.model141.base*1000)===v);
   assert.equal(group.length,v===15300?214:54);
   assert(group.every((x,i)=>!i||group[i-1].r.sdOrder97.aux97[0]>=x.r.sdOrder97.aux97[0]));
   const summary=ctx.groupInfo138(group.map(x=>x.r));
-  assert.equal(summary.model,group.length);assert.equal(summary.max-summary.min+1,group.length)
+  assert.equal(summary.model,group.length);// A former 0.050 block can now interleave with documented ratings.
+  for(const value of new Set(group.map(x=>x.v))){
+   const peers=live.filter(x=>x.g==='sdvx'&&x.r.level===group[0].r.level&&x.v===value);
+   const block=ctx.groupInfo138(peers.map(x=>x.r));
+   assert.equal(block.max-block.min+1,peers.length)
+  }
  }
  console.log(totals,'SSS changed',refs.filter(x=>x.v!==x.review.original).length,'model',sd.length,sd.filter(x=>x.r.level==='15').length);
  if(process.argv.includes('--write')){
