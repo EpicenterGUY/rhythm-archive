@@ -13917,7 +13917,173 @@ function valid92(v){return v==null||typeof v==='string'&&/^[01]{1,30}$/.test(v)}
 function valid89(a){
  return a==null||(Array.isArray(a)&&a.length===4&&a.every(x=>x===null||(Number.isInteger(x)&&x>0&&x<=21000)))
 }
+// V142. Practice recommendations and one player's clears are not difficulty votes.
+const sources142=[
+ ['雑記帳','https://novelgames.hatenablog.com/entry/2021/12/16/171156'],
+ ['胡椒','https://note.com/035sk_o/n/n126329c252af'],
+ ['けけ','https://note.com/kayokakao/n/na9d2229b7ac9'],
+ ['okaken1174','https://okaken1174.hatenablog.com/entry/2026/02/14/232211'],
+ ['SDVX Info','https://sdvx.info/songs/']
+];
+const notes142=new Map([
+ ["destroy|EXH",["03303","EXH",16,1688,[[1,"하","종합"]]]],
+ ["appliqué|EXH",["02292","EXH",16,2120,[[1,"하","종합"]]]],
+ ["laughin' muffin|EXH",["03349","EXH",16,1519,[[1,"하","종합"]]]],
+ ["上海紅茶館 ~ chinese tea orchid remix|EXH",["02175","EXH",16,1699,[[1,"하","종합"]]]],
+ ["apo:llioth|EXH",["05278","EXH",16,1607,[[1,"하","종합"]]]],
+ ["poppin' shower|MXM",["04022","MXM",16,1829,[[1,"하","종합"]]]],
+ ["文月|MXM",["06110","MXM",16,1443,[[1,"하","종합"]]]],
+ ["khionos tiara|EXH",["04198","EXH",16,1851,[[1,"하","종합"]]]],
+ ["angelic jelly|EXH",["03364","EXH",16,1717,[[1,"하","종합"]]]],
+ ["punisher|EXH",["02166","EXH",16,1638,[[1,"하","종합"]]]],
+ ["cirno break|EXH",["02088","EXH",16,1939,[[1,"하","종합"],[0,"참고","연습"]]]],
+ ["鬼kyokan|EXH",["03044","EXH",16,1691,[[1,"하","종합"]]]],
+ ["unicorn tail dustboxxxx rmx|EXH",["02096","EXH",16,1883,[[1,"중","종합"]]]],
+ ["ray|HVN",["01096","HVN",16,1918,[[1,"중","종합"]]]],
+ ["caramel ribbon|INF",["01057","INF",16,1571,[[1,"중","종합"]]]],
+ ["eastward -sdvx edit-|EXH",["03355","EXH",16,1582,[[1,"중","종합"]]]],
+ ["starmine (nora2r remix)|MXM",["04012","MXM",16,1668,[[1,"중","종합"]]]],
+ ["゚*。chantilly fille。*°|MXM",["04185","MXM",16,1760,[[1,"중","종합"]]]],
+ ["get over!!|MXM",["05086","MXM",16,1814,[[1,"중","종합"]]]],
+ ["トーキョーサマーナイト|VVD",["05265","VVD",16,1504,[[1,"중","종합"]]]],
+ ["panic holic|EXH",["01120","EXH",16,1815,[[1,"중","종합"],[0,"참고","연습"]]]],
+ ["higher|MXM",["04018","MXM",16,2038,[[1,"중","종합"]]]],
+ ["hoshizora illumination|EXH",["02213","EXH",16,2072,[[1,"중","종합"]]]],
+ ["cleopatrysm|INF",["02274","INF",16,1767,[[1,"중","종합"]]]],
+ ["dogeza stairs|EXH",["05115","EXH",16,2377,[[1,"상","종합"]]]],
+ ["抜刀|MXM",["05019","MXM",16,2578,[[1,"상","종합"]]]],
+ ["redshift|EXH",["04288","EXH",16,1783,[[1,"상","종합"]]]],
+ ["gerbera|EXH",["04186","EXH",16,2159,[[1,"상","종합"]]]],
+ ["flaa behavior|VVD",["05229","VVD",16,1901,[[1,"상","종합"],[4,"구성","FX 혼합, 동시치기, 롱노브, 롱노트 잡기, 밀집 직각노브, 사선 교차 노브, 손 이동, 양손 교차",793,1901]]]],
+ ["innocent|EXH",["05263","EXH",16,2249,[[1,"상","종합"]]]],
+ ["千客万来☆無問題!|EXH",["03223","EXH",16,1829,[[1,"상","종합"]]]],
+ ["trigger★happy|GRV",["01118","GRV",16,1803,[[1,"상","종합"]]]],
+ ["voltexes iii|EXH",["03241","EXH",16,2052,[[1,"상","종합"]]]],
+ ["ok!! hug me|EXH",["03341","EXH",16,1795,[[1,"상","종합"]]]],
+ ["together going my way|MXM",["05026","MXM",16,1858,[[1,"상","종합"],[4,"구성","계단, 고밀도, 노브-노트 착지, 동시치기, 롱노트 잡기, 직각 노브, 폭타, 한손 동시치기",983,1858]]]],
+ ["スピーカーガール!|GRV",["04251","GRV",16,2126,[[1,"상","종합"]]]],
+ ["#fairy_dancing_in_lake|EXH",["02091","EXH",16,1886,[[0,"15급","노브"]]]],
+ ["ミライプリズム|INF",["02264","INF",15,1501,[[0,"참고","노브"]]]],
+ ["こちら、幸福安心委員会です。|EXH",["02047","EXH",15,1545,[[0,"참고","직각"]]]],
+ ["セツナトリップ|EXH",["01076","EXH",15,1180,[[0,"참고","교대"]]]],
+ ["ワヴル魔法図書館|EXH",["02134","EXH",15,1842,[[0,"참고","한손"]]]],
+ ["haele iii ~angel worlds~|EXH",["03189","EXH",15,2189,[[0,"상","건반"]]]],
+ ["緋色月下、狂咲ノ絶 (nayuta 2017 ver)|EXH",["06022","EXH",15,2272,[[0,"상","노브"]]]],
+ ["はわわw!な展開っ!|EXH",["02291","EXH",15,2221,[[0,"최상","종합"]]]],
+ ["get back here|EXH",["03329","EXH",16,1567,[[0,"입문","계단"]]]],
+ ["星の器 feat. らっぷびと|EXH",["03183","EXH",16,2021,[[0,"입문","노브"]]]],
+ ["profession|EXH",["02180","EXH",16,1722,[[0,"입문","노브"]]]],
+ ["gambol (dfk slc rmx)|INF",["01070","INF",16,2255,[[0,"참고","직각"]]]],
+ ["終点|EXH",["02232","EXH",16,2023,[[0,"하","건반"]]]],
+ ["leviathan|EXH",["05251","EXH",16,1306,[[0,"참고","한손"]]]],
+ ["孤独の番人|EXH",["01165","EXH",16,1528,[[0,"참고","한손"]]]],
+ ["爆なな☆てすとロイヤー|EXH",["03297","EXH",16,1990,[[0,"참고","연습"]]]],
+ ["ポメグラネイト|EXH",["03030","EXH",16,1501,[[0,"참고","연습"]]]],
+ ["幻想のサテライト|EXH",["01089","EXH",16,1815,[[0,"참고","한손"]]]],
+ ["ウバワレ|EXH",["02182","EXH",16,1630,[[0,"참고","한손"]]]],
+ ["雪女|EXH",["02181","EXH",16,1713,[[0,"참고","후살"]]]],
+ ["カタルシスの月|EXH",["03289","EXH",16,2101,[[0,"참고","한손"]]]],
+ ["双星ルミネセンス|EXH",["03313","EXH",16,2108,[[0,"참고","양노브"]]]],
+ ["engraved mark|EXH",["02190","EXH",16,1503,[[0,"참고","직각"]]]],
+ ["ハイスピヰド・ランパンシヰ|EXH",["03326","EXH",16,1801,[[0,"참고","건반"]]]],
+ ["kac perfect ultimate chronicle -lord of the sound voltex-|ADV",["07107","ADV",15,2641,[[4,"구성","FX 혼합, 대우주, 밀집 직각노브, 변박/스윙, 변속, 직각 노브, 트릴, 하이에나",24878,2641]]]],
+ ["サイハテ|ADV",["07106","ADV",15,1798,[[4,"구성","FX 혼합, 계단, 고밀도, 고속 계단, 밀집 직각노브, 직각 노브, 하이에나",3628,1798]]]],
+ ["いまきみに|ADV",["06255","ADV",15,1792,[[4,"구성","FX 혼합, 롱노트 잡기, 밀집 직각노브, 변속, 시점 이동, 엇박 노트, 직각 노브, 폴리리듬",484,1792]]]],
+ ["bl∞min'|ADV",["06239","ADV",15,2079,[[4,"구성","계단, 고속 트릴, 곡선 노브, 노브-노트 착지, 대우주, 동시치기, 밀집 직각노브, 변박/스윙",503,2079]]]],
+ ["xhronoxapsulξ|ADV",["06169","ADV",15,1329,[[4,"구성","고밀도, 롱노트 잡기, 밀집 직각노브, 시점 이동, 연출 기믹",563,1329],[3,"개인 클리어","21일"]]]],
+ ["kingdom come|ADV",["06629","ADV",15,1434,[[4,"구성","FX 혼합, 고속 트릴, 곡선 노브, 동시치기, 롱노트 잡기, 밀집 직각노브, 변박/스윙, 손 이동",115,1434]]]],
+ ["vvelcome!!|ADV",["05240","ADV",15,1336,[[4,"구성","계단, 변박/스윙, 직각 노브, 하이에나",779,1336]]]],
+ ["δli∇e|ADV",["07085","ADV",15,1673,[[4,"구성","FX 혼합, 계단, 고속 계단, 곡선 노브, 동시치기, 롱노트 잡기, 밀집 직각노브, 사선 교차 노브",3516,1673]]]],
+ ["you are my best rival!!|ADV",["06272","ADV",15,1738,[[4,"구성","FX 혼합",470,1738]]]],
+ ["don't you dare play god|ADV",["06526","ADV",15,1638,[[4,"구성","FX 혼합, 계단, 고속 계단, 밀집 직각노브, 변박/스윙, 변속, 시점 이동, 직각 노브",220,1638]]]],
+ ["heaveи's rain|ADV",["06395","ADV",15,1448,[[4,"구성","FX 혼합, 곡선 노브, 밀집 직각노브, 직각 노브, 하이에나",341,1448]]]],
+ ["apøcalypse ray|ADV",["06381","ADV",15,1784,[[4,"구성","계단, 고속 계단, 고속 트릴, 동시치기, 롱노브, 롱노트 잡기, 밀집 직각노브, 연출 기믹",361,1784]]]],
+ ["nemsys arena world hexathlon|ADV",["06458","ADV",15,1780,[[4,"구성","계단, 고속 계단, 곡선 노브, 변박/스윙, 직각 노브, 하이에나",285,1780]]]],
+ ["whiteout|ADV",["04140","ADV",15,1738,[[4,"구성","계단, 고속 계단, 고속 트릴, 롱노브, 연출 기믹, 연타, 트릴",1273,1738]]]],
+ ["suddeиdeath|ADV",["06329","ADV",15,1539,[[4,"구성","계단, 고속 트릴, 동시치기, 롱노트 잡기, 손 이동, 시점 이동, 연출 기믹, 연타",416,1539],[3,"개인 클리어","10일"]]]],
+ ["λkasha|ADV",["06414","ADV",15,1654,[[4,"구성","계단, 고속 계단, 곡선 노브, 밀집 직각노브, 시점 이동, 엇박 노트, 연출 기믹, 직각 노브",321,1654],[3,"개인 클리어","9일"]]]],
+ ["σmbryø|ADV",["04400","ADV",15,1601,[[4,"구성","FX 혼합, 계단, 고속 계단, 밀집 직각노브, 시점 이동, 연출 기믹, 연타, 지그재그 노브",1002,1601]]]],
+ ["fin4le ~終止線の彼方へ~|ADV",["04141","ADV",15,1319,[[4,"구성","동시치기, 롱노브, 밀집 직각노브, 손 이동, 시점 이동, 역노브, 연출 기믹, 연타",1272,1319]]]],
+ ["i|ADV",["04238","ADV",15,2268,[[4,"구성","계단, 고속 계단, 곡선 노브, 동시치기, 롱노브, 롱노트 잡기, 밀집 직각노브, 비대칭 노브",1169,2268],[3,"개인 클리어","4일"]]]],
+ ["《re:miniscence》|ADV",["06127","ADV",15,1489,[[4,"구성","계단, 고속 계단, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 변박/스윙, 변속",607,1489]]]],
+ ["mixxion|ADV",["06170","ADV",15,1132,[[4,"구성","밀집 직각노브, 연출 기믹, 직각 노브",555,1132]]]],
+ ["xronièr|ADV",["04325","ADV",15,1779,[[4,"구성","FX 혼합, 계단, 동시치기, 밀집 직각노브, 비대칭 노브, 연타, 지그재그 노브, 직각 노브",1085,1779]]]],
+ ["*feels seasickness...*|ADV",["04401","ADV",15,1584,[[4,"구성","FX 혼합, 동시치기, 롱노트 잡기, 변박/스윙, 변속, 손 이동, 시점 이동, 엇박 노트",1008,1584]]]],
+ ["our garden is blue.|ADV",["06585","ADV",15,1414,[[4,"구성","계단, 고밀도, 고속 계단, 엇박 노트, 역노브, 트릴, 폭타",156,1414]]]],
+ ["{ exlipxe }|ADV",["06471","ADV",15,1125,[[4,"구성","FX 혼합, 곡선 노브, 밀집 직각노브, 변박/스윙, 직각 노브, 하이에나",274,1125]]]],
+ ["夏色diary -summer dazzlin' vacation mix-|GRV",["03153","GRV",16,2245,[[4,"구성","계단, 고속 트릴, 동시치기, 롱노브, 롱노트 잡기, 빅장, 지그재그 노브, 직각 노브",1658,2245]]]],
+ ["hi-fi!!双子's|MXM",["05051","MXM",16,2295,[[4,"구성","노브-노트 착지, 동시치기, 롱노트 잡기, 손 이동, 엇박 노트, 연타, 지그재그 노브, 직각 노브",959,2295]]]],
+ ["トーホータノシ (feat. 抹)|MXM",["04094","MXM",16,2176,[[4,"구성","노브-노트 착지, 동시치기, 롱노트 잡기, 엇박 노트, 지그재그 노브, 직각 노브, 한손 트릴",1311,2176]]]],
+ ["flowernation|MXM",["05039","MXM",16,2435,[[4,"구성","FX 혼합, 계단, 곡선 노브, 동시치기, 롱노브, 롱노트 잡기, 변박/스윙, 손 이동",989,2435]]]],
+ ["let's bounce !!|MXM",["04333","MXM",16,1369,[[4,"구성","노브-노트 착지, 동시치기, 롱노브, 엇박 노트, 지그재그 노브, 직각 노브, 트릴, 폴리리듬",1076,1369]]]],
+ ["すきなことだけでいいです|MXM",["05011","MXM",16,1425,[[4,"구성","노브-노트 착지, 동시치기, 롱노트 잡기, 손 이동, 연타, 직각 노브, 폭타",980,1425]]]],
+ ["50th memorial songs -beginning story-|VVD",["05056","VVD",16,1565,[[4,"구성","FX 혼합, 고밀도, 노브-노트 착지, 동시치기, 롱노트 잡기, 연타, 직각 노브, 한손 롱잡",953,1565]]]],
+ ["help me, erinnnnnn!! - sh style -|GRV",["03260","GRV",16,1848,[[4,"구성","계단, 고밀도, 고속 트릴, 동시치기, 롱노브, 손 이동, 지그재그 노브, 직각 노브",1553,1848]]]],
+ ["リメンバーリメンバー|MXM",["06644","MXM",16,1875,[[4,"구성","계단, 고밀도, 곡선 노브, 노브-노트 착지, 동시치기, 롱노트 잡기, 지그재그 노브, 직각 노브",98,1875]]]],
+ ["narcissus at oasis -影虎。 style-|MXM",["04061","MXM",16,1761,[[4,"구성","계단, 노브-노트 착지, 동시치기, 롱노트 잡기, 직각 노브, 트릴, 한손 동시치기",1348,1761]]]],
+ ["灼熱のblazin' beat|MXM",["04327","MXM",16,1987,[[4,"구성","계단, 고속 트릴, 곡선 노브, 동시치기, 롱노브, 롱노트 잡기, 변박/스윙, 손 이동",1077,1987]]]],
+ ["little big princess(dj katsu edit)|MXM",["05087","MXM",16,2257,[[4,"구성","FX 혼합, 고속 트릴, 동시치기, 롱노브, 롱노트 잡기, 손 이동, 연타, 직각 노브",928,2257]]]],
+ ["雪月花 (shiron & sound artz remix)|MXM",["04088","MXM",16,1419,[[4,"구성","FX 혼합, 계단, 노브-노트 착지, 동시치기, 롱노트 잡기, 손 이동, 엇박 노트, 지그재그 노브",1319,1419]]]],
+ ["second heaven gravitypfarrange|MXM",["04011","MXM",16,1455,[[4,"구성","계단, 고밀도, 고속 계단, 고속 트릴, 동시치기, 롱노트 잡기, 연타, 지그재그 노브",1387,1455],[3,"개인 클리어","28일"]]]],
+ ["架空と本当|MXM",["07067","MXM",16,1477,[[4,"구성","FX 혼합, 곡선 노브, 노브-노트 착지, 동시치기, 롱노브, 비대칭 노브, 사선 교차 노브, 손 이동",6,1477]]]],
+ ["engraved mark-gow's ill! rmx-|MXM",["04044","MXM",16,1753,[[4,"구성","계단, 고밀도, 노브-노트 착지, 동시치기, 롱노트 잡기, 밀집 직각노브, 직각 노브, 폭타",1360,1753]]]],
+ ["claidheamh soluis-光の剣- feat.はるの|MXM",["04149","MXM",16,1869,[[4,"구성","고속 트릴, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 변칙 배치, 삼각 노브, 손 이동",1256,1869]]]],
+ ["愛昧ショコラーテ|MXM",["06476","MXM",16,1823,[[4,"구성","FX 혼합, 계단, 곡선 노브, 노브-노트 착지, 동시치기, 롱노브, 지그재그 노브, 직각 노브",264,1823]]]],
+ ["narcissus at oasis (freezer remix)|MXM",["04089","MXM",16,1594,[[4,"구성","동시치기, 롱노트 잡기, 비대칭 노브, 손 이동, 연타, 작열, 지그재그 노브, 직각 노브",1320,1594]]]],
+ ["invisible full moon 古屋直雪 remix|MXM",["04304","MXM",16,1414,[[4,"구성","계단, 고밀도, 동시치기, 롱노트 잡기, 직각 노브, 트릴, 한손 롱잡",1101,1414]]]],
+ ["マーメイドペレパスィ|MXM",["06223","MXM",16,1600,[[4,"구성","FX 혼합, 곡선 노브, 동시치기, 롱노브, 롱노트 잡기, 밀집 직각노브, 손 이동, 엇박 노트",516,1600]]]],
+ ["けもののおうじゃ★めうめう|MXM",["04165","MXM",16,1512,[[4,"구성","FX 혼합, 계단, 곡선 노브, 노브-노트 착지, 동시치기, 롱노트 잡기, 밀집 직각노브, 지그재그 노브",1239,1512]]]],
+ ["テレポーテーションでやってきた彼とのその後の顛末|MXM",["04173","MXM",16,1995,[[4,"구성","FX 혼합, 계단, 동시치기, 롱노브, 롱노트 잡기, 밀집 직각노브, 지그재그 노브, 직각 노브",1236,1995]]]],
+ ["genesis at oasis (hirayasu matsudo remix)|MXM",["04073","MXM",16,1889,[[4,"구성","FX 혼합, 곡선 노브, 동시치기, 변속, 비대칭 노브, 사선 교차 노브, 손 이동, 연타",1331,1889]]]],
+ ["bass 2 bass [tracy vs. astronomical remix]|MXM",["04014","MXM",16,1614,[[4,"구성","곡선 노브, 노브-노트 착지, 동시치기, 롱노브, 밀집 직각노브, 비대칭 노브, 삼각 노브, 연타",1402,1614]]]],
+ ["eos -infinite edit-|GRV",["02183","GRV",16,1952,[[4,"구성","고속 트릴, 곡선 노브, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 연타, 지그재그 노브",1933,1952]]]],
+ ["happiness world|MXM",["06402","MXM",16,1300,[[4,"구성","FX 혼합, 계단, 곡선 노브, 동시치기, 밀집 직각노브, 비대칭 노브, 사선 교차 노브, 손 이동",338,1300]]]],
+ ["heartache / 心の痛み|MXM",["06262","MXM",16,1283,[[4,"구성","FX 혼합, 계단, 곡선 노브, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 지그재그 노브",477,1283]]]],
+ ["胸の中で誰かが|MXM",["04148","MXM",15,1776,[[4,"구성","고속 계단, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 손 이동, 지그재그 노브, 직각 노브",1258,1776]]]],
+ ["sprrrush!!|MXM",["04111","MXM",15,2168,[[4,"구성","FX 혼합, 계단, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 손 이동, 직각 노브",1293,2168]]]],
+ ["冒涜的選択のアレグリア ft. mayumi morinaga|MXM",["04122","MXM",15,1638,[[4,"구성","계단, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 지그재그 노브, 직각 노브, 한손 롱잡",1286,1638]]]],
+ ["i feel something for you|MXM",["04106","MXM",15,1547,[[4,"구성","FX 혼합, 계단, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 손 이동, 지그재그 노브",1297,1547]]]],
+ ["ナイト・オブ・ロンド|MXM",["04163","MXM",15,1519,[[4,"구성","동시치기, 롱노브, 롱노트 잡기, 비대칭 노브, 사선 교차 노브, 연타, 직각 노브",1243,1519]]]],
+ ["バタフライキャット|INF",["01025","INF",15,1468,[[4,"구성","계단, 고밀도, 동시치기, 롱노트 잡기, 손 이동, 연타, 지그재그 노브, 직각 노브",2267,1468]]]],
+ ["ごりらがいるんだ|INF",["01017","INF",15,1337,[[4,"구성","계단, 고밀도, 동시치기, 롱노트 잡기, 사선 교차 노브, 손 이동, 양손 교차, 역노브",2258,1337]]]],
+ ["ナナイロライト|MXM",["04070","MXM",15,1462,[[4,"구성","FX 혼합, 곡선 노브, 노브-노트 착지, 동시치기, 롱노트 잡기, 비대칭 노브, 삼각 노브, 지그재그 노브",1336,1462]]]],
+ ["dreaming-ing!!|MXM",["04178","MXM",15,1303,[[4,"구성","FX 혼합, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 연타, 직각 노브, 트릴",1228,1303]]]],
+ ["チルノのパーフェクトさんすう教室 9周年バージョン|MXM",["04160","MXM",16,1853,[[4,"구성","계단, 고속 트릴, 노브-노트 착지, 동시치기, 롱노브, 롱노트 잡기, 밀집 직각노브, 직각 노브",1249,1853]]]],
+ ["skydrive!|EXH",["03004","EXH",15,1492,[[2,"참고","FX·BT 혼합"]]]],
+ ["幻想系世界修復少女|EXH",["02255","EXH",15,1304,[[2,"참고","FX·BT 혼합"]]]],
+ ["barbless ego|EXH",["05094","EXH",15,1250,[[2,"참고","FX·BT 혼합"]]]],
+ ["インドア系ならトラックメイカー|EXH",["06270","EXH",15,1244,[[3,"개인 클리어","첫 15"]]]],
+ ["illness lilin|ADV",["04051","ADV",15,1285,[[3,"개인 클리어","1일"]]]],
+ ["666|ADV",["05186","ADV",15,2261,[[3,"개인 클리어","8일"]]]],
+ ["he4ven ~天国へようこそ~|ADV",["04052","ADV",15,1442,[[3,"개인 클리어","9일"]]]],
+ ["火狐之舞|EXH",["06179","EXH",16,2050,[[3,"개인 클리어","23일"]]]],
+ ["アガット|EXH",["06215","EXH",16,1446,[[3,"개인 클리어","28일"]]]],
+ ["i'm so happy|EXH",["02055","EXH",16,1318,[[3,"개인 클리어","29일"]]]],
+ ["食虫植物|MXM",["06319","MXM",16,1646,[[3,"개인 클리어","30일"]]]],
+]);
+function external142(r){
+ const hit=notes142.get(r.key);
+ if(!hit||r.removed||r.conflict97)return;
+ const [sid,diff,level,count,entries]=hit;
+ if(sid!==r.sid||r.diff!==diff||r.rawLevel!==level||String(level)!==r.level||r.dna91?.[0]!==count)return;
+ const refs=[];
+ for(const [i,grade,topic,id,chains] of entries){
+  const [name,url]=sources142[i],rated=i<2&&grade!=='참고';
+  if(i===4&&chains!==count)continue;
+  const category=rated?'개인 난도':i===4?'채보 구성':i===3?'개인 클리어':'연습 추천';
+  refs.push({rated,category,topic,label:name+' · '+category+(rated?' '+grade:'')+' · '+topic,
+   url:i===4?url+id+'/'+diff:url})
+ }
+ return refs.length?refs:undefined
+}
+function links142(parent,refs){
+ for(const ref of refs){
+  const a=el('a','source138',ref.label+' ↗');
+  a.href=ref.url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a)
+ }
+}
 function attachStats87(r){
+ r.refs142=external142(r);
  if(r.removed||!r.sid)return;
  const k=r.sid+r.diff,m=medalSample[k];
  if(+r.level===16&&score16[k])r.avg87=score16[k];
@@ -14864,7 +15030,7 @@ const Rank134=(()=>{
  function view(data,{game='',query='',min=0,max=100,sort='desc',unrated=false,level='',diff=''}={}){
   const q=String(query).normalize('NFKC').toLowerCase().trim(),lo=Math.round(min*10000),hi=Math.round(max*10000);
   const rows=(unrated?data.unranked:data.ranked).filter(x=>(!game||x.g===game)&&(!level||String(x.r.level)===level)&&(!diff||x.r.diff===diff)&&
-   (!q||[x.r.title,x.r.artist133,x.r.search,x.r.diff,x.r.key].some(v=>String(v||'').normalize('NFKC').toLowerCase().includes(q)))&&
+   (!q||[x.r.title,x.r.artist133,x.r.search,x.r.diff,x.r.key,...(x.r.refs142||[]).map(ref=>ref.label)].some(v=>String(v||'').normalize('NFKC').toLowerCase().includes(q)))&&
    (unrated||x.ticks>=lo&&x.ticks<=hi));
   if(sort==='asc'&&!unrated)rows.reverse();
   if(sort==='title')rows.sort((a,b)=>a.r.title.localeCompare(b.r.title)||stable(a,b));
@@ -14967,6 +15133,7 @@ function launch134(){
    const ref=el('a','','CRITLOG · SSS 추정 환산 레이팅 ≈ '+r.sss138.rating.toLocaleString()+' ↗');
    ref.href=r.sss138.url;ref.target='_blank';ref.rel='noopener noreferrer';audit.append(ref)
   }
+  if(r.refs142)links142(audit,r.refs142);
   if(r.review141){
    const link=el('a','',r.review141.label+' ↗');link.href=r.review141.url;link.target='_blank';link.rel='noopener noreferrer';audit.append(link)
   }
@@ -17410,6 +17577,7 @@ function mountConstants(game,nav,first,table){
  const goalMode=taiko?select('목표',[['clear','클리어'],['fc','풀콤보'],['dfc','전량']]):null;
  status.add(new Option('직접 체감 평가','manual46'));
  if(sd){
+  for(const [key,name] of [['all142','15·16 외부 자료'],['opinion142','개인 난도 평가'],['pattern142','채보 구성·연습 추천'],['log142','개인 클리어 사례']])trust.add(new Option(name,key));
   trust.add(new Option('VF별 메달 통계','medals87'));
   trust.add(new Option('Lv.16~20 평균 점수','avg87'));
   for(const [i,name] of classes87.entries())sort.add(new Option(name+' 메달 보유율 낮은 순','vf87'+i));
@@ -19947,6 +20115,45 @@ function mountConstants(game,nav,first,table){
   });
   return result
  }
+ // V142. Place boundaries between whole constant groups only.
+ // Minimize squared departures from a tapered distribution in chart counts.
+ function balance142(rows,value,baseGrade,fallback){
+  const ordinary=rows.filter(r=>{const g=baseGrade(r);return g>0&&g<8});
+  const groups=new Map();
+  for(const r of ordinary){
+   const v=value(r);
+   if(!groups.has(v))groups.set(v,[]);
+   groups.get(v).push(r)
+  }
+  if(groups.size<7||ordinary.length<35)return fallback;
+  const blocks=[...groups].sort(([a],[b])=>b-a),n=blocks.length,prefix=[0];
+  for(const [,items] of blocks)prefix.push(prefix.at(-1)+items.length);
+  const target=[8,14,18,20,18,14,8];
+  let prev=[{cost:0}];
+  for(let g=1;g<=7;g++){
+   const next=[];
+   for(let j=g;j<=n-7+g;j++){
+    for(let i=g-1;i<j;i++){
+     if(!prev[i])continue;
+     const err=(prefix[j]-prefix[i])*100-target[g-1]*ordinary.length;
+     const cost=prev[i].cost+err*err;
+     if(!next[j]||cost<next[j].cost)next[j]={cost,start:i,parent:prev[i]}
+    }
+   }
+   prev=next
+  }
+  const mapped=new Map(),ranges=[];
+  let changed=0,end=n,node=prev[n];
+  for(let g=7;g>=1;g--){
+   ranges[g]=[blocks[end-1][0],blocks[node.start][0],prefix[end]-prefix[node.start]];
+   for(let i=node.start;i<end;i++)for(const r of blocks[i][1]){
+    mapped.set(r,g);
+    if(fallback.grade(r)!==g)changed++
+   }
+   end=node.start;node=node.parent
+  }
+  return {...fallback,grade:r=>mapped.get(r)??baseGrade(r),changed,split:new Set(),ranges}
+ }
  function scale104(){
   if(axis104)prepare88();
   const seq=[];
@@ -19987,7 +20194,10 @@ function mountConstants(game,nav,first,table){
    const z=span>=50?Math.sign(v-center)*Math.max(Math.abs(v-center)/width,1.8*(Math.abs(v-center)/span)):(v-center)/width;
    return z>=1.8?1:z>=1?2:z>=.35?3:z>-.35?4:z>-1?5:z>-1.8?6:7
   }
-  const bands=bands138(all.filter(r=>String(r.level)===lv),value104,rank104,grade);
+  const rows=all.filter(r=>String(r.level)===lv);
+  let bands=bands138(rows,value104,rank104,grade);
+  if(mai&&!axis104&&!mine120&&['13','13+','14','14+'].includes(lv))
+   bands=balance142(rows,value104,grade,bands);
   return {grade:bands.grade,exception,center,width,low,high,n:own.length,bands}
  }
  function cover104(r){
@@ -20062,10 +20272,16 @@ function mountConstants(game,nav,first,table){
    const v=[scale.center,scale.high,scale.low][i];return t+' '+(v==null?'—':format103(v))
   });
   about.append(el('p','',tr('불렙·물렙 특별 분류는 선택한 목표의 근거가 B 이상인 현행 채보만 가능해요.','詐称・逆詐称の特別分類は選択目標の根拠がB以上の現行譜面に限ります。')));
-  about.append(el('p','',stats.join(' · ')),el('p','',tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 졸업(표기보다 훨씬 어려움), 아래쪽은 입문(표기보다 훨씬 쉬움)으로 분류해요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は卒業（表記よりかなり難しい）、下は入門（表記よりかなり易しい）です。各5譜面以上で中央値が順当な場合のみ比較します。')),
+  about.append(el('p','',stats.join(' · ')),el('p','',scale.bands.ranges?tr('일반 7단계의 목표 비율은 최상부터 8·14·18·20·18·14·8%예요. 같은 상수를 한 단계에 두고 목표 인원과의 차이를 줄여요.','通常7段階の目安は上から8・14・18・20・18・14・8%です。同一定数を分けず、目標人数との差を抑えます。'):tr('같은 레벨의 중앙값에서 떨어진 거리로 7단계를 나눠요. 중앙 절대 편차 × 1.4826(최소 0.050)의 0.35배·1배·1.8배가 경계예요. 중앙값에서 한쪽 끝까지 0.050 이상이면 그쪽 최외곽 경계는 해당 끝값까지만 잡아요. 인접 레벨 중앙값에 닿으면 위쪽은 졸업(표기보다 훨씬 어려움), 아래쪽은 입문(표기보다 훨씬 쉬움)으로 분류해요. 두 레벨 각각 5개 이상이고 중앙값 순서가 맞아야 해요.','隣のレベルの中央値に達すると上は卒業（表記よりかなり難しい）、下は入門（表記よりかなり易しい）です。各5譜面以上で中央値が順当な場合のみ比較します。')),
    el('p','',tr('종합에서 두 레벨이 각각 20개 이상이면 추가로 비교해요. %는 두 중앙값 사이를 이동한 비율, ×는 같은 레벨 중앙값에서 벗어난 보정 편차 배수예요. 80%와 3.5배를 모두 넘거나 같으면 통계 이상치예요. 사볼 공략의 불렙·물렙 또는 인접 레벨 평가와 태고위키 S·F는 방향이 일치하면 60%와 1.8배부터 인정해요. 상수 산출에 쓰인 자료와 겹칠 수 있어요. 자료 충돌·삭제곡은 추가 판정에서 제외해요. 검색해도 기준은 그대로예요.','総合で各20譜面以上なら追加判定。%は隣の中央値までの距離に対する割合、×は補正した偏差の倍率です。80%以上かつ3.5倍以上は統計的外れ値。SDVX攻略の詐称・逆詐称や隣接レベル評価、太鼓WikiのS・Fと方向が一致すれば60%以上かつ1.8倍以上。定数と出典が重なる場合があります。資料の矛盾や削除曲は追加判定の対象外。検索で基準は変わりません。')),
    el('p','',tr('개인차는 공략 표기나 30건 이상 점수 표본의 표준편차 5%p 이상을 뜻해요. 실력 차이도 영향을 줄 수 있어요.','個人差は攻略資料の表記、または30件以上のスコアで標準偏差5ポイント以上が目安です。実力差の影響も含みます。')));
-  if(scale.bands.changed){
+  if(scale.bands.ranges){
+   note.append(el('small','',tr('같은 상수는 한 단계에 표시해요. 분류 기준에서 전체 분포를 볼 수 있어요.','同一定数は同じ段階です。全体の分布は分類基準で確認できます。')));
+   for(let i=1;i<=7;i++){
+    const [lo,hi,n]=scale.bands.ranges[i];
+    about.append(el('small','',labels[i]+' · '+format103(hi)+(lo===hi?'':' – '+format103(lo))+' · '+n+tr('채보','譜面')))
+   }
+  }else if(scale.bands.changed){
    note.append(el('small','',tr('일반 7단계의 빈 구간을 레벨 내 순서로 보완했어요.','通常7段階の空きをレベル内の順で補いました。')+
     (scale.bands.split.size?tr(' 같은 상수를 나눈 곳은 표시 순서일 뿐이에요.',' 同一定数内の区分は表示順のみです。'):'')))
   }else if(scale.bands.n<7)note.append(el('small','',tr('일반 평가 채보가 7개 미만이라 일부 단계가 비어 있어요.','通常評価が7譜面未満のため空きがあります。')));
@@ -20110,6 +20326,7 @@ function mountConstants(game,nav,first,table){
       }
       const v=value104(r),rank=rank104(r);
       const tag=t=>caption.append(el('em','tag104',t));
+      if(r.refs142)for(const t of r.refs142)tag(t.rated?t.label:t.category);
       if(!axis104&&!mine120&&r.review136)tag(tr('SSS 보정','SSS補正'));
       if(!axis104&&!mine120&&r.sdOrder97?.model138)tag(tr('모델 추정','モデル推定'));
       if(i>=1&&i<=7&&scale.bands.split.has(v))tag(tr('같은 상수 · 순번 구분','同一定数・表示順'));
@@ -20621,6 +20838,7 @@ function mountConstants(game,nav,first,table){
   brief.append(title98,el('small','',meta98));
   brief.insertAdjacentHTML('beforeend',tags106(game,r.dna91,(dim106(sort.value)>=0?dim106(sort.value):r.main110??-1),r.guide107,pattern107.value||q.value.trim()));
   if(r.sss138)brief.append(el('small','source138',tr106('SSS 추정 환산 레이팅 ≈ ','SSS推定換算レート ≈ ')+r.sss138.rating.toLocaleString()));
+  if(r.refs142)links142(brief,r.refs142);
   if(r.review141||r.model141)brief.append(el('small','source138',r.review141?.label||('모델 세분화 '+r.model141.base.toFixed(3)+' → '+r.model141.fine.toFixed(3))));
   if(r.wiki140)brief.append(el('small','source138',r.wiki140));
   if(r.review136)brief.append(el('small','source138',tr106('SSS 보정 ','SSS補正 ')+format103(r.review136.original)+' → '+format103(r.fine)));
@@ -20686,7 +20904,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='review141'?!!(r.review141||r.model141):trust.value==='wiki140'?!!r.wiki140:trust.value==='pending139'?pending139(r):trust.value==='delta139'?Math.abs(r.review139?.delta)>.3:trust.value==='verified139'?r.review139?.verified:trust.value==='dispute139'?r.review139?.spread>.3:trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='all142'?!!r.refs142:trust.value==='opinion142'?r.refs142?.some(x=>x.rated):trust.value==='pattern142'?r.refs142?.some(x=>['채보 구성','연습 추천'].includes(x.category)):trust.value==='log142'?r.refs142?.some(x=>x.category==='개인 클리어'):trust.value==='review141'?!!(r.review141||r.model141):trust.value==='wiki140'?!!r.wiki140:trust.value==='pending139'?pending139(r):trust.value==='delta139'?Math.abs(r.review139?.delta)>.3:trust.value==='verified139'?r.review139?.verified:trust.value==='dispute139'?r.review139?.spread>.3:trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.refs142?.some(ref=>ref.label.toLowerCase().includes(t))||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
@@ -20817,6 +21035,10 @@ function mountConstants(game,nav,first,table){
   if(mai){
    data[0].push('SSS 편차 반영률','SSS 자료 기준일','세부 보정 자료 없음');
    shown.forEach((r,i)=>data[i+1].push(r.review136?((r.review136.batch139||r.review136.batch140)?'4%':'10%'):'',r.review136?(r.review136.date||'2026-12-31'):'',pending139(r)?'Y':''))
+  }
+  if(sd){
+   data[0].push('15·16 외부 참고','참고 링크');
+   shown.forEach((r,i)=>data[i+1].push(r.refs142?.map(x=>x.label).join(' / ')||'',r.refs142?.map(x=>x.url).join(' / ')||''))
   }
   data[0].push('SSS 보정 전 상수','SSS 체감 편차','SSS 추정 환산 레이팅','CRITLOG 출처','반올림 전 모델 순서 적용');
   shown.forEach((r,i)=>data[i+1].push(r.review136?format103(r.review136.original):'',r.review136?.offset,r.sss138?.rating,(r.review136||r.sss138)?.url,r.sdOrder97?.model138?'Y':''));
