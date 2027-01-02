@@ -14101,9 +14101,46 @@ function compare145(r){
   label:outside?'비교 추정 범위 이탈 · 검토 필요':'비교 추정 '+alt.toFixed(3)+' · 차이 '+(delta>0?'+':'')+(delta/1000).toFixed(3),
   note:high?'첫 클리어 472개 · 시리즈별 제외 검증 평균 절대 오차 0.125 · 종합 미반영':'첫 클리어 175개 · 시리즈별 제외 검증 평균 절대 오차 0.149 · 중앙값 오차 0.130보다 커서 참고용'}
 }
+// V146. The references describe chart patterns, not first-clear grades.
+const guides146=new Map([
+   ["レシピのリドル|EXH","07080","EXH",16,2508,3342,"엇박·곡선 노브","한쪽 노브가 휘어지는 동안 반대 손의 엇박을 소리로 세어 봐.",null],
+   ["sλmvicλ|EXH","06455","EXH",16,2567,288,"고속 계단·동시치기","계단 끝의 동시치기를 기준으로 손가락을 미리 펼쳐 둬.",null],
+   ["grαnd arχitect|EXH","06625","EXH",16,2185,116,"직각 노브·버튼 착지","직각 노브 다음에 누를 첫 버튼부터 확인해 봐.",null],
+   ["忘れないように、失くさないように|EXH","06377","EXH",16,2397,369,"변속·곡선 노브","후반 BPM 208에서도 읽을 수 있는 속도를 먼저 정하고 초반 곡선을 연습해 봐.",2],
+   ["夏色diary -summer dazzlin' vacation mix-|GRV","03153","GRV",16,2245,1658,"고속 트릴·롱노브","노브를 유지하는 동안 트릴의 시작 손과 끝 손을 확인해 봐.",null],
+   ["=∴nomade∵otion=|EXH","06417","EXH",16,2490,322,"순간 밀도·고속 계단","계단이 몰리는 부분을 짧게 끊어 읽고 다음 동시치기에 맞춰 손을 옮겨.",null],
+   ["一水山風|EXH","06550","EXH",16,2790,186,"긴 계단·폭타","계단을 한 번에 읽기 어려우면 방향이 바뀌는 지점부터 나눠 봐.",null],
+   ["全人類 兎化計画!|EXH","06573","EXH",16,2691,168,"교차 노브·한손 처리","노브가 교차할 때 색을 따라가며 남은 손이 맡을 버튼을 먼저 봐.",null],
+   ["make magic|EXH","04054","EXH",16,2355,1355,"지그재그 노브·계단","BPM 230에서 노브가 꺾이는 박자와 계단 첫음을 따로 익혀 봐.",0],
+   ["リュミレイラ|EXH","06390","EXH",16,2702,347,"롱노트·고속 트릴","롱노트를 누를 손가락을 정한 뒤 남은 손가락으로 트릴을 시작해 봐.",null],
+   ["flowernation|MXM","05039","MXM",16,2435,989,"변박·손 이동","박자가 바뀌는 곳에서 버튼을 놓고 노브로 넘어갈 순간을 표시해 봐.",null],
+   ["ヒュブリスの頂に聳えるのは|EXH","06600","EXH",16,2089,141,"고속 트릴·직각 노브","트릴 끝과 직각 노브가 맞물리는 지점에서 손이 늦는지 확인해 봐.",null],
+   ["メズマライザー|EXH","06558","EXH",16,2284,185,"한손 트릴·직각 노브","노브를 돌리는 손에 힘을 빼고 반대 손 트릴의 첫 박을 맞춰 봐.",null],
+   ["la nostra storia!|EXH","06442","EXH",16,2499,302,"양쪽 노브·고속 계단","두 노브를 놓은 직후 계단을 시작할 손가락을 먼저 정해 봐.",null],
+   ["like the starlight|EXH","06639","EXH",16,1446,101,"고밀도 계단·삼각 노브","계단의 마지막 버튼과 삼각 노브 첫 방향을 한 쌍으로 읽어 봐.",null],
+   ["super summer sale|EXH","04338","EXH",15,1588,1067,"숫자 노브·색 전환","숫자 모양보다 꺾이는 방향을 따라가고 후반에는 색이 바뀌는 순간을 먼저 봐.",1],
+   ["the setting sun(burst)|EXH","06474","EXH",15,1575,270,"칩 0개·곡선 노브","롱노트를 놓는 박자와 노브 방향 전환을 나눠 연습해 봐.",0],
+].map(([key,...data])=>[key,data]));
+const reading146=["https://bemaniwiki.com/index?SOUND+VOLTEX+%E2%88%87%2F%E8%A9%90%E7%A7%B0%E3%83%BB%E9%80%86%E8%A9%90%E7%A7%B0%E3%83%BB%E5%80%8B%E4%BA%BA%E5%B7%AE%E8%AD%9C%E9%9D%A2%E3%83%AA%E3%82%B9%E3%83%88%2F%E6%97%A7%E6%9B%B2Lv14%EF%BD%9E16=", "https://bemaniwiki.com/index.php?SOUND+VOLTEX+VIVID+WAVE%2F%E6%97%A7%E6%9B%B2Lv14%EF%BD%9E15%E8%AD%9C%E9%9D%A2%E3%83%AA%E3%82%B9%E3%83%88=", "https://vic177tor.hatenablog.com/entry/2025/12/17/000006"];
+function inspect146(r){
+ const row=guides146.get(r.key);
+ if(!row||r.removed||r.conflict97||r.gap||!r.compare145?.flag)return;
+ const [sid,diff,level,count,id,topic,tip,extra]=row;
+ if(sid!==r.sid||diff!==r.diff||level!==r.rawLevel||String(level)!==r.level||r.dna91?.[0]!==count)return;
+ const url=sources142[4][1]+id+'/'+diff;
+ const refs=[{category:'채보 구성',topic,label:'SDVX Info · '+topic,url,rated:false}];
+ if(extra!=null)refs.push({category:'연습 추천',topic,label:(extra===2?'戯言':'BEMANIWiki')+' · '+topic,url:reading146[extra],rated:false});
+ return {topic,tip,refs}
+}
 function attachStats87(r){
  r.compare145=compare145(r);
  r.refs142=external142(r);
+ r.review146=inspect146(r);
+ r.refs146=r.refs142;
+ if(r.review146){
+  const seen=new Set((r.refs142||[]).map(t=>t.url));
+  r.refs146=[...r.refs142||[],...r.review146.refs.filter(t=>!seen.has(t.url))]
+ }
  if(r.removed||!r.sid)return;
  const k=r.sid+r.diff,m=medalSample[k];
  if(+r.level===16&&score16[k])r.avg87=score16[k];
@@ -14423,6 +14460,314 @@ const Rank134=(()=>{
  const valid=x=>Number.isInteger(x.v)&&x.v>0&&x.grade!=='U';
  // CRITLOG 2026-12-31. Only the published perceived offset enters the estimate.
  const reviewed=new Map([
+  // V146. CRITLOG SSS offsets for Lv.13, including verified zero offsets.
+  ...[
+   ["bad∞end∞night|DX|3",48,618,13.5,0.1,"DX","MASTER","2027-01-01"],
+   ["bad∞end∞night|STD|3",48,496,13.5,0.2,"STD","MASTER","2027-01-01"],
+   ["cider p@rty|DX|3",1103,826,13.5,0,"DX","MASTER","2027-01-01"],
+   ["d✪n’t st✪p r✪ckin’|STD|4",222,669,13.5,0.2,"STD","Re:MASTER","2027-01-02"],
+   ["define|DX|3",877,649,13.5,0.3,"DX","MASTER","2027-01-01"],
+   ["energy synergy matrix|DX|3",452,860,13.5,0.3,"DX","MASTER","2027-01-02"],
+   ["garden of the dragon|STD|3",272,676,13.5,0.3,"STD","MASTER","2027-01-02"],
+   ["kairos|DX|3",977,591,13.5,0,"DX","MASTER","2027-01-02"],
+   ["limits|DX|3",798,786,13.5,0.3,"DX","MASTER","2027-01-02"],
+   ["mystic parade|DX|3",1046,896,13.5,-0.3,"DX","MASTER","2027-01-02"],
+   ["now or never|DX|3",561,1007,13.5,0,"DX","MASTER","2027-01-02"],
+   ["rush-more|DX|3",768,857,13.5,0.1,"DX","MASTER","2027-01-02"],
+   ["the cursed doll|DX|3",1112,761,13.5,0.2,"DX","MASTER","2027-01-02"],
+   ["ultra power|DX|3",1082,780,13.5,0.1,"DX","MASTER","2027-01-01"],
+   ["we are us|DX|3",797,833,13.5,0.2,"DX","MASTER","2027-01-02"],
+   ["アージェントシンメトリー|STD|3",289,746,13.5,0.1,"STD","MASTER","2027-01-02"],
+   ["ダーリンダンス|DX|4",1185,904,13.5,-0.1,"DX","Re:MASTER","2027-01-01"],
+   ["タカハせ!名人マン|STD|3",200,571,13.5,0.4,"STD","MASTER","2027-01-02"],
+   ["ツクヨミステップ|DX|3",859,920,13.5,0.1,"DX","MASTER","2027-01-02"],
+   ["ピリオドサイン|DX|3",910,724,13.5,-0.1,"DX","MASTER","2027-01-02"],
+   ["ぽわわん劇場|DX|3",1048,800,13.5,0,"DX","MASTER","2027-01-02"],
+   ["隠密あんみつdx|DX|3",982,832,13.5,-0.4,"DX","MASTER","2027-01-02"],
+   ["廻廻奇譚|DX|4",832,839,13.5,0.3,"DX","Re:MASTER","2027-01-02"],
+   ["噛み係|DX|3",779,764,13.5,0,"DX","MASTER","2027-01-01"],
+   ["幻想のサテライト|DX|3",192,728,13.5,0.3,"DX","MASTER","2027-01-02"],
+   ["咲キ誇レ常世ノ華|STD|3",410,804,13.5,0,"STD","MASTER","2027-01-02"],
+   ["神々が恋した幻想郷|DX|3",829,941,13.5,0.4,"DX","MASTER","2027-01-01"],
+   ["相思創愛|STD|3",382,829,13.5,0,"STD","MASTER","2027-01-02"],
+   ["+♂|STD|3",269,814,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["1000年生きてる|DX|3",1063,601,13.4,0.1,"DX","MASTER","2027-01-01"],
+   ["believe the rainbow|STD|3",521,445,13.4,-0.3,"STD","MASTER","2027-01-01"],
+   ["blew moon|STD|4",123,787,13.4,0.1,"STD","Re:MASTER","2027-01-01"],
+   ["bokuto|DX|3",572,1010,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["brain power|STD|3",456,663,13.4,0.4,"STD","MASTER","2027-01-02"],
+   ["bring it on|DX|3",1328,824,13.4,0.1,"DX","MASTER","2027-01-01"],
+   ["danza zanda|STD|3",142,638,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["falling|DX|3",909,634,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["festivalight|STD|3",455,592,13.4,0.4,"STD","MASTER","2027-01-01"],
+   ["goodmen|STD|3",337,875,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["grip & break down !!|DX|3",104,923,13.4,-0.2,"DX","MASTER","2027-01-01"],
+   ["imitation:loud lounge|STD|3",297,637,13.4,0.1,"STD","MASTER","2027-01-02"],
+   ["kiss candy flavor|STD|3",380,730,13.4,-0.3,"STD","MASTER","2027-01-02"],
+   ["limit break|STD|3",385,755,13.4,-0.3,"STD","MASTER","2027-01-02"],
+   ["love kills u|DX|3",1072,776,13.4,0.3,"DX","MASTER","2027-01-01"],
+   ["night fly|STD|4",70,387,13.4,0.2,"STD","Re:MASTER","2027-01-01"],
+   ["nine point eight|DX|3",1473,740,13.4,0,"DX","MASTER","2027-01-01"],
+   ["no routine|STD|3",325,853,13.4,0,"STD","MASTER","2027-01-01"],
+   ["noizy bounce|DX|3",1041,708,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["operation☆dotabata!|DX|3",1386,704,13.4,-0.1,"DX","MASTER","2027-01-02"],
+   ["ourania|DX|3",1165,664,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["phantasm brigade|STD|3",359,891,13.4,0.3,"STD","MASTER","2027-01-01"],
+   ["ridge racer steps -gmt remix-|STD|3",209,640,13.4,-0.3,"STD","MASTER","2027-01-02"],
+   ["spicy swingy style|STD|3",446,660,13.4,0.3,"STD","MASTER","2027-01-02"],
+   ["spill over colors|STD|4",431,725,13.4,0,"STD","Re:MASTER","2027-01-01"],
+   ["still|STD|3",426,793,13.4,-0.1,"STD","MASTER","2027-01-02"],
+   ["sweet little sister|DX|3",122,777,13.4,0.2,"DX","MASTER","2027-01-02"],
+   ["sweet little sister|STD|3",122,617,13.4,0.1,"STD","MASTER","2027-01-02"],
+   ["taboo tears you up|STD|3",368,937,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["terminal storm|STD|3",117,483,13.4,0.4,"STD","MASTER","2027-01-01"],
+   ["white traveling girl|STD|3",510,805,13.4,-0.1,"STD","MASTER","2027-01-02"],
+   ["with u|DX|3",1071,797,13.4,-0.2,"DX","MASTER","2027-01-01"],
+   ["www|DX|3",1480,542,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["アンハッピーリフレイン|STD|3",226,756,13.4,0.1,"STD","MASTER","2027-01-01"],
+   ["いちげき!のテーマ|DX|3",1180,1010,13.4,0.1,"DX","MASTER","2027-01-02"],
+   ["インターネットサバイバー|DX|3",1017,764,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["ヴァンパイア|DX|4",865,749,13.4,-0.3,"DX","Re:MASTER","2027-01-02"],
+   ["ウッーウッーウマウマ(゚∀゚)|STD|3",20,542,13.4,0.4,"STD","MASTER","2027-01-01"],
+   ["オトヒメモリー☆ウタゲーション|DX|3",376,782,13.4,-0.2,"DX","MASTER","2027-01-02"],
+   ["キリキリ舞mine|DX|3",559,879,13.4,0.3,"DX","MASTER","2027-01-02"],
+   ["ここからはじまるプロローグ。|DX|3",609,642,13.4,-0.1,"DX","MASTER","2027-01-02"],
+   ["このピアノでお前を8759632145回ぶん殴る|STD|3",471,967,13.4,-0.1,"STD","MASTER","2027-01-02"],
+   ["セツナトリップ|DX|3",98,776,13.4,0.3,"DX","MASTER","2027-01-01"],
+   ["ソリッド|DX|3",641,748,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["チルノのパーフェクトさんすう教室 9周年バージョン|STD|3",406,771,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["ドクハク|STD|3",422,641,13.4,-0.2,"STD","MASTER","2027-01-02"],
+   ["ハート・ビート|STD|3",315,818,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["パーフェクション|DX|3",842,836,13.4,-0.4,"DX","MASTER","2027-01-02"],
+   ["パーフェクト生命|STD|3",305,917,13.4,-0.2,"STD","MASTER","2027-01-02"],
+   ["バッド・ダンス・ホール|STD|3",379,797,13.4,0.2,"STD","MASTER","2027-01-02"],
+   ["ヒバリ|DX|3",992,649,13.4,-0.3,"DX","MASTER","2027-01-01"],
+   ["ベースラインやってる?笑|DX|3",771,692,13.4,-0.3,"DX","MASTER","2027-01-02"],
+   ["ム責任集合体|DX|3",1281,978,13.4,-0.1,"DX","MASTER","2027-01-02"],
+   ["モニタリング|DX|4",1329,646,13.4,0,"DX","Re:MASTER","2027-01-01"],
+   ["ユメヒバナ|DX|3",666,731,13.4,0,"DX","MASTER","2027-01-02"],
+   ["ロストワードクロニカル|DX|3",757,921,13.4,0.1,"DX","MASTER","2027-01-02"],
+   ["隠然|STD|4",509,734,13.4,-0.4,"STD","Re:MASTER","2027-01-01"],
+   ["骸骨楽団とリリア|DX|3",585,724,13.4,0,"DX","MASTER","2027-01-01"],
+   ["響縁|DX|3",246,707,13.4,-0.2,"DX","MASTER","2027-01-01"],
+   ["四次元跳躍機関|STD|3",266,636,13.4,0.1,"STD","MASTER","2027-01-02"],
+   ["私の中の幻想的世界観及びその顕現を想起させたある現実での出来事に関する一考察|STD|3",333,844,13.4,-0.2,"STD","MASTER","2027-01-02"],
+   ["春嵐|DX|3",822,668,13.4,-0.2,"DX","MASTER","2027-01-02"],
+   ["唱|DX|4",1186,811,13.4,0.2,"DX","Re:MASTER","2027-01-02"],
+   ["心象蜃気楼|STD|3",383,786,13.4,0.2,"STD","MASTER","2027-01-01"],
+   ["真空都市|DX|3",1303,752,13.4,-0.1,"DX","MASTER","2027-01-01"],
+   ["絶え間なく藍色|DX|3",686,646,13.4,-0.1,"DX","MASTER","2027-01-02"],
+   ["蒼空に舞え、墨染の桜|STD|3",259,698,13.4,0,"STD","MASTER","2027-01-02"],
+   ["猫祭り|STD|3",424,785,13.4,-0.3,"STD","MASTER","2027-01-02"],
+   ["敗北の少年|STD|3",516,968,13.4,-0.1,"STD","MASTER","2027-01-02"],
+   ["物凄いヴァイブスで魔理沙が物凄いラップ|DX|3",698,777,13.4,0.3,"DX","MASTER","2027-01-02"],
+   ["物凄い勢いでけーねが物凄いうた|STD|3",219,599,13.4,-0.1,"STD","MASTER","2027-01-01"],
+   ["夢現妄想世界|DX|3",1203,942,13.4,-0.1,"DX","MASTER","2027-01-01"],
+   ["撩乱乙女†無双劇|DX|3",862,863,13.4,0.3,"DX","MASTER","2027-01-02"],
+   ["曖昧mind|STD|3",386,709,13.4,-0.1,"STD","MASTER","2027-01-02"],
+   ["arrow|STD|3",378,657,13.3,-0.4,"STD","MASTER","2027-01-01"],
+   ["backyun! -悪い女-|STD|4",143,559,13.3,0,"STD","Re:MASTER","2027-01-02"],
+   ["bad apple!! feat.nomico|STD|4",102,698,13.3,0.4,"STD","Re:MASTER","2027-01-02"],
+   ["bad apple!! feat.nomico (tetsuya komuro remix)|DX|3",1144,609,13.3,0.4,"DX","MASTER","2027-01-02"],
+   ["bad apple!! feat.nomico ~五十嵐 撫子 ver.~|DX|3",1038,823,13.3,-0.2,"DX","MASTER","2027-01-02"],
+   ["endless, sleepless night|DX|3",180,732,13.3,-0.1,"DX","MASTER","2027-01-02"],
+   ["endless, sleepless night|STD|3",180,684,13.3,0,"STD","MASTER","2027-01-02"],
+   ["freak out hr.|DX|3",1129,903,13.3,-0.4,"DX","MASTER","2027-01-01"],
+   ["help me, erinnnnnn!!|DX|3",1272,914,13.3,0.2,"DX","MASTER","2027-01-01"],
+   ["idoratrize world|DX|3",1260,761,13.3,0.3,"DX","MASTER","2027-01-02"],
+   ["in my world (prod. kotonohouse)|DX|3",947,743,13.3,-0.4,"DX","MASTER","2027-01-02"],
+   ["intjintpentjentpinfjenfjinfpenfpistjisfjestjesfjestpistpisfpesfp|DX|3",1359,926,13.3,0.1,"DX","MASTER","2027-01-02"],
+   ["jumpin' jumpin'|STD|3",155,591,13.3,0.2,"STD","MASTER","2027-01-02"],
+   ["l4ts:2018 (feat. あひる & kta)|STD|3",506,574,13.3,-0.1,"STD","MASTER","2027-01-02"],
+   ["live & learn|STD|3",147,660,13.3,-0.1,"STD","MASTER","2027-01-02"],
+   ["my dearest song|STD|3",398,802,13.3,-0.1,"STD","MASTER","2027-01-02"],
+   ["mysterious destiny|STD|3",115,372,13.3,0.5,"STD","MASTER","2027-01-01"],
+   ["red|DX|3",1286,603,13.3,-0.1,"DX","MASTER","2027-01-02"],
+   ["round round spinning around|DX|3",785,821,13.3,0.1,"DX","MASTER","2027-01-02"],
+   ["save this world νmix|STD|3",157,348,13.3,0.3,"STD","MASTER","2027-01-02"],
+   ["save this world νmix|STD|4",157,596,13.3,0.2,"STD","Re:MASTER","2027-01-02"],
+   ["secret sleuth|DX|3",548,726,13.3,0.3,"DX","MASTER","2027-01-02"],
+   ["seyana. ~何でも言うことを聞いてくれるアカネチャン~|STD|3",488,668,13.3,-0.1,"STD","MASTER","2027-01-02"],
+   ["shining ray ~僕らの絆~|DX|3",1109,795,13.3,-0.4,"DX","MASTER","2027-01-02"],
+   ["spill over colors|STD|3",431,832,13.3,0,"STD","MASTER","2027-01-01"],
+   ["sprintrances|STD|3",76,353,13.3,0.2,"STD","MASTER","2027-01-02"],
+   ["stereoscape|DX|4",555,733,13.3,0,"DX","Re:MASTER","2027-01-02"],
+   ["wakeup makeup fever!|DX|3",1319,887,13.3,-0.2,"DX","MASTER","2027-01-02"],
+   ["アウターサイエンス|STD|3",436,721,13.3,0.3,"STD","MASTER","2027-01-02"],
+   ["あねぺったん|STD|3",479,721,13.3,-0.3,"STD","MASTER","2027-01-02"],
+   ["アンノウン・マザーグース|STD|3",448,732,13.3,0.1,"STD","MASTER","2027-01-02"],
+   ["オールマスター|DX|3",1476,857,13.3,0,"DX","MASTER","2027-01-01"],
+   ["おこちゃま戦争|STD|3",233,740,13.3,0.2,"STD","MASTER","2027-01-02"],
+   ["オモイヨシノ|STD|3",288,675,13.3,-0.1,"STD","MASTER","2027-01-01"],
+   ["クレイジークレイジーダンサーズ|STD|4",507,794,13.3,-0.3,"STD","Re:MASTER","2027-01-02"],
+   ["サドマミホリック|STD|4",469,977,13.3,0.3,"STD","Re:MASTER","2027-01-01"],
+   ["ジンギスカン|STD|3",483,752,13.3,0,"STD","MASTER","2027-01-01"],
+   ["ストリーミングハート|STD|3",253,742,13.3,-0.2,"STD","MASTER","2027-01-01"],
+   ["スローグロー|DX|3",1311,710,13.3,0.1,"DX","MASTER","2027-01-02"],
+   ["セツナトリップ|STD|3",98,673,13.3,0.2,"STD","MASTER","2027-01-01"],
+   ["セハガガガンバッちゃう!!|STD|3",302,735,13.3,-0.1,"STD","MASTER","2027-01-01"],
+   ["チュルリラ・チュルリラ・ダッダッダ!|STD|3",336,840,13.3,0.2,"STD","MASTER","2027-01-02"],
+   ["チルノのパーフェクトさんすう教室|STD|3",101,526,13.3,0.4,"STD","MASTER","2027-01-01"],
+   ["デンパラダイム|DX|3",584,812,13.3,0.2,"DX","MASTER","2027-01-02"],
+   ["のだ|DX|3",1259,830,13.3,0.1,"DX","MASTER","2027-01-02"],
+   ["ひれ伏せ愚民どもっ!|STD|3",326,780,13.3,0,"STD","MASTER","2027-01-02"],
+   ["ブレインジャックシンドローム|DX|3",612,1018,13.3,-0.3,"DX","MASTER","2027-01-02"],
+   ["ぽっぴっぽー|STD|3",151,507,13.3,0.2,"STD","MASTER","2027-01-02"],
+   ["マトリョシカ|STD|4",32,571,13.3,-0.1,"STD","Re:MASTER","2027-01-02"],
+   ["やめろ!聴くな!|STD|3",310,753,13.3,-0.3,"STD","MASTER","2027-01-02"],
+   ["ユビキリ|STD|3",133,642,13.3,0.3,"STD","MASTER","2027-01-02"],
+   ["レッツゴー!陰陽師|STD|3",164,598,13.3,-0.1,"STD","MASTER","2027-01-02"],
+   ["ローリンガール|DX|3",93,688,13.3,-0.3,"DX","MASTER","2027-01-02"],
+   ["ロキ|STD|4",494,839,13.3,0.1,"STD","Re:MASTER","2027-01-02"],
+   ["ロミオとシンデレラ|STD|4",49,624,13.3,0.2,"STD","Re:MASTER","2027-01-02"],
+   ["ワールズエンド・ダンスホール|STD|4",27,636,13.3,0,"STD","Re:MASTER","2027-01-01"],
+   ["円舞曲、君に|STD|3",146,394,13.3,0.2,"STD","MASTER","2027-01-02"],
+   ["結ンデ開イテ羅刹ト骸|STD|4",504,697,13.3,0.1,"STD","Re:MASTER","2027-01-02"],
+   ["砂の惑星 feat. hatsune miku|STD|3",447,719,13.3,0.2,"STD","MASTER","2027-01-01"],
+   ["死ぬな!|DX|3",1325,641,13.3,0.4,"DX","MASTER","2027-01-02"],
+   ["純情アルメリア|DX|3",1489,813,13.3,0.1,"DX","MASTER","2027-01-01"],
+   ["神っぽいな|DX|4",995,563,13.3,-0.1,"DX","Re:MASTER","2027-01-02"],
+   ["生きてるおばけは生きている|STD|3",344,829,13.3,0,"STD","MASTER","2027-01-02"],
+   ["大輪の魂 (feat. ao, 司芭扶)|DX|3",883,776,13.3,-0.2,"DX","MASTER","2027-01-02"],
+   ["天ノ弱|STD|3",94,588,13.3,0.3,"STD","MASTER","2027-01-02"],
+   ["天国と地獄 -言ノ葉リンネ-|STD|3",374,748,13.3,0.1,"STD","MASTER","2027-01-02"],
+   ["緋色のdance|STD|3",173,598,13.3,0.4,"STD","MASTER","2027-01-02"],
+   ["放課後ストライド|STD|3",99,708,13.3,0.1,"STD","MASTER","2027-01-02"],
+   ["魔理沙は大変なものを盗んでいきました|STD|3",103,584,13.3,-0.1,"STD","MASTER","2027-01-02"],
+   ["幽闇に目醒めしは|STD|3",356,506,13.3,-0.4,"STD","MASTER","2027-01-02"],
+   ["妖精村の月誕祭 ~lunate elf|STD|3",393,606,13.3,0,"STD","MASTER","2027-01-02"],
+   ["恋の氷結おてんば湯けむりチルノ温泉|DX|3",1363,620,13.3,0.2,"DX","MASTER","2027-01-02"],
+   ["橙の幻想郷音頭|STD|3",257,564,13.3,0.1,"STD","MASTER","2027-01-02"],
+   ["awake|STD|3",114,391,13.2,0,"STD","MASTER","2027-01-02"],
+   ["catch me if you can|DX|3",918,840,13.2,-0.1,"DX","MASTER","2027-01-01"],
+   ["connecting with you|STD|3",317,850,13.2,-0.1,"STD","MASTER","2027-01-01"],
+   ["end of twilight|STD|3",131,584,13.2,0.2,"STD","MASTER","2027-01-02"],
+   ["feel my fire|STD|3",71,309,13.2,0.3,"STD","MASTER","2027-01-01"],
+   ["flashkick|DX|3",605,798,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["give it up to you|DX|3",1320,634,13.2,-0.4,"DX","MASTER","2027-01-02"],
+   ["heartbeats|STD|3",128,532,13.2,0.2,"STD","MASTER","2027-01-01"],
+   ["himitsuスパーク|STD|3",291,668,13.2,-0.2,"STD","MASTER","2027-01-02"],
+   ["lights of muse|DX|3",1008,652,13.2,-0.3,"DX","MASTER","2027-01-01"],
+   ["lucia|STD|3",152,534,13.2,0.2,"STD","MASTER","2027-01-02"],
+   ["magical flavor|DX|3",411,547,13.2,0,"DX","MASTER","2027-01-01"],
+   ["mirror of magic|STD|3",215,552,13.2,0.3,"STD","MASTER","2027-01-02"],
+   ["p-qoq|DX|3",552,895,13.2,0.2,"DX","MASTER","2027-01-02"],
+   ["popcorn|DX|3",625,652,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["rooftop run: act1|STD|4",40,623,13.2,-0.2,"STD","Re:MASTER","2027-01-02"],
+   ["southern cross|DX|3",806,935,13.2,0.4,"DX","MASTER","2027-01-02"],
+   ["story continued|DX|3",1504,657,13.2,0.3,"DX","MASTER","2027-01-01"],
+   ["t氏の話を信じるな|DX|3",1382,925,13.2,-0.3,"DX","MASTER","2027-01-02"],
+   ["usagi flap|DX|3",1388,669,13.2,-0.3,"DX","MASTER","2027-01-02"],
+   ["アイム・マイヒーロー|DX|3",948,775,13.2,0.2,"DX","MASTER","2027-01-02"],
+   ["アンクローズ・ヒューマン|DX|3",684,897,13.2,0.2,"DX","MASTER","2027-01-02"],
+   ["いっぱい食べる君が好きだよ|DX|3",1220,798,13.2,-0.3,"DX","MASTER","2027-01-02"],
+   ["うい麦畑でつかまえて|DX|3",1355,969,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["エピクロスの虹はもう見えない|STD|4",184,444,13.2,-0.1,"STD","Re:MASTER","2027-01-02"],
+   ["キズナの物語|STD|3",203,356,13.2,0.3,"STD","MASTER","2027-01-02"],
+   ["キラメキ居残り大戦争|DX|3",748,798,13.2,-0.2,"DX","MASTER","2027-01-02"],
+   ["ゴーストルール|DX|3",335,673,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["ゴーストルール|STD|3",335,689,13.2,-0.1,"STD","MASTER","2027-01-02"],
+   ["コスモポップファンクラブ|DX|3",861,903,13.2,-0.1,"DX","MASTER","2027-01-02"],
+   ["ジェットブラック|DX|3",1348,808,13.2,0.4,"DX","MASTER","2027-01-02"],
+   ["シスターシスター|DX|3",1171,746,13.2,-0.1,"DX","MASTER","2027-01-02"],
+   ["シックスプラン|DX|3",1055,632,13.2,-0.4,"DX","MASTER","2027-01-02"],
+   ["ゼロトーキング|DX|3",1290,678,13.2,-0.2,"DX","MASTER","2027-01-02"],
+   ["ダブルラリアット|STD|3",165,467,13.2,0.2,"STD","MASTER","2027-01-02"],
+   ["ディカディズム|DX|3",749,844,13.2,0.1,"DX","MASTER","2027-01-01"],
+   ["デーモンベット|DX|3",843,666,13.2,0.2,"DX","MASTER","2027-01-02"],
+   ["テオ|DX|3",1031,965,13.2,-0.2,"DX","MASTER","2027-01-01"],
+   ["トリドリ⇒モリモリ!lovely fruits☆|DX|3",677,884,13.2,0.3,"DX","MASTER","2027-01-02"],
+   ["ナイト・オブ・ナイツ (cranky remix)|DX|3",580,811,13.2,-0.2,"DX","MASTER","2027-01-02"],
+   ["はいよろこんで|DX|4",1254,838,13.2,-0.4,"DX","Re:MASTER","2027-01-01"],
+   ["ハオ|DX|3",1270,752,13.2,-0.1,"DX","MASTER","2027-01-02"],
+   ["ぱくぱく☆がーる|DX|3",793,998,13.2,0,"DX","MASTER","2027-01-02"],
+   ["はやくそれになりたい!|STD|4",472,758,13.2,0.1,"STD","Re:MASTER","2027-01-02"],
+   ["へべれけジャンキー|DX|3",951,735,13.2,0.4,"DX","MASTER","2027-01-01"],
+   ["ポケットからぬりつぶせ!|DX|3",676,770,13.2,-0.3,"DX","MASTER","2027-01-02"],
+   ["ボッカデラベリタ|DX|3",957,796,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["マーシャル・マキシマイザー|DX|3",940,867,13.2,-0.2,"DX","MASTER","2027-01-02"],
+   ["モンスターカミング|DX|3",1196,657,13.2,-0.3,"DX","MASTER","2027-01-02"],
+   ["ラヴィ|DX|3",1152,891,13.2,-0.1,"DX","MASTER","2027-01-02"],
+   ["ラグトレイン|DX|3",823,772,13.2,-0.3,"DX","MASTER","2027-01-01"],
+   ["リアライズ|DX|3",1225,836,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["リモコン|DX|3",826,828,13.2,-0.3,"DX","MASTER","2027-01-02"],
+   ["レーイレーイ|DX|3",681,878,13.2,0.2,"DX","MASTER","2027-01-02"],
+   ["ローリンガール|STD|3",93,543,13.2,0.2,"STD","MASTER","2027-01-02"],
+   ["阿修羅ちゃん|DX|3",997,711,13.2,0.4,"DX","MASTER","2027-01-02"],
+   ["悪魔の踊り方|DX|3",819,676,13.2,0.4,"DX","MASTER","2027-01-01"],
+   ["炎歌 -ほむらうた-|DX|3",59,527,13.2,0.3,"DX","MASTER","2027-01-02"],
+   ["怪盗rのテーマ|DX|3",36,647,13.2,0,"DX","MASTER","2027-01-02"],
+   ["奇々解体|DX|3",1469,644,13.2,0.2,"DX","MASTER","2027-01-01"],
+   ["泣き虫o'clock|STD|3",87,469,13.2,-0.1,"STD","MASTER","2027-01-02"],
+   ["共鳴|DX|3",613,669,13.2,0.1,"DX","MASTER","2027-01-02"],
+   ["紅星ミゼラブル~廃憶編|DX|3",812,837,13.2,0.4,"DX","MASTER","2027-01-02"],
+   ["采配の刻 power of order|STD|3",85,512,13.2,0.1,"STD","MASTER","2027-01-02"],
+   ["私のドッペルゲンガー|DX|3",1027,663,13.2,-0.1,"DX","MASTER","2027-01-02"],
+   ["深海少女|STD|3",189,577,13.2,0,"STD","MASTER","2027-01-02"],
+   ["人間が大好きなこわれた妖怪の唄|DX|3",1198,481,13.2,0.4,"DX","MASTER","2027-01-01"],
+   ["全人類ノ非想天則|STD|3",107,586,13.2,0,"STD","MASTER","2027-01-02"],
+   ["待チ人ハ来ズ。|STD|3",187,693,13.2,0.1,"STD","MASTER","2027-01-02"],
+   ["単一指向性オーバーブルーム|DX|3",733,924,13.2,0,"DX","MASTER","2027-01-02"],
+   ["超絶!superlative|STD|3",84,448,13.2,0.3,"STD","MASTER","2027-01-02"],
+   ["転生林檎|DX|3",1194,658,13.2,0.2,"DX","MASTER","2027-01-02"],
+   ["東方スイーツ!~鬼畜姉妹と受難メイド~|STD|3",191,552,13.2,-0.1,"STD","MASTER","2027-01-02"],
+   ["妄想感傷代償連盟|STD|4",449,725,13.2,-0.2,"STD","Re:MASTER","2027-01-01"],
+   ["勇者|DX|4",1183,517,13.2,0.2,"DX","Re:MASTER","2027-01-02"],
+   ["bang!|DX|3",878,604,13.1,-0.2,"DX","MASTER","2027-01-02"],
+   ["boys o’clock|DX|3",657,811,13.1,0.4,"DX","MASTER","2027-01-02"],
+   ["mobilys|DX|3",808,710,13.1,-0.3,"DX","MASTER","2027-01-02"],
+   ["paradisoda|DX|3",717,771,13.1,0.2,"DX","MASTER","2027-01-02"],
+   ["pixel galaxy|DX|3",1296,721,13.1,0.1,"DX","MASTER","2027-01-02"],
+   ["sweets time|DX|3",811,658,13.1,0.3,"DX","MASTER","2027-01-02"],
+   ["trust|STD|3",425,729,13.1,0,"STD","MASTER","2027-01-02"],
+   ["アニマル|DX|3",924,941,13.1,0.1,"DX","MASTER","2027-01-02"],
+   ["アルティメットセンパイ|DX|3",756,743,13.1,0.3,"DX","MASTER","2027-01-02"],
+   ["イヤホンロマンス|DX|3",803,759,13.1,0.1,"DX","MASTER","2027-01-02"],
+   ["キレキャリオン|STD|3",423,715,13.1,0.1,"STD","MASTER","2027-01-01"],
+   ["スティールユー|DX|3",1153,1001,13.1,0,"DX","MASTER","2027-01-02"],
+   ["スノーマン (rerec)|DX|3",1353,725,13.1,-0.5,"DX","MASTER","2027-01-01"],
+   ["ずんだもんの朝食 〜目覚ましずんラップ〜|DX|3",1079,729,13.1,0.4,"DX","MASTER","2027-01-02"],
+   ["デリヘル呼んだら君が来た|DX|3",691,996,13.1,0.2,"DX","MASTER","2027-01-02"],
+   ["のじゃロリック|DX|3",1099,768,13.1,0,"DX","MASTER","2027-01-01"],
+   ["もういいよ|DX|3",1262,806,13.1,-0.1,"DX","MASTER","2027-01-02"],
+   ["モザイクロール|DX|3",96,726,13.1,-0.3,"DX","MASTER","2027-01-01"],
+   ["ライアーダンサー|DX|3",1141,940,13.1,-0.3,"DX","MASTER","2027-01-02"],
+   ["愛包ダンスホール|DX|3",1187,839,13.1,-0.4,"DX","MASTER","2027-01-01"],
+   ["感情ディシーブ|DX|3",1033,694,13.1,-0.2,"DX","MASTER","2027-01-02"],
+   ["幻想に咲いた花|DX|3",813,737,13.1,0.2,"DX","MASTER","2027-01-02"],
+   ["雑魚|DX|3",1470,765,13.1,0.4,"DX","MASTER","2027-01-02"],
+   ["失敗作少女|DX|3",818,795,13.1,0.2,"DX","MASTER","2027-01-02"],
+   ["星めぐり、果ての君へ。|DX|4",721,842,13.1,0,"DX","Re:MASTER","2027-01-01"],
+   ["届かない花束|DX|3",674,659,13.1,0,"DX","MASTER","2027-01-02"],
+   ["dive into the sky ~initialized~|DX|3",700,770,13,0.4,"DX","MASTER","2027-01-02"],
+   ["eye|DX|3",929,795,13,0.1,"DX","MASTER","2027-01-01"],
+   ["invitation|STD|3",316,834,13,0,"STD","MASTER","2027-01-02"],
+   ["isophote|DX|3",838,742,13,0,"DX","MASTER","2027-01-01"],
+   ["paranoia|DX|3",541,768,13,0.4,"DX","MASTER","2027-01-02"],
+   ["rad dogs|DX|3",1094,664,13,0,"DX","MASTER","2027-01-01"],
+   ["the 90's decision|DX|3",1011,694,13,-0.1,"DX","MASTER","2027-01-02"],
+   ["アカツキアライヴァル|DX|3",825,786,13,0.2,"DX","MASTER","2027-01-02"],
+   ["アスヘノbrave|DX|3",637,774,13,0,"DX","MASTER","2027-01-02"],
+   ["アンビバレンス|DX|3",831,884,13,-0.3,"DX","MASTER","2027-01-02"],
+   ["ヴィラン|DX|4",928,679,13,0.1,"DX","Re:MASTER","2027-01-02"],
+   ["エンヴィーベイビー|DX|3",866,776,13,-0.1,"DX","MASTER","2027-01-01"],
+   ["おても☆yan|STD|3",140,529,13,0.4,"STD","MASTER","2027-01-02"],
+   ["キミノヨゾラ哨戒班|STD|3",303,741,13,0.3,"STD","MASTER","2027-01-01"],
+   ["ケロ9destiny|STD|3",179,622,13,0.3,"STD","MASTER","2027-01-01"],
+   ["さよならヒストリー|DX|3",1130,760,13,-0.3,"DX","MASTER","2027-01-02"],
+   ["チルノのパーフェクトさんすう教室|DX|3",101,693,13,-0.4,"DX","MASTER","2027-01-01"],
+   ["ノイローゼ|DX|3",820,890,13,0,"DX","MASTER","2027-01-01"],
+   ["ヒステリックナイトガール|DX|3",835,695,13,0,"DX","MASTER","2027-01-02"],
+   ["マヌルネコのうた|DX|3",1264,503,13,0,"DX","MASTER","2027-01-01"],
+   ["みなえをチェック!|DX|3",734,938,13,0,"DX","MASTER","2027-01-02"],
+   ["ゆりかご|DX|3",1252,654,13,0.2,"DX","MASTER","2027-01-02"],
+   ["ワールズエンド・ダンスホール|STD|3",27,464,13,0.3,"STD","MASTER","2027-01-01"],
+   ["ワーワーワールド|DX|3",936,558,13,-0.2,"DX","MASTER","2027-01-01"],
+   ["響縁|STD|3",246,674,13,0,"STD","MASTER","2027-01-01"],
+   ["深海少女|DX|3",189,714,13,0.3,"DX","MASTER","2027-01-02"],
+   ["拝啓、最高の思い出たち|DX|3",1339,717,13,0,"DX","MASTER","2027-01-01"],
+   ["不機嫌なスリーカード|DX|3",994,559,13,-0.4,"DX","MASTER","2027-01-02"],
+  ].map(([key,id,count,base,offset,type,diff,date])=>[key,{g:'maimai',id,count,base,offset,type,diff,level:'13',batch139:true,batch146:true,date}]),
   // V145. CRITLOG SSS offsets for three other 13+ ties.
   ...[
    ["amereistr|DX|3",1237,738,13.9,0.2,"DX","MASTER","2027-01-02"],
@@ -15491,7 +15836,7 @@ const Rank134=(()=>{
   if(goal!==0||!ref||ref.g!==g||r.removed||r.diff!==ref.diff||String(r.level)!==ref.level||
     (r.ds??r.dbBasis)!==ref.base||r.conflict97||r.gap||r.gap90||r.approx||x.grade!=='B')return;
   if(ref.count!==(r.dna91?.[0]??r.count)||ref.type!==r.type||mode==='legacy'&&(g!=='maimai'||ref.base!==15))return;
-  if((ref.batch144||ref.batch145)&&(v!==Math.round(ref.base*1000)||r.missing))return;
+  if((ref.batch144||ref.batch145||ref.batch146)&&(v!==Math.round(ref.base*1000)||r.missing))return;
   const base=Math.round(ref.base*1000),proposed=base+Math.round(ref.offset*1000);
   x.review={...ref,original:v,band:(ref.batch139||ref.batch140)?'SSS 편차표':g==='maimai'?'16,500 이상':'B30 17.50 이상',
    url:'https://critlog.me/'+(g==='maimai'?g:'chunithm')+'/songs/'+ref.id};
@@ -15544,7 +15889,7 @@ const Rank134=(()=>{
  function view(data,{game='',query='',min=0,max=100,sort='desc',unrated=false,level='',diff=''}={}){
   const q=String(query).normalize('NFKC').toLowerCase().trim(),lo=Math.round(min*10000),hi=Math.round(max*10000);
   const rows=(unrated?data.unranked:data.ranked).filter(x=>(!game||x.g===game)&&(!level||String(x.r.level)===level)&&(!diff||x.r.diff===diff)&&
-   (!q||[x.r.title,x.r.artist133,x.r.search,x.r.diff,x.r.key,...(x.r.refs142||[]).map(ref=>ref.label)].some(v=>String(v||'').normalize('NFKC').toLowerCase().includes(q)))&&
+   (!q||[x.r.title,x.r.artist133,x.r.search,x.r.diff,x.r.key,x.r.review146?.topic,x.r.review146?.tip,...(x.r.refs146||[]).map(ref=>ref.label)].some(v=>String(v||'').normalize('NFKC').toLowerCase().includes(q)))&&
    (unrated||x.ticks>=lo&&x.ticks<=hi));
   if(sort==='asc'&&!unrated)rows.reverse();
   if(sort==='title')rows.sort((a,b)=>a.r.title.localeCompare(b.r.title)||stable(a,b));
@@ -15579,7 +15924,7 @@ function launch134(){
  query.type='search';query.placeholder='곡명 · 아티스트 · 채보 검색';query.setAttribute('aria-label','순위표 검색');
  const reset=button('필터 초기화'),reload=button('목록 새로고침'),csv=button('현재 결과 CSV'),bar=el('div','tools50');
  bar.append(reset,reload,csv);
- rules.append(el('small','','V145 · 마이 13.0~14.9와 츄니 14~15 일부의 CRITLOG SSS 편차표 검증 대상은 편차를 4% 반영합니다. 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.5·14.6·14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하고 근거 충돌이 없는 검토 채보는 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
+ rules.append(el('small','','V146 · 마이 13.0~14.9와 츄니 14~15 일부의 CRITLOG SSS 편차표 검증 대상은 편차를 4% 반영합니다. 마이 15는 DB 상수에 커뮤니티 세부 보정폭의 15%와 SSS 편차의 10%를 더합니다. 마이 14.5·14.6·14.9와 츄니 15.4~16.0 중 상수·노트 수가 일치하고 근거 충돌이 없는 검토 채보는 기존 세부 상수에 CRITLOG의 SSS 기준 체감 추정치를 10% 반영합니다. 2026-12-31~2027-01-01 익명 표본이며 마이 16,500 이상, 츄니 B30 17.50 이상 구간의 달성 비율은 참고용입니다. 보정은 원상수 ±0.049 이내입니다. 칼레이도 BASIC은 원본 누락 시 외부 참고값(C)으로 분류합니다. 공식 상수와 개인 기록은 유지됩니다. 필터에서 보정 전 순위와 비교할 수 있습니다.'),
  el('small','','태고의 ※는 개인차, ◆는 초견, ◎는 풀콤보 주의 표시입니다. ※ 채보는 한일 클리어 등급 비교에 따른 보정폭을 절반으로 줄입니다.'),
  el('small','','V141 · V140 게임별 100·50·25·10위에서 네 게임 평균까지의 차이를 절반만 보정합니다. 지수 80과 기존 최고 기준점에서 추가 보정은 0입니다.'),
  el('small','','1차 환산은 상수 환산값 80 초과부터 기본 환산과 게임별 상위권 보정을 35 대 20으로 합칩니다. 보관 대장(V129)의 종합 100·50·10위 상수와 최고권 간격을 기준으로 한 추정치입니다. 게임 간 실측 등가성은 미확인입니다.'),
@@ -15647,7 +15992,8 @@ function launch134(){
    const ref=el('a','','CRITLOG · SSS 추정 환산 레이팅 ≈ '+r.sss138.rating.toLocaleString()+' ↗');
    ref.href=r.sss138.url;ref.target='_blank';ref.rel='noopener noreferrer';audit.append(ref)
   }
-  if(r.refs142)links142(audit,r.refs142);
+  if(r.refs146)links142(audit,r.refs146);
+  if(r.review146)audit.append(el('small','','연습 · '+r.review146.tip));
   if(r.review141){
    const link=el('a','',r.review141.label+' ↗');link.href=r.review141.url;link.target='_blank';link.rel='noopener noreferrer';audit.append(link)
   }
@@ -18093,6 +18439,7 @@ function mountConstants(game,nav,first,table){
  status.add(new Option('직접 체감 평가','manual46'));
  if(sd){
   for(const [key,name] of [['all142','15·16 외부 자료'],['opinion142','개인 난도 평가'],['pattern142','채보 구성·연습 추천'],['log142','개인 클리어 사례']])trust.add(new Option(name,key));
+  trust.add(new Option('15·16 재검토 채보 연습 팁','practice146'));
   trust.add(new Option('15·16 추정 비교','compare145'));
   trust.add(new Option('추정 차이 0.050 이상·범위 이탈','flag145'));
   trust.add(new Option('VF별 메달 통계','medals87'));
@@ -20887,7 +21234,8 @@ function mountConstants(game,nav,first,table){
        tag(names106.chuni[i]+' '+(i===0||i===6?x:x.toFixed(1)+'%'))
       }
       if(!axis104&&!mine120&&r.compare145?.flag)tag(tr('추정 차이 확인','推定差あり'));
-      if(r.refs142)for(const t of r.refs142)tag(t.rated?t.label:t.category);
+      if(r.review146)tag(r.review146.topic);
+      if(r.refs146)for(const t of r.refs146)tag(t.rated?t.label:t.category);
       if(!axis104&&!mine120&&r.review136)tag(r.review136.original===r.fine?tr('SSS 확인','SSS確認済み'):tr('SSS 보정','SSS補正'));
       if(!axis104&&!mine120&&r.sdOrder97?.model138)tag(tr('모델 추정','モデル推定'));
       if(i>=1&&i<=7&&scale.bands.split.has(v))tag(tr('같은 상수 · 순번 구분','同一定数・表示順'));
@@ -21239,6 +21587,7 @@ function mountConstants(game,nav,first,table){
    const editionNote=Rank134.editionNote(game,r);
    if(editionNote)fact('판본 확인',editionNote);
    if(r.sss138)fact(tr106('SSS 환산 (참고)','SSS換算（参考）'),'≈ '+r.sss138.rating.toLocaleString()+' · CRITLOG');
+   if(r.review146)fact(r.review146.topic,r.review146.tip);
    if(r.compare145)fact('추정 비교',r.compare145.label+' · '+r.compare145.note);
    if(r.review139){
     const a=r.review139;
@@ -21402,10 +21751,11 @@ function mountConstants(game,nav,first,table){
   brief.append(title98,el('small','',meta98));
   brief.insertAdjacentHTML('beforeend',tags106(game,r.dna91,(dim106(sort.value)>=0?dim106(sort.value):r.main110??-1),r.guide107,pattern107.value||q.value.trim()));
   if(r.sss138)brief.append(el('small','source138',tr106('SSS 추정 환산 레이팅 ≈ ','SSS推定換算レート ≈ ')+r.sss138.rating.toLocaleString()));
-  if(r.refs142)links142(brief,r.refs142);
+  if(r.refs146)links142(brief,r.refs146);
+  if(r.review146)brief.append(el('small','source138','연습 · '+r.review146.tip));
   if(r.review141||r.model141)brief.append(el('small','source138',r.review141?.label||('모델 세분화 '+r.model141.base.toFixed(3)+' → '+r.model141.fine.toFixed(3))));
   if(r.wiki140)brief.append(el('small','source138',r.wiki140));
-  if(r.review136?.batch143||r.review136?.batch144||r.review136?.batch145)brief.append(el('small','source138',tr106('CRITLOG · SSS 추정 편차 ','CRITLOG · SSS推定差 ')+(r.review136.offset>0?'+':'')+r.review136.offset.toFixed(1)+tr106(' · 4% 반영',' · 4%反映')));
+  if(r.review136?.batch143||r.review136?.batch144||r.review136?.batch145||r.review136?.batch146)brief.append(el('small','source138',tr106('CRITLOG · SSS 추정 편차 ','CRITLOG · SSS推定差 ')+(r.review136.offset>0?'+':'')+r.review136.offset.toFixed(1)+tr106(' · 4% 반영',' · 4%反映')));
   if(r.review136)brief.append(el('small','source138',r.review136.original===r.fine?tr106('SSS 확인 · 상수 유지','SSS確認済み・定数維持'):tr106('SSS 보정 ','SSS補正 ')+format103(r.review136.original)+' → '+format103(r.fine)));
   if(r.compare145)brief.append(el('small','source138',r.compare145.label+' · 참고용'));
   if(!r.model141&&r.sdOrder97?.model138)brief.append(el('small','source138',tr106('0.050 단위 추정 · 모델 내 순서','0.050単位の推定・モデル内順')));
@@ -21470,7 +21820,7 @@ function mountConstants(game,nav,first,table){
   if(!section.classList.contains('active'))return;
   if(force||cache!==api.catalog()){cache=api.catalog();rebuild()}
   const term=q.value.toLowerCase().trim().split(/\s+/);
-  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='all142'?!!r.refs142:trust.value==='opinion142'?r.refs142?.some(x=>x.rated):trust.value==='pattern142'?r.refs142?.some(x=>['채보 구성','연습 추천'].includes(x.category)):trust.value==='log142'?r.refs142?.some(x=>x.category==='개인 클리어'):trust.value==='compare145'?!!r.compare145:trust.value==='flag145'?r.compare145?.flag:trust.value==='review141'?!!(r.review141||r.model141):trust.value==='wiki140'?!!r.wiki140:trust.value==='pending139'?pending139(r):trust.value==='delta139'?Math.abs(r.review139?.delta)>.3:trust.value==='verified139'?r.review139?.verified:trust.value==='dispute139'?r.review139?.spread>.3:trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.refs142?.some(ref=>ref.label.toLowerCase().includes(t))||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
+  shown=all.filter(r=>(!pattern107.value||pattern107.value==='focus128'&&guideStatus128(r.guide107)?.scope==='focus'||pattern107.value==='multi128'&&guideStatus128(r.guide107)?.scope==='multi'||pattern107.value==='todo111'&&target111(r)&&!r.guide107?.deep||pattern107.value==='mid110'&&target111(r)||pattern107.value==='priority113'&&scope113(game,r)===2&&!r.guide107?.deep||pattern107.value==='auto113'&&r.plan113||pattern107.value==='full110'&&r.cover110==='full110'||pattern107.value==='sparse110'&&r.cover110&&r.cover110!=='full110'||r.guide107&&(pattern107.value==='*'||pattern107.value==='brief114'&&r.guide107.brief114||pattern107.value==='deep109'&&r.guide107.deep||pattern107.value==='guides'&&!r.guide107.old108||pattern107.value==='old'&&r.guide107.old108||pick118(r.guide107,pattern107.value)))&&(!trust.value||(trust.value==='all142'?!!r.refs146:trust.value==='opinion142'?r.refs146?.some(x=>x.rated):trust.value==='pattern142'?r.refs146?.some(x=>['채보 구성','연습 추천'].includes(x.category)):trust.value==='log142'?r.refs146?.some(x=>x.category==='개인 클리어'):trust.value==='practice146'?!!r.review146:trust.value==='compare145'?!!r.compare145:trust.value==='flag145'?r.compare145?.flag:trust.value==='review141'?!!(r.review141||r.model141):trust.value==='wiki140'?!!r.wiki140:trust.value==='pending139'?pending139(r):trust.value==='delta139'?Math.abs(r.review139?.delta)>.3:trust.value==='verified139'?r.review139?.verified:trust.value==='dispute139'?r.review139?.spread>.3:trust.value==='sss138'?!!r.sss138:trust.value==='review138'?!!r.review136:trust.value==='model138'?!!r.sdOrder97?.model138:trust.value==='history133'?r.history133?.adjusted!=null:trust.value==='edition133'?r.edition133?.dsDiff:trust.value==='unseen132'?r.unseen132:trust.value==='step131'?r.step131:trust.value==='puc131'?r.puc131:trust.value==='medals87'?r.medals87:trust.value==='avg87'?r.avg87:trust.value==='gap'?r.gap:trust.value==='fit'?r.fit:trust.value==='model36'?r.model36:trust.value==='history35'?r.history35:trust.value==='fallback97'?r.fallback97:trust.value==='ties'?r.tie:trust.value==='support'?r.support:trust.value==='verified'?r.verified:r.confidence===trust.value))&&(!basis?.value||r.origin===basis.value)&&(!level.value||(level.value.startsWith('=')?String(r.level)===level.value.slice(1):parseInt(r.level)===+level.value))&&(!diff.value||diff.value===r.diff)&&(!savedOnly||r.star)&&(scope.value!=='deleted'||r.removed)&&(!genre.value||r.genre===genre.value)&&(!type?.value||type.value===r.type)&&(!status.value||(status.value==='manual46'?manual46(r)!=null:status.value==='goal'?r.goal:status.value==='sss'?r.sss:status.value==='new'?r.score==null:r.score!=null))&&term.every(t=>r.search.includes(t)||r.review146?.topic.toLowerCase().includes(t)||r.review146?.tip.toLowerCase().includes(t)||r.refs146?.some(ref=>ref.label.toLowerCase().includes(t))||r.guide107?.labels.some(v=>v.includes(t)||sd&&search118(v,t)||jp107[v].toLowerCase().includes(t)||t==='초견살'&&v==='초견주의'||t==='손교차'&&v==='교차')));
   if(sort.value==='personal39'){
    rank39();shown.sort((a,b)=>(a.rank39||Infinity)-(b.rank39||Infinity))
   }
@@ -21605,8 +21955,10 @@ function mountConstants(game,nav,first,table){
   if(sd){
    data[0].push('15·16 비교 추정(참고)','비교 추정 − 종합','추정 검토 필요');
    shown.forEach((r,i)=>{const t=r.compare145;data[i+1].push(t?.alt?.toFixed(3)??'',t?.delta==null?'':(t.delta/1000).toFixed(3),t?.flag?'Y':'')});
+   data[0].push('재검토 패턴','연습 팁');
+   shown.forEach((r,i)=>data[i+1].push(r.review146?.topic||'',r.review146?.tip||''));
    data[0].push('15·16 외부 참고','참고 링크');
-   shown.forEach((r,i)=>data[i+1].push(r.refs142?.map(x=>x.label).join(' / ')||'',r.refs142?.map(x=>x.url).join(' / ')||''))
+   shown.forEach((r,i)=>data[i+1].push(r.refs146?.map(x=>x.label).join(' / ')||'',r.refs146?.map(x=>x.url).join(' / ')||''))
   }
   data[0].push('SSS 보정 전 상수','SSS 체감 편차','SSS 추정 환산 레이팅','CRITLOG 출처','반올림 전 모델 순서 적용');
   shown.forEach((r,i)=>data[i+1].push(r.review136?format103(r.review136.original):'',r.review136?.offset,r.sss138?.rating,(r.review136||r.sss138)?.url,r.sdOrder97?.model138?'Y':''));
